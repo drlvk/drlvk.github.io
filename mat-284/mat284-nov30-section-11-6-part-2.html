@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 284 &mdash; Nov 30 &mdash; Optimization, part 2</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 284 &middot; Business calculus &middot; Monday, November 30</p>
+  <h1>Optimization, part 2</h1>
+  <p class="standfirst">Section 11.6. Three more word problems: maximizing profit, fencing a yard with the least material, and the cheapest speed for a truck. In each one, most of the work is writing down the right function.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#strategy">The strategy</a>
+  <a href="#profit">Maximizing profit</a>
+  <a href="#yard">A fenced yard</a>
+  <a href="#truck">Transportation cost</a>
+  <a href="#next">Before Wednesday</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<!-- ===== PERISHABLE: dates and deadlines. Delete or update each semester. ===== -->
+<section aria-labelledby="admin">
+  <div class="card">
+    <p class="card-label" id="admin">Welcome back! Plan for this week</p>
+    <ul>
+      <li><strong>Today:</strong> finish optimization (11.6).</li>
+      <li><strong>Wednesday and Friday:</strong> the last topic of the course, 12.1, indefinite integrals.</li>
+      <li><strong>Thursday:</strong> the 11.5&ndash;6 homework is due.</li>
+      <li><strong>Thursday recitations:</strong> review for the final exam.</li>
+      <li>Complete the <strong>Concept Check</strong> for Monday by the end of the day.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <p class="card-label">The final exam</p>
+    <p><strong>Friday, December 11, 12:30&ndash;2:30 pm</strong>, in this room (HBC Gifford). It is proportionally longer than the midterms: 55 minutes for 5 pages, 120 minutes for 11 pages.</p>
+    <p>The problems are shorter (not as many a-b-c parts), so there are 14 problems. The points are distributed as 20 + 20 + 20 + 25 + 25 = 110 between the material covered by the term exams and the material after the last one (11.5, 11.6, 12.1).</p>
+    <p>The <a href="https://drlvk.github.io//mat-284/mat284f26-final-practice.html">practice set for the final exam</a> consists of 40 problems. You will also find it on Blackboard under &ldquo;Quizzes and Exams.&rdquo;</p>
+  </div>
+</section>
+<!-- ===== end perishable block ===== -->
+
+<section id="strategy">
+  <h2><span class="marker">Recap</span>The general strategy</h2>
+
+  <div class="card">
+    <p class="card-label">Optimization: word problems with a max or min</p>
+    <ol>
+      <li><strong>Find the function</strong> to maximize (or minimize). It will express the quantity of interest: profit, cost, and so on.</li>
+      <li>Determine the constraints on its variable, if any. Often the variable represents a positive quantity.</li>
+      <li>Find the critical numbers by solving \(f' = 0\).</li>
+      <li>Even if there is just one critical number, we must check that it delivers what we want, a maximum or a minimum. You can use either the sign chart for \(f'\) or the second derivative test.</li>
+      <li>At the end, read the problem statement again to make sure you answered the question(s) asked.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="profit">
+  <h2><span class="marker">Example 1</span>Maximizing profit</h2>
+
+  <div class="problem">
+    <p>The price-demand equation for some product is \(p = 258 - 2x\). The total cost function is \(C(x) = 54x + 600\). Find the output level and the price at which profit is maximized. What is this profit?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>First of all, what function are we going to maximize? Not \(258 - 2x\), and not \(54x + 600\). We are to maximize the <strong>profit</strong> function, which is not given, so the first step is to find it: profit = revenue &minus; cost, with revenue \(= p \cdot x\).</p>
+      <ol class="ledger">
+        <li><span class="step">Revenue</span><span class="work">\(p \cdot x = (258 - 2x)x = 258x - 2x^2\)</span></li>
+        <li><span class="step">Profit</span><span class="work">subtract \((54x + 600)\) from it:
+          \[258x - 2x^2 - (54x + 600) = 258x - 2x^2 - 54x - 600, \quad\text{so}\quad f(x) = 204x - 2x^2 - 600\]
+          is the function to maximize</span></li>
+        <li><span class="step">Constraint</span><span class="work">\(x &gt; 0\), since it is a quantity</span></li>
+        <li><span class="step">Critical</span><span class="work">\(f'(x) = 204 - 2 \cdot 2x = 204 - 4x\); solve \(204 - 4x = 0\): \(x = \dfrac{204}{4} = 51\)</span></li>
+        <li><span class="step">1st test</span><span class="work">a sign chart with test numbers 1 and 100: \(+\) on \((0, 51)\), \(-\) on \((51, \infty)\), so a maximum</span></li>
+        <li><span class="step">or 2nd test</span><span class="work">\(f''(x) = -4\), so \(f''(51) = -4 &lt; 0\): concave down, a maximum</span></li>
+        <li><span class="step">Re-read</span><span class="work">output level \(x = 51\); price \(p = 258 - 2 \cdot 51 = 258 - 102 = 156\); profit: plug 51 into \(204x - 2x^2 - 600\) to get 4602</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x = 51, p = $156, profit = $4602</p>
+    </div>
+  </details>
+
+  <figure class="fig">
+    <svg viewBox="0 0 420 230" role="img" aria-label="The profit 204x minus 2 x squared minus 600, a downward parabola. It is negative for very small and very large x, and reaches its maximum 4602 at x equals 51">
+      <path class="axis" d="M132.2 174.4V182.4"/>
+      <path class="axis" d="M212.4 174.4V182.4"/>
+      <path class="axis" d="M292.6 174.4V182.4"/>
+      <path class="axis" d="M372.8 174.4V182.4"/>
+      <path class="axis" d="M48 147.8H56"/>
+      <path class="axis" d="M48 117.1H56"/>
+      <path class="axis" d="M48 86.5H56"/>
+      <path class="axis" d="M48 55.8H56"/>
+      <path class="axis" d="M48 25.2H56"/>
+      <path class="axis" d="M52 178.4H392"/>
+      <path class="mark" d="M396 178.4l-8 -4.5v9z"/>
+      <path class="axis" d="M52 206V16"/>
+      <path class="mark" d="M52 12l-4.5 8h9z"/>
+      <text class="label" x="394" y="196.4" style="text-anchor:end">x</text>
+      <text class="label" x="61" y="24">P</text>
+      <text class="label-soft" x="132.2" y="196.4" style="text-anchor:middle">25</text>
+      <text class="label-soft" x="212.4" y="196.4" style="text-anchor:middle">50</text>
+      <text class="label-soft" x="292.6" y="196.4" style="text-anchor:middle">75</text>
+      <text class="label-soft" x="44" y="121.1" style="text-anchor:end">2000</text>
+      <text class="label-soft" x="44" y="59.8" style="text-anchor:end">4000</text>
+      <path class="curve" d="M52 196.8L53.9 193.1L55.8 189.5L57.7 185.9L59.6 182.4L61.6 178.7L63.6 175.1L65.6 171.5L67.6 167.9L69.6 164.4L71.7 160.8L73.8 157.2L75.9 153.6L78 150.1L80.1 146.7L82.4 143.1L84.6 139.6L86.8 136.2L89 132.8L91.4 129.3L93.7 125.9L96 122.5L98.4 119.2L100.8 115.9L103.3 112.6L105.7 109.3L108.2 106.1L110.7 102.9L113.3 99.8L115.8 96.7L118.5 93.5L121.2 90.5L123.9 87.4L126.7 84.4L129.5 81.5L132.4 78.6L135.3 75.8L138.3 73L141.3 70.3L144.4 67.6L147.5 65L150.7 62.4L154 60L157.3 57.6L160.6 55.4L164.1 53.2L167.5 51.1L171.1 49.2L174.8 47.3L178.4 45.6L182.2 44L186 42.6L189.9 41.3L193.8 40.2L197.8 39.3L201.8 38.5L205.8 38L209.8 37.6L213.8 37.4L217.8 37.4L221.8 37.6L225.8 38L229.8 38.6L233.8 39.4L237.7 40.3L241.6 41.4L245.5 42.7L249.3 44.1L253 45.7L256.7 47.5L260.4 49.3L263.9 51.3L267.4 53.4L270.8 55.6L274.2 57.8L277.5 60.2L280.7 62.7L284 65.2L287.1 67.8L290.2 70.5L293.2 73.3L296.2 76.1L299.1 78.9L302 81.8L304.7 84.7L307.5 87.7L310.3 90.8L313 93.9L315.6 97L318.2 100.1L320.8 103.3L323.3 106.5L325.8 109.7L328.2 113L330.7 116.3L333.1 119.7L335.4 123L337.8 126.3L340.1 129.8L342.3 133.1L344.6 136.5L346.8 139.9L349 143.4L351.2 147L353.3 150.4L355.5 153.9L357.6 157.5L359.7 161.1L361.8 164.7L363.8 168.2L365.8 171.8L367.8 175.4L369.8 179.1L371.8 182.8L373.7 186.3L375.6 189.9L377.5 193.5L379.4 197.2L381.2 200.9L383.1 204.6L383.8 206"/>
+      <path class="helper" d="M215.6 178.4L215.6 37.4"/>
+      <circle class="dot" cx="215.6" cy="37.4" r="4.2"/>
+      <text class="label-key" x="215.6" y="27.4" style="text-anchor:middle">(51, 4602)</text>
+    </svg>
+    <figcaption>The profit \(204x - 2x^2 - 600\) is a downward parabola with its peak at \(x = 51\).</figcaption>
+  </figure>
+</section>
+
+<section id="yard">
+  <h2><span class="marker">Example 2</span>Geometry: landscape design</h2>
+
+  <p>Optimization problems are not just about revenue, cost, and profit. Here is an example from geometry.</p>
+
+  <div class="problem">
+    <p>Design a rectangular yard adjacent to a building so that it has the area of 800 square feet and the smallest possible length of the fence.</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 400 210" role="img" aria-label="A rectangular yard against the wall of a building. The fence runs along the other three sides: two sides of length x perpendicular to the building and one side of length y parallel to it. The area is 800 square feet">
+      <path class="axis" d="M70 18V192"/>
+      <path class="axis" d="M70 24l-14 14"/>
+      <path class="axis" d="M70 44l-14 14"/>
+      <path class="axis" d="M70 64l-14 14"/>
+      <path class="axis" d="M70 84l-14 14"/>
+      <path class="axis" d="M70 104l-14 14"/>
+      <path class="axis" d="M70 124l-14 14"/>
+      <path class="axis" d="M70 144l-14 14"/>
+      <path class="axis" d="M70 164l-14 14"/>
+      <path class="axis" d="M70 184l-14 14"/>
+      <text class="label-soft" x="48" y="105" style="text-anchor:end">building</text>
+      <path class="curve" d="M70 30H180V180H70"/>
+      <text class="label" x="125" y="103" style="text-anchor:middle">area</text>
+      <text class="label" x="125" y="121" style="text-anchor:middle">800 sq ft</text>
+      <text class="label-key" x="125" y="22" style="text-anchor:middle">x</text>
+      <text class="label-key" x="125" y="200" style="text-anchor:middle">x</text>
+      <text class="label-key" x="190" y="110">y</text>
+      <text class="label-soft" x="220" y="50">fence on three sides:</text>
+      <text class="label-soft" x="220" y="68">length = x + x + y</text>
+    </svg>
+    <figcaption>The yard against the building. With area \(xy = 800\), the fence length \(2x + y\) becomes a function of \(x\) alone.</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>The goal is to minimize the length of the fence. The building forms one side of the yard, so the fence covers only the other three.</p>
+      <ol class="ledger">
+        <li><span class="step">Length</span><span class="work">\(x + x + y = 2x + y\): two variables, but we need one</span></li>
+        <li><span class="step">Area</span><span class="work">we know \(xy = \text{area} = 800\), so \(y = \dfrac{800}{x}\)</span></li>
+        <li><span class="step">Function</span><span class="work">so we minimize \(f(x) = 2x + \dfrac{800}{x}\). Only \(x &gt; 0\) are considered.</span></li>
+        <li><span class="step">f&prime;</span><span class="work">using \((x^{-1})' = -x^{-2} = -\dfrac{1}{x^2}\): \(f'(x) = 2 - \dfrac{800}{x^2}\)</span></li>
+        <li><span class="step">Solve</span><span class="work">\(2 - \dfrac{800}{x^2} = 0\), so \(2x^2 - 800 = 0\), \(x^2 = 400\): \(x = 20\), or \(x = -20\), disregarded</span></li>
+        <li><span class="step">Test 20</span><span class="work">\(f'(1) = 2 - 800 &lt; 0\) and \(f'(100) = 2 - \dfrac{800}{10000} &gt; 0\). Signs \((-\ +)\): a minimum.</span></li>
+        <li><span class="step">Dimensions</span><span class="work">\(x = 20\), \(y = \dfrac{800}{x} = \dfrac{800}{20} = 40\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>20 &times; 40 ft: the two sides perpendicular to the building are 20 ft, the side parallel to it is 40 ft</p>
+      <p>The fence is then \(2 \cdot 20 + 40 = 80\) feet long.</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Two variables, one equation</p>
+    <p>Geometry problems often start with two unknowns. The extra condition (here, the area) gives an equation that lets you write one variable in terms of the other, leaving a function of a single variable to optimize.</p>
+  </div>
+</section>
+
+<section id="truck">
+  <h2><span class="marker">Example 3</span>Transportation cost</h2>
+
+  <div class="problem">
+    <p>Operating a truck costs \(0.2 + 0.01s\) dollars per mile driven, where \(s\) is the speed. The truck driver is paid $25 per hour. Find the most economical speed for a 400-mile trip.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>We minimize the total cost, which has two parts: operations and the driver.</p>
+      <ol class="ledger">
+        <li><span class="step">Operations</span><span class="work">\(400 \cdot (0.2 + 0.01s) = 80 + 4s\)</span></li>
+        <li><span class="step">Driver</span><span class="work">not \(25s\): it is \(25 \cdot (\text{number of hours})\), and time = distance/speed, so this is \(25 \cdot \dfrac{400}{s} = 10000s^{-1}\)</span></li>
+        <li><span class="step">Function</span><span class="work">minimize \(f(s) = 80 + 4s + 10000s^{-1}\), for \(s &gt; 0\)</span></li>
+        <li><span class="step">f&prime;</span><span class="work">\(f'(s) = 0 + 4 + 10000(-1)s^{-2} = 4 - \dfrac{10000}{s^2}\)</span></li>
+        <li><span class="step">Solve</span><span class="work">\(4 - \dfrac{10000}{s^2} = 0\), so \(4s^2 - 10000 = 0\), \(4s^2 = 10000\), \(s^2 = 2500\): \(s = 50\), or \(s = -50\), disregarded</span></li>
+        <li><span class="step">2nd test</span><span class="work">\(f''(s) = 10000(-1)(-2)s^{-3} = \dfrac{20000}{s^3}\), and \(f''(50) = \dfrac{20000}{50^3} &gt; 0\): a minimum</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>50 mi/hr</p>
+      <p>At that speed the trip costs \(80 + 4 \cdot 50 + \frac{10000}{50} = 80 + 200 + 200 = \$480\).</p>
+    </div>
+  </details>
+
+  <figure class="fig">
+    <svg viewBox="0 0 420 230" role="img" aria-label="The total cost of the trip, 80 plus 4s plus 10000 over s, as a function of the speed s. It is very high at low speeds, reaches a minimum of 480 dollars at 50 miles per hour, and rises slowly at higher speeds">
+      <path class="axis" d="M117.4 202V210"/>
+      <path class="axis" d="M182.8 202V210"/>
+      <path class="axis" d="M248.2 202V210"/>
+      <path class="axis" d="M313.5 202V210"/>
+      <path class="axis" d="M378.9 202V210"/>
+      <path class="axis" d="M48 169.5H56"/>
+      <path class="axis" d="M48 132.9H56"/>
+      <path class="axis" d="M48 96.4H56"/>
+      <path class="axis" d="M48 59.8H56"/>
+      <path class="axis" d="M48 23.3H56"/>
+      <path class="axis" d="M52 206H392"/>
+      <path class="mark" d="M396 206l-8 -4.5v9z"/>
+      <path class="axis" d="M52 206V16"/>
+      <path class="mark" d="M52 12l-4.5 8h9z"/>
+      <text class="label" x="394" y="224" style="text-anchor:end">s</text>
+      <text class="label" x="61" y="24">cost</text>
+      <text class="label-soft" x="117.4" y="224" style="text-anchor:middle">25</text>
+      <text class="label-soft" x="182.8" y="224" style="text-anchor:middle">50</text>
+      <text class="label-soft" x="248.2" y="224" style="text-anchor:middle">75</text>
+      <text class="label-soft" x="313.5" y="224" style="text-anchor:middle">100</text>
+      <text class="label-soft" x="44" y="136.9" style="text-anchor:end">500</text>
+      <text class="label-soft" x="44" y="63.8" style="text-anchor:end">1000</text>
+      <path class="curve" d="M83.4 65.5L84.5 69.4L85.7 73.4L87 77.3L88.4 81.3L90 85.1L91.6 88.9L93.3 92.5L95.2 96.2L97.2 99.7L99.5 103.2L101.9 106.5L104.4 109.7L107.1 112.7L110.1 115.5L113.2 118.2L116.5 120.6L119.9 122.8L123.4 124.8L127.1 126.6L130.8 128.2L134.7 129.6L138.5 130.8L142.4 131.8L146.4 132.7L150.3 133.5L154.4 134.1L158.4 134.6L162.5 135L166.5 135.3L170.6 135.6L174.6 135.7L178.6 135.8L182.7 135.8L186.7 135.8L190.8 135.7L194.8 135.6L198.9 135.5L202.9 135.2L207 135L211 134.7L215.1 134.4L219.1 134.1L223.1 133.7L227.2 133.3L231.2 132.9L235.3 132.5L239.3 132L243.4 131.6L247.4 131.1L251.5 130.6L255.5 130L259.5 129.5L263.6 128.9L267.6 128.4L271.7 127.8L275.7 127.2L279.8 126.6L283.8 126L287.9 125.4L291.9 124.7L296 124.1L300 123.5L304 122.8L308.1 122.1L312.1 121.5L316.2 120.8L320.1 120.1L324.1 119.4L328 118.8L332 118.1L335.9 117.4L339.8 116.7L343.8 116L347.7 115.3L351.7 114.6L355.6 113.8L359.6 113.1L363.5 112.4L367.5 111.7L371.4 110.9L375.3 110.2L379.3 109.5L383.2 108.7L386.8 108.1"/>
+      <path class="helper" d="M182.8 206L182.8 135.8"/>
+      <circle class="dot" cx="182.8" cy="135.8" r="4.2"/>
+      <text class="label-key" x="192.8" y="157.8">(50, 480): cheapest trip</text>
+    </svg>
+    <figcaption>The cost of the 400-mile trip as a function of the speed \(s\). Driving slowly makes the driver expensive; driving fast makes the truck expensive. The cheapest speed is in between, at 50 mi/hr.</figcaption>
+  </figure>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before Wednesday</h2>
+  <ul class="checklist">
+    <li>Complete the Concept Check for Monday by the end of the day.</li>
+    <li><strong>The 11.5&ndash;6 homework is due Thursday.</strong></li>
+    <li>Redo the three examples with the solutions hidden, starting each one by writing the function to optimize and its constraint.</li>
+    <li>Start the <a href="mat284f26-final-practice.html">40-problem practice set for the final exam</a>.</li>
+    <li>Review for the final in Thursday&rsquo;s recitation.</li>
+    <li><strong>Wednesday: 12.1, indefinite integrals.</strong></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 284 &middot; Section 11.6 (part 2) &middot; November 30</p>
+</footer>
+
+</div>
+</body>
+</html>
