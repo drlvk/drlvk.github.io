@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 284 &mdash; Dec 2 &mdash; Indefinite integrals</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 284 &middot; Business calculus &middot; Wednesday, December 2</p>
+  <h1>Indefinite integrals</h1>
+  <p class="standfirst">Section 12.1. Up to now, we were given a function and found its derivative. Now the opposite: given the derivative, find the function. If we know the marginal cost, how do we find the total cost?</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">Reversing the derivative</a>
+  <a href="#notation">Notation</a>
+  <a href="#rules">Rules for integration</a>
+  <a href="#more">1/x and e&#739;</a>
+  <a href="#examples">Examples</a>
+  <a href="#next">Before Friday</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<!-- ===== PERISHABLE: dates and deadlines. Delete or update each semester. ===== -->
+<section aria-labelledby="admin">
+  <div class="card">
+    <p class="card-label" id="admin">Reminders</p>
+    <ul>
+      <li>Complete the <strong>Concept Check</strong> for Wednesday by the end of the day.</li>
+      <li><strong>Tomorrow (Thursday):</strong> the 11.5&ndash;6 homework is due, and recitations are review for the final exam.</li>
+      <li>Friday: more of 12.1, the last topic of the course.</li>
+      <li><strong>Final exam: Friday, December 11, 12:30&ndash;2:30 pm</strong> in HBC Gifford. The <a href="https://drlvk.github.io/mat-284/mat284f26-final-practice.html">40-problem practice set</a> is also on Blackboard under &ldquo;Quizzes and Exams.&rdquo;</li>
+    </ul>
+  </div>
+</section>
+<!-- ===== end perishable block ===== -->
+
+<section id="idea">
+  <h2><span class="marker">Idea</span>Reversing the derivative</h2>
+
+  <p>Up to now, most problems had a given function, and we had to find its derivative. In this section we do the opposite: find a function, given its derivative.</p>
+
+  <p>For example, marginal cost is the derivative of total cost. So if we know the total cost, we can find the marginal cost by taking the derivative. But if we know the marginal cost, how do we find the total? This leads to the idea of an <strong>antiderivative</strong>: the total cost is an antiderivative of the marginal cost. The words <strong>indefinite integral</strong> describe the same thing.</p>
+
+  <div class="card">
+    <p class="card-label">General ideas</p>
+    <ul class="keys">
+      <li>A derivative is the rate of change of some quantity.</li>
+      <li>An integral recovers a quantity from its rate of change.</li>
+      <li>The word <em>indefinite</em> in &ldquo;indefinite integral&rdquo; refers to the fact that the recovery is not complete: some information is lost.</li>
+    </ul>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 470 136" role="img" aria-label="Two boxes, quantity and rate of change. An arrow labeled derivative goes from quantity to rate of change; an arrow labeled integral goes back from rate of change to quantity">
+      <rect class="box" x="40" y="46" width="130" height="44" rx="22"/>
+      <rect class="box" x="300" y="46" width="130" height="44" rx="22"/>
+      <text class="label" x="105" y="73" style="text-anchor:middle">quantity</text>
+      <text class="label" x="365" y="73" style="text-anchor:middle">rate of change</text>
+      <path class="axis" d="M176 54Q235 18 294 54"/>
+      <path class="mark" d="M296 56L286 54.8L291 47.3z"/>
+      <path class="axis" d="M294 82Q235 118 176 82"/>
+      <path class="mark" d="M174 80L184 81.2L179 88.7z"/>
+      <text class="label-key" x="235" y="26" style="text-anchor:middle">derivative</text>
+      <text class="label-key" x="235" y="124" style="text-anchor:middle">integral</text>
+    </svg>
+    <figcaption>The derivative turns a quantity into its rate of change; the integral goes back from the rate of change to the quantity.</figcaption>
+  </figure>
+
+  <p>For example, the functions \(f(x) = x^2 + 4\) and \(g(x) = x^2 - 49\) have the same derivative: \(f'(x) = 2x = g'(x)\). For this reason, the indefinite integral of \(2x\) is written as \(x^2 + C\), where \(C\) is called the <strong>constant of integration</strong>. The expression \(x^2 + C\) captures all of them at once: \(x^2\), \(x^2 + 4\), \(x^2 - 49\), \(x^2 + \frac{100}{77}\), and so on.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 460 250" role="img" aria-label="Three parabolas, x squared plus 4, x squared, and x squared minus 4, each a vertical shift of the others. At x equals 1 each has a dashed tangent line with the same slope 2, so all three have the same derivative 2x">
+      <path class="axis" d="M77.5 145.5V153.5"/>
+      <path class="axis" d="M146.8 145.5V153.5"/>
+      <path class="axis" d="M285.2 145.5V153.5"/>
+      <path class="axis" d="M354.5 145.5V153.5"/>
+      <path class="axis" d="M212 203.7H220"/>
+      <path class="axis" d="M212 95.3H220"/>
+      <path class="axis" d="M212 41.1H220"/>
+      <path class="axis" d="M36 149.5H396"/>
+      <path class="mark" d="M400 149.5l-8 -4.5v9z"/>
+      <path class="axis" d="M216 224V14"/>
+      <path class="mark" d="M216 10l-4.5 8h9z"/>
+      <text class="label" x="398" y="167.5" style="text-anchor:end">x</text>
+      <text class="label" x="225" y="22">y</text>
+      <text class="label-soft" x="77.5" y="167.5" style="text-anchor:middle">−2</text>
+      <text class="label-soft" x="146.8" y="167.5" style="text-anchor:middle">−1</text>
+      <text class="label-soft" x="285.2" y="167.5" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="354.5" y="167.5" style="text-anchor:middle">2</text>
+      <text class="label-soft" x="208" y="45.1" style="text-anchor:end">8</text>
+      <path class="curve" d="M46.4 14L49.3 16.8L52.3 19.6L55.3 22.3L58.3 25L61.3 27.7L64.4 30.4L67.6 33L70.7 35.6L73.8 38.1L77 40.7L80.3 43.2L83.5 45.7L86.8 48.1L90.1 50.5L93.5 52.9L96.8 55.2L100.2 57.4L103.7 59.6L107.2 61.8L110.6 63.9L114.1 65.9L117.7 68L121.3 70L124.9 71.8L128.5 73.7L132.1 75.4L135.8 77.1L139.6 78.8L143.3 80.3L147 81.8L150.8 83.3L154.7 84.7L158.5 86L162.4 87.2L166.2 88.3L170.2 89.4L174.1 90.3L178.1 91.2L182 92L186 92.7L190 93.4L194 93.9L198.1 94.4L202.2 94.8L206.3 95L210.4 95.2L214.4 95.3L218.5 95.3L222.6 95.2L226.7 95L230.8 94.7L234.8 94.3L238.9 93.8L243 93.2L247 92.6L250.9 91.8L254.9 91L258.8 90.1L262.8 89.1L266.8 88L270.6 86.9L274.4 85.6L278.3 84.3L282.1 82.9L286 81.5L289.7 79.9L293.4 78.4L297.1 76.7L300.8 74.9L304.4 73.2L308 71.3L311.6 69.4L315.2 67.5L318.7 65.5L322.2 63.4L325.7 61.3L329.2 59.1L332.5 56.9L335.9 54.7L339.2 52.4L342.6 50L345.8 47.6L349.1 45.2L352.3 42.8L355.6 40.2L358.8 37.6L361.9 35.1L365 32.5L368.2 29.8L371.3 27.1L374.3 24.5L377.3 21.8L380.3 19L383.3 16.2L385.6 14"/>
+      <path class="curve-2" d="M236.8 100.7L333.7 62.8"/>
+      <circle class="dot" cx="285.2" cy="81.7" r="4.2"/>
+      <path class="curve" d="M36 57.9L38.9 60.8L41.8 63.7L44.6 66.5L47.6 69.4L50.6 72.2L53.6 75L56.6 77.7L59.6 80.4L62.8 83.1L65.9 85.8L69 88.4L72.1 91L75.2 93.5L78.5 96L81.7 98.5L85 100.9L88.2 103.3L91.6 105.7L94.9 108L98.3 110.3L101.6 112.5L105.1 114.7L108.6 116.9L112.1 119L115.6 121L119.2 123L122.8 124.9L126.4 126.8L130 128.6L133.7 130.3L137.4 132L141.1 133.6L144.8 135.2L148.7 136.7L152.5 138.1L156.4 139.4L160.2 140.7L164 141.9L168 143L172 144L175.9 144.9L179.9 145.8L183.8 146.6L187.8 147.2L191.8 147.8L195.8 148.3L199.9 148.8L204 149.1L208.1 149.3L212.2 149.4L216.2 149.5L220.3 149.4L224.4 149.3L228.5 149L232.6 148.7L236.6 148.3L240.7 147.8L244.7 147.2L248.6 146.5L252.6 145.7L256.6 144.8L260.5 143.9L264.5 142.8L268.4 141.7L272.3 140.5L276.1 139.3L280 137.9L283.8 136.5L287.6 135L291.4 133.4L295.1 131.8L298.8 130.1L302.5 128.3L306.1 126.5L309.7 124.7L313.3 122.7L316.9 120.7L320.4 118.7L323.9 116.6L327.4 114.4L330.8 112.2L334.2 110L337.6 107.7L340.9 105.4L344.3 103L347.5 100.6L350.8 98.1L354 95.7L357.2 93.1L360.4 90.6L363.5 88L366.6 85.4L369.7 82.7L372.8 79.9L375.8 77.3L378.8 74.5L381.8 71.7L384.8 68.9L387.8 66L390.7 63.2L393.6 60.3L396 57.9"/>
+      <path class="curve-2" d="M236.8 154.9L333.7 117"/>
+      <circle class="dot" cx="285.2" cy="135.9" r="4.2"/>
+      <path class="curve" d="M36 112.1L38.9 115L41.8 117.9L44.6 120.7L47.6 123.6L50.6 126.4L53.6 129.2L56.6 131.9L59.6 134.6L62.8 137.3L65.9 140L69 142.6L72.1 145.2L75.2 147.7L78.5 150.2L81.7 152.7L85 155.1L88.2 157.5L91.6 159.9L94.9 162.2L98.3 164.5L101.6 166.7L105.1 168.9L108.6 171.1L112.1 173.2L115.6 175.2L119.2 177.2L122.8 179.1L126.4 181L130 182.8L133.7 184.5L137.4 186.2L141.1 187.8L144.8 189.4L148.7 190.9L152.5 192.3L156.4 193.6L160.2 194.9L164 196L168 197.2L172 198.2L175.9 199.1L179.9 200L183.8 200.8L187.8 201.4L191.8 202L195.8 202.5L199.9 202.9L204 203.3L208.1 203.5L212.2 203.6L216.2 203.7L220.3 203.6L224.4 203.5L228.5 203.2L232.6 202.9L236.6 202.5L240.7 202L244.7 201.4L248.6 200.7L252.6 199.9L256.6 199L260.5 198.1L264.5 197L268.4 195.9L272.3 194.7L276.1 193.5L280 192.1L283.8 190.7L287.6 189.2L291.4 187.6L295.1 186L298.8 184.3L302.5 182.5L306.1 180.7L309.7 178.8L313.3 176.9L316.9 174.9L320.4 172.9L323.9 170.8L327.4 168.6L330.8 166.4L334.2 164.2L337.6 161.9L340.9 159.6L344.3 157.2L347.5 154.8L350.8 152.3L354 149.8L357.2 147.3L360.4 144.8L363.5 142.2L366.6 139.6L369.7 136.9L372.8 134.1L375.8 131.5L378.8 128.7L381.8 125.9L384.8 123.1L387.8 120.2L390.7 117.4L393.6 114.5L396 112.1"/>
+      <path class="curve-2" d="M236.8 209.1L333.7 171.2"/>
+      <circle class="dot" cx="285.2" cy="190.1" r="4.2"/>
+      <text class="label-soft" x="391.6" y="18">x</text>
+      <text class="label-soft sup" x="398.6" y="12">2</text>
+      <text class="label-soft" x="405.6" y="18">+ 4</text>
+      <text class="label-soft" x="402" y="61.9">x</text>
+      <text class="label-soft sup" x="409" y="55.9">2</text>
+      <text class="label-soft" x="402" y="116.1">x</text>
+      <text class="label-soft sup" x="409" y="110.1">2</text>
+      <text class="label-soft" x="416" y="116.1">− 4</text>
+    </svg>
+    <figcaption>\(x^2 + 4\), \(x^2\), and \(x^2 - 4\) differ by a vertical shift, so their tangent lines at any \(x\) are parallel. All three have the derivative \(2x\), which is why \(\int 2x\,dx = x^2 + C\).</figcaption>
+  </figure>
+
+  <p>Without additional information we cannot find what \(C\) is, so we leave it in the answer.</p>
+
+  <div class="note">
+    <p class="card-label">Any letter will do</p>
+    <p>There is nothing special about the letter \(C\): it is just a convention. The constant of integration could be written as \(+K\) or \(+A\), especially if the letter \(C\) is already used in the formula. This happens in problems involving the cost function.</p>
+  </div>
+</section>
+
+<section id="notation">
+  <h2><span class="marker">Notation</span>The indefinite integral</h2>
+
+  <p>The notation for the indefinite integral of a function \(f(x)\) is</p>
+  \[\int f(x)\,dx\]
+  <p>The notation goes around the function we integrate. The example above is written as</p>
+  \[\int 2x\,dx = x^2 + C, \qquad\text{which means}\qquad (x^2)' = 2x\]
+  <p>Here \(2x\) is the rate of change, and \(x^2 + C\) is the function it comes from. If the variable was called \(q\) instead of \(x\), it would be \(\int f(q)\,dq\); for example, \(\int 2q\,dq = q^2 + C\), or \(q^2 + K\). The letter \(C\), \(K\), \(A\), &hellip; does not matter: it is just a placeholder for some number we don&rsquo;t know.</p>
+
+  <div class="card">
+    <p class="card-label">Three parts of the notation</p>
+    <ul class="keys">
+      <li>The symbol of integration \(\int\), originally a stretched-out letter S.</li>
+      <li>The function being integrated.</li>
+      <li>The notation for the variable of integration: \(dx\) means we integrate with respect to the variable \(x\). This is useful in case the function also contains some other letters, or is just a constant.</li>
+    </ul>
+  </div>
+
+  <p>For example, \(\int 10\,dx = 10x + C\): the rate of change is 10, and \((10x)' = 10\). But \(\int 10 = {}\)?? is incomplete, since we don&rsquo;t know the variable name.</p>
+</section>
+
+<section id="rules">
+  <h2><span class="marker">Rules</span>Rules for integration</h2>
+
+  <div class="card">
+    <p class="card-label">Constant factors</p>
+    <p>Since constant factors can be pulled out of derivatives, they can be pulled out of integrals as well: \(\int k\,f(x)\,dx = k\int f(x)\,dx\).</p>
+  </div>
+
+  <div class="problem">
+    <p>Find \(\int 10 \cdot 2x\,dx\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Pull out 10</span><span class="work">\(\int 10 \cdot 2x\,dx = 10\int 2x\,dx = 10x^2 + C\)</span></li>
+        <li><span class="step">Check</span><span class="work">check the answer by taking the derivative: \((10x^2)' = 10 \cdot 2x = 20x\) &#10003;</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>10x&sup2; + C</p>
+      <p>We don&rsquo;t need to write \(10x^2 + 10C\): \(C\) is a placeholder for an arbitrary number, and so is \(10C\).</p>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Sums and differences</p>
+    <p>Since derivatives distribute over sums and differences, so do integrals: \(\int (f \pm g)\,dx = \int f\,dx \pm \int g\,dx\).</p>
+  </div>
+
+  <div class="problem">
+    <p>Find \(\int (2x - 10)\,dx\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Distribute</span><span class="work">\(\int (2x - 10)\,dx = \int 2x\,dx - \int 10\,dx = x^2 - 10x + C\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x&sup2; &minus; 10x + C</p>
+      <p>Add the single \(+C\) at the end. It is <strong>not</strong> \((x^2 + C) - (10x + C) = x^2 - 10x\), since &ldquo;\(C\)&rdquo; is just a placeholder, not a concrete number: the two constants need not cancel.</p>
+    </div>
+  </details>
+
+  <p><strong>Powers of \(x\):</strong> we can integrate \(x^n\) by reversing the formula for its derivative, \((x^a)' = a \cdot x^{a-1}\). When taking the derivative, we would <strong>multiply</strong> by the exponent and <strong>then reduce</strong> the exponent by 1. To reverse the process, we should <strong>increase</strong> the exponent by 1 and <strong>then divide</strong> by it.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[\int x^n\,dx = \frac{x^{n+1}}{n+1} + C\]</li>
+    </ul>
+    <p>The same number appears in the exponent and in the denominator.</p>
+  </div>
+
+  <div class="problem">
+    <p>Try a few examples to make sure this works: <strong>(a)</strong> \(\int x^2\,dx\) &nbsp; <strong>(b)</strong> \(\int x^7\,dx\) &nbsp; <strong>(c)</strong> \(\int \sqrt{x}\,dx\) &nbsp; <strong>(d)</strong> \(\int \dfrac{6}{x^3}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">(a)</span><span class="work">\(\int x^2\,dx = \dfrac{x^3}{3} + C\). Check: \(\left(\dfrac{x^3}{3}\right)' = \dfrac{3x^2}{3} = x^2\) &#10003;</span></li>
+        <li><span class="step">(b)</span><span class="work">\(\int x^7\,dx = \dfrac{x^8}{8} + C\)</span></li>
+        <li><span class="step">(c)</span><span class="work">\[\int \sqrt{x}\,dx = \int x^{1/2}\,dx = \frac{x^{\frac12 + 1}}{\frac12 + 1} + C = \frac{x^{3/2}}{3/2} + C = \frac23 x^{3/2} + C\]</span></li>
+        <li><span class="step">(d)</span><span class="work">rewrite, then use the power formula:
+          \[\int 6x^{-3}\,dx = 6\,\frac{x^{-3+1}}{-3+1} + C = 6 \cdot \frac{x^{-2}}{-2} + C = -\frac{3}{x^2} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) x&sup3;/3 + C &nbsp; (b) x&#8312;/8 + C &nbsp; (c) (2/3)x&sup3;&#8725;&sup2; + C &nbsp; (d) &minus;3/x&sup2; + C</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Don&rsquo;t integrate the top and bottom separately</p>
+    <p>\(\displaystyle\int \frac{6}{x^3}\,dx \ne \frac{6x}{x^4/4}\). Do not distribute \(\int\) over multiplication or division. Rewrite the function as a power first.</p>
+  </div>
+</section>
+
+<section id="more">
+  <h2><span class="marker">Two more</span>Integrating 1/x and e&#739;</h2>
+
+  <p>The formula \(\int x^n\,dx = \dfrac{x^{n+1}}{n+1} + C\) breaks down when \(n = -1\): we&rsquo;d get \(-1 + 1 = 0\) in the denominator, a division by 0. So we cannot use it to integrate \(1/x\).</p>
+
+  <p>But fortunately, we already know a function whose derivative is \(1/x\): the natural logarithm, because \((\ln x)' = \dfrac1x\). So we can write \(\displaystyle\int \frac1x\,dx = \ln x + C\) (if \(x &gt; 0\)). However, this formula only works when \(x &gt; 0\), since the logarithm is not defined for negative numbers. One can make it work for negative \(x\) by including the absolute value.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 420 230" role="img" aria-label="The graph of ln of the absolute value of x: two mirror-image branches, one for positive x and one for negative x, both crossing the x-axis at plus or minus 1 and dropping toward the y-axis">
+      <path class="axis" d="M87.4 86V94"/>
+      <path class="axis" d="M130.3 86V94"/>
+      <path class="axis" d="M173.1 86V94"/>
+      <path class="axis" d="M258.9 86V94"/>
+      <path class="axis" d="M301.7 86V94"/>
+      <path class="axis" d="M344.6 86V94"/>
+      <path class="axis" d="M212 166H220"/>
+      <path class="axis" d="M212 128H220"/>
+      <path class="axis" d="M212 52H220"/>
+      <path class="axis" d="M36 90H396"/>
+      <path class="mark" d="M400 90l-8 -4.5v9z"/>
+      <path class="axis" d="M216 204V14"/>
+      <path class="mark" d="M216 10l-4.5 8h9z"/>
+      <text class="label" x="398" y="108" style="text-anchor:end">x</text>
+      <text class="label" x="225" y="22">y</text>
+      <text class="label-soft" x="87.4" y="108" style="text-anchor:middle">−3</text>
+      <text class="label-soft" x="130.3" y="108" style="text-anchor:middle">−2</text>
+      <text class="label-soft" x="173.1" y="108" style="text-anchor:middle">−1</text>
+      <text class="label-soft" x="258.9" y="108" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="301.7" y="108" style="text-anchor:middle">2</text>
+      <text class="label-soft" x="344.6" y="108" style="text-anchor:middle">3</text>
+      <path class="curve" d="M36 35.5L39.9 36.3L43.8 37.2L47.7 38L51.7 38.9L55.6 39.8L59.5 40.8L63.4 41.7L67.3 42.7L71.2 43.7L75.1 44.8L79 45.8L82.8 46.9L86.7 48L90.6 49.2L94.4 50.4L98.2 51.6L102 52.8L105.9 54.1L109.6 55.5L113.4 56.8L117.2 58.3L120.9 59.7L124.7 61.2L128.4 62.8L132 64.4L135.7 66.1L139.3 67.9L142.9 69.7L146.4 71.6L150 73.6L153.4 75.6L156.9 77.8L160.2 80L163.5 82.3L166.8 84.7L169.9 87.3L173 89.9L176 92.6L178.9 95.4L181.6 98.4L184.3 101.4L186.8 104.6L189.2 107.9L191.5 111.2L193.6 114.7L195.6 118.3L197.4 121.8L199.1 125.5L200.7 129.2L202.2 133.1L203.5 136.9L204.7 140.8L205.9 144.7L206.9 148.8L207.8 152.9L208.7 157L209.4 161.2L210.1 165.2L210.7 169.4L211.2 173.5L211.7 177.6L212.2 181.7L212.6 185.9L212.9 190.1L213.2 194.1L213.5 198.7L213.8 203.1L213.9 203.8"/>
+      <path class="curve" d="M218.1 203.8L218.4 199.4L218.7 194.8L219 190.6L219.4 186.4L219.8 182.2L220.2 178L220.7 173.8L221.3 169.7L221.8 165.8L222.5 161.7L223.2 157.7L224 153.7L224.9 149.7L225.9 145.8L226.9 141.9L228.1 137.9L229.4 134.1L230.9 130.3L232.4 126.5L234.1 122.7L235.9 119.1L237.9 115.5L240 112.1L242.2 108.7L244.6 105.4L247 102.3L249.7 99.2L252.4 96.2L255.2 93.4L258.2 90.6L261.2 88L264.3 85.5L267.5 83L270.8 80.7L274.1 78.4L277.5 76.3L281 74.2L284.5 72.2L288 70.3L291.6 68.4L295.2 66.7L298.8 65L302.5 63.3L306.2 61.7L310 60.2L313.7 58.7L317.5 57.2L321.3 55.9L325 54.5L328.9 53.2L332.7 51.9L336.5 50.7L340.3 49.5L344.2 48.4L348.1 47.2L351.9 46.1L355.8 45.1L359.7 44L363.6 43L367.5 42L371.4 41L375.3 40.1L379.2 39.2L383.1 38.3L387.1 37.4L391 36.5L394.9 35.7L396 35.5"/>
+      <text class="label-soft" x="348.9" y="31.1" style="text-anchor:middle">y = ln |x|</text>
+    </svg>
+    <figcaption>The graph of \(\ln|x|\) has two branches, one for each sign of \(x\). Its derivative is \(1/x\) on both.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[\int \frac1x\,dx = \ln|x| + C\]</li>
+      <li>\[\int e^x\,dx = e^x + C\]</li>
+    </ul>
+    <p>The second one comes just from recalling that \((e^x)' = e^x\).</p>
+  </div>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">Practice</span>Examples</h2>
+
+  <p>Remember: we do not have a &ldquo;product rule&rdquo; or &ldquo;quotient rule&rdquo; for integrals. We should rewrite the formula so it&rsquo;s not a product or quotient anymore, using algebra first: \(\dfrac{x^a}{x^b} = x^{a-b}\) and \(x^a \cdot x^b = x^{a+b}\).</p>
+
+  <div class="problem">
+    <p>Find the indefinite integrals. &nbsp; <strong>(a)</strong> \(\displaystyle\int \frac{6x^7 + 8x^2}{x^8}\,dx\) &nbsp;&nbsp; <strong>(b)</strong> \(\displaystyle\int x^2\left(6 - 5x^4\right)dx\) &nbsp;&nbsp; <strong>(c)</strong> \(\displaystyle\int \frac{12 - x^3}{\sqrt{x}}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">(a) split</span><span class="work">\[\int\left(6\frac{x^7}{x^8} + 8\frac{x^2}{x^8}\right)dx = \int\left(6x^{-1} + 8x^{-6}\right)dx\]</span></li>
+        <li><span class="step">(a)</span><span class="work">\(x^{-1}\) needs the logarithm, since \(\frac{x^{-1+1}}{-1+1}\) would be \(\frac{x^0}{0}\), which does not work:
+          \[= 6\ln|x| + 8\,\frac{x^{-6+1}}{-6+1} + C = 6\ln|x| - \frac85 x^{-5} + C\]</span></li>
+        <li><span class="step">(b)</span><span class="work">multiply out first:
+          \[\int\left(6x^2 - 5x^6\right)dx = 6\,\frac{x^3}{3} - 5\,\frac{x^7}{7} + C = 2x^3 - \frac57 x^7 + C\]</span></li>
+        <li><span class="step">(c) split</span><span class="work">\[\int\left(\frac{12}{x^{1/2}} - \frac{x^3}{x^{1/2}}\right)dx = \int\left(12x^{-1/2} - x^{5/2}\right)dx\]
+          using \(3 - \frac12 = \frac62 - \frac12 = \frac52\)</span></li>
+        <li><span class="step">(c)</span><span class="work">\[= 12\,\frac{x^{-\frac12+1}}{-\frac12+1} - \frac{x^{\frac52+1}}{\frac52+1} + C = 24\sqrt{x} - \frac27 x^{7/2} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 6 ln|x| &minus; (8/5)x&#8315;&#8309; + C &nbsp; (b) 2x&sup3; &minus; (5/7)x&#8311; + C &nbsp; (c) 24&radic;x &minus; (2/7)x&#8311;&#8725;&sup2; + C</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Check by differentiating</p>
+    <p>Every integral can be checked: take the derivative of your answer and see if you get back the function you started with. For (c), \(\left(24x^{1/2} - \frac27 x^{7/2}\right)' = 12x^{-1/2} - x^{5/2}\) &#10003;</p>
+  </div>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before Friday</h2>
+  <ul class="checklist">
+    <li>Complete the Concept Check for Wednesday by the end of the day.</li>
+    <li><strong>The 11.5&ndash;6 homework is due tomorrow.</strong></li>
+    <li>Memorize the three integration formulas: powers, \(1/x\), and \(e^x\).</li>
+    <li>Redo the three examples with the solutions hidden, and check each answer by differentiating.</li>
+    <li>Work on the <a href="mat284f26-final-practice.html">final exam practice set</a>; review in recitation tomorrow.</li>
+    <li><strong>Friday: more of 12.1.</strong></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 284 &middot; Section 12.1 (part 1) &middot; December 2</p>
+</footer>
+
+</div>
+</body>
+</html>
