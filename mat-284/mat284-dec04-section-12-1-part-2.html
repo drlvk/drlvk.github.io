@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 284 &mdash; Dec 4 &mdash; Finding the constant of integration</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 284 &middot; Business calculus &middot; Friday, December 4</p>
+  <h1>Finding the constant of integration</h1>
+  <p class="standfirst">Section 12.1, part 2. An indefinite integral leaves a constant \(C\) unknown, but one known value of the function pins it down. In business problems that value is often hidden in the wording: the fixed cost, or zero revenue when nothing is sold.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#warmup">Warm-up</a>
+  <a href="#constant">Finding C</a>
+  <a href="#cost">Marginal and total cost</a>
+  <a href="#revenue">Revenue</a>
+  <a href="#demand">Price-demand equation</a>
+  <a href="#next">Before the final</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<!-- ===== PERISHABLE: dates and deadlines. Delete or update each semester. ===== -->
+<section aria-labelledby="admin">
+  <div class="card">
+    <p class="card-label" id="admin">Reminders</p>
+    <ul>
+      <li>Complete the <strong>Concept Check</strong> for Friday by the end of the day.</li>
+      <li>Monday, December 7: review for the final exam.</li>
+      <li><strong>Final exam: Friday, December 11, 12:30&ndash;2:30 pm</strong> in HBC Gifford. The <a href="https://drlvk.github.io/mat-284/mat284f26-final-practice.html">40-problem practice set</a> is also on Blackboard under &ldquo;Quizzes and Exams.&rdquo;</li>
+    </ul>
+  </div>
+</section>
+<!-- ===== end perishable block ===== -->
+
+<section id="warmup">
+  <h2><span class="marker">Warm-up</span>Some indefinite integrals</h2>
+
+  <div class="card">
+    <p class="card-label">Recall the formulas for integration</p>
+    <ul class="keys">
+      <li>\(\displaystyle\int x^n\,dx = \frac{x^{n+1}}{n+1} + C\), except \(\displaystyle\int x^{-1}\,dx = \ln|x| + C\)</li>
+      <li>\(\displaystyle\int e^x\,dx = e^x + C\)</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Find <strong>(a)</strong> \(\displaystyle\int 4\left(e^x + \sqrt{x}\right)dx\), &nbsp; <strong>(b)</strong> \(\displaystyle\int (2x + 5)^2\,dx\), &nbsp; <strong>(c)</strong> \(\displaystyle\int \frac{4x - \sqrt{x}}{x^2}\,dx\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">(a)</span><span class="work">4 is a constant factor, and \(+\) or \(-\) are easy: just distribute.
+          \[4\int\left(e^x + x^{1/2}\right)dx = 4\left(e^x + \frac{x^{3/2}}{3/2}\right) + C\]</span></li>
+        <li><span class="step">(b)</span><span class="work">there is no rule for such expressions: just do the algebra before doing calculus. \((2x + 5)(2x + 5) = 4x^2 + 2 \cdot 2x \cdot 5 + 5^2 = 4x^2 + 20x + 25\), so
+          \[\int\left(4x^2 + 20x + 25\right)dx = 4 \cdot \frac{x^3}{3} + 20 \cdot \frac{x^2}{2} + 25x + C\]</span></li>
+        <li><span class="step">(c)</span><span class="work">algebra first, with \(\frac{x^a}{x^b} = x^{a-b}\):
+          \[\int\left(4x^{1-2} - x^{\frac12 - 2}\right)dx = \int\left(4x^{-1} - x^{-3/2}\right)dx = 4\ln|x| - \frac{x^{-1/2}}{-1/2} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 4e&#739; + (8/3)x&sup3;&#8725;&sup2; + C &nbsp; (b) (4/3)x&sup3; + 10x&sup2; + 25x + C &nbsp; (c) 4 ln|x| + 2/&radic;x + C</p>
+    </div>
+  </details>
+</section>
+
+<section id="constant">
+  <h2><span class="marker">Idea</span>When can we find the constant of integration?</h2>
+
+  <p>If we only know that \(y' = 2x\), our conclusion is that \(y = x^2 + C\). But if we also know that \(y(2) = 7\), we can find \(C\).</p>
+
+  <div class="problem">
+    <p>Given \(y' = 2x\) and \(y(2) = 7\), find \(y\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integrate</span><span class="work">\(y = x^2 + C\)</span></li>
+        <li><span class="step">Plug in</span><span class="work">\(y(2) = 7\) means \(x = 2\) and \(y = 7\): \(7 = 2^2 + C\), so \(C = 7 - 4 = 3\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = x&sup2; + 3</p>
+    </div>
+  </details>
+
+  <figure class="fig">
+    <svg viewBox="0 0 480 250" role="img" aria-label="Several parabolas of the form x squared plus C, dashed, stacked vertically. Only one of them, the solid curve y equals x squared plus 3, passes through the point 2 comma 7">
+      <path class="axis" d="M87.4 170.6V178.6"/>
+      <path class="axis" d="M151.7 170.6V178.6"/>
+      <path class="axis" d="M280.3 170.6V178.6"/>
+      <path class="axis" d="M344.6 170.6V178.6"/>
+      <path class="axis" d="M212 125.2H220"/>
+      <path class="axis" d="M212 75.8H220"/>
+      <path class="axis" d="M212 26.4H220"/>
+      <path class="axis" d="M36 174.6H396"/>
+      <path class="mark" d="M400 174.6l-8 -4.5v9z"/>
+      <path class="axis" d="M216 224V14"/>
+      <path class="mark" d="M216 10l-4.5 8h9z"/>
+      <text class="label" x="398" y="192.6" style="text-anchor:end">x</text>
+      <text class="label" x="225" y="22">y</text>
+      <text class="label-soft" x="87.4" y="192.6" style="text-anchor:middle">−2</text>
+      <text class="label-soft" x="151.7" y="192.6" style="text-anchor:middle">−1</text>
+      <text class="label-soft" x="280.3" y="192.6" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="344.6" y="192.6" style="text-anchor:middle">2</text>
+      <text class="label-soft" x="208" y="129.2" style="text-anchor:end">4</text>
+      <text class="label-soft" x="208" y="79.8" style="text-anchor:end">8</text>
+      <text class="label-soft" x="208" y="30.4" style="text-anchor:end">12</text>
+      <path class="curve-2" d="M36 114.8L38.8 117.7L41.5 120.6L44.4 123.6L47.3 126.6L50.2 129.4L53 132.3L55.9 135L58.9 137.9L61.9 140.7L64.9 143.4L67.9 146.1L71 148.8L74.2 151.5L77.3 154.1L80.4 156.7L83.6 159.3L86.9 161.8L90.1 164.3L93.4 166.7L96.7 169.1L100.1 171.5L103.4 173.8L106.8 176L110.3 178.2L113.8 180.4L117.2 182.5L120.7 184.5L124.3 186.5L127.9 188.5L131.5 190.3L135.1 192.1L138.8 193.9L142.6 195.5L146.3 197.1L150 198.6L153.8 200.1L157.7 201.5L161.5 202.8L165.4 204L169.3 205.1L173.3 206.2L177.2 207.2L181.2 208L185.2 208.8L189.1 209.5L193.1 210.1L197.2 210.6L201.2 211L205.3 211.3L209.4 211.5L213.5 211.6L217.6 211.6L221.6 211.6L225.7 211.4L229.8 211.1L233.9 210.7L238 210.2L241.9 209.6L245.9 209L249.8 208.2L253.8 207.4L257.8 206.4L261.7 205.4L265.7 204.3L269.5 203.1L273.4 201.8L277.2 200.5L281 199L284.8 197.5L288.5 195.9L292.2 194.3L295.9 192.6L299.5 190.8L303.1 189L306.7 187L310.3 185.1L313.8 183.1L317.3 181L320.8 178.8L324.2 176.6L327.6 174.4L331 172.1L334.3 169.8L337.7 167.4L340.9 165L344.2 162.6L347.4 160L350.6 157.5L353.8 154.9L356.9 152.3L360 149.7L363.1 146.9L366.1 144.3L369.1 141.6L372.1 138.8L375.1 136L378.1 133.1L381 130.3L383.9 127.4L386.8 124.5L389.6 121.5L392.5 118.5L395.3 115.6L396 114.8"/>
+      <path class="curve-2" d="M87.4 14L90.7 16.5L94 18.9L97.3 21.3L100.7 23.7L104 25.9L107.4 28.2L110.9 30.4L114.4 32.5L117.8 34.6L121.3 36.6L124.9 38.6L128.5 40.5L132.1 42.4L135.7 44.1L139.4 45.9L143.2 47.6L146.9 49.1L150.6 50.6L154.4 52.1L158.3 53.5L162.1 54.7L166 55.9L169.9 57.1L173.9 58.1L177.8 59.1L181.8 59.9L185.8 60.7L189.7 61.3L193.7 61.9L197.8 62.4L201.8 62.8L205.9 63.1L210 63.3L214.1 63.4L218.2 63.4L222.2 63.3L226.3 63.1L230.4 62.8L234.5 62.4L238.6 61.9L242.5 61.3L246.5 60.6L250.4 59.9L254.4 59L258.4 58L262.3 57L266.3 55.9L270.1 54.7L274 53.4L277.8 52L281.6 50.5L285.4 49L289.1 47.4L292.8 45.8L296.5 44L300.1 42.3L303.7 40.4L307.3 38.5L310.9 36.5L314.4 34.5L317.9 32.4L321.4 30.2L324.8 28L328.2 25.8L331.6 23.5L334.9 21.1L338.3 18.7L341.5 16.3L344.6 14"/>
+      <path class="curve" d="M36 40.7L38.8 43.6L41.5 46.5L44.4 49.5L47.3 52.4L50.2 55.3L53 58.2L55.9 60.9L58.9 63.8L61.9 66.6L64.9 69.3L67.9 72L71 74.7L74.2 77.4L77.3 80L80.4 82.6L83.6 85.2L86.9 87.7L90.1 90.2L93.4 92.6L96.7 95L100.1 97.4L103.4 99.7L106.8 101.9L110.3 104.1L113.8 106.3L117.2 108.4L120.7 110.4L124.3 112.4L127.9 114.3L131.5 116.2L135.1 118L138.8 119.7L142.6 121.4L146.3 123L150 124.5L153.8 126L157.7 127.4L161.5 128.7L165.4 129.9L169.3 131L173.3 132.1L177.2 133L181.2 133.9L185.2 134.7L189.1 135.4L193.1 136L197.2 136.5L201.2 136.9L205.3 137.2L209.4 137.4L213.5 137.5L217.6 137.5L221.6 137.4L225.7 137.2L229.8 137L233.9 136.6L238 136.1L241.9 135.5L245.9 134.9L249.8 134.1L253.8 133.3L257.8 132.3L261.7 131.3L265.7 130.2L269.5 129L273.4 127.7L277.2 126.3L281 124.9L284.8 123.4L288.5 121.8L292.2 120.2L295.9 118.4L299.5 116.7L303.1 114.8L306.7 112.9L310.3 110.9L313.8 108.9L317.3 106.9L320.8 104.7L324.2 102.5L327.6 100.3L331 98L334.3 95.7L337.7 93.3L340.9 90.9L344.2 88.4L347.4 85.9L350.6 83.3L353.8 80.8L356.9 78.2L360 75.5L363.1 72.8L366.1 70.2L369.1 67.4L372.1 64.7L375.1 61.8L378.1 59L381 56.2L383.9 53.3L386.8 50.4L389.6 47.4L392.5 44.4L395.3 41.5L396 40.7"/>
+      <circle class="dot" cx="344.6" cy="88.1" r="4.2"/>
+      <text class="label-key" x="354.6" y="93.1">(2, 7)</text>
+      <text class="label-key" x="402" y="44.7">y = x</text>
+      <text class="label-key sup" x="433" y="38.7">2</text>
+      <text class="label-key" x="441" y="44.7">+ 3</text>
+    </svg>
+    <figcaption>Every curve \(y = x^2 + C\) has slope \(2x\), but only one of them passes through \((2, 7)\): the one with \(C = 3\).</figcaption>
+  </figure>
+
+  <p>That is, if we know just one value of the function \(y\), we can find the constant and therefore determine the function completely.</p>
+
+  <div class="card">
+    <p class="card-label">Such problems involve at least these steps</p>
+    <ol>
+      <li>Integrate.</li>
+      <li>Plug in the known values and solve for \(C\).</li>
+      <li>State the final answer with a specific value of \(C\).</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p>Given \(y' = 12x^3\) and \(y(1) = 10\), find \(y\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integrate</span><span class="work">\(y = \int 12x^3\,dx = 12\,\dfrac{x^4}{4} + C = 3x^4 + C\)</span></li>
+        <li><span class="step">Plug in</span><span class="work">\(x = 1\), \(y = 10\): \(10 = 3(1)^4 + C\), so \(C = 10 - 3 = 7\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = 3x&#8308; + 7</p>
+    </div>
+  </details>
+
+  <p>The additional information for the second step often appears implicitly in word problems connecting marginal and total quantities. Since marginal = (total)&prime;, we get total = \(\int (\text{marginal})\,dx\). And:</p>
+  <ul>
+    <li>when nothing is produced, the total cost = the fixed cost;</li>
+    <li>when nothing is sold, the total revenue = 0.</li>
+  </ul>
+</section>
+
+<section id="cost">
+  <h2><span class="marker">Application</span>Marginal and total cost</h2>
+
+  <p>Recall that marginal cost = derivative of total cost. With the help of integrals we can use this relation to find the total cost.</p>
+
+  <div class="note">
+    <p class="card-label">Watch out for a notational clash</p>
+    <p>\(C\) is now the name of the cost function, so the constant of integration will need another name, like \(K\). Same concept, different name.</p>
+  </div>
+
+  <div class="problem">
+    <p>Given the marginal cost function \(C'(x) = 6x^2 - \dfrac{x}{10} + 20\) and a fixed cost equal to $250, find the total cost function.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integrate</span><span class="work">to get total from marginal, we integrate:
+          \[C = \int\left(6x^2 - \frac{x}{10} + 20\right)dx = 6\,\frac{x^3}{3} - \frac{1}{10} \cdot \frac{x^2}{2} + 20x + K\]</span></li>
+        <li><span class="step">Find K</span><span class="work">\(C = 250\) when \(x = 0\): \(250 = 6 \cdot \frac{0^3}{3} - \frac{1}{20} \cdot 0^2 + 20 \cdot 0 + K\), so \(250 = 0 + K\) and \(K = 250\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>C(x) = 2x&sup3; &minus; x&sup2;/20 + 20x + 250</p>
+    </div>
+  </details>
+
+  <p>We have three kinds of cost functions: <strong>total</strong>, <strong>marginal</strong>, and <strong>average</strong>. Here is how they are related.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 470 166" role="img" aria-label="Three boxes: total at the top, marginal at the lower left, average at the lower right. Between total and marginal, the derivative goes down and the integral goes back up. Between total and average, dividing by x goes down and multiplying by x goes back up">
+      <rect class="box" x="176" y="16" width="118" height="36" rx="18"/>
+      <text class="label" x="235" y="39" style="text-anchor:middle">total</text>
+      <rect class="box" x="31" y="122" width="118" height="36" rx="18"/>
+      <text class="label" x="90" y="145" style="text-anchor:middle">marginal</text>
+      <rect class="box" x="321" y="122" width="118" height="36" rx="18"/>
+      <text class="label" x="380" y="145" style="text-anchor:middle">average</text>
+      <path class="axis" d="M178 40Q110 60 92 116"/>
+      <path class="mark" d="M91 121L88.4 111.3L97.2 113.1z"/>
+      <path class="axis" d="M128 120Q150 74 186 54"/>
+      <path class="mark" d="M190 52L184 60L179.9 52z"/>
+      <text class="label-key" x="96" y="72" style="text-anchor:end">derivative</text>
+      <text class="label-key" x="166" y="104">integral</text>
+      <path class="axis" d="M292 40Q360 60 378 116"/>
+      <path class="mark" d="M379 121L372.8 113.1L381.6 111.3z"/>
+      <path class="axis" d="M342 120Q320 74 284 54"/>
+      <path class="mark" d="M280 52L290.1 52L286 60z"/>
+      <text class="label-key" x="374" y="72">divide by x</text>
+      <text class="label-key" x="304" y="104" style="text-anchor:end">times x</text>
+    </svg>
+    <figcaption>Total, marginal, and average cost. The derivative takes total to marginal, and the integral goes back. Dividing by \(x\) takes total to average, and multiplying by \(x\) goes back.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Given the marginal cost function \(C'(x) = 6e^x + 20x\) and a fixed cost of $250, find the average cost function.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Total first</span><span class="work">\(C = \int\left(6e^x + 20x\right)dx = 6e^x + 10x^2 + K\)</span></li>
+        <li><span class="step">Find K</span><span class="work">the fixed cost is the value when \(x = 0\): \(250 = 6e^0 + 10 \cdot 0^2 + K\), so \(250 = 6 + K\) and \(K = 244\)</span></li>
+        <li><span class="step">Total</span><span class="work">we found \(C = 6e^x + 10x^2 + 244\)</span></li>
+        <li><span class="step">Average</span><span class="work">\(\dfrac{\text{total}}{\text{quantity}} = \dfrac{6e^x + 10x^2 + 244}{x}\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>average cost = (6e&#739; + 10x&sup2; + 244)/x</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">e&#8304; is not 0</p>
+    <p>At \(x = 0\) the term \(6e^x\) becomes \(6e^0 = 6\), not 0. That is why \(K\) is 244 here and not 250.</p>
+  </div>
+</section>
+
+<section id="revenue">
+  <h2><span class="marker">Application</span>Marginal and total revenue</h2>
+
+  <p>It works the same with revenue, except there is no &ldquo;fixed revenue&rdquo;: if 0 units are sold, the revenue is also 0. So we plug in \(x = 0\), \(R = 0\).</p>
+
+  <div class="problem">
+    <p>Given the marginal revenue function \(R'(x) = 3e^x + 18 - 4x\), find the total revenue function.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integrate</span><span class="work">total \(= \int\left(3e^x + 18 - 4x\right)dx = 3e^x + 18x - 2x^2 + K\)</span></li>
+        <li><span class="step">Find K</span><span class="work">plug in \(R = 0\), \(x = 0\): \(0 = 3e^0 + 18 \cdot 0 - 2 \cdot 0^2 + K = 3 \cdot 1 + 0 - 0 + K\), so \(K = -3\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>R(x) = 3e&#739; + 18x &minus; 2x&sup2; &minus; 3</p>
+    </div>
+  </details>
+</section>
+
+<section id="demand">
+  <h2><span class="marker">Application</span>Relation to the price-demand equation</h2>
+
+  <p>Total revenue is related to price and quantity as \(R = px\). This allows us to find the price-demand equation from the revenue function, meaning the function that gives the price \(p\) in terms of the quantity \(x\). We get the price from revenue as \(p = R/x\).</p>
+
+  <div class="problem">
+    <p>Given marginal revenue \(R'(x) = 500 - \dfrac{\sqrt{x}}{20}\), find the price-demand equation.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integrate</span><span class="work">integrate to get the total \(R\):
+          \[R = \int\left(500 - \frac{1}{20}x^{1/2}\right)dx = 500x - \frac{1}{20} \cdot \frac{x^{3/2}}{3/2} + K = 500x - \frac{1}{30}x^{3/2} + K\]</span></li>
+        <li><span class="step">Find K</span><span class="work">plug in \(R = 0\) when \(x = 0\): \(0 = 500 \cdot 0 - \frac{1}{30} \cdot 0^{3/2} + K\), so \(K = 0\) and \(R = 500x - \frac{1}{30}x^{3/2}\)</span></li>
+        <li><span class="step">Price</span><span class="work">but \(R = px\), so \(p = \dfrac{R}{x}\):
+          \[p = \frac{500x - \frac{1}{30}x^{3/2}}{x} = 500 - \frac{1}{30}x^{1/2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>p = 500 &minus; (1/30)&radic;x</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before the final</h2>
+  <ul class="checklist">
+    <li>Complete the Concept Check for Friday by the end of the day.</li>
+    <li>Redo the examples on this page with the solutions hidden. In each word problem, say what known value pins down the constant.</li>
+    <li>Work through the <a href="mat284f26-final-practice.html">40-problem practice set</a> for the final exam.</li>
+    <li>Monday, December 7: review for the final exam.</li>
+    <li><strong>Final exam: Friday, December 11, 12:30&ndash;2:30 pm</strong> in HBC Gifford.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 284 &middot; Section 12.1 (part 2) &middot; December 4</p>
+</footer>
+
+</div>
+</body>
+</html>
