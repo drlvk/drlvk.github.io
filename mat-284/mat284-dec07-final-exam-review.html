@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 284 &mdash; Dec 7 &mdash; Review for the final exam</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 284 &middot; Business calculus &middot; Monday, December 7</p>
+  <h1>Review for the final exam</h1>
+  <p class="standfirst">A random sample of eight problems from across the semester. We cannot revisit every topic in 55 minutes, so do not consider this to be sufficient practice: use it alongside the practice set and the earlier review pages.</p>
+</header>
+
+<nav class="jump" aria-label="Problems on this page">
+  <a href="#a">A &middot; A 0/0 limit</a>
+  <a href="#b">B &middot; A domain</a>
+  <a href="#c">C &middot; A limit at infinity</a>
+  <a href="#d">D &middot; A derivative</a>
+  <a href="#e">E &middot; Equilibrium and tax</a>
+  <a href="#f">F &middot; Hidden details</a>
+  <a href="#g">G &middot; Cost functions</a>
+  <a href="#h">H &middot; Maximizing profit</a>
+  <a href="#next">Before the final</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<!-- ===== PERISHABLE: dates and deadlines. Delete or update each semester. ===== -->
+<section aria-labelledby="admin">
+  <div class="card">
+    <p class="card-label" id="admin">Reminders</p>
+    <ul>
+      <li><strong>Thursday, December 10:</strong> Homework 12.1 is due. Don&rsquo;t wait until Thursday night.</li>
+      <li><strong>Friday, December 11: final exam</strong> in HBC Gifford, 12:30&ndash;2:30. The total value of the 14 problems is 110 points, distributed as 20 + 20 + 20 + 25 + 25 between Exam 1 material, Exam 2, Exam 3, Exam 4, and the content after Exam 4.</li>
+      <li>The <a href="mat284f26-final-practice.html">40-problem practice set</a> is on Blackboard under &ldquo;Quizzes and Exams.&rdquo;</li>
+      <li>The <strong>Course Feedback form</strong> is still open, until December 9. Remember that for every 5% of completion rate, one more of the lowest scores is dropped.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <p class="card-label">Office hours this week</p>
+    <ul>
+      <li>In person, 2&ndash;3 pm in Carnegie 311C, every day: Monday, Tuesday, Wednesday, Thursday.</li>
+      <li>On Zoom, 6&ndash;7 pm, the same as before.</li>
+    </ul>
+  </div>
+</section>
+<!-- ===== end perishable block ===== -->
+
+<section id="a">
+  <h2><span class="marker">Problem A &middot; section 9.1</span>A 0/0 limit</h2>
+
+  <div class="problem">
+    <p>Find the limit \(\displaystyle\lim_{x\to 2}\frac{x^2 - 5x + 6}{x^2 + 3x - 10}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>\(x \to 2\) is very different from \(x \to \infty\): try to plug in first.</p>
+      <ol class="ledger">
+        <li><span class="step">Plug in 2</span><span class="work">\(\dfrac{4 - 10 + 6}{4 + 6 - 10} = \dfrac{0}{0}\). This tells us to factor and cancel \((x - 2)\).</span></li>
+        <li><span class="step">Factor</span><span class="work">\[\frac{x^2 - 5x + 6}{x^2 + 3x - 10} = \frac{(x-2)(x-3)}{(x-2)(x+5)} = \frac{x - 3}{x + 5}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\(\lim\limits_{x\to 2}\dfrac{x-3}{x+5} = \dfrac{2 - 3}{2 + 5} = -\dfrac17\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;1/7</p>
+    </div>
+  </details>
+</section>
+
+<section id="b">
+  <h2><span class="marker">Problem B &middot; section 2.1</span>The domain of a function</h2>
+
+  <div class="problem">
+    <p>Find the domain of the function \(f(x) = \dfrac{x^2 - 9}{\sqrt{2 + x} - 5}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>The domain means the \(x\) for which \(f(x)\) is defined: denominators \(\ne 0\), and the content of \(\sqrt{\ }\) must be \(\ge 0\).</p>
+      <ol class="ledger">
+        <li><span class="step">Root</span><span class="work">\(2 + x \ge 0\), because of the square root. So \(x \ge -2\).</span></li>
+        <li><span class="step">Denominator</span><span class="work">also exclude any \(x\) for which \(\sqrt{2 + x} - 5 = 0\): \(\sqrt{2 + x} = 5\), so \(2 + x = 25\) and \(x = 23\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>all x &ge; &minus;2 except 23, that is [&minus;2, 23) &cup; (23, &infin;)</p>
+    </div>
+  </details>
+
+  <figure class="fig">
+    <svg viewBox="0 0 460 72" role="img" aria-label="A number line shaded from negative 2, with a filled dot, to the right without end, with an open circle at 23 where the shading is interrupted">
+      <path class="axis" d="M30 40H440"/>
+      <path class="mark" d="M444 40l-8 -4.5v9z"/>
+      <path class="band" d="M65.7 40H283.5"/>
+      <path class="band" d="M293.5 40H436"/>
+      <circle class="dot" cx="65.7" cy="40" r="4.2"/>
+      <circle class="hole" cx="288.5" cy="40" r="4.2"/>
+      <text class="label-soft" x="65.7" y="62" style="text-anchor:middle">−2</text>
+      <text class="label-soft" x="83.5" y="62" style="text-anchor:middle">0</text>
+      <text class="label-soft" x="288.5" y="62" style="text-anchor:middle">23</text>
+      <path class="axis" d="M83.5 35V45"/>
+    </svg>
+    <figcaption>The domain: \(x \ge -2\), with 23 removed because it makes the denominator 0.</figcaption>
+  </figure>
+</section>
+
+<section id="c">
+  <h2><span class="marker">Problem C &middot; section 9.2</span>A limit at infinity</h2>
+
+  <div class="problem">
+    <p>Find the limit \(\displaystyle\lim_{x\to\infty}\frac{5x^4 + 3x^2 + 7}{x^2 + 3x^3 - 4x^4}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>\(x \to \infty\) means the highest powers of \(x\) &ldquo;win&rdquo;: we ignore the smaller ones.</p>
+      <ol class="ledger">
+        <li><span class="step">Leading terms</span><span class="work">\(5x^4\) on top, \(-4x^4\) on the bottom</span></li>
+        <li><span class="step">Limit</span><span class="work">\(\lim\limits_{x\to\infty}\dfrac{5x^4}{-4x^4} = \lim\limits_{x\to\infty}\dfrac{5}{-4} = -\dfrac54\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;5/4</p>
+    </div>
+  </details>
+</section>
+
+<section id="d">
+  <h2><span class="marker">Problem D &middot; sections 10.2&ndash;10.4</span>A derivative</h2>
+
+  <div class="problem">
+    <p>Find the derivative of \(\ln(x^2 + 5) + \dfrac{e^{-3x}}{x^5}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>Consider possible algebraic manipulations before applying calculus rules. Can we expand \(\ln(x^2 + 5)\)? No: \(\ln(\text{sum})\) does not expand; only the ln of a product, quotient, or power can be expanded. Can we rewrite \(\dfrac{e^{-3x}}{x^5}\)? Yes: \(x^{-5}e^{-3x}\) is better for taking derivatives.</p>
+      <ol class="ledger">
+        <li><span class="step">Structure</span><span class="work">a sum of two terms: \(\left(\ln(x^2 + 5) + x^{-5}e^{-3x}\right)'\)</span></li>
+        <li><span class="step">First term</span><span class="work">outer&prime; &middot; inner&prime;, with inner function \(x^2 + 5\):
+          \(\left(\ln(x^2 + 5)\right)' = \dfrac{1}{x^2 + 5} \cdot (x^2 + 5)' = \dfrac{2x}{x^2 + 5}\)</span></li>
+        <li><span class="step">Second term</span><span class="work">product rule, with inner function \(-3x\) and inner&prime; \(= -3\):
+          \[\left(x^{-5}e^{-3x}\right)' = (x^{-5})'e^{-3x} + x^{-5}\left(e^{-3x}\right)' = -5x^{-6}e^{-3x} + x^{-5} \cdot e^{-3x} \cdot (-3)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>2x/(x&sup2; + 5) &minus; 5x&#8315;&#8310;e&#8315;&sup3;&#739; &minus; 3x&#8315;&#8309;e&#8315;&sup3;&#739;</p>
+    </div>
+  </details>
+</section>
+
+<section id="e">
+  <h2><span class="marker">Problem E &middot; section 1.2</span>Equilibrium, and a tax</h2>
+
+  <div class="problem">
+    <p>The price-supply equation for a particular product is \(p = 60 + 0.07x\) and the price-demand equation is \(p = 145 - 0.13x\), where \(p\) represents the price per unit in dollars and \(x\) represents the number of units sold per time period. Find the equilibrium price \(p\) and quantity \(x\). What if a tax of 10 dollars was imposed on the supplier?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Equate</span><span class="work">both equations give \(p\), so \(60 + 0.07x = 145 - 0.13x\), \(0.2x = 85\), and \(x = \dfrac{85}{0.2} = 425\)</span></li>
+        <li><span class="step">Price</span><span class="work">\(p = 60 + 0.07 \cdot 425 = 89.75\)</span></li>
+        <li><span class="step">With tax</span><span class="work">the supplier gets \(p - 10\) instead of \(p\), so put that in the supply equation: \(p - 10 = 60 + 0.07x\), that is \(p = 70 + 0.07x\)</span></li>
+        <li><span class="step">Equate</span><span class="work">\(70 + 0.07x = 145 - 0.13x\), \(0.2x = 75\), and \(x = \dfrac{75}{0.2} = 375\)</span></li>
+        <li><span class="step">Price</span><span class="work">\(p = 70 + 0.07 \cdot 375 = 96.25\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>equilibrium x = 425, p = $89.75; with the tax, x = 375, p = $96.25</p>
+    </div>
+  </details>
+
+  <figure class="fig">
+    <svg viewBox="0 0 430 240" role="img" aria-label="A falling demand line and two parallel rising supply lines, the second 10 dollars higher because of the tax. The original equilibrium is at 425 units and 89.75 dollars; with the tax it moves to 375 units and 96.25 dollars">
+      <path class="axis" d="M52 216H412"/>
+      <path class="mark" d="M416 216l-8 -4.5v9z"/>
+      <path class="axis" d="M52 216V16"/>
+      <path class="mark" d="M52 12l-4.5 8h9z"/>
+      <text class="label" x="414" y="234" style="text-anchor:end">x</text>
+      <text class="label" x="61" y="24">p</text>
+      <path class="axis" d="M48 197.8H56"/>
+      <path class="axis" d="M48 152.4H56"/>
+      <path class="axis" d="M48 106.9H56"/>
+      <path class="axis" d="M48 61.5H56"/>
+      <text class="label-soft" x="44" y="201.8" style="text-anchor:end">50</text>
+      <text class="label-soft" x="44" y="110.9" style="text-anchor:end">100</text>
+      <path class="axis" d="M162.8 212V220"/>
+      <text class="label-soft" x="162.8" y="234" style="text-anchor:middle">200</text>
+      <path class="axis" d="M384.3 212V220"/>
+      <text class="label-soft" x="384.3" y="234" style="text-anchor:middle">600</text>
+      <text class="label-soft" x="259.7" y="234" style="text-anchor:end">375</text>
+      <text class="label-soft" x="287.4" y="234" style="text-anchor:start">425</text>
+      <path class="curve" d="M52 25.1L55.8 26.7L59.6 28.3L63.3 29.9L67.1 31.5L70.9 33.2L74.7 34.8L78.5 36.4L82.2 38L86 39.6L89.8 41.2L93.6 42.8L97.4 44.5L101.2 46.1L104.9 47.7L108.7 49.3L112.5 50.9L116.3 52.5L120.1 54.1L123.8 55.7L127.6 57.4L131.4 59L135.2 60.6L139 62.2L142.7 63.8L146.5 65.4L150.3 67L154.1 68.7L157.9 70.3L161.6 71.9L165.4 73.5L169.2 75.1L173 76.7L176.8 78.3L180.6 80L184.3 81.6L188.1 83.2L191.9 84.8L195.7 86.4L199.5 88L203.2 89.6L207 91.2L210.8 92.9L214.6 94.5L218.4 96.1L222.1 97.7L225.9 99.3L229.7 100.9L233.5 102.5L237.3 104.2L241 105.8L244.8 107.4L248.6 109L252.4 110.6L256.2 112.2L260 113.8L263.7 115.5L267.5 117.1L271.3 118.7L275.1 120.3L278.9 121.9L282.6 123.5L286.4 125.1L290.2 126.7L294 128.4L297.8 130L301.5 131.6L305.3 133.2L309.1 134.8L312.9 136.4L316.7 138L320.4 139.7L324.2 141.3L328 142.9L331.8 144.5L335.6 146.1L339.4 147.7L343.1 149.3L346.9 150.9L350.7 152.6L354.5 154.2L358.3 155.8L362 157.4L365.8 159L369.6 160.6L373.4 162.2L377.2 163.9L380.9 165.5L384.7 167.1L388.5 168.7L392.3 170.3L396.1 171.9L399.8 173.5L403.6 175.2L406.5 176.4"/>
+      <path class="curve-2" d="M52 179.6L55.9 178.7L59.8 177.8L63.7 176.9L67.6 176.1L71.5 175.2L75.4 174.3L79.3 173.4L83.2 172.5L87.1 171.6L91 170.7L94.9 169.8L98.8 168.9L102.7 168L106.6 167.1L110.5 166.2L114.4 165.3L118.3 164.4L122.2 163.5L126.1 162.6L130 161.7L133.9 160.8L137.8 159.9L141.7 159L145.6 158.1L149.5 157.2L153.4 156.3L157.3 155.4L161.2 154.5L165.1 153.7L169 152.8L172.9 151.9L176.8 151L180.7 150.1L184.6 149.2L188.5 148.3L192.4 147.4L196.3 146.5L200.2 145.6L204.1 144.7L208 143.8L211.9 142.9L215.8 142L219.7 141.1L223.6 140.2L227.5 139.3L231.4 138.4L235.3 137.5L239.2 136.6L243.1 135.7L247 134.8L250.9 133.9L254.8 133L258.7 132.1L262.6 131.3L266.4 130.4L270.3 129.5L274.2 128.6L278.1 127.7L282 126.8L285.9 125.9L289.8 125L293.7 124.1L297.6 123.2L301.5 122.3L305.4 121.4L309.3 120.5L313.2 119.6L317.1 118.7L321 117.8L324.9 116.9L328.8 116L332.7 115.1L336.6 114.2L340.5 113.3L344.4 112.4L348.3 111.5L352.2 110.6L356.1 109.7L360 108.9L363.9 108L367.8 107.1L371.7 106.2L375.6 105.3L379.5 104.4L383.4 103.5L387.3 102.6L391.2 101.7L395.1 100.8L399 99.9L402.9 99L406.5 98.2"/>
+      <path class="curve-2" d="M52 161.5L55.9 160.6L59.8 159.7L63.7 158.8L67.6 157.9L71.5 157L75.4 156.1L79.3 155.2L83.2 154.3L87.1 153.4L91 152.5L94.9 151.6L98.8 150.7L102.7 149.8L106.6 148.9L110.5 148L114.4 147.1L118.3 146.2L122.2 145.3L126.1 144.4L130 143.5L133.9 142.6L137.8 141.7L141.7 140.8L145.6 140L149.5 139.1L153.4 138.2L157.3 137.3L161.2 136.4L165.1 135.5L169 134.6L172.9 133.7L176.8 132.8L180.7 131.9L184.6 131L188.5 130.1L192.4 129.2L196.3 128.3L200.2 127.4L204.1 126.5L208 125.6L211.9 124.7L215.8 123.8L219.7 122.9L223.6 122L227.5 121.1L231.4 120.2L235.3 119.3L239.2 118.4L243.1 117.6L247 116.7L250.9 115.8L254.8 114.9L258.7 114L262.6 113.1L266.4 112.2L270.3 111.3L274.2 110.4L278.1 109.5L282 108.6L285.9 107.7L289.8 106.8L293.7 105.9L297.6 105L301.5 104.1L305.4 103.2L309.3 102.3L313.2 101.4L317.1 100.5L321 99.6L324.9 98.7L328.8 97.8L332.7 96.9L336.6 96L340.5 95.2L344.4 94.3L348.3 93.4L352.2 92.5L356.1 91.6L360 90.7L363.9 89.8L367.8 88.9L371.7 88L375.6 87.1L379.5 86.2L383.4 85.3L387.3 84.4L391.2 83.5L395.1 82.6L399 81.7L402.9 80.8L406.5 80"/>
+      <path class="helper" d="M287.4 216L287.4 125.5"/>
+      <path class="helper" d="M259.7 216L259.7 113.7"/>
+      <circle class="dot" cx="287.4" cy="125.5" r="4.2"/>
+      <circle class="dot" cx="259.7" cy="113.7" r="4.2"/>
+      <text class="label-soft" x="406.5" y="192.4" style="text-anchor:end">demand</text>
+      <text class="label-soft" x="406.5" y="119.2" style="text-anchor:end">supply</text>
+      <text class="label-soft" x="406.5" y="72" style="text-anchor:end">supply with tax</text>
+      <text class="label-key" x="406.5" y="28.7" style="text-anchor:end">equilibrium: x = 425, p = 89.75</text>
+      <text class="label-key" x="406.5" y="46.9" style="text-anchor:end">with the tax: x = 375, p = 96.25</text>
+    </svg>
+    <figcaption>The tax shifts the supply line up by 10 dollars. The new equilibrium has fewer units sold and a higher price.</figcaption>
+  </figure>
+</section>
+
+<section id="f">
+  <h2><span class="marker">Problem F &middot; section 10.3</span>Hidden details</h2>
+
+  <div class="problem">
+    <p>Suppose that \(H(x) = \dfrac{f(x)}{g(x)}\), where \(f(3) = 4\), \(f'(3) = 5\), \(g(3) = -2\), and \(g'(3) = 7\). Find \(H'(3)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rule</span><span class="work">\(H'(x) = \dfrac{f'(x)g(x) - f(x)g'(x)}{g(x)^2}\)</span></li>
+        <li><span class="step">Plug 3 for x</span><span class="work">\[H'(3) = \frac{f'(3)g(3) - f(3)g'(3)}{g(3)^2} = \frac{5 \cdot (-2) - 4 \cdot 7}{(-2)^2} = \frac{-38}{4}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>H&prime;(3) = &minus;38/4 = &minus;9.5</p>
+    </div>
+  </details>
+</section>
+
+<section id="g">
+  <h2><span class="marker">Problem G &middot; section 9.7</span>Total, marginal, and average cost</h2>
+
+  <div class="problem">
+    <p>The average cost per unit is \(\bar C = 40 + \dfrac{200}{x} - \dfrac{x}{100}\), where \(x\) is the quantity. <strong>(a)</strong> Find the total cost function. <strong>(b)</strong> Find the marginal cost function.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>Total \(\to\) marginal by the derivative; total \(\to\) average by dividing by \(x\). So go from average back to total first.</p>
+      <ol class="ledger">
+        <li><span class="step">(a)</span><span class="work">\(C = x \cdot \bar C = 40x + 200 - \dfrac{x^2}{100}\)</span></li>
+        <li><span class="step">(b)</span><span class="work">\(C' = \left(40x + 200 - \dfrac{1}{100}x^2\right)' = 40 - \dfrac{1}{100} \cdot (2x)\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) C(x) = 40x + 200 &minus; x&sup2;/100 &nbsp; (b) C&prime;(x) = 40 &minus; x/50</p>
+    </div>
+  </details>
+</section>
+
+<section id="h">
+  <h2><span class="marker">Problem H &middot; section 11.6</span>Maximizing profit</h2>
+
+  <div class="problem">
+    <p>The total cost of producing \(x\) units is \(2x^{3/2} + 55x + 400\) dollars. Each unit sells for $100. <strong>(a)</strong> Find the profit function. <strong>(b)</strong> Find the quantity \(x\) for which the profit is maximized. Your answer must be supported by calculus.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>We must find the correct function to work with: the profit.</p>
+      <ol class="ledger">
+        <li><span class="step">(a)</span><span class="work">profit = revenue &minus; cost \(= 100x - \left(2x^{3/2} + 55x + 400\right)\), so
+          \(f(x) = 100x - 2x^{3/2} - 55x - 400 = 45x - 2x^{3/2} - 400\)</span></li>
+        <li><span class="step">(b) f&prime;</span><span class="work">\(f'(x) = 45 - 2 \cdot \frac32 x^{1/2} = 45 - 3\sqrt{x}\)</span></li>
+        <li><span class="step">Solve</span><span class="work">\(45 - 3\sqrt{x} = 0\), so \(15 - \sqrt{x} = 0\) and \(x = 15^2 = 225\)</span></li>
+        <li><span class="step">2nd test</span><span class="work">test the critical number with the second derivative test: \(f''(x) = \left(-3x^{1/2}\right)' = -\frac32 x^{-1/2} = -\frac32 \cdot \frac{1}{\sqrt{x}}\), and \(f''(225) = -\frac32 \cdot \frac{1}{\sqrt{225}} &lt; 0\): a maximum</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) P(x) = 45x &minus; 2x&sup3;&#8725;&sup2; &minus; 400 &nbsp; (b) profit is maximal when x = 225</p>
+      <p>The maximal profit itself is \(45 \cdot 225 - 2 \cdot 225^{3/2} - 400 = 10125 - 6750 - 400 = \$2975\).</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">&ldquo;Supported by calculus&rdquo;</p>
+    <p>Finding the critical number is not enough on its own. The second derivative test (or a sign chart for \(f'\)) is what shows that \(x = 225\) gives a maximum and not a minimum.</p>
+  </div>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before the final</h2>
+  <ul class="checklist">
+    <li>Redo all eight problems above with the solutions hidden.</li>
+    <li>Work through the <a href="mat284f26-final-practice.html">40-problem practice set</a>, and revisit the earlier review pages for Exams 1&ndash;4.</li>
+    <li><strong>Homework 12.1 is due Thursday, December 10.</strong> Don&rsquo;t wait until Thursday night.</li>
+    <li>Fill out the Course Feedback form by December 9.</li>
+    <li>Use office hours: 2&ndash;3 pm in Carnegie 311C, Monday through Thursday, and 6&ndash;7 pm on Zoom.</li>
+    <li><strong>Final exam: Friday, December 11, 12:30&ndash;2:30</strong> in HBC Gifford.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 284 &middot; Review for the final exam &middot; December 7</p>
+</footer>
+
+</div>
+</body>
+</html>
