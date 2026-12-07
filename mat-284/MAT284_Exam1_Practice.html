@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 284 Exam 1 practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f6f9f5; --ink: #1e2b24; --muted: #5d6c63; --rule: #d3e0d6;
+  --grid: #dce7de; --grid-major: #c5d6c9; --accent: #2e6b4e; --reveal-bg: #edf3ee;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111714; --ink: #e2eae4; --muted: #9baaa1; --rule: #26342c;
+    --grid: #1b2520; --grid-major: #26342c; --accent: #86c7a6; --reveal-bg: #18211c;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  font-size: 1.0625rem; line-height: 1.6;
+}
+.masthead {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+.masthead .wrap { padding-top: 2.75rem; padding-bottom: 1.75rem; }
+.course { margin: 0; color: var(--muted); font-size: 1rem; }
+h1 { margin: 0.15rem 0 0.75rem; font-weight: 600; font-size: clamp(2.1rem, 6vw, 3.1rem);
+     line-height: 1.1; letter-spacing: -0.01em; }
+.scope { margin: 0 0 1.25rem; max-width: 38rem; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+button {
+  font: inherit; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.9rem;
+  color: var(--accent); background: var(--paper); border: 1px solid var(--accent);
+  border-radius: 3px; padding: 0.35rem 0.8rem; cursor: pointer;
+}
+button:hover { background: var(--reveal-bg); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ol.problems { list-style: none; margin: 0; padding: 0; counter-reset: prob; }
+li.problem {
+  counter-increment: prob; position: relative;
+  padding: 1.4rem 0 1.4rem 3.25rem; border-bottom: 1px solid var(--rule);
+}
+li.problem::before {
+  content: counter(prob); position: absolute; left: 0; top: 1.2rem; width: 2.4rem; text-align: right;
+  font-size: 1.6rem; font-weight: 600; color: var(--accent); line-height: 1.2;
+}
+.statement { margin: 0; }
+ol.parts { list-style: none; margin: 0.4rem 0 0; padding: 0; counter-reset: part; }
+ol.parts li { counter-increment: part; padding-left: 2rem; text-indent: -2rem; margin: 0.15rem 0; }
+ol.parts li::before { content: "(" counter(part, lower-alpha) ")"; display: inline-block; width: 2rem; text-indent: 0; }
+details.reveal { margin-top: 0.6rem; }
+details.reveal + details.reveal { margin-top: 0.35rem; }
+summary {
+  display: inline-block; cursor: pointer; list-style: none; color: var(--accent);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.9rem;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "\25B8"; display: inline-block; width: 1.1em; }
+details[open] > summary::before { content: "\25BE"; }
+.reveal .body {
+  margin-top: 0.4rem; padding: 0.6rem 0.9rem; background: var(--reveal-bg);
+  border-left: 3px solid var(--accent); overflow-x: auto;
+}
+.reveal .body p { margin: 0.35rem 0; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+footer { color: var(--muted); font-size: 0.9rem; padding: 1.5rem 0 3rem; }
+@media (max-width: 34rem) {
+  li.problem { padding-left: 0; }
+  li.problem::before { position: static; display: block; width: auto; text-align: left; margin-bottom: 0.25rem; }
+}
+@media print {
+  .toolbar, details.reveal { display: none; }
+  .masthead { background: none; }
+  li.problem { break-inside: avoid; }
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="course">MAT 284 Business Calculus</p>
+    <h1>Exam 1 practice</h1>
+    <p class="scope">Twenty problems from Sections 1.1, A.7, 1.2, 2.1, 2.2 and 2.4, in mixed order. Work each one on paper first, then open the answer to check it, or the solution to see the steps. Give solution sets of inequalities in interval notation.</p>
+    <div class="toolbar" role="group" aria-label="Show or hide answers and solutions">
+      <button type="button" data-act="answers">Show all answers</button>
+      <button type="button" data-act="solutions">Show all solutions</button>
+      <button type="button" data-act="hide">Hide all</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="problems">
+    <li class="problem" id="problem-1">
+      <p class="statement">Find the equation of the line that passes through the point \(\left(1,\tfrac52\right)\) and has slope \(\tfrac15\). Write it in point-slope form, \(y-y_1=m(x-x_1)\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(y-\tfrac52=\tfrac15(x-1)\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>The point-slope form of the line through \((x_1,y_1)\) with slope \(m\) is \(y-y_1=m(x-x_1)\). Here \((x_1,y_1)=\left(1,\tfrac52\right)\) and \(m=\tfrac15\):</p>
+  \[y-\frac52=\frac15(x-1).\]</div></details>
+    </li>
+    <li class="problem" id="problem-2">
+      <p class="statement">An energy company charges its customers as follows in the summer months (July&ndash;October): a base charge of $9.00 per month, plus $0.0700 per kWh for the first 900 kWh or less, and $0.0850 per kWh for usage over 900 kWh. Write a piecewise definition of the monthly charge \(S(x)\) for a customer who uses \(x\) kWh in a summer month.</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(S(x)=9+0.07x\) for \(0\le x\le 900\), and \(S(x)=0.085x-4.5\) for \(x\gt 900\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>For \(0\le x\le 900\), the charge is the base charge plus 7 cents per kWh: \(S(x)=9+0.07x\).</p>
+  <p>For \(x\gt 900\), the first 900 kWh cost \(0.07\cdot 900=63\) dollars, and each kWh over 900 costs 0.085 dollars:</p>
+  \[S(x)=9+63+0.085(x-900)=72+0.085x-76.5=0.085x-4.5.\]
+  <p>(Check: both formulas give \(S(900)=72\).)</p></div></details>
+    </li>
+    <li class="problem" id="problem-3">
+      <p class="statement">When soybeans sell for $9.00 a bushel, growers are willing to supply 3000 million bushels, while buyers want 3500 million bushels. If the price climbs to $9.50 a bushel, the supply rises to 4000 million bushels and the demand falls to 3250 million bushels. Let \(x\) be the quantity in millions of bushels and let \(p\) be the price in dollars.</p>
+      <ol class="parts">
+        <li>Assuming the price-supply relationship is linear, express it in the form \(p=mx+b\).</li>
+        <li>Assuming the price-demand relationship is linear, express it in the form \(p=mx+b\).</li>
+        <li>Find the equilibrium point \((x,p)\).</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(p=0.0005x+7.5\) &nbsp;&nbsp; (b) \(p=-0.002x+16\) &nbsp;&nbsp; (c) \(x=3400\) million bushels, \(p=\$9.20\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) The supply line passes through \((3000,9)\) and \((4000,9.5)\). Its slope is \(m=\dfrac{9.5-9}{4000-3000}=0.0005\), so \(p-9=0.0005(x-3000)\), that is, \(p=0.0005x+7.5\).</p>
+  <p>(b) The demand line passes through \((3500,9)\) and \((3250,9.5)\). Its slope is \(m=\dfrac{9.5-9}{3250-3500}=-0.002\), so \(p-9=-0.002(x-3500)\), that is, \(p=-0.002x+16\).</p>
+  <p>(c) Set supply equal to demand: \(0.0005x+7.5=-0.002x+16\), so \(0.0025x=8.5\) and \(x=3400\). Then \(p=0.0005(3400)+7.5=9.2\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-4">
+      <p class="statement">Solve the quadratic equation \(6x^2=18x-10\) by any method.</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(x=\dfrac{9-\sqrt{21}}{6}\approx 0.736\) and \(x=\dfrac{9+\sqrt{21}}{6}\approx 2.264\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Move everything to one side: \(6x^2-18x+10=0\), or, after dividing by 2, \(3x^2-9x+5=0\). The quadratic formula with \(a=3\), \(b=-9\), \(c=5\) gives</p>
+  \[x=\frac{9\pm\sqrt{81-60}}{6}=\frac{9\pm\sqrt{21}}{6}.\]
+  <p>So the solutions are \(x=\dfrac{9-\sqrt{21}}{6}\approx 0.736\) and \(x=\dfrac{9+\sqrt{21}}{6}\approx 2.264\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-5">
+      <p class="statement">Find the equations of all vertical asymptotes of the rational function \(f(x)=\dfrac{x^2+6x+8}{x^2+6x+5}\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(x=-1\) and \(x=-5\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Factor: \(f(x)=\dfrac{(x+2)(x+4)}{(x+1)(x+5)}\). The denominator is zero at \(x=-1\) and \(x=-5\), and the numerator is not zero there (no factor cancels). So the vertical asymptotes are the lines \(x=-1\) and \(x=-5\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-6">
+      <p class="statement">Solve the equation \(6-\dfrac{14}{m^2}=\dfrac{8}{m}\) by any method.</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(m=-1\) and \(m=\tfrac73\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Multiply both sides by \(m^2\) (note that \(m\ne 0\)): \(6m^2-14=8m\), so \(6m^2-8m-14=0\), or \(3m^2-4m-7=0\). This factors as \((3m-7)(m+1)=0\), so \(m=-1\) or \(m=\tfrac73\). Neither is 0, so both are solutions.</p></div></details>
+    </li>
+    <li class="problem" id="problem-7">
+      <p class="statement">The price-supply equation for a certain product is \(x-150p+1350=0\), and the price-demand equation is \(350p+x-5950=0\). The price \(p\) is in dollars.</p>
+      <ol class="parts">
+        <li>Find the equilibrium point.</li>
+        <li>Suppose a tax of $2 per unit is imposed on the supplier. This changes the supply equation; you can find the new one by replacing \(p\) with \(p-2\). Find the new equilibrium point.</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(x=840\), \(p=\$14.60\) &nbsp;&nbsp; (b) \(x=630\), \(p=\$15.20\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Solve each equation for \(p\): supply \(p=\dfrac{x}{150}+9\), demand \(p=17-\dfrac{x}{350}\).</p>
+  <p>(a) Setting them equal gives \(\dfrac{x}{150}+\dfrac{x}{350}=8\). Since \(\dfrac{1}{150}+\dfrac{1}{350}=\dfrac{7+3}{1050}=\dfrac{1}{105}\), this says \(\dfrac{x}{105}=8\), so \(x=840\) and \(p=\dfrac{840}{150}+9=14.6\).</p>
+  <p>(b) The new supply equation is \(p-2=\dfrac{x}{150}+9\), that is, \(p=\dfrac{x}{150}+11\). Now \(\dfrac{x}{105}=6\), so \(x=630\) and \(p=\dfrac{630}{150}+11=15.2\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-8">
+      <p class="statement">A company sells each unit of its product for $105. Its variable cost per unit is $60, and the fixed cost is $400,000.</p>
+      <ol class="parts">
+        <li>If the company sells 40,000 units, what will the revenue be?</li>
+        <li>How many units must it sell to earn a profit of $905,000?</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(\$4{,}200{,}000\) &nbsp;&nbsp; (b) 29,000 units</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) \(R=105\cdot 40{,}000=4{,}200{,}000\) dollars.</p>
+  <p>(b) \(R(x)=105x\) and \(C(x)=400{,}000+60x\), so \(P(x)=45x-400{,}000\). Solve \(45x-400{,}000=905{,}000\): \(45x=1{,}305{,}000\), so \(x=29{,}000\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-9">
+      <p class="statement">Solve for \(x\): \(\dfrac{x+1}{3}=\dfrac{x}{2}+2\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(x=-10\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Multiply both sides by 6: \(2(x+1)=3x+12\), so \(2x+2=3x+12\) and \(x=-10\). (Check: both sides equal \(-3\).)</p></div></details>
+    </li>
+    <li class="problem" id="problem-10">
+      <p class="statement">You have $700,000 in an IRA (Individual Retirement Account) at the time you retire. You can invest this money in two funds: Fund A pays 5.6% annually and Fund B pays 6.6% annually. How should you divide your money between Fund A and Fund B to produce an annual interest income of $39,800?</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>$640,000 in Fund A and $60,000 in Fund B</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Let \(x\) be the amount in Fund A, so that \(700{,}000-x\) is in Fund B. The interest income is</p>
+  \[0.056x+0.066(700{,}000-x)=46{,}200-0.01x.\]
+  <p>Setting this equal to 39,800 gives \(0.01x=6400\), so \(x=640{,}000\). Fund B gets \(700{,}000-640{,}000=60{,}000\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-11">
+      <p class="statement">Determine the domain of the function \(g(y)=\dfrac{\sqrt{3y+2}}{\sqrt{4-5y}}\). Write it as an interval.</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(\left[-\tfrac23,\tfrac45\right)\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>The numerator requires \(3y+2\ge 0\), that is, \(y\ge -\tfrac23\). The denominator requires \(4-5y\gt 0\): the expression under the square root must be nonnegative, and the denominator must also be nonzero. So \(y\lt\tfrac45\).</p>
+  <p>Together: \(-\tfrac23\le y\lt\tfrac45\), the interval \(\left[-\tfrac23,\tfrac45\right)\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-12">
+      <p class="statement">A pharmacy prices everything it sells with a single linear markup rule. A medication that costs the store $120 retails for $136, and one that costs $200 retails for $232. Let \(C\) be the wholesale cost and \(R\) the retail price, both in dollars.</p>
+      <ol class="parts">
+        <li>Assuming the markup is linear, write an equation giving \(R\) in terms of \(C\).</li>
+        <li>To the nearest dollar, what does the store pay for an item that retails for $165?</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(R=1.2C-8\) &nbsp;&nbsp; (b) about $144</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) The line passes through \((C,R)=(120,136)\) and \((200,232)\). Its slope is \(\dfrac{232-136}{200-120}=\dfrac{96}{80}=1.2\), so \(R-136=1.2(C-120)\), that is, \(R=1.2C-8\).</p>
+  <p>(b) Solve \(1.2C-8=165\): \(1.2C=173\), so \(C\approx 144.17\), about $144.</p></div></details>
+    </li>
+    <li class="problem" id="problem-13">
+      <p class="statement">Solve the inequality \(-5\le 7-6x\lt 13\). Give the solution set as an interval.</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\((-1,2]\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Subtract 7 from all three parts: \(-12\le -6x\lt 6\). Dividing by \(-6\) reverses the inequalities: \(2\ge x\gt -1\). So \(-1\lt x\le 2\), the interval \((-1,2]\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-14">
+      <p class="statement">The supply equation for a product is \(p=4x-80\): it relates the price to the number of units that producers are willing to sell at that price. The demand equation is \(p=\dfrac{1200}{x}\): it relates the price to the number of units that consumers are willing to buy at that price.</p>
+      <ol class="parts">
+        <li>How many units are required for supply to equal demand?</li>
+        <li>At what price will supply equal demand?</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) 30 units &nbsp;&nbsp; (b) $40</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Set the two prices equal: \(4x-80=\dfrac{1200}{x}\). Multiplying by \(x\) gives \(4x^2-80x=1200\), so \(x^2-20x-300=0\), which factors as \((x-30)(x+10)=0\).</p>
+  <p>The quantity must be positive, so \(x=30\), and then \(p=4(30)-80=40\). (Check: \(\tfrac{1200}{30}=40\).)</p></div></details>
+    </li>
+    <li class="problem" id="problem-15">
+      <p class="statement">Let \(f(x)=x^2-4x\). Find and simplify each expression.</p>
+      <ol class="parts">
+        <li>\(f(6x)\)</li>
+        <li>\(6f(x)\)</li>
+        <li>\(f(x+5)\)</li>
+        <li>\(f(x)+f(5)\)</li>
+        <li>\(f(x^3)\)</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(36x^2-24x\) &nbsp;&nbsp; (b) \(6x^2-24x\) &nbsp;&nbsp; (c) \(x^2+6x+5\) &nbsp;&nbsp; (d) \(x^2-4x+5\) &nbsp;&nbsp; (e) \(x^6-4x^3\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) \(f(6x)=(6x)^2-4(6x)=36x^2-24x\).</p>
+  <p>(b) \(6f(x)=6(x^2-4x)=6x^2-24x\).</p>
+  <p>(c) \(f(x+5)=(x+5)^2-4(x+5)=x^2+10x+25-4x-20=x^2+6x+5\).</p>
+  <p>(d) \(f(5)=25-20=5\), so \(f(x)+f(5)=x^2-4x+5\).</p>
+  <p>(e) \(f(x^3)=(x^3)^2-4x^3=x^6-4x^3\).</p>
+  <p>Note that (a) and (b) are different, and so are (c) and (d).</p></div></details>
+    </li>
+    <li class="problem" id="problem-16">
+      <p class="statement">A grower buys a new combine for $100,000 and expects it to be worth $20,000 as a trade-in after 10 years. Under straight-line (constant-rate) depreciation, the machine loses the same amount of value every year. Let \(V\) be the value of the combine \(t\) years after it was purchased.</p>
+      <ol class="parts">
+        <li>Find a linear model for \(V\) in terms of \(t\).</li>
+        <li>What is the combine worth after 4 years?</li>
+        <li>After how many years will the combine&rsquo;s value have dropped to $44,000?</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(V=100{,}000-8000t\) &nbsp;&nbsp; (b) $68,000 &nbsp;&nbsp; (c) 7 years</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) The value drops by \(100{,}000-20{,}000=80{,}000\) dollars in 10 years, that is, by 8000 dollars per year, starting from 100,000: \(V=100{,}000-8000t\).</p>
+  <p>(b) \(V=100{,}000-8000(4)=68{,}000\).</p>
+  <p>(c) \(100{,}000-8000t=44{,}000\) gives \(8000t=56{,}000\), so \(t=7\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-17">
+      <p class="statement">The Louisiana state income tax for an individual filing as single is figured in brackets: 2% of taxable income, for income from $0 up to $12,500; $250 plus 4% of the amount over $12,500, for income from $12,500 up to $50,000; $1,750 plus 6% of the amount over $50,000, for income over $50,000.</p>
+      <ol class="parts">
+        <li>Write a piecewise definition for \(T(x)\), the tax due on a taxable income of \(x\) dollars.</li>
+        <li>Find the tax due on a taxable income of $35,000, and on a taxable income of $93,000.</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(T(x)=0.02x\) for \(0\le x\le 12{,}500\); \(T(x)=0.04x-250\) for \(12{,}500\lt x\le 50{,}000\); \(T(x)=0.06x-1250\) for \(x\gt 50{,}000\) &nbsp;&nbsp; (b) $1150 and $4330</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) On the bottom bracket, \(T(x)=0.02x\). On the middle bracket,</p>
+  \[T(x)=250+0.04(x-12{,}500)=250+0.04x-500=0.04x-250.\]
+  <p>On the top bracket,</p>
+  \[T(x)=1750+0.06(x-50{,}000)=1750+0.06x-3000=0.06x-1250.\]
+  <p>(b) $35,000 is in the middle bracket: \(T=0.04(35{,}000)-250=1400-250=1150\). $93,000 is in the top bracket: \(T=0.06(93{,}000)-1250=5580-1250=4330\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-18">
+      <p class="statement">An employee of a computer store is paid a base salary of $2300 a month plus an 8% commission on all sales over $4500 during the month. How much must the employee sell in one month to earn a total of $4780 for the month?</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>$35,500</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>If \(S\) is the total sales, the pay is \(2300+0.08(S-4500)\). Solve \(2300+0.08(S-4500)=4780\): \(0.08(S-4500)=2480\), so \(S-4500=31{,}000\) and \(S=35{,}500\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-19">
+      <p class="statement">Find the slope-intercept equation of the line that passes through the point \((-1,-5)\) and is parallel to the line \(y=4x+4\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(y=4x-1\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Parallel lines have the same slope, so \(m=4\). The point-slope form gives \(y-(-5)=4\bigl(x-(-1)\bigr)\), that is, \(y+5=4x+4\), so \(y=4x-1\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-20">
+      <p class="statement">Given the polynomial function \(f(x)=(5+8x)(10x^2+x+4)\), find the following.</p>
+      <ol class="parts">
+        <li>The degree of \(f\).</li>
+        <li>The leading coefficient of \(f\).</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) 3 &nbsp;&nbsp; (b) 80</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>The highest-degree term of the product is the product of the highest-degree terms of the factors: \(8x\cdot 10x^2=80x^3\). So \(f\) has degree 3 and leading coefficient 80.</p></div></details>
+    </li>
+  </ol>
+</main>
+<script>
+document.querySelectorAll('.toolbar button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var act = b.getAttribute('data-act');
+    document.querySelectorAll('details.reveal').forEach(function (d) {
+      if (act === 'hide') d.open = false;
+      else if (act === 'answers' && d.classList.contains('answer')) d.open = true;
+      else if (act === 'solutions' && d.classList.contains('solution')) d.open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>

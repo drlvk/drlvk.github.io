@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 284 Exam 2 practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f6f9f5; --ink: #1e2b24; --muted: #5d6c63; --rule: #d3e0d6;
+  --grid: #dce7de; --grid-major: #c5d6c9; --accent: #2e6b4e; --reveal-bg: #edf3ee;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111714; --ink: #e2eae4; --muted: #9baaa1; --rule: #26342c;
+    --grid: #1b2520; --grid-major: #26342c; --accent: #86c7a6; --reveal-bg: #18211c;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  font-size: 1.0625rem; line-height: 1.6;
+}
+.masthead {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+.masthead .wrap { padding-top: 2.75rem; padding-bottom: 1.75rem; }
+.course { margin: 0; color: var(--muted); font-size: 1rem; }
+h1 { margin: 0.15rem 0 0.75rem; font-weight: 600; font-size: clamp(2.1rem, 6vw, 3.1rem);
+     line-height: 1.1; letter-spacing: -0.01em; }
+.scope { margin: 0 0 1.25rem; max-width: 38rem; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+button {
+  font: inherit; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.9rem;
+  color: var(--accent); background: var(--paper); border: 1px solid var(--accent);
+  border-radius: 3px; padding: 0.35rem 0.8rem; cursor: pointer;
+}
+button:hover { background: var(--reveal-bg); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ol.problems { list-style: none; margin: 0; padding: 0; counter-reset: prob; }
+li.problem {
+  counter-increment: prob; position: relative;
+  padding: 1.4rem 0 1.4rem 3.25rem; border-bottom: 1px solid var(--rule);
+}
+li.problem::before {
+  content: counter(prob); position: absolute; left: 0; top: 1.2rem; width: 2.4rem; text-align: right;
+  font-size: 1.6rem; font-weight: 600; color: var(--accent); line-height: 1.2;
+}
+.statement { margin: 0; }
+ol.parts { list-style: none; margin: 0.4rem 0 0; padding: 0; counter-reset: part; }
+ol.parts li { counter-increment: part; padding-left: 2rem; text-indent: -2rem; margin: 0.15rem 0; }
+ol.parts li::before { content: "(" counter(part, lower-alpha) ")"; display: inline-block; width: 2rem; text-indent: 0; }
+details.reveal { margin-top: 0.6rem; }
+details.reveal + details.reveal { margin-top: 0.35rem; }
+summary {
+  display: inline-block; cursor: pointer; list-style: none; color: var(--accent);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.9rem;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "\25B8"; display: inline-block; width: 1.1em; }
+details[open] > summary::before { content: "\25BE"; }
+.reveal .body {
+  margin-top: 0.4rem; padding: 0.6rem 0.9rem; background: var(--reveal-bg);
+  border-left: 3px solid var(--accent); overflow-x: auto;
+}
+.reveal .body p { margin: 0.35rem 0; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+footer { color: var(--muted); font-size: 0.9rem; padding: 1.5rem 0 3rem; }
+@media (max-width: 34rem) {
+  li.problem { padding-left: 0; }
+  li.problem::before { position: static; display: block; width: auto; text-align: left; margin-bottom: 0.25rem; }
+}
+@media print {
+  .toolbar, details.reveal { display: none; }
+  .masthead { background: none; }
+  li.problem { break-inside: avoid; }
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="course">MAT 284 Business Calculus</p>
+    <h1>Exam 2 practice</h1>
+    <p class="scope">Twenty problems from Sections 2.5, 2.6, 9.1, 9.2 and 9.3, in mixed order. Work each one on paper first, then open the answer to check it, or the solution to see the steps. A limit can be a number, ∞ or −∞, or it may not exist.</p>
+    <div class="toolbar" role="group" aria-label="Show or hide answers and solutions">
+      <button type="button" data-act="answers">Show all answers</button>
+      <button type="button" data-act="solutions">Show all solutions</button>
+      <button type="button" data-act="hide">Hide all</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="problems">
+    <li class="problem" id="problem-1">
+      <p class="statement">Use a sign chart to solve the inequality \(\dfrac{x-5}{x^2+6x}\lt 0\). State the answer in interval notation.</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\((-\infty,-6)\cup(0,5)\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>The denominator factors as \(x(x+6)\). The numerator is zero at \(x=5\), and the denominator is zero at \(x=-6\) and \(x=0\). These three numbers split the line into four intervals. Test a point in each: \(x=-7\) gives \(\dfrac{-12}{7}\lt 0\); \(x=-1\) gives \(\dfrac{-6}{-5}\gt 0\); \(x=1\) gives \(\dfrac{-4}{7}\lt 0\); \(x=6\) gives \(\dfrac{1}{72}\gt 0\).</p>
+  <p>So the expression is negative on \((-\infty,-6)\) and on \((0,5)\). None of the endpoints is included: at \(x=5\) the expression equals 0, and at \(x=-6\) and \(x=0\) it is undefined.</p></div></details>
+    </li>
+    <li class="problem" id="problem-2">
+      <p class="statement">Solve each equation for \(x\).</p>
+      <ol class="parts">
+        <li>\(9e^{3x}=5\)</li>
+        <li>\(e^{5x+2}-6=5\)</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(x=\dfrac{\ln(5/9)}{3}\approx -0.196\) &nbsp;&nbsp; (b) \(x=\dfrac{\ln 11-2}{5}\approx 0.080\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) Divide by 9: \(e^{3x}=\tfrac59\). Take the natural logarithm: \(3x=\ln\tfrac59\), so \(x=\dfrac{\ln(5/9)}{3}\approx -0.196\).</p>
+  <p>(b) Add 6: \(e^{5x+2}=11\). Then \(5x+2=\ln 11\), so \(x=\dfrac{\ln 11-2}{5}\approx 0.080\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-3">
+      <p class="statement">Let \[f(x)=\begin{cases}9 &amp; \text{if } x\lt -3\\ -x+6 &amp; \text{if } -3\le x\lt 8\\ 2 &amp; \text{if } x=8\\ 6 &amp; \text{if } x\gt 8\end{cases}\] Sketch the graph of this function, and find the following limits and function values. Finally, find all points of discontinuity.</p>
+      <ol class="parts">
+        <li>\(\lim\limits_{x\to -3^-}f(x)\)</li>
+        <li>\(\lim\limits_{x\to -3^+}f(x)\)</li>
+        <li>\(f(-3)\)</li>
+        <li>\(\lim\limits_{x\to 8^-}f(x)\)</li>
+        <li>\(\lim\limits_{x\to 8^+}f(x)\)</li>
+        <li>\(f(8)\)</li>
+        <li>All points of discontinuity</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) 9 &nbsp;&nbsp; (b) 9 &nbsp;&nbsp; (c) 9 &nbsp;&nbsp; (d) \(-2\) &nbsp;&nbsp; (e) 6 &nbsp;&nbsp; (f) 2 &nbsp;&nbsp; (g) \(x=8\) only</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><svg class="graph" viewBox="0 0 356 292" width="356" height="292" role="img" aria-label="Graph of f: the horizontal line y = 9 for x less than -3, a line segment from (-3, 9) down to an open circle at (8, -2), a solid dot at (8, 2), and the horizontal line y = 6 for x greater than 8, starting with an open circle at (8, 6)." style="display:block;max-width:100%;height:auto;margin:0.5rem 0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:11px"><line x1="26" y1="202" x2="330" y2="202" style="stroke:var(--muted);stroke-width:1"/><line x1="138" y1="266" x2="138" y2="26" style="stroke:var(--muted);stroke-width:1"/><text x="334" y="206" style="fill:var(--muted)">x</text><text x="134" y="20" style="fill:var(--muted)" text-anchor="middle">y</text><line x1="90" y1="199" x2="90" y2="205" style="stroke:var(--muted)"/><line x1="266" y1="199" x2="266" y2="205" style="stroke:var(--muted)"/><line x1="135" y1="234" x2="141" y2="234" style="stroke:var(--muted)"/><line x1="135" y1="170" x2="141" y2="170" style="stroke:var(--muted)"/><line x1="135" y1="106" x2="141" y2="106" style="stroke:var(--muted)"/><line x1="135" y1="58" x2="141" y2="58" style="stroke:var(--muted)"/><line x1="266" y1="234" x2="266" y2="106" style="stroke:var(--muted);stroke-dasharray:3 3"/><line x1="90" y1="202" x2="90" y2="58" style="stroke:var(--muted);stroke-dasharray:3 3"/><line x1="26" y1="58" x2="90" y2="58" style="stroke:var(--ink);stroke-width:2.2"/><line x1="90" y1="58" x2="266" y2="234" style="stroke:var(--ink);stroke-width:2.2"/><line x1="266" y1="106" x2="330" y2="106" style="stroke:var(--ink);stroke-width:2.2"/><circle cx="90" cy="58" r="4" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.8"/><circle cx="266" cy="234" r="4" style="fill:var(--reveal-bg);stroke:var(--ink);stroke-width:1.8"/><circle cx="266" cy="170" r="4" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.8"/><circle cx="266" cy="106" r="4" style="fill:var(--reveal-bg);stroke:var(--ink);stroke-width:1.8"/><text x="90" y="217" style="fill:var(--muted);paint-order:stroke;stroke:var(--reveal-bg);stroke-width:4px;stroke-linejoin:round" text-anchor="middle">&#8722;3</text><text x="271" y="217" style="fill:var(--muted);paint-order:stroke;stroke:var(--reveal-bg);stroke-width:4px;stroke-linejoin:round" text-anchor="start">8</text><text x="132" y="238" style="fill:var(--muted);paint-order:stroke;stroke:var(--reveal-bg);stroke-width:4px;stroke-linejoin:round" text-anchor="end">&#8722;2</text><text x="132" y="174" style="fill:var(--muted);paint-order:stroke;stroke:var(--reveal-bg);stroke-width:4px;stroke-linejoin:round" text-anchor="end">2</text><text x="132" y="110" style="fill:var(--muted);paint-order:stroke;stroke:var(--reveal-bg);stroke-width:4px;stroke-linejoin:round" text-anchor="end">6</text><text x="132" y="62" style="fill:var(--muted);paint-order:stroke;stroke:var(--reveal-bg);stroke-width:4px;stroke-linejoin:round" text-anchor="end">9</text></svg>
+  <p>(a) To the left of \(-3\), \(f(x)=9\), so the left-hand limit is 9.</p>
+  <p>(b) To the right of \(-3\), \(f(x)=-x+6\), which approaches \(-(-3)+6=9\).</p>
+  <p>(c) \(f(-3)=-(-3)+6=9\), from the second line of the definition.</p>
+  <p>(d) To the left of 8, \(f(x)=-x+6\), which approaches \(-8+6=-2\).</p>
+  <p>(e) To the right of 8, \(f(x)=6\).</p>
+  <p>(f) \(f(8)=2\), from the third line of the definition.</p>
+  <p>(g) At \(x=-3\), both one-sided limits equal \(f(-3)=9\), so \(f\) is continuous there. At \(x=8\), the one-sided limits are \(-2\) and 6, which are different, so \(f\) is not continuous at \(x=8\). Each piece is continuous on its own interval, so \(x=8\) is the only point of discontinuity.</p></div></details>
+    </li>
+    <li class="problem" id="problem-4">
+      <p class="statement">A person wishes to have $14,000 cash for a purchase 6 years from now. How much should be placed in an account now, if the account pays 5.75% compounded monthly? Give the answer to the nearest dollar.</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>$9923</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Use \(A=P\left(1+\dfrac{r}{m}\right)^{mt}\) with \(A=14{,}000\), \(r=0.0575\), \(m=12\) and \(t=6\), and solve for \(P\):</p>
+  \[P=\frac{14{,}000}{\left(1+\frac{0.0575}{12}\right)^{72}}\approx\frac{14{,}000}{1.41083}\approx 9923.\]</div></details>
+    </li>
+    <li class="problem" id="problem-5">
+      <p class="statement">Solve the equation \(\log_x(3x+18)=2\) to find the base \(x\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(x=6\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>In exponential form, \(x^2=3x+18\), so \(x^2-3x-18=0\), which factors as \((x-6)(x+3)=0\). The base of a logarithm must be positive (and not 1), so \(x=-3\) is rejected and \(x=6\). (Check: \(\log_6 36=2\).)</p></div></details>
+    </li>
+    <li class="problem" id="problem-6">
+      <p class="statement">Evaluate each limit, or explain why it does not exist.</p>
+      <ol class="parts">
+        <li>\(\displaystyle\lim_{x\to -7}\frac{-8x^2-3x+71}{x-3}\)</li>
+        <li>\(\displaystyle\lim_{t\to -2}\frac{t^2-4}{t^2-6t-16}\)</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) 30 &nbsp;&nbsp; (b) \(\tfrac25=0.4\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) The denominator is not zero at \(x=-7\), so substitute directly:</p>
+  \[\frac{-8(-7)^2-3(-7)+71}{-7-3}=\frac{-392+21+71}{-10}=\frac{-300}{-10}=30.\]
+  <p>(b) Direct substitution gives \(\tfrac00\). Factor and cancel:</p>
+  \[\frac{t^2-4}{t^2-6t-16}=\frac{(t-2)(t+2)}{(t-8)(t+2)}=\frac{t-2}{t-8}\to\frac{-4}{-10}=\frac25.\]</div></details>
+    </li>
+    <li class="problem" id="problem-7">
+      <p class="statement">In 2015, the estimated population of Brazil was 204 million, with a relative growth rate of 0.77%. Use the continuous growth model to answer the following.</p>
+      <ol class="parts">
+        <li>Write an equation that models the population growth in Brazil, with 2015 as year 0. Use \(t\) for the number of years after 2015, and let \(P\) be the population in millions.</li>
+        <li>Based on the model, what is the expected population of Brazil in 2029? Round to the nearest million.</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(P=204e^{0.0077t}\) &nbsp;&nbsp; (b) about 227 million</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) The continuous growth model is \(P=P_0e^{rt}\), with \(P_0=204\) and \(r=0.0077\): \(P=204e^{0.0077t}\).</p>
+  <p>(b) The year 2029 is \(t=14\): \(P=204e^{0.0077\cdot 14}=204e^{0.1078}\approx 227.2\), about 227 million.</p></div></details>
+    </li>
+    <li class="problem" id="problem-8">
+      <p class="statement">Use the properties of logarithms to find \(x\). (The base \(b\) is not given, but you will not need it.)\[\log_b x=\tfrac23\log_b 8+\tfrac12\log_b 36-\log_b 3\]</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(x=8\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>By the power property, \(\tfrac23\log_b 8=\log_b 8^{2/3}=\log_b 4\) and \(\tfrac12\log_b 36=\log_b 36^{1/2}=\log_b 6\). Then by the product and quotient properties,</p>
+  \[\log_b x=\log_b 4+\log_b 6-\log_b 3=\log_b\frac{4\cdot 6}{3}=\log_b 8,\]
+  <p>so \(x=8\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-9">
+      <p class="statement">Evaluate the following limits.</p>
+      <ol class="parts">
+        <li>\(\displaystyle\lim_{x\to\infty}\frac{(7-x)(6+10x)}{(3-11x)(3+11x)}\)</li>
+        <li>\(\displaystyle\lim_{x\to-\infty}\frac{(7-x)(6+10x)}{(3-11x)(3+11x)}\)</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(\tfrac{10}{121}\) &nbsp;&nbsp; (b) \(\tfrac{10}{121}\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>The highest-degree term of the numerator is \((-x)(10x)=-10x^2\), and that of the denominator is \((-11x)(11x)=-121x^2\). Both have degree 2, so in both directions the limit is the ratio of the leading coefficients: \(\dfrac{-10}{-121}=\dfrac{10}{121}\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-10">
+      <p class="statement">Simplify the expression \(4\left(3x^{1/5}\right)^3\) as much as possible, writing it in the form \(Ax^B\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(108x^{3/5}\): \(A=108\), \(B=\tfrac35\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>\(\left(3x^{1/5}\right)^3=3^3\left(x^{1/5}\right)^3=27x^{3/5}\), so the expression is \(4\cdot 27x^{3/5}=108x^{3/5}\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-11">
+      <p class="statement">Evaluate each limit, or explain why it does not exist.</p>
+      <ol class="parts">
+        <li>\(\displaystyle\lim_{x\to -6^+}\frac{|x+6|}{x+6}\)</li>
+        <li>\(\displaystyle\lim_{x\to -6^-}\frac{|x+6|}{x+6}\)</li>
+        <li>\(\displaystyle\lim_{x\to -6}\frac{|x+6|}{x+6}\)</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) 1 &nbsp;&nbsp; (b) \(-1\) &nbsp;&nbsp; (c) does not exist</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>For \(x\gt -6\), \(x+6\gt 0\), so \(|x+6|=x+6\) and the fraction equals 1. For \(x\lt -6\), \(|x+6|=-(x+6)\), and the fraction equals \(-1\).</p>
+  <p>So the right-hand limit is 1 and the left-hand limit is \(-1\). Since they are different, the two-sided limit does not exist.</p></div></details>
+    </li>
+    <li class="problem" id="problem-12">
+      <p class="statement">Solve for \(x\), or show that there is no solution: \(\log_{10}(x+4)-\log_{10}(x-5)=1\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(x=6\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>By the quotient property, \(\log_{10}\dfrac{x+4}{x-5}=1\), so \(\dfrac{x+4}{x-5}=10\). Then \(x+4=10x-50\), so \(9x=54\) and \(x=6\).</p>
+  <p>Check: \(x+4=10\) and \(x-5=1\) are both positive, so the logarithms are defined, and \(\log_{10}10-\log_{10}1=1-0=1\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-13">
+      <p class="statement"><em>Continuous compound interest.</em> How many years (to the nearest integer) will it take an investment of $45,000 to grow to $70,000 if it is invested at 6% compounded continuously?</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>about 7 years</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Solve \(70{,}000=45{,}000e^{0.06t}\): \(e^{0.06t}=\dfrac{70}{45}=\dfrac{14}{9}\), so \(0.06t=\ln\dfrac{14}{9}\) and</p>
+  \[t=\frac{\ln(14/9)}{0.06}\approx\frac{0.4418}{0.06}\approx 7.36,\]
+  <p>about 7 years.</p></div></details>
+    </li>
+    <li class="problem" id="problem-14">
+      <p class="statement">Use a sign chart to solve the inequality \(x^2-2x-24\lt 0\). State the answer as an interval.</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\((-4,6)\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Factor: \(x^2-2x-24=(x-6)(x+4)\), which is zero at \(x=-4\) and \(x=6\). Test points: at \(x=-5\) the value is \(11\gt 0\), at \(x=0\) it is \(-24\lt 0\), and at \(x=7\) it is \(11\gt 0\). So the expression is negative exactly on \((-4,6)\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-15">
+      <p class="statement">Determine each infinite limit. (Each answer is \(\infty\) or \(-\infty\).)</p>
+      <ol class="parts">
+        <li>\(\displaystyle\lim_{x\to 3^-}\frac{9}{x-3}\)</li>
+        <li>\(\displaystyle\lim_{x\to 3^+}\frac{9}{x-3}\)</li>
+        <li>\(\displaystyle\lim_{x\to 6}\frac{3}{(x-6)^4}\)</li>
+        <li>\(\displaystyle\lim_{x\to 6^-}\frac{-3}{(x-6)^9}\)</li>
+        <li>\(\displaystyle\lim_{x\to -9^-}\frac{1}{x^2(x+9)}\)</li>
+        <li>\(\displaystyle\lim_{x\to 0}\frac{1}{x^2(x+9)}\)</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(-\infty\) &nbsp;&nbsp; (b) \(\infty\) &nbsp;&nbsp; (c) \(\infty\) &nbsp;&nbsp; (d) \(\infty\) &nbsp;&nbsp; (e) \(-\infty\) &nbsp;&nbsp; (f) \(\infty\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) As \(x\to 3^-\), \(x-3\) is a small negative number, so \(\dfrac{9}{x-3}\to-\infty\).</p>
+  <p>(b) As \(x\to 3^+\), \(x-3\) is small and positive, so the limit is \(\infty\).</p>
+  <p>(c) \((x-6)^4\) is a small positive number on both sides of 6 (an even power), so \(\dfrac{3}{(x-6)^4}\to\infty\).</p>
+  <p>(d) For \(x\lt 6\), \(x-6\lt 0\), so \((x-6)^9\lt 0\) (an odd power). A negative number divided by a small negative number is large and positive: the limit is \(\infty\).</p>
+  <p>(e) As \(x\to -9^-\), \(x^2\to 81\gt 0\) and \(x+9\) is a small negative number, so \(x^2(x+9)\) is a small negative number and the limit is \(-\infty\).</p>
+  <p>(f) As \(x\to 0\), \(x^2\) is a small positive number and \(x+9\to 9\), so \(x^2(x+9)\) is small and positive, and the limit is \(\infty\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-16">
+      <p class="statement">Find the value of an investment of $5000 after 18 years if it earns an annual rate of 4.30% compounded continuously. Round your answer to the nearest dollar.</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>$10,842</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>\(A=Pe^{rt}=5000e^{0.043\cdot 18}=5000e^{0.774}\approx 10{,}842\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-17">
+      <p class="statement">Evaluate the following limits.</p>
+      <ol class="parts">
+        <li>\(\displaystyle\lim_{x\to\infty}\frac{-3x^6+6x^2}{2x^{11}-10x+11}\)</li>
+        <li>\(\displaystyle\lim_{x\to-\infty}\frac{7x^4-10x^3-5x}{9-10x^2-5x^4}\)</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) 0 &nbsp;&nbsp; (b) \(-\tfrac75\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) The ratio of the highest-degree terms is \(\dfrac{-3x^6}{2x^{11}}=-\dfrac{3}{2x^5}\), which tends to 0. (The denominator has the higher degree.)</p>
+  <p>(b) The ratio of the highest-degree terms is \(\dfrac{7x^4}{-5x^4}=-\dfrac75\). (The degrees are equal, so the limit is the ratio of the leading coefficients.)</p></div></details>
+    </li>
+    <li class="problem" id="problem-18">
+      <p class="statement">Write each expression in terms of \(\ln x\), \(\ln(x+4)\) and \(\ln(x+5)\).</p>
+      <ol class="parts">
+        <li>\(\ln\dfrac{(x+4)^9}{x^2\sqrt{x+5}}\)</li>
+        <li>\(\ln\left(\sqrt{x+4}\left(\dfrac{x}{x+5}\right)^3\right)\)</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(9\ln(x+4)-2\ln x-\tfrac12\ln(x+5)\) &nbsp;&nbsp; (b) \(\tfrac12\ln(x+4)+3\ln x-3\ln(x+5)\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) By the quotient, product and power properties,</p>
+  \[\ln\frac{(x+4)^9}{x^2\sqrt{x+5}}=\ln(x+4)^9-\ln x^2-\ln(x+5)^{1/2}=9\ln(x+4)-2\ln x-\tfrac12\ln(x+5).\]
+  <p>(b) Similarly,</p>
+  \[\ln\left(\sqrt{x+4}\left(\frac{x}{x+5}\right)^3\right)=\tfrac12\ln(x+4)+3\bigl(\ln x-\ln(x+5)\bigr)=\tfrac12\ln(x+4)+3\ln x-3\ln(x+5).\]</div></details>
+    </li>
+    <li class="problem" id="problem-19">
+      <p class="statement">Let \[f(x)=\begin{cases}-3x-38 &amp; \text{if } x\le -15\\ \dfrac{7}{x+15} &amp; \text{if } x\gt -15\end{cases}\] Calculate the following. A limit can be a number, \(\infty\) or \(-\infty\), or it may not exist.</p>
+      <ol class="parts">
+        <li>\(\lim\limits_{x\to -15^-}f(x)\)</li>
+        <li>\(\lim\limits_{x\to -15^+}f(x)\)</li>
+        <li>\(\lim\limits_{x\to -15}f(x)\)</li>
+        <li>Is \(f\) continuous at \(x=-15\)?</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) 7 &nbsp;&nbsp; (b) \(\infty\) &nbsp;&nbsp; (c) does not exist &nbsp;&nbsp; (d) no</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) For \(x\lt -15\), \(f(x)=-3x-38\), which approaches \(-3(-15)-38=45-38=7\).</p>
+  <p>(b) For \(x\gt -15\), \(x+15\) is a small positive number, so \(\dfrac{7}{x+15}\to\infty\).</p>
+  <p>(c) The one-sided limits are different (one of them is infinite), so the limit does not exist.</p>
+  <p>(d) No. For continuity, both one-sided limits must equal \(f(-15)=7\), and the right-hand limit does not.</p></div></details>
+    </li>
+    <li class="problem" id="problem-20">
+      <p class="statement"><em>Doubling time.</em> Over its first 10 years, the Summit Ridge Growth Fund produced an average annual return of 4%. Assume that money invested in this fund continues to earn 4% compounded annually. How long (to the nearest year) will it take an investment in this fund to double?</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>about 18 years</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Doubling means \(P(1.04)^t=2P\), that is, \(1.04^t=2\). Take logarithms: \(t\ln 1.04=\ln 2\), so</p>
+  \[t=\frac{\ln 2}{\ln 1.04}\approx\frac{0.6931}{0.0392}\approx 17.7,\]
+  <p>about 18 years.</p></div></details>
+    </li>
+  </ol>
+</main>
+<script>
+document.querySelectorAll('.toolbar button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var act = b.getAttribute('data-act');
+    document.querySelectorAll('details.reveal').forEach(function (d) {
+      if (act === 'hide') d.open = false;
+      else if (act === 'answers' && d.classList.contains('answer')) d.open = true;
+      else if (act === 'solutions' && d.classList.contains('solution')) d.open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>

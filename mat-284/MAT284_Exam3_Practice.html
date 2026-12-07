@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 284 Exam 3 practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f6f9f5; --ink: #1e2b24; --muted: #5d6c63; --rule: #d3e0d6;
+  --grid: #dce7de; --grid-major: #c5d6c9; --accent: #2e6b4e; --reveal-bg: #edf3ee;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111714; --ink: #e2eae4; --muted: #9baaa1; --rule: #26342c;
+    --grid: #1b2520; --grid-major: #26342c; --accent: #86c7a6; --reveal-bg: #18211c;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  font-size: 1.0625rem; line-height: 1.6;
+}
+.masthead {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+.masthead .wrap { padding-top: 2.75rem; padding-bottom: 1.75rem; }
+.course { margin: 0; color: var(--muted); font-size: 1rem; }
+h1 { margin: 0.15rem 0 0.75rem; font-weight: 600; font-size: clamp(2.1rem, 6vw, 3.1rem);
+     line-height: 1.1; letter-spacing: -0.01em; }
+.scope { margin: 0 0 1.25rem; max-width: 38rem; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+button {
+  font: inherit; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.9rem;
+  color: var(--accent); background: var(--paper); border: 1px solid var(--accent);
+  border-radius: 3px; padding: 0.35rem 0.8rem; cursor: pointer;
+}
+button:hover { background: var(--reveal-bg); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ol.problems { list-style: none; margin: 0; padding: 0; counter-reset: prob; }
+li.problem {
+  counter-increment: prob; position: relative;
+  padding: 1.4rem 0 1.4rem 3.25rem; border-bottom: 1px solid var(--rule);
+}
+li.problem::before {
+  content: counter(prob); position: absolute; left: 0; top: 1.2rem; width: 2.4rem; text-align: right;
+  font-size: 1.6rem; font-weight: 600; color: var(--accent); line-height: 1.2;
+}
+.statement { margin: 0; }
+ol.parts { list-style: none; margin: 0.4rem 0 0; padding: 0; counter-reset: part; }
+ol.parts li { counter-increment: part; padding-left: 2rem; text-indent: -2rem; margin: 0.15rem 0; }
+ol.parts li::before { content: "(" counter(part, lower-alpha) ")"; display: inline-block; width: 2rem; text-indent: 0; }
+details.reveal { margin-top: 0.6rem; }
+details.reveal + details.reveal { margin-top: 0.35rem; }
+summary {
+  display: inline-block; cursor: pointer; list-style: none; color: var(--accent);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.9rem;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "\25B8"; display: inline-block; width: 1.1em; }
+details[open] > summary::before { content: "\25BE"; }
+.reveal .body {
+  margin-top: 0.4rem; padding: 0.6rem 0.9rem; background: var(--reveal-bg);
+  border-left: 3px solid var(--accent); overflow-x: auto;
+}
+.reveal .body p { margin: 0.35rem 0; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+footer { color: var(--muted); font-size: 0.9rem; padding: 1.5rem 0 3rem; }
+@media (max-width: 34rem) {
+  li.problem { padding-left: 0; }
+  li.problem::before { position: static; display: block; width: auto; text-align: left; margin-bottom: 0.25rem; }
+}
+@media print {
+  .toolbar, details.reveal { display: none; }
+  .masthead { background: none; }
+  li.problem { break-inside: avoid; }
+}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="course">MAT 284 Business Calculus</p>
+    <h1>Exam 3 practice</h1>
+    <p class="scope">Twenty problems from Sections 9.4, 9.5, 9.7, 10.2 and 10.3, in mixed order. Work each one on paper first, then open the answer to check it, or the solution to see the steps. In this course, \(\log x\) means the common logarithm, \(\log_{10}x\).</p>
+    <div class="toolbar" role="group" aria-label="Show or hide answers and solutions">
+      <button type="button" data-act="answers">Show all answers</button>
+      <button type="button" data-act="solutions">Show all solutions</button>
+      <button type="button" data-act="hide">Hide all</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="problems">
+    <li class="problem" id="problem-1">
+      <p class="statement">Suppose \(f(x)=\dfrac{h(x)}{x^2+7}\), where \(h\) is a differentiable function with \(h(7)=6\) and \(h'(7)=-4\). Find \(f'(7)\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(f'(7)=-\dfrac{11}{112}\approx -0.0982\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>By the quotient rule, \(f'(x)=\dfrac{h'(x)(x^2+7)-h(x)\cdot 2x}{(x^2+7)^2}\). At \(x=7\), \(x^2+7=56\), so</p>
+  \[f'(7)=\frac{(-4)(56)-6\cdot 14}{56^2}=\frac{-224-84}{3136}=-\frac{308}{3136}=-\frac{11}{112}\approx -0.0982.\]</div></details>
+    </li>
+    <li class="problem" id="problem-2">
+      <p class="statement">Find the equation of the line tangent to the graph of \(y=4\ln x\) at \(x=2\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(y=2(x-2)+4\ln 2\), or \(y=2x-4+4\ln 2\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>The point on the graph is \((2,4\ln 2)\). The slope is \(y'=\dfrac4x\) at \(x=2\), which is 2. So the tangent line is \(y-4\ln 2=2(x-2)\), or \(y=2x-4+4\ln 2\approx 2x-1.227\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-3">
+      <p class="statement">Let \(f(x)=\dfrac{4}{x+2}\).</p>
+      <ol class="parts">
+        <li>Find \(f(x+h)\).</li>
+        <li>Find \(f(x+h)-f(x)\). (Hint: if you bring this to a common denominator and simplify, parts (c) and (d) will be easier.)</li>
+        <li>Find \(\dfrac{f(x+h)-f(x)}{h}\).</li>
+        <li>Find \(f'(x)\).</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(\dfrac{4}{x+h+2}\) &nbsp;&nbsp; (b) \(-\dfrac{4h}{(x+h+2)(x+2)}\) &nbsp;&nbsp; (c) \(-\dfrac{4}{(x+h+2)(x+2)}\) &nbsp;&nbsp; (d) \(-\dfrac{4}{(x+2)^2}\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) Replace \(x\) by \(x+h\): \(f(x+h)=\dfrac{4}{x+h+2}\).</p>
+  <p>(b) Over the common denominator \((x+h+2)(x+2)\),</p>
+  \[f(x+h)-f(x)=\frac{4(x+2)-4(x+h+2)}{(x+h+2)(x+2)}=\frac{-4h}{(x+h+2)(x+2)}.\]
+  <p>(c) Divide by \(h\): \(\dfrac{f(x+h)-f(x)}{h}=\dfrac{-4}{(x+h+2)(x+2)}\).</p>
+  <p>(d) Let \(h\to 0\): \(f'(x)=\dfrac{-4}{(x+2)(x+2)}=-\dfrac{4}{(x+2)^2}\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-4">
+      <p class="statement">Find the derivative of \(f(x)=-7x^4\sqrt{x}-\dfrac{3}{x^3\sqrt{x}}\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(f'(x)=-\tfrac{63}{2}x^{7/2}+\tfrac{21}{2}x^{-9/2}\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Rewrite with fractional exponents: \(x^4\sqrt{x}=x^{9/2}\) and \(\dfrac{1}{x^3\sqrt{x}}=x^{-7/2}\), so \(f(x)=-7x^{9/2}-3x^{-7/2}\). By the power rule,</p>
+  \[f'(x)=-7\cdot\tfrac92x^{7/2}-3\left(-\tfrac72\right)x^{-9/2}=-\tfrac{63}{2}x^{7/2}+\tfrac{21}{2}x^{-9/2}.\]</div></details>
+    </li>
+    <li class="problem" id="problem-5">
+      <p class="statement">The total cost (in dollars) of producing \(x\) coffee machines is \(C(x)=1600+50x-0.2x^2\).</p>
+      <ol class="parts">
+        <li>Find the exact cost of producing the 21st machine. (Hint: this involves the difference of two values of \(C\).)</li>
+        <li>Use marginal cost to approximate the cost of producing the 21st machine. (Hint: the marginal cost \(C'(x)\) says approximately how much you will spend to make one more unit when \(x\) units have already been made.)</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) $41.80 &nbsp;&nbsp; (b) $42</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) \(C(21)-C(20)=(1600+1050-88.2)-(1600+1000-80)=2561.80-2520=41.80\).</p>
+  <p>(b) \(C'(x)=50-0.4x\), so \(C'(20)=50-8=42\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-6">
+      <p class="statement">Suppose that \(H(x)=f(x)g(x)\), where \(f(5)=5\), \(f'(5)=-2\), \(g(5)=8\) and \(g'(5)=-6\). Find \(H'(5)\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(H'(5)=-46\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>By the product rule, \(H'(5)=f'(5)g(5)+f(5)g'(5)=(-2)(8)+5(-6)=-16-30=-46\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-7">
+      <p class="statement">Find \(h'(t)\) for the function \(h(t)=\dfrac{8}{t^{2/5}}-\dfrac{3}{t^{1/4}}\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(h'(t)=-\tfrac{16}{5}t^{-7/5}+\tfrac34t^{-5/4}\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Rewrite with negative exponents: \(h(t)=8t^{-2/5}-3t^{-1/4}\). By the power rule,</p>
+  \[h'(t)=8\left(-\tfrac25\right)t^{-7/5}-3\left(-\tfrac14\right)t^{-5/4}=-\tfrac{16}{5}t^{-7/5}+\tfrac34t^{-5/4}.\]</div></details>
+    </li>
+    <li class="problem" id="problem-8">
+      <p class="statement">The total cost and the total revenue (in dollars) for the production and sale of \(x\) coffee makers are given, respectively, by \(C(x)=6x+2240\) and \(R(x)=42x-0.1x^2\).</p>
+      <ol class="parts">
+        <li>Find the value of \(x\) where the graph of \(R(x)\) has a horizontal tangent line.</li>
+        <li>Find the profit function \(P(x)\).</li>
+        <li>Find the value of \(x\) where the graph of \(P(x)\) has a horizontal tangent line.</li>
+        <li>Find the break-even points (these are also the \(x\)-intercepts of \(P(x)\)).</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(x=210\) &nbsp;&nbsp; (b) \(P(x)=-0.1x^2+36x-2240\) &nbsp;&nbsp; (c) \(x=180\) &nbsp;&nbsp; (d) \(x=80\) and \(x=280\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) \(R'(x)=42-0.2x=0\) gives \(x=210\).</p>
+  <p>(b) \(P(x)=R(x)-C(x)=42x-0.1x^2-6x-2240=-0.1x^2+36x-2240\).</p>
+  <p>(c) \(P'(x)=36-0.2x=0\) gives \(x=180\).</p>
+  <p>(d) Solve \(P(x)=0\). Multiplying by \(-10\) gives \(x^2-360x+22{,}400=0\), which factors as \((x-80)(x-280)=0\). So the break-even points are at \(x=80\) and \(x=280\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-9">
+      <p class="statement">Find \(y'\) if \(y=x^5\ln x\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(y'=5x^4\ln x+x^4\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>By the product rule, \(y'=5x^4\ln x+x^5\cdot\dfrac1x=5x^4\ln x+x^4\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-10">
+      <p class="statement">Find the derivative of \(f(x)=4e^x+x^3\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(f'(x)=4e^x+3x^2\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Differentiate term by term, using \(\dfrac{d}{dx}e^x=e^x\) and \(\dfrac{d}{dx}x^3=3x^2\): \(f'(x)=4e^x+3x^2\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-11">
+      <p class="statement">Let \(f(x)=\dfrac{2x}{x^2+5}\).</p>
+      <ol class="parts">
+        <li>Find and simplify \(f'(x)\).</li>
+        <li>Find all values of \(x\) where \(f'(x)=0\).</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(f'(x)=\dfrac{2(5-x^2)}{(x^2+5)^2}\) &nbsp;&nbsp; (b) \(x=\pm\sqrt5\approx\pm 2.236\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) By the quotient rule,</p>
+  \[f'(x)=\frac{2(x^2+5)-2x\cdot 2x}{(x^2+5)^2}=\frac{10-2x^2}{(x^2+5)^2}=\frac{2(5-x^2)}{(x^2+5)^2}.\]
+  <p>(b) The denominator is never zero, so \(f'(x)=0\) exactly when the numerator is zero: \(5-x^2=0\), so \(x=\pm\sqrt5\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-12">
+      <p class="statement">Let \(f(x)=9x^2\).</p>
+      <ol class="parts">
+        <li>Find \(f(x+h)\).</li>
+        <li>Find \(f(x+h)-f(x)\).</li>
+        <li>Find \(\dfrac{f(x+h)-f(x)}{h}\).</li>
+        <li>Find \(f'(x)\).</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(9(x+h)^2=9x^2+18xh+9h^2\) &nbsp;&nbsp; (b) \(18xh+9h^2\) &nbsp;&nbsp; (c) \(18x+9h\) &nbsp;&nbsp; (d) \(18x\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) \(f(x+h)=9(x+h)^2=9x^2+18xh+9h^2\).</p>
+  <p>(b) Subtract \(f(x)=9x^2\): \(f(x+h)-f(x)=18xh+9h^2\).</p>
+  <p>(c) Divide by \(h\): \(\dfrac{f(x+h)-f(x)}{h}=18x+9h\).</p>
+  <p>(d) Let \(h\to 0\): \(f'(x)=18x\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-13">
+      <p class="statement">For the total cost function \(C(x)=40{,}000+800x+x^2\), where \(x\) is the quantity produced, find the following.</p>
+      <ol class="parts">
+        <li>The total cost at the production level 1950.</li>
+        <li>The average cost at the production level 1950.</li>
+        <li>The marginal cost at the production level 1950.</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) $5,402,500 &nbsp;&nbsp; (b) about $2770.51 per unit &nbsp;&nbsp; (c) $4700 per unit</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) \(C(1950)=40{,}000+800(1950)+1950^2=40{,}000+1{,}560{,}000+3{,}802{,}500=5{,}402{,}500\).</p>
+  <p>(b) \(\overline{C}(1950)=\dfrac{C(1950)}{1950}=\dfrac{5{,}402{,}500}{1950}\approx 2770.51\).</p>
+  <p>(c) \(C'(x)=800+2x\), so \(C'(1950)=800+3900=4700\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-14">
+      <p class="statement">Let \(f(x)=\ln\left(\dfrac{9}{x^7}\right)\).</p>
+      <ol class="parts">
+        <li>Simplify the formula for \(f\) using the properties of logarithms.</li>
+        <li>Find the derivative using the result of (a).</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(f(x)=\ln 9-7\ln x\) &nbsp;&nbsp; (b) \(f'(x)=-\dfrac7x\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) \(\ln\dfrac{9}{x^7}=\ln 9-\ln x^7=\ln 9-7\ln x\).</p>
+  <p>(b) \(\ln 9\) is a constant, so \(f'(x)=0-7\cdot\dfrac1x=-\dfrac7x\).</p></div></details>
+    </li>
+    <li class="problem" id="problem-15">
+      <p class="statement">Suppose that \(H(x)=\dfrac{f(x)}{g(x)}\), where \(f(5)=6\), \(f'(5)=-7\), \(g(5)=-9\) and \(g'(5)=7\). Find \(H'(5)\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(H'(5)=\tfrac{7}{27}\approx 0.259\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>By the quotient rule,</p>
+  \[H'(5)=\frac{f'(5)g(5)-f(5)g'(5)}{g(5)^2}=\frac{(-7)(-9)-6\cdot 7}{(-9)^2}=\frac{63-42}{81}=\frac{21}{81}=\frac{7}{27}.\]</div></details>
+    </li>
+    <li class="problem" id="problem-16">
+      <p class="statement">Find the derivative of \(y=6^x+\dfrac{5}{x^5}\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(y'=6^x\ln 6-25x^{-6}\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Write \(\dfrac{5}{x^5}=5x^{-5}\). Since \(\dfrac{d}{dx}6^x=6^x\ln 6\),</p>
+  \[y'=6^x\ln 6+5(-5)x^{-6}=6^x\ln 6-25x^{-6}=6^x\ln 6-\frac{25}{x^6}.\]</div></details>
+    </li>
+    <li class="problem" id="problem-17">
+      <p class="statement">Differentiate \(g(x)=9\sqrt{x}\,e^x\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(g'(x)=9\left(\dfrac{e^x}{2\sqrt{x}}+\sqrt{x}\,e^x\right)\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>The derivative of \(\sqrt{x}=x^{1/2}\) is \(\tfrac12x^{-1/2}=\dfrac{1}{2\sqrt{x}}\). By the product rule,</p>
+  \[g'(x)=9\left(\frac{1}{2\sqrt{x}}\,e^x+\sqrt{x}\,e^x\right).\]</div></details>
+    </li>
+    <li class="problem" id="problem-18">
+      <p class="statement">For a new toaster model, a company expects weekly demand of 500 toasters at a price of $25 per toaster, and weekly demand of 600 toasters at a price of $20. The financial department estimates fixed weekly costs of $3000 and variable costs of $8 per toaster.</p>
+      <ol class="parts">
+        <li>Assume that the relationship between price \(p\) and demand \(x\) is linear. Express \(p\) as a function of \(x\).</li>
+        <li>Find the revenue function \(R(x)\).</li>
+        <li>Find the cost function \(C(x)\).</li>
+        <li>Find the profit function \(P(x)\).</li>
+        <li>Find the marginal profit function \(P'(x)\), and its value when \(x=300\).</li>
+      </ol>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>(a) \(p=50-0.05x\) &nbsp;&nbsp; (b) \(R(x)=50x-0.05x^2\) &nbsp;&nbsp; (c) \(C(x)=3000+8x\) &nbsp;&nbsp; (d) \(P(x)=42x-0.05x^2-3000\) &nbsp;&nbsp; (e) \(P'(x)=42-0.1x\); \(P'(300)=12\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>(a) The line through \((x,p)=(500,25)\) and \((600,20)\) has slope \(\dfrac{20-25}{600-500}=-0.05\), so \(p-25=-0.05(x-500)\), that is, \(p=50-0.05x\).</p>
+  <p>(b) \(R(x)=xp=50x-0.05x^2\).</p>
+  <p>(c) \(C(x)=3000+8x\).</p>
+  <p>(d) \(P(x)=R(x)-C(x)=42x-0.05x^2-3000\).</p>
+  <p>(e) \(P'(x)=42-0.1x\), so \(P'(300)=42-30=12\): at a production level of 300 toasters, profit grows by about $12 per additional toaster.</p></div></details>
+    </li>
+    <li class="problem" id="problem-19">
+      <p class="statement">Find \(f'(x)\), given \(f(x)=9\log x+4\log_2 x-5\ln 8\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(f'(x)=\dfrac{9}{x\ln 10}+\dfrac{4}{x\ln 2}\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>Use \(\dfrac{d}{dx}\log_b x=\dfrac{1}{x\ln b}\), with \(b=10\) for the common logarithm \(\log x\). The last term, \(5\ln 8\), is a constant, so its derivative is 0:</p>
+  \[f'(x)=\frac{9}{x\ln 10}+\frac{4}{x\ln 2}.\]</div></details>
+    </li>
+    <li class="problem" id="problem-20">
+      <p class="statement">Find the derivative of the function \(g(x)=\dfrac{e^x}{3x-2}\).</p>
+      <details class="reveal answer"><summary>Answer</summary><div class="body"><p>\(g'(x)=\dfrac{e^x(3x-2)-3e^x}{(3x-2)^2}=\dfrac{e^x(3x-5)}{(3x-2)^2}\)</p></div></details>
+      <details class="reveal solution"><summary>Solution</summary><div class="body"><p>By the quotient rule,</p>
+  \[g'(x)=\frac{e^x(3x-2)-e^x\cdot 3}{(3x-2)^2}=\frac{e^x(3x-5)}{(3x-2)^2}.\]</div></details>
+    </li>
+  </ol>
+</main>
+<script>
+document.querySelectorAll('.toolbar button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var act = b.getAttribute('data-act');
+    document.querySelectorAll('details.reveal').forEach(function (d) {
+      if (act === 'hide') d.open = false;
+      else if (act === 'answers' && d.classList.contains('answer')) d.open = true;
+      else if (act === 'solutions' && d.classList.contains('solution')) d.open = true;
+    });
+  });
+});
+</script>
+</body>
+</html>
