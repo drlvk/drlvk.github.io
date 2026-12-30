@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 4.5 &mdash; Derivatives of logarithmic functions</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Derivatives of logarithmic functions</h1>
+  <p class="standfirst">Section 4.5. The derivative of ln x is 1/x. The logarithmic chain rule, properties of logarithms as preparation, other bases, and absolute values.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#natural">Natural logarithm</a>
+  <a href="#chain">Logarithmic chain rule</a>
+  <a href="#properties">Properties of logarithms</a>
+  <a href="#bases">Other bases</a>
+  <a href="#absolute">Absolute value</a>
+  <a href="#combine">Combinations</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="natural">
+  <h2><span class="marker">4.5 &middot; Rule</span>The derivative of the natural logarithm</h2>
+
+  <p>Last time we studied the derivatives of exponential functions, \(y = a^x\). Today we consider the derivatives of logarithmic functions, \(y = \log_a x\).</p>
+
+  <p>Recall that the logarithm with base \(e = 2.71828\ldots\) has its own name and notation: &ldquo;natural logarithm&rdquo;, \(y = \ln x\). It is used most often in calculus, because of its remarkable derivative.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[(\ln x)' = \frac1x\]</li>
+    </ul>
+  </div>
+
+  <p>Consider what it tells us about the rate of change of \(\ln x\). It changes quickly when \(x\) is small, but slowly when \(x\) is large.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 420 190" role="img" aria-label="The graph of the natural logarithm. It rises steeply near x equals 0, crosses the x axis at 1, and then grows more and more slowly">
+      <path class="axis" d="M10 98H408M46 184V14"/>
+      <path class="mark" d="M412 98l-8 -4.5v9zM46 10l-4.5 8h9z"/>
+      <text class="label" x="410" y="116" style="text-anchor:end">x</text>
+      <text class="label" x="55" y="22">y</text>
+      <path class="curve" d="M50.2 182.6L50.4 180.6L50.7 178.6L51 176.6L51.2 174.6L51.5 172.6L51.9 170.6L52.2 168.6L52.5 166.6L52.9 164.6L53.3 162.6L53.7 160.6L54.2 158.6L54.6 156.6L55.1 154.6L55.7 152.6L56.2 150.6L56.8 148.6L57.4 146.6L58.1 144.6L58.8 142.6L59.5 140.5L60.3 138.5L61.1 136.5L61.9 134.5L62.9 132.5L63.8 130.5L64.8 128.5L65.9 126.5L67.1 124.5L68.3 122.5L69.5 120.5L70.9 118.5L72.3 116.5L73.8 114.5L75.4 112.5L77.1 110.5L78.9 108.5L80.7 106.5L82.7 104.5L84.8 102.5L87.1 100.5L89.4 98.5L91.9 96.5L94.5 94.5L97.3 92.5L100.2 90.5L103.3 88.5L106.6 86.5L110.1 84.5L113.7 82.5L117.6 80.5L121.7 78.5L126 76.5L130.6 74.5L135.4 72.5L140.6 70.5L146 68.5L151.7 66.5L157.7 64.5L164.1 62.5L170.9 60.4L178 58.4L185.6 56.4L193.6 54.4L202 52.4L210.9 50.4L220.3 48.4L230.3 46.4L240.9 44.4L252 42.4L263.8 40.4L276.3 38.4L289.4 36.4L303.4 34.4L318.1 32.4L333.6 30.4L350.1 28.4L367.5 26.4L385.9 24.4L405.3 22.4"/>
+      <path class="grid" d="M90 94V102"/>
+      <text class="label-soft" x="94" y="115" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="64.5" y="155.6">changes quickly</text>
+      <text class="label-soft" x="274.8" y="55.5">changes slowly</text>
+      <text class="label" x="186.8" y="42.2" style="text-anchor:end">y = ln x</text>
+    </svg>
+    <figcaption>The slope of \(y = \ln x\) is \(\frac1x\): large when \(x\) is small, and small when \(x\) is large.</figcaption>
+  </figure>
+
+  <h3>Where this formula comes from</h3>
+
+  <p>The formula \((\ln x)' = 1/x\) follows from \((e^x)' = e^x\), another remarkable property of the number \(e\). Indeed, by definition of logarithm we have</p>
+
+  \[e^{\ln x} = x\]
+
+  <p>Take the derivative on both sides, using the chain rule on the left. On the right, \((x)' = 1\).</p>
+
+  \[e^{\ln x}\cdot(\ln x)' = 1\]
+
+  <p>Since \(e^{\ln x}\) is \(x\), this says \(x\cdot(\ln x)' = 1\). So \((\ln x)' = \dfrac1x\).</p>
+</section>
+
+<section id="chain">
+  <h2><span class="marker">4.5 &middot; Rule</span>The logarithmic chain rule</h2>
+
+  <p>When the logarithm is composed with another function, for example \(y = \ln(x^2+3)\), we need the chain rule. Recall how it works: we have \(y = \ln u\) where \(u = x^2+3\), so the derivative of \(y\) is the product of two intermediate derivatives.</p>
+
+  \[\frac{dy}{dx} = \frac{dy}{du}\,\frac{du}{dx} = \frac1u\cdot(2x) = \frac{1}{x^2+3}\,(2x)\]
+
+  <p>Result: the derivative of \(y = \ln(x^2+3)\) is \(y' = \dfrac{2x}{x^2+3}\).</p>
+
+  <p>It may be easier to remember this as the <strong>Logarithmic Chain Rule</strong>.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[(\ln u)' = \frac1u\cdot u'\]</li>
+    </ul>
+    <p>Some people like to write it as \(\dfrac{u'}{u}\).</p>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Compare these three forms of the chain rule</p>
+    <ul class="keys">
+      <li>Power: \((u^a)' = au^{a-1}\cdot u'\)</li>
+      <li>Exponential: \((e^u)' = e^u\cdot u'\)</li>
+      <li>Logarithmic: \((\ln u)' = \dfrac1u\cdot u'\)</li>
+    </ul>
+    <p>The logic stays the same: we have the product of two derivatives, outer and inner.</p>
+  </div>
+
+  <div class="problem">
+    <p>Find the derivative of \(\ln(x^3 + e^x)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Chain rule</span><span class="work">\[\frac{1}{x^3+e^x}\,(x^3+e^x)' = \frac{3x^2+e^x}{x^3+e^x}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(3x&sup2; + e<sup>x</sup>)/(x&sup3; + e<sup>x</sup>)</p>
+    </div>
+  </details>
+</section>
+
+<section id="properties">
+  <h2><span class="marker">4.5 &middot; Tool</span>Properties of logarithms can help</h2>
+
+  <p>When the expression inside of a logarithm is a product, quotient, or power, it is best to use the properties of logarithms <strong>before</strong> taking the derivative.</p>
+
+  <div class="card">
+    <p class="card-label">Two steps</p>
+    <ol>
+      <li>Split the logarithm into simpler ones.</li>
+      <li>Find the derivative.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <p class="card-label">For reference, the properties are</p>
+    <ul class="keys">
+      <li><strong>Multiplication</strong> inside of a logarithm becomes <strong>addition</strong> on the outside: \(\log_a(mn) = \log_a m + \log_a n\)</li>
+      <li><strong>Division</strong> on the inside becomes <strong>subtraction</strong> on the outside: \(\log_a(m/n) = \log_a m - \log_a n\)</li>
+      <li>Raising to a <strong>power</strong> inside of a logarithm becomes <strong>multiplication</strong> on the outside: \(\log_a(m^r) = r\log_a m\). Usually this is a constant factor, easy to handle in a derivative.</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <p class="card-label">Algebra, not calculus</p>
+    <p>These properties are algebraic, they do not produce the derivative. They are useful <strong>in preparation</strong> for taking a derivative.</p>
+  </div>
+
+  <div class="problem">
+    <p>Find the derivative of \(f(x) = \ln\left(\dfrac{\sqrt{x}\,(x+2)^3}{(5x-3)^2}\right)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Division</span><span class="work">\[f(x) = \ln\left(\sqrt{x}\,(x+2)^3\right)\]\[{} - \ln\left((5x-3)^2\right)\]</span></li>
+        <li><span class="step">Multiplication</span><span class="work">\[\ln(\sqrt{x}) + \ln\left((x+2)^3\right)\]\[{} - \ln\left((5x-3)^2\right)\]</span></li>
+        <li><span class="step">Powers</span><span class="work">\[\frac12\ln x + 3\ln(x+2) - 2\ln(5x-3)\]</span></li>
+        <li><span class="step">Derivative</span><span class="work">\[f'(x) = \frac12\cdot\frac1x + 3\cdot\frac{(x+2)'}{x+2}\]\[{} - 2\cdot\frac{(5x-3)'}{5x-3}\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">here \((x+2)' = 1\) and \((5x-3)' = 5\): \[f'(x) = \frac{1}{2x} + \frac{3}{x+2} - \frac{10}{5x-3}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = 1/(2x) + 3/(x + 2) &minus; 10/(5x &minus; 3)</p>
+    </div>
+  </details>
+</section>
+
+<section id="bases">
+  <h2><span class="marker">4.5 &middot; Rule</span>Other bases</h2>
+
+  <p>What if we need to find the derivative of a logarithm to some other base \(a\)? Recall the change of base formula.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[\log_a x = \frac{\ln x}{\ln a}\]</li>
+    </ul>
+    <p>For example, \(\log_3 7 = \dfrac{\ln 7}{\ln 3} \approx 1.77124\).</p>
+  </div>
+
+  <p>The denominator is a constant (there is no \(x\) in it). Therefore,</p>
+
+  \[(\log_a x)' = \left(\frac{\ln x}{\ln a}\right)' = \frac{1}{\ln a}\,(\ln x)'\]
+
+  \[= \frac{1}{\ln a}\cdot\frac1x = \frac{1}{x\ln a}\]
+
+  <p>But it is not necessary to memorize this formula for the derivative if you remember the change of base formula.</p>
+
+  <div class="problem">
+    <p>Find the derivative of \(\log_4(x^7+5)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Change of base</span><span class="work">this is the same as \(\dfrac{\ln(x^7+5)}{\ln 4}\)</span></li>
+        <li><span class="step">Chain rule</span><span class="work">\[\frac{1}{x^7+5}\,(x^7+5)'\cdot\frac{1}{\ln 4}\]\[= \frac{7x^6}{x^7+5}\cdot\frac{1}{\ln 4}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>7x&#8310;/((x&#8311; + 5) ln 4)</p>
+    </div>
+  </details>
+</section>
+
+<section id="absolute">
+  <h2><span class="marker">4.5 &middot; Detail</span>Absolute value inside a logarithm</h2>
+
+  <p>There is something a little strange about these formulas:</p>
+
+  \[(\ln x)' = \frac1x \qquad (\log_a x)' = \frac{1}{x\ln a}\]
+
+  <p>The right hand side makes sense for any \(x \ne 0\). But the logarithms are defined only when \(x &gt; 0\).</p>
+
+  <p>There is a way to make the formulas valid for all \(x \ne 0\), by using the absolute value function inside the logarithm:</p>
+
+  \[(\ln|x|)' = \frac1x \qquad (\log_a|x|)' = \frac{1}{x\ln a}\]
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 200" role="img" aria-label="Two graphs. Left: y equals ln x, drawn only for positive x, and dashed y equals 1 over x, which also has a branch for negative x. Right: y equals ln of absolute value of x, which has a mirror image branch for negative x, and dashed y equals 1 over x">
+      <path class="axis" d="M8 100H222M114 192V12"/>
+      <path class="mark" d="M226 100l-8 -4.5v9zM114 8l-4.5 8h9z"/>
+      <path class="curve" d="M114.4 188L114.4 186.6L114.5 185.3L114.5 183.9L114.5 182.6L114.5 181.2L114.6 179.9L114.6 178.5L114.7 177.1L114.7 175.8L114.7 174.4L114.8 173.1L114.8 171.7L114.9 170.4L115 169L115 167.7L115.1 166.3L115.1 164.9L115.2 163.6L115.3 162.2L115.4 160.9L115.5 159.5L115.6 158.2L115.7 156.8L115.8 155.4L115.9 154.1L116 152.7L116.1 151.4L116.3 150L116.4 148.7L116.6 147.3L116.7 145.9L116.9 144.6L117.1 143.2L117.3 141.9L117.5 140.5L117.7 139.2L117.9 137.8L118.2 136.4L118.5 135.1L118.7 133.7L119 132.4L119.4 131L119.7 129.7L120.1 128.3L120.5 127L120.9 125.6L121.3 124.2L121.8 122.9L122.3 121.5L122.8 120.2L123.4 118.8L124 117.5L124.6 116.1L125.3 114.7L126 113.4L126.7 112L127.5 110.7L128.4 109.3L129.3 108L130.3 106.6L131.3 105.2L132.4 103.9L133.6 102.5L134.9 101.2L136.2 99.8L137.6 98.5L139.1 97.1L140.7 95.7L142.4 94.4L144.2 93L146.1 91.7L148.2 90.3L150.3 89L152.6 87.6L155.1 86.2L157.7 84.9L160.5 83.5L163.5 82.2L166.6 80.8L169.9 79.5L173.5 78.1L177.3 76.8L181.3 75.4L185.6 74L190.2 72.7L195 71.3L200.1 70L205.6 68.6L211.5 67.3L217.7 65.9"/>
+      <path class="curve-2" d="M119.5 12.6L119.8 16.1L120 19.5L120.3 22.8L120.5 25.9L120.8 28.9L121.1 31.8L121.4 34.6L121.7 37.2L122 39.8L122.4 42.2L122.7 44.6L123.1 46.8L123.5 49L123.9 51L124.3 53L124.7 54.9L125.2 56.8L125.7 58.5L126.2 60.2L126.7 61.8L127.2 63.4L127.8 64.9L128.4 66.3L129 67.6L129.6 69L130.3 70.2L130.9 71.4L131.7 72.6L132.4 73.7L133.2 74.8L134 75.8L134.8 76.8L135.7 77.7L136.6 78.6L137.6 79.5L138.6 80.3L139.6 81.1L140.7 81.9L141.8 82.6L143 83.3L144.3 84L145.5 84.7L146.9 85.3L148.3 85.9L149.7 86.4L151.2 87L152.8 87.5L154.4 88L156.1 88.5L157.9 89L159.8 89.4L161.7 89.9L163.7 90.3L165.8 90.7L168 91L170.3 91.4L172.7 91.8L175.2 92.1L177.8 92.4L180.5 92.7L183.3 93L186.2 93.3L189.3 93.6L192.5 93.8L195.8 94.1L199.2 94.3L202.8 94.6L206.6 94.8L210.5 95L214.6 95.2"/>
+      <path class="curve-2" d="M108.5 187.4L108.2 183.9L108 180.5L107.7 177.2L107.5 174.1L107.2 171.1L106.9 168.2L106.6 165.4L106.3 162.8L106 160.2L105.6 157.8L105.3 155.4L104.9 153.2L104.5 151L104.1 149L103.7 147L103.3 145.1L102.8 143.2L102.3 141.5L101.8 139.8L101.3 138.2L100.8 136.6L100.2 135.1L99.6 133.7L99 132.4L98.4 131L97.7 129.8L97.1 128.6L96.3 127.4L95.6 126.3L94.8 125.2L94 124.2L93.2 123.2L92.3 122.3L91.4 121.4L90.4 120.5L89.4 119.7L88.4 118.9L87.3 118.1L86.2 117.4L85 116.7L83.7 116L82.5 115.3L81.1 114.7L79.7 114.1L78.3 113.6L76.8 113L75.2 112.5L73.6 112L71.9 111.5L70.1 111L68.2 110.6L66.3 110.1L64.3 109.7L62.2 109.3L60 109L57.7 108.6L55.3 108.2L52.8 107.9L50.2 107.6L47.5 107.3L44.7 107L41.8 106.7L38.7 106.4L35.5 106.2L32.2 105.9L28.8 105.7L25.2 105.4L21.4 105.2L17.5 105L13.4 104.8"/>
+      <text class="label" x="217.4" y="59.1" style="text-anchor:end">ln x</text>
+      <text class="label-soft" x="125" y="27.4">1/x</text>
+      <path class="axis" d="M248 100H462M354 192V12"/>
+      <path class="mark" d="M466 100l-8 -4.5v9zM354 8l-4.5 8h9z"/>
+      <path class="curve" d="M354.4 188L354.4 186.6L354.5 185.3L354.5 183.9L354.5 182.6L354.5 181.2L354.6 179.9L354.6 178.5L354.7 177.1L354.7 175.8L354.7 174.4L354.8 173.1L354.8 171.7L354.9 170.4L355 169L355 167.7L355.1 166.3L355.1 164.9L355.2 163.6L355.3 162.2L355.4 160.9L355.5 159.5L355.6 158.2L355.7 156.8L355.8 155.4L355.9 154.1L356 152.7L356.1 151.4L356.3 150L356.4 148.7L356.6 147.3L356.7 145.9L356.9 144.6L357.1 143.2L357.3 141.9L357.5 140.5L357.7 139.2L357.9 137.8L358.2 136.4L358.5 135.1L358.7 133.7L359 132.4L359.4 131L359.7 129.7L360.1 128.3L360.5 127L360.9 125.6L361.3 124.2L361.8 122.9L362.3 121.5L362.8 120.2L363.4 118.8L364 117.5L364.6 116.1L365.3 114.7L366 113.4L366.7 112L367.5 110.7L368.4 109.3L369.3 108L370.3 106.6L371.3 105.2L372.4 103.9L373.6 102.5L374.9 101.2L376.2 99.8L377.6 98.5L379.1 97.1L380.7 95.7L382.4 94.4L384.2 93L386.1 91.7L388.2 90.3L390.3 89L392.6 87.6L395.1 86.2L397.7 84.9L400.5 83.5L403.5 82.2L406.6 80.8L409.9 79.5L413.5 78.1L417.3 76.8L421.3 75.4L425.6 74L430.2 72.7L435 71.3L440.1 70L445.6 68.6L451.5 67.3L457.7 65.9"/>
+      <path class="curve" d="M353.6 188L353.6 186.6L353.5 185.3L353.5 183.9L353.5 182.6L353.5 181.2L353.4 179.9L353.4 178.5L353.3 177.2L353.3 175.8L353.3 174.5L353.2 173.1L353.2 171.8L353.1 170.4L353 169.1L353 167.7L352.9 166.4L352.9 165L352.8 163.7L352.7 162.3L352.6 161L352.5 159.6L352.4 158.3L352.3 156.9L352.2 155.6L352.1 154.2L352 152.9L351.9 151.5L351.7 150.2L351.6 148.8L351.5 147.4L351.3 146.1L351.1 144.7L350.9 143.4L350.7 142L350.5 140.7L350.3 139.3L350.1 138L349.8 136.6L349.6 135.3L349.3 133.9L349 132.6L348.7 131.2L348.3 129.9L348 128.5L347.6 127.2L347.2 125.8L346.8 124.5L346.3 123.1L345.8 121.8L345.3 120.4L344.7 119.1L344.2 117.7L343.5 116.4L342.9 115L342.2 113.7L341.4 112.3L340.6 110.9L339.8 109.6L338.9 108.2L337.9 106.9L336.9 105.5L335.8 104.2L334.7 102.8L333.4 101.5L332.1 100.1L330.7 98.8L329.3 97.4L327.7 96.1L326 94.7L324.3 93.4L322.4 92L320.4 90.7L318.3 89.3L316 88L313.6 86.6L311 85.3L308.3 83.9L305.4 82.6L302.3 81.2L299 79.9L295.6 78.5L291.9 77.2L287.9 75.8L283.7 74.5L279.3 73.1L274.5 71.7L269.5 70.4L264.1 69L258.5 67.7L252.4 66.3"/>
+      <path class="curve-2" d="M359.5 12.6L359.8 16.1L360 19.5L360.3 22.8L360.5 25.9L360.8 28.9L361.1 31.8L361.4 34.6L361.7 37.2L362 39.8L362.4 42.2L362.7 44.6L363.1 46.8L363.5 49L363.9 51L364.3 53L364.7 54.9L365.2 56.8L365.7 58.5L366.2 60.2L366.7 61.8L367.2 63.4L367.8 64.9L368.4 66.3L369 67.6L369.6 69L370.3 70.2L370.9 71.4L371.7 72.6L372.4 73.7L373.2 74.8L374 75.8L374.8 76.8L375.7 77.7L376.6 78.6L377.6 79.5L378.6 80.3L379.6 81.1L380.7 81.9L381.8 82.6L383 83.3L384.3 84L385.5 84.7L386.9 85.3L388.3 85.9L389.7 86.4L391.2 87L392.8 87.5L394.4 88L396.1 88.5L397.9 89L399.8 89.4L401.7 89.9L403.7 90.3L405.8 90.7L408 91L410.3 91.4L412.7 91.8L415.2 92.1L417.8 92.4L420.5 92.7L423.3 93L426.2 93.3L429.3 93.6L432.5 93.8L435.8 94.1L439.2 94.3L442.8 94.6L446.6 94.8L450.5 95L454.6 95.2"/>
+      <path class="curve-2" d="M348.5 187.4L348.2 183.9L348 180.5L347.7 177.2L347.5 174.1L347.2 171.1L346.9 168.2L346.6 165.4L346.3 162.8L346 160.2L345.6 157.8L345.3 155.4L344.9 153.2L344.5 151L344.1 149L343.7 147L343.3 145.1L342.8 143.2L342.3 141.5L341.8 139.8L341.3 138.2L340.8 136.6L340.2 135.1L339.6 133.7L339 132.4L338.4 131L337.7 129.8L337.1 128.6L336.3 127.4L335.6 126.3L334.8 125.2L334 124.2L333.2 123.2L332.3 122.3L331.4 121.4L330.4 120.5L329.4 119.7L328.4 118.9L327.3 118.1L326.2 117.4L325 116.7L323.7 116L322.5 115.3L321.1 114.7L319.7 114.1L318.3 113.6L316.8 113L315.2 112.5L313.6 112L311.9 111.5L310.1 111L308.2 110.6L306.3 110.1L304.3 109.7L302.2 109.3L300 109L297.7 108.6L295.3 108.2L292.8 107.9L290.2 107.6L287.5 107.3L284.7 107L281.8 106.7L278.7 106.4L275.5 106.2L272.2 105.9L268.8 105.7L265.2 105.4L261.4 105.2L257.5 105L253.4 104.8"/>
+      <text class="label" x="457.4" y="59.1" style="text-anchor:end">ln |x|</text>
+      <text class="label-soft" x="365" y="27.4">1/x</text>
+      <text class="label" x="250.6" y="59.1">ln |x|</text>
+      <text class="label-soft" x="332" y="172.6" style="text-anchor:end">1/x</text>
+      <text class="label-soft" x="92" y="172.6" style="text-anchor:end">1/x</text>
+    </svg>
+    <figcaption>Left: \(\ln x\) is defined only for \(x &gt; 0\), but \(\frac1x\) (dashed) also has a branch for \(x &lt; 0\). Right: \(\ln|x|\) has two branches, and its slope is \(\frac1x\) on both of them.</figcaption>
+  </figure>
+
+  <p>You will sometimes see \(\ln|\ldots|\) in a problem, but the formula for the derivative remains the same as it would be without the absolute value. So when taking the derivative, just ignore it.</p>
+
+  <div class="problem">
+    <p>Find the derivative of \(\ln|x^3-5|\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Chain rule</span><span class="work">ignoring the absolute value: \[\frac{1}{x^3-5}\,(x^3-5)' = \frac{3x^2}{x^3-5}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>3x&sup2;/(x&sup3; &minus; 5)</p>
+    </div>
+  </details>
+</section>
+
+<section id="combine">
+  <h2><span class="marker">4.5 &middot; Practice</span>Combinations with other derivative rules</h2>
+
+  <p>If the logarithm is just one of several parts of a formula, we need other derivative rules as well. Let&rsquo;s find the derivatives of the following functions. Some of them are from WeBWorK.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(f(x) = x^2(\ln x)^4\). What rule applies here?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Product rule</span><span class="work">this is a product of two factors: \[f'(x) = (x^2)'(\ln x)^4 + (x^2)\left((\ln x)^4\right)'\]\[= (2x)(\ln x)^4 + (x^2)\left((\ln x)^4\right)'\]</span></li>
+        <li><span class="step">Power chain</span><span class="work">\[= (2x)(\ln x)^4 + (x^2)\cdot 4(\ln x)^3(\ln x)'\]</span></li>
+        <li><span class="step">Logarithm</span><span class="work">\[= (2x)(\ln x)^4 + (x^2)\cdot 4(\ln x)^3\cdot\frac1x\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[= 2x(\ln x)^4 + 4x(\ln x)^3\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = 2x(ln x)&#8308; + 4x(ln x)&sup3;</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(f(x) = 2^x\log_5\left(\sqrt{x^2+1}\right)\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Algebra first</span><span class="work">the logarithm of a power (1/2) can be simplified, it is \(\frac12\log_5(x^2+1)\). Then change the base: \[f(x) = \frac12\,2^x\log_5(x^2+1)\]\[= \frac{1}{2\ln 5}\,2^x\ln(x^2+1)\]</span></li>
+        <li><span class="step">Product rule</span><span class="work">\[f'(x) = \frac{1}{2\ln 5}\Big((2^x)'\ln(x^2+1)\]\[{} + 2^x\left(\ln(x^2+1)\right)'\Big)\]</span></li>
+        <li><span class="step">Derivatives</span><span class="work">recall that \((a^x)' = a^x\ln a\): \[f'(x) = \frac{1}{2\ln 5}\Big((2^x\ln 2)\ln(x^2+1)\]\[{} + 2^x\cdot\frac{1}{x^2+1}\,(2x)\Big)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = [2<sup>x</sup>(ln 2) ln(x&sup2; + 1) + 2<sup>x</sup>(2x)/(x&sup2; + 1)]/(2 ln 5)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> \(f(x) = e^{7x}\ln(9x)\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Product rule</span><span class="work">\[f'(x) = (e^{7x})'\ln(9x) + (e^{7x})(\ln(9x))'\]</span></li>
+        <li><span class="step">Chain rules</span><span class="work">\[= e^{7x}(7)\ln(9x) + (e^{7x})\,\frac{1}{9x}\,(9)\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[= 7e^{7x}\ln(9x) + \frac{e^{7x}}{x}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = 7e<sup>7x</sup> ln(9x) + e<sup>7x</sup>/x</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>4.</strong> \(f(x) = \dfrac{x^8}{\ln|5x+2|}\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Quotient rule</span><span class="work">\[\frac{(x^8)'\ln|5x+2| - x^8(\ln|5x+2|)'}{(\ln|5x+2|)^2}\]</span></li>
+        <li><span class="step">Derivatives</span><span class="work">\[= \frac{8x^7\ln|5x+2| - x^8\,\frac{1}{5x+2}\,(5)}{(\ln|5x+2|)^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = [8x&#8311; ln|5x + 2| &minus; 5x&#8312;/(5x + 2)]/(ln|5x + 2|)&sup2;</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize \((\ln u)' = \dfrac1u\cdot u'\) and the change of base formula.</li>
+    <li>Review the three properties of logarithms. Which one would you use first in the example with the big fraction?</li>
+    <li>Redo the derivatives of \(\log_4(x^7+5)\) and \(x^2(\ln x)^4\) starting from a blank page.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 4.5</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 3.3 &mdash; Rate of change</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Rate of change</h1>
+  <p class="standfirst">Section 3.3. How fast a quantity changes: on average over an interval, and at one instant.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#constantrate">Constant rate</a>
+  <a href="#average">Average rate</a>
+  <a href="#velocity">Velocity</a>
+  <a href="#instantaneous">Instantaneous rate</a>
+  <a href="#finding">Finding it</a>
+  <a href="#ahead">Looking ahead</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="constantrate">
+  <h2><span class="marker">3.3 &middot; Idea</span>Constant rate of change</h2>
+
+  <p>To understand rates of change, we begin with an example. Linear functions have a <strong>constant rate of change</strong>. For example, \(y = 7x + 10\) grows by 7 units for each unit of \(x\). So its rate of change is 7.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 236" role="img" aria-label="The line y equals 7x plus 10. Two steps of width 1 are marked at different places, and the line rises by 7 in each of them">
+      <path class="axis" d="M24 206H366M120 228V12"/>
+      <path class="mark" d="M370 206l-8 -4.5v9zM120 8l-4.5 8h9z"/>
+      <text class="label" x="368" y="224" style="text-anchor:end">x</text>
+      <text class="label" x="129" y="20">y</text>
+      <path class="curve" d="M36.3 203.5L361.8 34.4"/>
+      <path class="helper" d="M58 192.2H120V160"/>
+      <circle class="dot" cx="58" cy="192.2" r="4.2"/>
+      <circle class="dot" cx="120" cy="160" r="4.2"/>
+      <text class="label" x="101" y="188.2" style="text-anchor:middle">1</text>
+      <text class="label-key" x="128" y="180.1">7</text>
+      <path class="helper" d="M244 95.6H306V63.4"/>
+      <circle class="dot" cx="244" cy="95.6" r="4.2"/>
+      <circle class="dot" cx="306" cy="63.4" r="4.2"/>
+      <text class="label" x="275" y="111.6" style="text-anchor:middle">1</text>
+      <text class="label-key" x="314" y="83.5">7</text>
+    </svg>
+    <figcaption>The line \(y = 7x + 10\) grows by 7 units for each unit of \(x\), no matter where we start.</figcaption>
+  </figure>
+
+  <p>Recognize that 7 is also the slope of this line. <strong>Slope = rate of change.</strong> Recall that the slope was computed as \(\dfrac{y_2 - y_1}{x_2 - x_1}\), that is, vertical distance over horizontal distance.</p>
+
+  <div class="card">
+    <p class="card-label">Key question</p>
+    <p>Can we use \(\dfrac{y_2 - y_1}{x_2 - x_1}\) to find the rate of change when it is <strong>not</strong> constant?</p>
+    <p>Yes, but we will need to distinguish between two concepts: the <strong>average</strong> rate of change and the <strong>instantaneous</strong> rate of change.</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 214" role="img" aria-label="A curve that rises steeply, stays flat for a while, and later falls. On each part, two points are joined by a segment: rising on the first part, horizontal on the second, falling on the third">
+      <path class="axis" d="M20 178H366M40 206V14"/>
+      <path class="mark" d="M370 178l-8 -4.5v9zM40 10l-4.5 8h9z"/>
+      <text class="label" x="368" y="196" style="text-anchor:end">x</text>
+      <text class="label" x="49" y="22">y</text>
+      <path class="curve" d="M25.6 164.3L27.9 164.2L30.3 164.1L32.6 164L35 163.8L37.3 163.6L39.6 163.4L42 163.1L44.3 162.8L46.7 162.4L49 161.9L51.3 161.3L53.7 160.6L56 159.7L58.4 158.7L60.7 157.4L63 156L65.4 154.3L67.7 152.4L70.1 150.2L72.4 147.6L74.7 144.8L77.1 141.7L79.4 138.4L81.8 134.8L84.1 131.1L86.4 127.3L88.8 123.5L91.1 119.7L93.5 116.1L95.8 112.7L98.1 109.5L100.5 106.6L102.8 104L105.2 101.7L107.5 99.6L109.8 97.9L112.2 96.4L114.5 95.1L116.9 94L119.2 93.1L121.5 92.3L123.9 91.7L126.2 91.2L128.6 90.7L130.9 90.4L133.2 90.1L135.6 89.8L137.9 89.6L140.3 89.5L142.6 89.3L144.9 89.2L147.3 89.1L149.6 89L152 89L154.3 88.9L156.6 88.9L159 88.9L161.3 88.8L163.7 88.8L166 88.8L168.3 88.8L170.7 88.8L173 88.7L175.4 88.7L177.7 88.7L180 88.7L182.4 88.7L184.7 88.7L187.1 88.7L189.4 88.6L191.7 88.6L194.1 88.5L196.4 88.4L198.8 88.3L201.1 88.1L203.4 87.8L205.8 87.4L208.1 86.9L210.5 86.3L212.8 85.4L215.1 84.3L217.5 82.9L219.8 81.2L222.2 79.2L224.5 76.8L226.8 74L229.2 70.9L231.5 67.5L233.9 63.8L236.2 59.9L238.5 56L240.9 52.2L243.2 48.5L245.6 45.3L247.9 42.5L250.2 40.3L252.6 38.8L254.9 38.2L257.3 38.4L259.6 39.4L261.9 41.3L264.3 43.9L266.6 47.2L269 51.1L271.3 55.4L273.6 60L276 64.8L278.3 69.7L280.7 74.7L283 79.6L285.3 84.5L287.7 89.4L290 94.2L292.4 99.1L294.7 103.9L297 108.7L299.4 113.5L301.7 118.3L304.1 123.1L306.4 127.7L308.7 132L311.1 136.1L313.4 139.9L315.8 143.4L318.1 146.4L320.4 149.1L322.8 151.4L325.1 153.4L327.5 155.1L329.8 156.5L332.1 157.7L334.5 158.6L336.8 159.4L339.2 160.1L341.5 160.6L343.8 161L346.2 161.4L348.5 161.6L350.9 161.9L353.2 162.1"/>
+      <path class="curve-2" d="M70.6 149.6L99.4 107.9"/>
+      <circle class="dot" cx="70.6" cy="149.6" r="4.2"/>
+      <circle class="dot" cx="99.4" cy="107.9" r="4.2"/>
+      <text class="label-soft" x="101" y="142.8">positive</text>
+      <path class="curve-2" d="M144.4 89.2L198.4 88.3"/>
+      <circle class="dot" cx="144.4" cy="89.2" r="4.2"/>
+      <circle class="dot" cx="198.4" cy="88.3" r="4.2"/>
+      <text class="label-soft" x="171.4" y="76.8" style="text-anchor:middle">zero</text>
+      <path class="curve-2" d="M275.8 64.4L310 134.3"/>
+      <circle class="dot" cx="275.8" cy="64.4" r="4.2"/>
+      <circle class="dot" cx="310" cy="134.3" r="4.2"/>
+      <text class="label-soft" x="304.9" y="103.3">negative</text>
+    </svg>
+    <figcaption>When the rate of change is not constant, \(\frac{y_2-y_1}{x_2-x_1}\) depends on which two points we take.</figcaption>
+  </figure>
+</section>
+
+<section id="average">
+  <h2><span class="marker">3.3 &middot; Definition</span>Average rate of change</h2>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>The <strong>average rate of change</strong> of the quantity \(y\) on the interval from \(x_1\) to \(x_2\) is \[\frac{y_2 - y_1}{x_2 - x_1} = \frac{\text{vertical change}}{\text{horizontal change}}\]</li>
+      <li>If the quantity is \(y = f(x)\), and we study the change between \(x = a\) and \(x = b\), this is \[\frac{f(b) - f(a)}{b - a}\]</li>
+    </ul>
+  </div>
+
+  <p>In any case, the formula is a <strong>difference quotient</strong>: the difference of one quantity divided by the difference of another quantity.</p>
+
+  <div class="problem">
+    <p>Find the average rate of change of the exponential function \(y = 2^x\)</p>
+    <p><strong>a)</strong> between \(x = 0\) and \(x = 3\)</p>
+    <p><strong>b)</strong> between \(x = 3\) and \(x = 3.5\)</p>
+    <p><strong>c)</strong> between \(x = -20\) and \(x = -16\)</p>
+    <p><strong>d)</strong> between \(x = 44\) and \(x = 55\)</p>
+  </div>
+
+  <!-- ROUNDING: in part d the 2023 notes round 2^55 down to 3*10^16. It is 3.6*10^16. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">a)</span><span class="work">\[\frac{2^3 - 2^0}{3 - 0} = \frac73 \approx 2.333\]</span></li>
+        <li><span class="step">b)</span><span class="work">\[\frac{2^{3.5} - 2^3}{3.5 - 3} \approx 6.63\]</span></li>
+        <li><span class="step">c)</span><span class="work">\[\frac{2^{-20} - 2^{-16}}{-20 - (-16)} \approx 0.0000036\]</span></li>
+        <li><span class="step">d)</span><span class="work">\[\frac{2^{55} - 2^{44}}{55 - 44} \approx \frac{3.6\cdot 10^{16}}{11} \approx 3.3\cdot 10^{15}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>2.333; &nbsp; 6.63; &nbsp; very small positive number; &nbsp; huge number</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 236" role="img" aria-label="The graph of 2 to the x with two secant lines: one through the points with x equal to 0 and 3, and a much steeper one through the points with x equal to 3 and 3.5">
+          <path class="axis" d="M20 206H366M70 228V12"/>
+          <path class="mark" d="M370 206l-8 -4.5v9zM70 8l-4.5 8h9z"/>
+          <text class="label" x="368" y="224" style="text-anchor:end">x</text>
+          <text class="label" x="79" y="20">y</text>
+          <path class="curve" d="M23.8 196.4L28.5 195.9L33.3 195.4L38 194.9L42.7 194.3L47.5 193.7L52.2 193.1L56.9 192.4L61.6 191.7L66.4 191L71.1 190.2L75.8 189.4L80.6 188.6L85.3 187.7L90 186.7L94.8 185.8L99.5 184.7L104.2 183.7L108.9 182.5L113.7 181.3L118.4 180.1L123.1 178.7L127.9 177.4L132.6 175.9L137.3 174.4L142.1 172.8L146.8 171.1L151.5 169.3L156.2 167.4L161 165.4L165.7 163.4L170.4 161.2L175.2 158.9L179.9 156.5L184.6 154L189.3 151.4L194.1 148.6L198.8 145.7L203.5 142.6L208.3 139.4L213 136L217.7 132.4L222.5 128.6L227.2 124.7L231.9 120.6L236.7 116.2L241.4 111.6L246.1 106.8L250.8 101.8L255.6 96.5L260.3 90.9L265 85L269.8 78.9L274.5 72.4L279.2 65.6L284 58.4L288.7 50.9L293.4 43L298.1 34.7L302.9 26L307.6 16.8"/>
+          <path class="curve-2" d="M70 190.4L268 81.2"/>
+          <path class="curve-2" d="M268 81.2L301 29.5"/>
+          <circle class="dot" cx="70" cy="190.4" r="4.2"/>
+          <circle class="dot" cx="268" cy="81.2" r="4.2"/>
+          <circle class="dot" cx="301" cy="29.5" r="4.2"/>
+          <path class="helper" d="M268 206L268 81.2"/>
+          <path class="helper" d="M301 206L301 29.5"/>
+          <text class="label-soft" x="266" y="224" style="text-anchor:middle">3</text>
+          <text class="label-soft" x="305" y="224" style="text-anchor:middle">3.5</text>
+          <text class="label" x="165.7" y="114" style="text-anchor:end">slope 2.333</text>
+          <text class="label" x="268.6" y="43.8" style="text-anchor:end">slope 6.63</text>
+        </svg>
+        <figcaption>The average rate of change of \(y = 2^x\) is the slope of the line through two points of the graph.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <p>These results support the intuitive observation that the exponential function grows slowly for negative values of \(x\), but the growth becomes faster, and it is extremely fast when \(x\) is large.</p>
+
+  <h3>How calculators show very large and very small numbers</h3>
+
+  <ul>
+    <li>For \(2^{-20}\), a calculator may display <strong>9.53674316e-7</strong>. This means: in the number shown, move the decimal point 7 places to the <strong>left</strong>. So \(2^{-20} \approx 0.00000095\).</li>
+    <li>For \(2^{44}\), a calculator may display <strong>1.76e13</strong> or <strong>1.76E13</strong>. This means \(1.76\cdot 10^{13}\): move the decimal point 13 places to the <strong>right</strong>. So \(2^{44} \approx 17{,}600{,}000{,}000{,}000\).</li>
+  </ul>
+</section>
+
+<section id="velocity">
+  <h2><span class="marker">3.3 &middot; Application</span>Average speed or velocity</h2>
+
+  <p>When we study the rate of change, the variable is often <strong>time</strong> and is called \(t\) instead of \(x\). A typical example: \(f(t)\) is the position of some object at time \(t\). The rate of change of position is the <strong>velocity</strong> of that object.</p>
+
+  <div class="note">
+    <p class="card-label">Velocity and speed</p>
+    <p>Velocity is the same as <strong>speed</strong> as long as it is positive. In general, speed is the absolute value of velocity.</p>
+  </div>
+
+  <table>
+    <caption>The position of a car</caption>
+    <thead><tr><th scope="col">Time (s)</th><th scope="col">Position (ft)</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0</td></tr>
+      <tr><td>0.2</td><td>0.5</td></tr>
+      <tr><td>0.4</td><td>1.4</td></tr>
+      <tr><td>0.6</td><td>3.8</td></tr>
+      <tr><td>0.8</td><td>6.5</td></tr>
+      <tr><td>1</td><td>10.3</td></tr>
+    </tbody>
+  </table>
+
+  <div class="problem">
+    <p>Find the average velocity of this car over the time interval <strong>a)</strong> \(0 \le t \le 0.6\) &nbsp;&nbsp; <strong>b)</strong> \(0.6 \le t \le 1\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">a)</span><span class="work">\[\frac{3.8 - 0}{0.6 - 0} \approx 6.333\]</span></li>
+        <li><span class="step">b)</span><span class="work">\[\frac{10.3 - 3.8}{1 - 0.6} = 16.25\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>6.333 ft/s and 16.25 ft/s</p>
+    </div>
+  </details>
+</section>
+
+<section id="instantaneous">
+  <h2><span class="marker">3.3 &middot; Definition</span>Instantaneous rate of change</h2>
+
+  <p>When driving a car, you can look at the speedometer and find the speed at which you are driving &ldquo;at this instant&rdquo;, the <strong>instantaneous speed</strong> of the car. How is this related to the average speed over an interval of time? As the interval shrinks to one point, we get the instantaneous speed as the limit of the average speed.</p>
+
+  <p>More generally, the <strong>instantaneous rate of change</strong> is the limit of the average rate of change as the length of the interval tends to 0.</p>
+
+  <div class="problem">
+    <p>Estimate the instantaneous rate of change of \(y = 2^x\) when \(x = 3\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Nearby number</span><span class="work">we find the average rate of change between 3 and some nearby number like 3.0001 or 2.9999999; write it as \(3 + h\), where \(h\) is tiny</span></li>
+        <li><span class="step">Formula</span><span class="work">\[\frac{2^{3+h} - 2^3}{h}\]</span></li>
+        <li><span class="step">Right side</span><span class="work">if \(h = 0.0001\), we get 5.5454</span></li>
+        <li><span class="step">Left side</span><span class="work">if \(h = -0.0000001\), we get 5.5452</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>about 5.545</p>
+      <p>It looks like \(\lim\limits_{h\to 0}\dfrac{2^{3+h} - 2^3}{h} \approx 5.545\).</p>
+    </div>
+  </details>
+
+  <p>There is nothing special about \(2^x\) here. This computation could be applied to any function \(y = f(x)\): take two nearby points on the graph, and divide the vertical difference by the horizontal difference. Suppose one of these points has horizontal coordinate \(a\), and the horizontal difference is \(h\), a small number.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>The instantaneous rate of change of \(f\) at \(x = a\) is \[\lim_{h\to 0}\frac{f(a+h) - f(a)}{h}\] provided this limit exists.</li>
+    </ul>
+  </div>
+
+  <p>The idea here is that \(h\) is the difference of the horizontal coordinates, and the numerator is the difference of the vertical coordinates.</p>
+</section>
+
+<section id="finding">
+  <h2><span class="marker">3.3 &middot; Method</span>Finding the instantaneous rate of change</h2>
+
+  <p>Let&rsquo;s practice finding the instantaneous rate of change using this formula.</p>
+
+  <div class="problem">
+    <p>Find the instantaneous rate of change of \(f(x) = 7x - 3x^2 - 6\) at \(x = 2\). What does the answer tell us about the graph of \(f\)?</p>
+  </div>
+
+  <!-- CORRECTED FIGURE: the 2023 sketch shows the top of the parabola above the x-axis. The vertex is at (7/6, -23/12), below the axis. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Plug in</span><span class="work">\(a = 2\) here: \[f(2+h) = 7(2+h) - 3(2+h)^2 - 6\]</span></li>
+        <li><span class="step">Expand</span><span class="work">\[= 14 + 7h - 3(4 + 4h + h^2) - 6\]</span></li>
+        <li><span class="step">Distribute</span><span class="work">\[= 14 + 7h - 12 - 12h - 3h^2 - 6\]</span></li>
+        <li><span class="step">Subtract</span><span class="work">\(f(2) = 14 - 12 - 6\), so \[f(2+h) - f(2) = 7h - 12h - 3h^2\]</span></li>
+        <li><span class="step">Factor out h</span><span class="work">\[= -5h - 3h^2 = h(-5 - 3h)\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\[\lim_{h\to 0}\frac{h(-5-3h)}{h}\]\[= \lim_{h\to 0}(-5 - 3h) = -5\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;5</p>
+      <p>This is the slope of the graph at the point with \(x = 2\).</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 236" role="img" aria-label="The parabola y equals 7x minus 3x squared minus 6, which opens downward and lies below the x axis. The tangent line at the point 2 comma negative 4 falls with slope negative 5">
+          <path class="axis" d="M20 40H366M110 228V14"/>
+          <path class="mark" d="M370 40l-8 -4.5v9zM110 10l-4.5 8h9z"/>
+          <text class="label" x="368" y="58" style="text-anchor:end">x</text>
+          <text class="label" x="119" y="22">y</text>
+          <path class="curve" d="M71.6 195.2L75.3 186.7L79 178.5L82.7 170.6L86.4 162.9L90.1 155.6L93.8 148.5L97.5 141.8L101.2 135.3L104.9 129.1L108.6 123.2L112.3 117.6L116 112.3L119.7 107.3L123.4 102.5L127 98.1L130.7 93.9L134.4 90L138.1 86.4L141.8 83.1L145.5 80.1L149.2 77.4L152.9 75L156.6 72.8L160.3 71L164 69.4L167.7 68.1L171.4 67.1L175.1 66.4L178.8 66L182.5 65.9L186.2 66L189.9 66.5L193.6 67.2L197.3 68.2L201 69.6L204.7 71.2L208.4 73.1L212.1 75.2L215.8 77.7L219.5 80.5L223.2 83.5L226.9 86.8L230.6 90.5L234.3 94.4L238 98.6L241.7 103L245.4 107.8L249.1 112.9L252.8 118.2L256.5 123.9L260.2 129.8L263.9 136L267.6 142.5L271.3 149.3L275 156.4L278.7 163.8L282.4 171.4L286.1 179.4L289.8 187.6L293.5 196.1"/>
+          <path class="curve-2" d="M172 26.5L333.2 202"/>
+          <path class="helper" d="M234 40L234 94"/>
+          <circle class="dot" cx="234" cy="94" r="4.2"/>
+          <text class="label-key" x="222" y="110" style="text-anchor:end">(2, −4)</text>
+          <text class="label-soft" x="237" y="32">2</text>
+          <text class="label" x="283.2" y="136.5">slope −5</text>
+        </svg>
+        <figcaption>The graph of \(f(x) = 7x - 3x^2 - 6\) and its tangent line at \(x = 2\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find the instantaneous rate of change of \(f(x) = \dfrac{12}{x}\) at \(x = 3\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Plug in</span><span class="work">\(f(3+h) = \dfrac{12}{3+h}\) and \(f(3) = \dfrac{12}{3} = 4\)</span></li>
+        <li><span class="step">Subtract</span><span class="work">\[\frac{12}{3+h} - 4 = \frac{12 - 4(3+h)}{3+h}\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[\frac{12 - (12 + 4h)}{3+h} = \frac{-4h}{3+h}\]</span></li>
+        <li><span class="step">Divide by h</span><span class="work">\[\frac{-4h}{3+h}\cdot\frac1h = \frac{-4}{3+h}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\[\lim_{h\to 0}\frac{-4}{3+h} = -\frac43\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;4/3</p>
+    </div>
+  </details>
+
+  <p>When a function contains a square root, we need the \((A - B)(A + B) = A^2 - B^2\) trick.</p>
+
+  <div class="problem">
+    <p>Find the instantaneous rate of change of \(f(x) = \sqrt{3x + 7}\) at \(x = 6\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Plug in</span><span class="work">\(f(6+h) = \sqrt{3(6+h) + 7} = \sqrt{25 + 3h}\) and \(f(6) = \sqrt{25}\)</span></li>
+        <li><span class="step">Subtract</span><span class="work">\[\sqrt{25+3h} - \sqrt{25}\]</span></li>
+        <li><span class="step">The trick</span><span class="work">\[\frac{(\sqrt{25+3h} - \sqrt{25})(\sqrt{25+3h} + \sqrt{25})}{\sqrt{25+3h} + \sqrt{25}}\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[\frac{(25 + 3h) - 25}{\sqrt{25+3h} + \sqrt{25}}\]\[= \frac{3h}{\sqrt{25+3h} + \sqrt{25}}\]</span></li>
+        <li><span class="step">Divide by h</span><span class="work">\[\frac{3}{\sqrt{25+3h} + \sqrt{25}}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\[\frac{3}{5 + 5} = \frac{3}{10}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>3/10</p>
+    </div>
+  </details>
+</section>
+
+<section id="ahead">
+  <h2><span class="marker">3.3 &middot; Next</span>Looking ahead</h2>
+
+  <p>The next section, 3.4, is about derivatives. It is quite similar to this topic, because the <strong>derivative</strong> \(f'(x)\) is just another name for the kind of limits we computed here:</p>
+
+  \[f'(x) = \lim_{h\to 0}\frac{f(x+h) - f(x)}{h}\]
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize both formulas: the average rate of change and the instantaneous rate of change.</li>
+    <li>Redo the three examples of finding the instantaneous rate with the solutions hidden.</li>
+    <li>Compute \(2^{40}\) and \(2^{-30}\) on your calculator, and write each answer without the letter E.</li>
+    <li>Try to find \(f'(x)\) for a simple function, such as \(f(x) = 5x - 3\), before the next class.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 3.3</p>
+</footer>
+
+</div>
+</body>
+</html>

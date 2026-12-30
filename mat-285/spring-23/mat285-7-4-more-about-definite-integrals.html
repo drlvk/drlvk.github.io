@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 7.4 &mdash; More about definite integrals</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>More about definite integrals</h1>
+  <p class="standfirst">Section 7.4. How to change the limits of integration when making a substitution, and how to find areas when the graph is below the horizontal axis.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#limits">Changing the limits</a>
+  <a href="#why">Why limits change</a>
+  <a href="#areas">Areas</a>
+  <a href="#mixed">Mixed signs</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="limits">
+  <h2><span class="marker">7.4 &middot; Method</span>Substitution in definite integrals</h2>
+
+  <p>There are two questions about definite integrals remaining to study:</p>
+
+  <ul>
+    <li>How does substitution work for definite integrals?</li>
+    <li>How do definite integrals express areas when the graph of a function is not above the horizontal axis?</li>
+  </ul>
+
+  <h3>Review of substitution</h3>
+
+  <div class="card">
+    <p class="card-label">Recall the strategy</p>
+    <ol>
+      <li>Choose a part of the expression that sits under a root, or is raised to a power, or is in the denominator, or is inside of a function (trigonometric or exponential).</li>
+      <li>Write \(u =\) (that expression), and \(du = u'\,dx\).</li>
+      <li>Can you get rid of the old variable \(x\), so that only \(u\) remains? If not, this substitution does not work.</li>
+      <li>Is the integral something you can evaluate? If not, this substitution does not help.</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p>\(\displaystyle\int x\cos(3x^2+2)\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = 3x^2 + 2\), so \(du = 6x\,dx\), and \(x\,dx = \dfrac16\,du\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\frac16\int\cos u\,du = \frac16\sin u + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= \frac16\sin(3x^2+2) + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/6) sin(3x&sup2; + 2) + C</p>
+    </div>
+  </details>
+
+  <h3>Changing the limits</h3>
+
+  <p>When dealing with a definite integral, we should pay attention to the limits. They must change together with the variable.</p>
+
+  <p>For example, if the old limits were 2 and 5, and we use \(u = 3x + 1\), then</p>
+
+  <ul>
+    <li>The lower limit for \(u\) is \(3\cdot 2 + 1 = 7\).</li>
+    <li>The upper limit for \(u\) is \(3\cdot 5 + 1 = 16\).</li>
+  </ul>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>To get the new limits, plug the old limits into the formula for the new variable \(u\).</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int_2^5\sqrt{3x+1}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = 3x + 1\), so \(du = 3\,dx\), and \(dx = \dfrac13\,du\)</span></li>
+        <li><span class="step">Limits</span><span class="work">\(x = 2\) becomes \(u = 7\), and \(x = 5\) becomes \(u = 16\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int_{7}^{16} \sqrt{u}\cdot\frac13\,du = \left.\frac13\cdot\frac{u^{3/2}}{3/2}\right|_{7}^{16}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= \frac29\left(16^{3/2} - 7^{3/2}\right)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(2/9)(16<sup>3/2</sup> &minus; 7<sup>3/2</sup>), about 10.107</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\displaystyle\int_{-1}^2\frac{6x}{5x^2+1}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = 5x^2 + 1\), so \(du = 10x\,dx\), and \(x\,dx = \dfrac{1}{10}\,du\)</span></li>
+        <li><span class="step">Limits</span><span class="work">\(u = 5(-1)^2 + 1 = 6\) and \(u = 5\cdot 2^2 + 1 = 21\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int_{6}^{21} \frac{6}{u}\cdot\frac{1}{10}\,du = \left.\frac{6}{10}\ln|u|\right|_{6}^{21}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= \frac{6}{10}(\ln 21 - \ln 6)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>0.6(ln 21 &minus; ln 6)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> \(\displaystyle\int_{\pi/2}^{\pi}\sin(2x)\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = 2x\), so \(du = 2\,dx\), and \(dx = \dfrac12\,du\)</span></li>
+        <li><span class="step">Limits</span><span class="work">\(u = 2\cdot\dfrac{\pi}{2} = \pi\) and \(u = 2\pi\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int_{\pi}^{2\pi} \sin u\cdot\frac12\,du = \left.-\frac12\cos u\right|_{\pi}^{2\pi}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= -\frac12(\cos 2\pi - \cos\pi)\]\[= -\frac12(1 - (-1)) = -1\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;1</p>
+    </div>
+  </details>
+</section>
+
+<section id="why">
+  <h2><span class="marker">7.4 &middot; Idea</span>A picture explanation of why this works</h2>
+
+  <p>Suppose we integrate \(f(2x)\) from 1 to 3. The substitution \(u = 2x\) gives</p>
+
+  \[\int_{1}^{3} f(2x)\,dx = \int_{2}^{6} f(u)\,\frac12\,du\]
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 150" role="img" aria-label="Two regions of the same height. The left one is above the interval from 1 to 3 on the x-axis, with a thin rectangle of width dx. The right one is twice as wide, above the interval from 2 to 6 on the u-axis, with a thin rectangle of width du">
+      <path class="box" d="M56 112L56 23.8L57.8 22.7L59.6 21.9L61.4 21.4L63.2 21.2L65 21.4L66.8 21.8L68.6 22.6L70.4 23.6L72.2 24.9L74 26.3L75.8 28L77.6 29.9L79.4 31.8L81.2 33.9L83 35.9L84.8 38L86.6 40L88.4 42L90.2 43.8L92 45.4L93.8 46.9L95.6 48.1L97.4 49.1L99.2 49.8L101 50.2L102.8 50.3L104.6 50.1L106.4 49.6L108.2 48.8L110 47.6L111.8 46.1L113.6 44.4L115.4 42.4L117.2 40.2L119 37.8L120.8 35.2L122.6 32.6L124.4 29.8L126.2 26.9L128 24.1L128 112z"/>
+      <path class="axis" d="M86.6 112L86.6 40"/>
+      <path class="axis" d="M93.8 112L93.8 40"/>
+      <path class="axis" d="M86.6 40L93.8 40"/>
+      <path class="axis" d="M10 112L158 112"/>
+      <path class="curve" d="M45.2 36L46.8 33.8L48.3 31.7L49.9 29.7L51.4 27.9L53 26.3L54.6 24.9L56.1 23.7L57.7 22.8L59.2 22L60.8 21.5L62.4 21.3L63.9 21.3L65.5 21.5L67 21.9L68.6 22.6L70.2 23.4L71.7 24.5L73.3 25.7L74.8 27.1L76.4 28.6L78 30.2L79.5 32L81.1 33.7L82.6 35.5L84.2 37.3L85.8 39.1L87.3 40.8L88.9 42.5L90.4 44L92 45.4L93.6 46.7L95.1 47.8L96.7 48.8L98.2 49.5L99.8 50L101.4 50.3L102.9 50.3L104.5 50.2L106 49.7L107.6 49.1L109.2 48.2L110.7 47.1L112.3 45.7L113.8 44.2L115.4 42.4L117 40.5L118.5 38.5L120.1 36.3L121.6 34L123.2 31.6L124.8 29.2L126.3 26.8L127.9 24.3L129.4 21.9L131 19.5L132.6 17.2L134.1 15L135.7 12.9L137.2 11L138.8 9.3"/>
+      <text class="label" x="56" y="131" style="text-anchor:middle">1</text>
+      <text class="label" x="128" y="131" style="text-anchor:middle">3</text>
+      <text class="label-soft" x="90.2" y="131" style="text-anchor:middle">dx</text>
+      <text class="label-soft" x="152" y="131" style="text-anchor:middle">x</text>
+      <path class="box" d="M252 112L252 23.8L255.6 22.7L259.2 21.9L262.8 21.4L266.4 21.2L270 21.4L273.6 21.8L277.2 22.6L280.8 23.6L284.4 24.9L288 26.3L291.6 28L295.2 29.9L298.8 31.8L302.4 33.9L306 35.9L309.6 38L313.2 40L316.8 42L320.4 43.8L324 45.4L327.6 46.9L331.2 48.1L334.8 49.1L338.4 49.8L342 50.2L345.6 50.3L349.2 50.1L352.8 49.6L356.4 48.8L360 47.6L363.6 46.1L367.2 44.4L370.8 42.4L374.4 40.2L378 37.8L381.6 35.2L385.2 32.6L388.8 29.8L392.4 26.9L396 24.1L396 112z"/>
+      <path class="axis" d="M313.2 112L313.2 43.8"/>
+      <path class="axis" d="M327.6 112L327.6 43.8"/>
+      <path class="axis" d="M313.2 43.8L327.6 43.8"/>
+      <path class="axis" d="M218 112L462 112"/>
+      <path class="curve" d="M230.4 36L233.5 33.8L236.6 31.7L239.8 29.7L242.9 27.9L246 26.3L249.1 24.9L252.2 23.7L255.4 22.8L258.5 22L261.6 21.5L264.7 21.3L267.8 21.3L271 21.5L274.1 21.9L277.2 22.6L280.3 23.4L283.4 24.5L286.6 25.7L289.7 27.1L292.8 28.6L295.9 30.2L299 32L302.2 33.7L305.3 35.5L308.4 37.3L311.5 39.1L314.6 40.8L317.8 42.5L320.9 44L324 45.4L327.1 46.7L330.2 47.8L333.4 48.8L336.5 49.5L339.6 50L342.7 50.3L345.8 50.3L349 50.2L352.1 49.7L355.2 49.1L358.3 48.2L361.4 47.1L364.6 45.7L367.7 44.2L370.8 42.4L373.9 40.5L377 38.5L380.2 36.3L383.3 34L386.4 31.6L389.5 29.2L392.6 26.8L395.8 24.3L398.9 21.9L402 19.5L405.1 17.2L408.2 15L411.4 12.9L414.5 11L417.6 9.3"/>
+      <text class="label" x="252" y="131" style="text-anchor:middle">2</text>
+      <text class="label" x="396" y="131" style="text-anchor:middle">6</text>
+      <text class="label-soft" x="320.4" y="131" style="text-anchor:middle">du</text>
+      <text class="label-soft" x="448" y="131" style="text-anchor:middle">u</text>
+    </svg>
+    <figcaption>With \(u = 2x\), the interval \([1, 3]\) becomes \([2, 6]\). A thin rectangle becomes twice as wide: \(du = 2\,dx\).</figcaption>
+  </figure>
+
+  <p>It is as if we took the entire \(x\)-axis and stretched it, like a rubber band, so that the segment \([1, 3]\) became \([2, 6]\).</p>
+
+  <div class="card">
+    <p class="card-label">Not correct</p>
+    <ul class="keys">
+      <li>Changing the variable in the integral without changing the limits is <strong>incorrect</strong>, even if you intend to go back to the original variable at the end. The equality sign is not true when the variable has changed but the limits have not.</li>
+    </ul>
+  </div>
+
+  <h3>Another way</h3>
+
+  <p>Instead, one can work with the indefinite integral first, go back to the original variable, and then plug in the original limits. The first example can be done in this way:</p>
+
+  <div class="problem">
+    <p>\(\displaystyle\int_2^5\sqrt{3x+1}\,dx\), once more</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Indefinite</span><span class="work">with \(u = 3x + 1\): \[\int\sqrt{3x+1}\,dx = \int\sqrt{u}\cdot\frac13\,du\]\[= \frac13\cdot\frac{u^{3/2}}{3/2} + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= \frac29(3x+1)^{3/2} + C\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">the original limits, \(x = 5\) and \(x = 2\): \[\left.\frac29(3x+1)^{3/2}\right|_{2}^{5} = \frac29\left(16^{3/2} - 7^{3/2}\right)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(2/9)(16<sup>3/2</sup> &minus; 7<sup>3/2</sup>)</p>
+    </div>
+  </details>
+
+  <h3>When the new limits are in the opposite order</h3>
+
+  <div class="problem">
+    <p>\(\displaystyle\int_1^2 e^{3/x}\,\frac{6}{x^2}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = \dfrac3x\), so \(du = -\dfrac{3}{x^2}\,dx\), and \(\dfrac{6}{x^2}\,dx = -2\,du\)</span></li>
+        <li><span class="step">Limits</span><span class="work">\(u = \dfrac31 = 3\) and \(u = \dfrac32\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int_{3}^{3/2} e^u(-2)\,du = \left.-2e^u\right|_{3}^{3/2}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= -2\left(e^{3/2} - e^3\right)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;2(e<sup>3/2</sup> &minus; e&sup3;), about 31.2</p>
+      <p>Note that the upper limit of integration is less than the lower limit. This is not an issue.</p>
+    </div>
+  </details>
+</section>
+
+<section id="areas">
+  <h2><span class="marker">7.4 &middot; Rule</span>Areas and the definite integral</h2>
+
+  <p>We already know:</p>
+
+  <ul>
+    <li>When \(f(x) \ge 0\) on some interval \([a, b]\), the area between its graph and the horizontal axis is \(\int_a^b f(x)\,dx\).</li>
+  </ul>
+
+  <p>But here is something new:</p>
+
+  <ul>
+    <li>When \(f(x) \le 0\) on some interval \([a, b]\), the area between its graph and the horizontal axis is \(-\int_a^b f(x)\,dx\).</li>
+  </ul>
+
+  <div class="card">
+    <p class="card-label">Area between the graph and the horizontal axis</p>
+    <ul class="keys">
+      <li>If \(f \ge 0\) on \([a, b]\): \[\text{area} = \int_{a}^{b} f(x)\,dx\]</li>
+      <li>If \(f \le 0\) on \([a, b]\): \[\text{area} = -\int_{a}^{b} f(x)\,dx\]</li>
+    </ul>
+  </div>
+
+  <p>The reason for the minus sign is that we are really taking the integral of \(-f\). The graph of \(-f\) is obtained by reflection about the horizontal axis. The reflection has the same area, and it lies <strong>above</strong> the axis, so the area is</p>
+
+  \[\int_{a}^{b} (-f(x))\,dx = -\int_{a}^{b} f(x)\,dx\]
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 176" role="img" aria-label="Left: the graph of the square root of x on the interval from 1 to 4 is above the axis, and the region between them is shaded. Right: the graph of the square root of x minus 3 is below the axis, and the region between them is shaded">
+      <path class="box" d="M72 136L72 90L74.8 88.3L77.7 86.7L80.6 85.1L83.4 83.6L86.2 82.1L89.1 80.6L91.9 79.2L94.8 77.8L97.7 76.5L100.5 75.1L103.3 73.9L106.2 72.6L109 71.4L111.9 70.1L114.8 68.9L117.6 67.8L120.5 66.6L123.3 65.5L126.1 64.4L129 63.3L131.9 62.2L134.7 61.1L137.6 60.1L140.4 59L143.2 58L146.1 57L148.9 56L151.8 55L154.6 54L157.5 53.1L160.4 52.1L163.2 51.2L166.1 50.2L168.9 49.3L171.8 48.4L174.6 47.5L177.4 46.6L180.3 45.7L183.2 44.9L186 44L186 136z"/>
+      <path class="axis" d="M14 136H216M34 166V24"/>
+      <path class="mark" d="M220 136l-8 -4.5v9zM34 20l-4.5 8h9z"/>
+      <text class="label" x="218" y="154" style="text-anchor:end">x</text>
+      <text class="label" x="43" y="32">y</text>
+      <path class="curve" d="M34 136L34.1 133.5L34.4 131.1L35 128.6L35.7 126.1L36.7 123.7L37.9 121.2L39.4 118.7L41 116.3L42.8 113.8L44.9 111.3L47.2 108.9L49.7 106.4L52.5 103.9L55.4 101.5L58.6 99L62 96.5L65.6 94.1L69.4 91.6L73.4 89.1L77.7 86.7L82.2 84.2L86.9 81.7L91.8 79.3L96.9 76.8L102.3 74.3L107.9 71.9L113.6 69.4L119.7 66.9L125.9 64.5L132.3 62L139 59.5L145.9 57.1L153 54.6L160.3 52.1L167.8 49.7L175.6 47.2L183.6 44.7L191.8 42.3L200.2 39.8L208.8 37.3"/>
+      <text class="label" x="72" y="154" style="text-anchor:middle">1</text>
+      <text class="label" x="186" y="154" style="text-anchor:middle">4</text>
+      <text class="label" x="132.8" y="106.1" style="text-anchor:middle">+</text>
+      <text class="label" x="121.4" y="52.2" style="text-anchor:end">y = √x</text>
+      <path class="box" d="M320 40L320 116L322.9 114.6L325.7 113.2L328.6 111.9L331.4 110.7L334.2 109.4L337.1 108.2L339.9 107.1L342.8 105.9L345.6 104.8L348.5 103.7L351.4 102.7L354.2 101.6L357.1 100.6L359.9 99.6L362.8 98.6L365.6 97.6L368.4 96.7L371.3 95.7L374.1 94.8L377 93.9L379.9 93L382.7 92.1L385.6 91.3L388.4 90.4L391.2 89.6L394.1 88.7L396.9 87.9L399.8 87.1L402.6 86.3L405.5 85.5L408.4 84.7L411.2 83.9L414.1 83.2L416.9 82.4L419.8 81.7L422.6 80.9L425.4 80.2L428.3 79.4L431.1 78.7L434 78L434 40z"/>
+      <path class="axis" d="M262 40H462M282 166V16"/>
+      <path class="mark" d="M466 40l-8 -4.5v9zM282 12l-4.5 8h9z"/>
+      <text class="label" x="464" y="58" style="text-anchor:end">x</text>
+      <text class="label" x="291" y="24">y</text>
+      <path class="curve" d="M282 154L282.1 152L282.4 149.9L283 147.9L283.7 145.8L284.7 143.8L285.9 141.8L287.4 139.7L289 137.7L290.8 135.7L292.9 133.6L295.2 131.6L297.7 129.5L300.5 127.5L303.4 125.5L306.6 123.4L310 121.4L313.6 119.4L317.4 117.3L321.4 115.3L325.7 113.2L330.2 111.2L334.9 109.2L339.8 107.1L344.9 105.1L350.3 103.1L355.9 101L361.6 99L367.7 96.9L373.9 94.9L380.3 92.9L387 90.8L393.9 88.8L401 86.8L408.3 84.7L415.8 82.7L423.6 80.6L431.6 78.6L439.8 76.6L448.2 74.5L456.8 72.5"/>
+      <text class="label" x="320" y="32" style="text-anchor:middle">1</text>
+      <text class="label" x="434" y="32" style="text-anchor:middle">4</text>
+      <text class="label" x="377" y="68.5" style="text-anchor:middle">−</text>
+      <text class="label" x="396" y="112.2" style="text-anchor:middle">y = √x − 3</text>
+    </svg>
+    <figcaption>Left: the area is \(\int_1^4\sqrt{x}\,dx\). Right: the area is \(-\int_1^4(\sqrt{x}-3)\,dx\).</figcaption>
+  </figure>
+
+  <div class="note">
+    <p class="card-label">Note</p>
+    <p>The area of a region is never negative, although an integral can be negative.</p>
+  </div>
+
+  <div class="problem">
+    <p>Find the area between the graph of \(10 - 3x^2\) and the horizontal axis on the interval \([2, 5]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Sign</span><span class="work">for \(x \ge 2\) we have \(10 - 3x^2 \le 10 - 12 &lt; 0\), so the function is negative on the entire interval</span></li>
+        <li><span class="step">Integral</span><span class="work">\[-\int_{2}^{5} (10 - 3x^2)\,dx = -\left.(10x - x^3)\right|_{2}^{5}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= -\left((50 - 125) - (20 - 8)\right)\]\[= -(-75 - 12) = 87\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>87</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 330 204" role="img" aria-label="The parabola y equals 10 minus 3x squared. On the interval from 2 to 5 it is below the horizontal axis, and the region between them is shaded">
+          <path class="box" d="M152 54L152 58L155.4 59.8L158.9 61.7L162.4 63.7L165.8 65.7L169.2 67.8L172.7 70L176.1 72.3L179.6 74.6L183.1 76.9L186.5 79.4L190 81.9L193.4 84.5L196.8 87.1L200.3 89.8L203.8 92.6L207.2 95.4L210.7 98.4L214.1 101.3L217.5 104.4L221 107.5L224.5 110.7L227.9 113.9L231.3 117.3L234.8 120.6L238.2 124.1L241.7 127.6L245.2 131.2L248.6 134.9L252 138.6L255.5 142.4L259 146.2L262.4 150.2L265.9 154.2L269.3 158.2L272.8 162.3L276.2 166.5L279.6 170.8L283.1 175.1L286.5 179.5L290 184L290 54z"/>
+          <path class="axis" d="M20 54H316M60 198V12"/>
+          <path class="mark" d="M320 54l-8 -4.5v9zM60 8l-4.5 8h9z"/>
+          <text class="label" x="318" y="72" style="text-anchor:end">x</text>
+          <text class="label" x="69" y="20">y</text>
+          <path class="curve" d="M27.8 36.9L32.3 36.2L36.7 35.5L41.2 35L45.6 34.6L50.1 34.3L54.6 34.1L59 34L63.5 34L68 34.2L72.4 34.4L76.9 34.8L81.3 35.3L85.8 35.9L90.3 36.6L94.7 37.4L99.2 38.4L103.7 39.4L108.1 40.6L112.6 41.8L117 43.2L121.5 44.7L126 46.3L130.4 48.1L134.9 49.9L139.3 51.9L143.8 53.9L148.3 56.1L152.7 58.4L157.2 60.8L161.7 63.3L166.1 65.9L170.6 68.7L175 71.5L179.5 74.5L184 77.6L188.4 80.8L192.9 84.1L197.4 87.5L201.8 91L206.3 94.7L210.7 98.4L215.2 102.3L219.7 106.3L224.1 110.4L228.6 114.6L233.1 118.9L237.5 123.4L242 127.9L246.4 132.6L250.9 137.3L255.4 142.2L259.8 147.2L264.3 152.3L268.7 157.6L273.2 162.9L277.7 168.4L282.1 173.9L286.6 179.6L291.1 185.4L295.5 191.3"/>
+          <text class="label" x="155" y="45" style="text-anchor:middle">2</text>
+          <text class="label" x="290" y="45" style="text-anchor:middle">5</text>
+          <text class="label" x="246.3" y="86" style="text-anchor:middle">−</text>
+          <text class="label" x="209.5" y="142" style="text-anchor:end">y = 10 − 3x</text>
+          <text class="label sup" x="210.5" y="136">2</text>
+        </svg>
+        <figcaption>The function \(10 - 3x^2\) is negative on the interval \([2, 5]\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="mixed">
+  <h2><span class="marker">7.4 &middot; Method</span>Functions of mixed sign</h2>
+
+  <p>What if the function is positive on some part of the interval \([a, b]\) and negative on another part?</p>
+
+  <div class="card">
+    <p class="card-label">Three steps</p>
+    <ol>
+      <li>Find where \(f\) changes sign.</li>
+      <li>Divide the interval into parts at those points.</li>
+      <li>Integrate separately on each interval, attaching \(+\) or \(-\) depending on whether \(f\) is positive or negative there.</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find the area between the graph of \(12 - 3x^2\) and the horizontal axis on the interval \([0, 5]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Sign</span><span class="work">\(12 - 3x^2 = 0\) when \(x^2 = 4\), so \(x = \pm 2\). But \(-2\) is not in the interval. The function is positive on \([0, 2]\) and negative on \([2, 5]\).</span></li>
+        <li><span class="step">From 0 to 2</span><span class="work">\[\int_{0}^{2} (12 - 3x^2)\,dx = \left.(12x - x^3)\right|_{0}^{2}\]\[= (24 - 8) - 0 = 16\]</span></li>
+        <li><span class="step">From 2 to 5</span><span class="work">\[-\int_{2}^{5} (12 - 3x^2)\,dx = -\left.(12x - x^3)\right|_{2}^{5}\]\[= -\left((60 - 125) - (24 - 8)\right)\]\[= -(-65 - 16) = 81\]</span></li>
+        <li><span class="step">Add</span><span class="work">\(16 + 81 = 97\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>97</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 330 210" role="img" aria-label="The parabola y equals 12 minus 3x squared on the interval from 0 to 5. The region from 0 to 2 is above the horizontal axis, and the region from 2 to 5 is below it">
+          <path class="box" d="M60 60L60 36L62.3 36L64.6 36.1L66.9 36.1L69.2 36.2L71.5 36.4L73.8 36.5L76.1 36.7L78.4 37L80.7 37.2L83 37.5L85.3 37.8L87.6 38.2L89.9 38.5L92.2 38.9L94.5 39.4L96.8 39.8L99.1 40.3L101.4 40.9L103.7 41.4L106 42L108.3 42.6L110.6 43.3L112.9 43.9L115.2 44.6L117.5 45.4L119.8 46.1L122.1 46.9L124.4 47.8L126.7 48.6L129 49.5L131.3 50.4L133.6 51.4L135.9 52.3L138.2 53.3L140.5 54.4L142.8 55.4L145.1 56.5L147.4 57.7L149.7 58.8L152 60L152 60z"/>
+          <path class="box" d="M152 60L152 60L155.4 61.8L158.9 63.7L162.4 65.7L165.8 67.7L169.2 69.8L172.7 72L176.1 74.3L179.6 76.6L183.1 78.9L186.5 81.4L190 83.9L193.4 86.5L196.8 89.1L200.3 91.8L203.8 94.6L207.2 97.4L210.7 100.4L214.1 103.3L217.5 106.4L221 109.5L224.5 112.7L227.9 115.9L231.3 119.3L234.8 122.6L238.2 126.1L241.7 129.6L245.2 133.2L248.6 136.9L252 140.6L255.5 144.4L259 148.2L262.4 152.2L265.9 156.2L269.3 160.2L272.8 164.3L276.2 168.5L279.6 172.8L283.1 177.1L286.5 181.5L290 186L290 60z"/>
+          <path class="axis" d="M20 60H316M60 204V12"/>
+          <path class="mark" d="M320 60l-8 -4.5v9zM60 8l-4.5 8h9z"/>
+          <text class="label" x="318" y="78" style="text-anchor:end">x</text>
+          <text class="label" x="69" y="20">y</text>
+          <path class="curve" d="M32.4 38.2L36.8 37.5L41.1 37L45.5 36.6L49.9 36.3L54.2 36.1L58.6 36L63 36L67.4 36.2L71.7 36.4L76.1 36.7L80.5 37.2L84.8 37.7L89.2 38.4L93.6 39.2L97.9 40.1L102.3 41.1L106.7 42.2L111.1 43.4L115.4 44.7L119.8 46.1L124.2 47.7L128.5 49.3L132.9 51.1L137.3 52.9L141.6 54.9L146 57L150.4 59.2L154.8 61.5L159.1 63.9L163.5 66.4L167.9 69L172.2 71.7L176.6 74.6L181 77.5L185.3 80.6L189.7 83.7L194.1 87L198.5 90.4L202.8 93.8L207.2 97.4L211.6 101.1L215.9 105L220.3 108.9L224.7 112.9L229 117L233.4 121.3L237.8 125.6L242.2 130.1L246.5 134.7L250.9 139.3L255.3 144.1L259.6 149L264 154L268.4 159.1L272.8 164.3L277.1 169.7L281.5 175.1L285.9 180.6L290.2 186.3L294.6 192.1"/>
+          <text class="label" x="160" y="51" style="text-anchor:middle">2</text>
+          <text class="label" x="290" y="51" style="text-anchor:middle">5</text>
+          <text class="label" x="52" y="76" style="text-anchor:end">0</text>
+          <text class="label" x="92.2" y="54" style="text-anchor:middle">+</text>
+          <text class="label" x="209.5" y="148" style="text-anchor:end">y = 12 − 3x</text>
+          <text class="label sup" x="210.5" y="142">2</text>
+          <text class="label" x="246.3" y="92" style="text-anchor:middle">−</text>
+        </svg>
+        <figcaption>The function \(12 - 3x^2\) changes sign at \(x = 2\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find the area between the graph of \(\cos x\) and the horizontal axis on the interval \([0, 2\pi]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Sign</span><span class="work">positive on \([0, \pi/2]\), negative on \([\pi/2, 3\pi/2]\), and positive on \([3\pi/2, 2\pi]\)</span></li>
+        <li><span class="step">First</span><span class="work">\[\int_{0}^{\pi/2} \cos x\,dx = \left.\sin x\right|_{0}^{\pi/2} = 1 - 0 = 1\]</span></li>
+        <li><span class="step">Second</span><span class="work">\[-\int_{\pi/2}^{3\pi/2} \cos x\,dx = -\left.\sin x\right|_{\pi/2}^{3\pi/2}\]\[= -(-1 - 1) = 2\]</span></li>
+        <li><span class="step">Third</span><span class="work">\[\int_{3\pi/2}^{2\pi} \cos x\,dx = \left.\sin x\right|_{3\pi/2}^{2\pi}\]\[= 0 - (-1) = 1\]</span></li>
+        <li><span class="step">Add</span><span class="work">\(1 + 2 + 1 = 4\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>4</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 400 160" role="img" aria-label="One period of the cosine graph from 0 to 2 pi. It is above the axis up to pi over 2, below the axis from pi over 2 to 3 pi over 2, and above the axis again up to 2 pi">
+          <path class="box" d="M36 78L36 28L38 28L40.1 28.2L42.1 28.3L44.2 28.6L46.2 29L48.3 29.4L50.3 29.9L52.3 30.4L54.4 31.1L56.4 31.8L58.5 32.6L60.5 33.4L62.5 34.4L64.6 35.4L66.6 36.4L68.7 37.5L70.7 38.7L72.8 40L74.8 41.3L76.8 42.6L78.9 44.1L80.9 45.5L83 47L85 48.6L87.1 50.2L89.1 51.9L91.1 53.6L93.2 55.3L95.2 57.1L97.3 58.9L99.3 60.7L101.3 62.5L103.4 64.4L105.4 66.3L107.5 68.2L109.5 70.2L111.6 72.1L113.6 74.1L115.6 76L117.7 78L117.7 78z"/>
+          <path class="box" d="M117.7 78L117.7 78L121.8 81.9L125.8 85.8L129.9 89.7L134 93.5L138.1 97.1L142.2 100.7L146.3 104.1L150.4 107.4L154.4 110.5L158.5 113.4L162.6 116L166.7 118.5L170.8 120.6L174.9 122.6L178.9 124.2L183 125.6L187.1 126.6L191.2 127.4L195.3 127.8L199.4 128L203.4 127.8L207.5 127.4L211.6 126.6L215.7 125.6L219.8 124.2L223.9 122.6L228 120.6L232 118.5L236.1 116L240.2 113.4L244.3 110.5L248.4 107.4L252.5 104.1L256.5 100.7L260.6 97.1L264.7 93.5L268.8 89.7L272.9 85.8L277 81.9L281 78L281 78z"/>
+          <path class="box" d="M281 78L281 78L283.1 76L285.1 74.1L287.2 72.1L289.2 70.2L291.3 68.2L293.3 66.3L295.3 64.4L297.4 62.5L299.4 60.7L301.5 58.9L303.5 57.1L305.5 55.3L307.6 53.6L309.6 51.9L311.7 50.2L313.7 48.6L315.8 47L317.8 45.5L319.8 44.1L321.9 42.6L323.9 41.3L326 40L328 38.7L330.1 37.5L332.1 36.4L334.1 35.4L336.2 34.4L338.2 33.4L340.3 32.6L342.3 31.8L344.3 31.1L346.4 30.4L348.4 29.9L350.5 29.4L352.5 29L354.6 28.6L356.6 28.3L358.6 28.2L360.7 28L362.7 28L362.7 78z"/>
+          <path class="axis" d="M14 78H388M36 150V14"/>
+          <path class="mark" d="M392 78l-8 -4.5v9zM36 10l-4.5 8h9z"/>
+          <text class="label" x="390" y="96" style="text-anchor:end">x</text>
+          <text class="label" x="45" y="22">y</text>
+          <path class="curve" d="M20.4 30.2L26.4 28.9L32.4 28.1L38.3 28.1L44.3 28.6L50.3 29.9L56.3 31.8L62.3 34.2L68.2 37.3L74.2 40.9L80.2 45L86.2 49.5L92.2 54.4L98.1 59.6L104.1 65.1L110.1 70.7L116.1 76.5L122.1 82.2L128 87.9L134 93.5L140 98.8L146 103.9L152 108.6L157.9 113L163.9 116.8L169.9 120.2L175.9 123L181.9 125.2L187.8 126.8L193.8 127.7L199.8 128L205.8 127.6L211.8 126.6L217.7 124.9L223.7 122.6L229.7 119.7L235.7 116.3L241.7 112.4L247.6 108L253.6 103.2L259.6 98L265.6 92.7L271.6 87.1L277.5 81.4L283.5 75.6L289.5 69.9L295.5 64.3L301.5 58.9L307.4 53.7L313.4 48.8L319.4 44.4L325.4 40.3L331.4 36.8L337.3 33.8L343.3 31.4L349.3 29.7L355.3 28.5L361.3 28L367.2 28.2L373.2 29L379.2 30.5"/>
+          <text class="label" x="134.7" y="70" style="text-anchor:middle">π/2</text>
+          <text class="label" x="261" y="70" style="text-anchor:middle">3π/2</text>
+          <text class="label" x="360.7" y="96" style="text-anchor:middle">2π</text>
+          <text class="label" x="67.2" y="62" style="text-anchor:middle">+</text>
+          <text class="label" x="199.4" y="104" style="text-anchor:middle">−</text>
+          <text class="label" x="333.4" y="62" style="text-anchor:middle">+</text>
+        </svg>
+        <figcaption>The function \(\cos x\) changes sign at \(\pi/2\) and at \(3\pi/2\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Practice the new limits: with \(u = x^2 + 1\), what do the limits 0 and 3 become?</li>
+    <li>Find \(\int_0^{2\pi}\cos x\,dx\). Why is it 0, although the area we found is 4?</li>
+    <li>Memorize how the sign of the function is used in finding areas.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 7.4</p>
+</footer>
+
+</div>
+</body>
+</html>

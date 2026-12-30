@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 6.4 &mdash; Related rates</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Related rates</h1>
+  <p class="standfirst">Section 6.4. Several quantities change with time, and an equation relates them. Then their rates of change are related too. At the end: a review list for Chapters 5 to 7.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">Related rates</a>
+  <a href="#third">Two variables and time</a>
+  <a href="#strategy">Strategy</a>
+  <a href="#circle">Area of a circle</a>
+  <a href="#ladder">Ladder</a>
+  <a href="#snowball">Snowball</a>
+  <a href="#triangle">Triangle</a>
+  <a href="#review">Review</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">6.4 &middot; Idea</span>Related rates</h2>
+
+  <div class="card">
+    <p class="card-label">Goal and method</p>
+    <ul class="keys">
+      <li><strong>Goal</strong>: find the rate of change of some quantity, given information about other, related quantities and their rates of change.</li>
+      <li><strong>Method</strong>: express the relation between quantities as an equation. Take the derivative with respect to time \(t\). Then solve for the unknown.</li>
+    </ul>
+    <p>The main step is writing a relation in which we know the rates of change of all quantities except the one we are looking for.</p>
+  </div>
+
+  <p>Let&rsquo;s begin with an abstract (but simple) example.</p>
+
+  <div class="problem">
+    <p>Suppose two quantities \(x\) and \(y\) are related as \(x^2 + 3y^2 = 21\). Given that \(x\) is increasing at the rate of 0.5 (units / time units), find the rate of change of \(y\) at the time when \(x = 3\) and \(y = 2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rates</span><span class="work">both \(x\) and \(y\) are functions of time \(t\). We know \(\dfrac{dx}{dt} = 0.5\), and we need \(\dfrac{dy}{dt}\).</span></li>
+        <li><span class="step">Derivative</span><span class="work">here we already have a relation between the quantities. Take \(d/dt\) on both sides: \[2x\frac{dx}{dt} + 3\cdot 2y\frac{dy}{dt} = 0\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">the known information: \[2\cdot 3\cdot 0.5 + 6\cdot 2\cdot\frac{dy}{dt} = 0\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[12\frac{dy}{dt} = -3, \qquad \frac{dy}{dt} = -\frac14\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>dy/dt = &minus;1/4</p>
+    </div>
+  </details>
+
+  <p>Related rates are not that hard to figure out once you have the right relation. Setting it up is the hard part, because we are often given a word problem about distances, or volumes, or weight, or area.</p>
+</section>
+
+<section id="third">
+  <h2><span class="marker">6.4 &middot; Practice</span>Differentiating with respect to a third variable</h2>
+
+  <p>Before moving forward, let us practice finding the derivatives of expressions that involve two variables, with respect to a third one (usually called \(t\) for time).</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find the derivative of \(xy + \sqrt{x + 3y - 1}\) with respect to \(t\), considering \(x\) and \(y\) as functions of \(t\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Product rule</span><span class="work">\[\frac{d}{dt}(xy) = \frac{dx}{dt}\,y + x\,\frac{dy}{dt}\]</span></li>
+        <li><span class="step">Power chain</span><span class="work">\[\frac{d}{dt}\left[(x+3y-1)^{1/2}\right]\]\[= \frac12(x+3y-1)^{-1/2}\cdot\frac{d}{dt}(x+3y-1)\]\[= \frac12(x+3y-1)^{-1/2}\left(\frac{dx}{dt} + 3\frac{dy}{dt}\right)\]</span></li>
+        <li><span class="step">Put together</span><span class="work">\[y\frac{dx}{dt} + x\frac{dy}{dt}\]\[{} + \frac{1}{2\sqrt{x+3y-1}}\left(\frac{dx}{dt} + 3\frac{dy}{dt}\right)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y dx/dt + x dy/dt + (dx/dt + 3 dy/dt)/(2&radic;(x + 3y &minus; 1))</p>
+    </div>
+  </details>
+
+  <!-- CORRECTED: the 2023 notes have 6 + sqrt(12) on the right, but x = 2, y = 3 gives 6 + sqrt(10). -->
+
+  <div class="problem">
+    <p><strong>2.</strong> Next, suppose we have additional information: \(x\) and \(y\) are related by the formula \(xy + \sqrt{x+3y-1} = 6 + \sqrt{10}\), and we know that \(\dfrac{dx}{dt} = 5\) when \(x = 2\) and \(y = 3\). Evaluate the derivative \(\dfrac{dy}{dt}\).</p>
+  </div>
+
+  <!-- CORRECTED: the last line in the 2023 notes has 3 instead of 2 in the denominator. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivative</span><span class="work">the left side is above, and the right side is a constant: \[y\frac{dx}{dt} + x\frac{dy}{dt}\]\[{} + \frac{1}{2\sqrt{x+3y-1}}\left(\frac{dx}{dt} + 3\frac{dy}{dt}\right) = 0\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">here \(\sqrt{2 + 9 - 1} = \sqrt{10}\): \[3\cdot 5 + 2\frac{dy}{dt} + \frac{1}{2\sqrt{10}}\left(5 + 3\frac{dy}{dt}\right) = 0\]</span></li>
+        <li><span class="step">Collect</span><span class="work">\[\left(2 + \frac{3}{2\sqrt{10}}\right)\frac{dy}{dt} = -15 - \frac{5}{2\sqrt{10}}\]</span></li>
+        <li><span class="step">Divide</span><span class="work">\[\frac{dy}{dt} = \frac{-15 - \frac{5}{2\sqrt{10}}}{2 + \frac{3}{2\sqrt{10}}} \approx -6.38\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>dy/dt = (&minus;15 &minus; 5/(2&radic;10))/(2 + 3/(2&radic;10)) &asymp; &minus;6.38</p>
+    </div>
+  </details>
+</section>
+
+<section id="strategy">
+  <h2><span class="marker">6.4 &middot; Method</span>Strategy for related rates</h2>
+
+  <div class="card">
+    <p class="card-label">To solve a related rates problem</p>
+    <ol>
+      <li>Make a list of the quantities for which the rate of change is either given or asked about. Introduce notation for them.</li>
+      <li>Find a relation between the quantities. This may require first relating them to some other variable, and then eliminating it. Drawing a diagram often helps.</li>
+      <li>Apply \(d/dt\) to both sides of the relation. This will produce a relation involving several derivatives with respect to \(t\).</li>
+      <li>Plug in numeric values. It may be necessary to use the relation from step 2 to find some of these numbers.</li>
+      <li>Solve for the rate of change (the derivative) that was the object of the question.</li>
+    </ol>
+  </div>
+
+  <p>Step 2 may require some of the geometric formulas collected below.</p>
+
+  <table>
+    <caption>Geometric formulas</caption>
+    <thead><tr><th scope="col">Quantity</th><th scope="col">Formula</th></tr></thead>
+    <tbody>
+      <tr><td>Distance</td><td>\(\sqrt{(x_1-x_2)^2 + (y_1-y_2)^2}\). Also, similar triangles.</td></tr>
+      <tr><td>Area of a circle</td><td>\(\pi r^2\)</td></tr>
+      <tr><td>Perimeter of a circle</td><td>\(2\pi r\)</td></tr>
+      <tr><td>Volume of a sphere*</td><td>\(\dfrac43\pi r^3\)</td></tr>
+      <tr><td>Area of a triangle</td><td>\(\dfrac12\)(base)(height)</td></tr>
+      <tr><td>Area of a rectangle, volume of a box</td><td>product of sides</td></tr>
+      <tr><td>Volume of a cylinder*</td><td>(area of base)(height) \(= \pi r^2h\)</td></tr>
+    </tbody>
+  </table>
+
+  <p>You do not need to memorize the formulas marked *.</p>
+</section>
+
+<section id="circle">
+  <h2><span class="marker">6.4 &middot; Example</span>Area example</h2>
+
+  <div class="problem">
+    <p>The area of a circle is growing at a constant rate of 5 cm&sup2; per minute. Find the rate of change of the radius when the area is 100 cm&sup2;.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">1. List</span><span class="work">\(A\) (area) and \(r\) (radius). We know \(\dfrac{dA}{dt} = 5\), and we need \(\dfrac{dr}{dt}\).</span></li>
+        <li><span class="step">2. Relation</span><span class="work">\(A = \pi r^2\)</span></li>
+        <li><span class="step">3. Derivative</span><span class="work">\[\frac{dA}{dt} = \pi\cdot 2r\,\frac{dr}{dt}\]</span></li>
+        <li><span class="step">4. Numbers</span><span class="work">here \(r\) is found from \(100 = \pi r^2\), so \(r = \sqrt{\dfrac{100}{\pi}}\): \[5 = \pi\cdot 2\cdot\sqrt{\frac{100}{\pi}}\cdot\frac{dr}{dt}\]</span></li>
+        <li><span class="step">5. Solve</span><span class="work">\[\frac{dr}{dt} = \frac{5}{2\pi}\sqrt{\frac{\pi}{100}} \approx 0.141\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>dr/dt = (5/(2&pi;))&radic;(&pi;/100) &asymp; 0.141 cm/min</p>
+    </div>
+  </details>
+</section>
+
+<section id="ladder">
+  <h2><span class="marker">6.4 &middot; Example</span>Distance example</h2>
+
+  <div class="problem">
+    <p>The top of a ladder slides down a vertical wall at a rate of 0.15 m/s. The ladder is 5 m long. How fast is its bottom moving at the moment when it is 3 m from the wall?</p>
+  </div>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 300 220" role="img" aria-label="A ladder of length 5 meters leaning on a vertical wall. The top is at height y and moves down. The bottom is at distance x from the wall">
+      <path class="axis" d="M90 14L90 190"/>
+      <path class="axis" d="M60 190L280 190"/>
+      <path class="curve" d="M90 46L198 190"/>
+      <circle class="dot" cx="90" cy="46" r="4.2"/>
+      <circle class="dot" cx="198" cy="190" r="4.2"/>
+      <path class="axis" d="M100 190L100 180L90 180"/>
+      <text class="label" x="80" y="122" style="text-anchor:end">y</text>
+      <text class="label" x="144" y="208" style="text-anchor:middle">x</text>
+      <text class="label" x="156" y="112">5 m</text>
+      <text class="label-soft" x="66" y="34" style="text-anchor:end">wall</text>
+      <text class="label-soft" x="272" y="208" style="text-anchor:end">floor</text>
+      <path class="axis" d="M74 50L74 79"/>
+      <path class="mark" d="M74 84L69.8 76L78.2 76z"/>
+      <path class="axis" d="M208 180L237 180"/>
+      <path class="mark" d="M242 180L234 184.2L234 175.8z"/>
+    </svg>
+    <figcaption>The top slides down, so \(y\) decreases. The bottom moves away from the wall, so \(x\) increases.</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">1. List</span><span class="work">\(y\) is the height of the top of the ladder, with \(\dfrac{dy}{dt} = -0.15\). \(x\) is the position of the bottom, and we need \(\dfrac{dx}{dt}\).</span></li>
+        <li><span class="step">2. Relation</span><span class="work">\(x^2 + y^2 = 25\)</span></li>
+        <li><span class="step">3. Derivative</span><span class="work">\[2x\frac{dx}{dt} + 2y\frac{dy}{dt} = 0\]</span></li>
+        <li><span class="step">4. Numbers</span><span class="work">when \(x = 3\), \(y = \sqrt{5^2 - 3^2} = 4\): \[2\cdot 3\cdot\frac{dx}{dt} + 2\cdot 4\cdot(-0.15) = 0\]</span></li>
+        <li><span class="step">5. Solve</span><span class="work">\[6\frac{dx}{dt} - 1.2 = 0\]\[\frac{dx}{dt} = \frac{1.2}{6} = 0.2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>the bottom is moving at 0.2 m/s</p>
+    </div>
+  </details>
+</section>
+
+<section id="snowball">
+  <h2><span class="marker">6.4 &middot; Example</span>Volume example</h2>
+
+  <div class="problem">
+    <p>A spherical snowball is melting at a constant rate of 10 cm&sup3; per hour. Find the rate of change of its radius when its volume is 50 cm&sup3;.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Relation</span><span class="work">the volume formula gives it: \(V = \dfrac43\pi r^3\)</span></li>
+        <li><span class="step">Derivative</span><span class="work">\[\frac{dV}{dt} = \frac43\pi\cdot 3r^2\,\frac{dr}{dt} = 4\pi r^2\,\frac{dr}{dt}\]</span></li>
+        <li><span class="step">Numbers</span><span class="work">\(\dfrac{dV}{dt} = -10\), since the volume decreases. Find \(r\) from \(50 = \dfrac43\pi r^3\): \[r^3 = \frac{150}{4\pi}, \qquad r = \left(\frac{150}{4\pi}\right)^{1/3}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[-10 = 4\pi\left(\frac{150}{4\pi}\right)^{2/3}\cdot\frac{dr}{dt}\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[\frac{dr}{dt} = -\frac{10}{4\pi}\left(\frac{150}{4\pi}\right)^{-2/3} \approx -0.152\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>dr/dt = &minus;(10/(4&pi;))(150/(4&pi;))<sup>&minus;2/3</sup> &asymp; &minus;0.152 cm/hour</p>
+    </div>
+  </details>
+</section>
+
+<section id="triangle">
+  <h2><span class="marker">6.4 &middot; Example</span>Another area example</h2>
+
+  <div class="problem">
+    <p>The altitude (height) of a triangle is increasing at a rate of 1 cm/min while the area of the triangle is increasing at a rate of 2 cm&sup2;/min. At what rate is the base of the triangle changing when the altitude is 10 cm and the area is 100 cm&sup2;?</p>
+  </div>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 300 170" role="img" aria-label="A triangle inscribed in a rectangle with the same base b and the same height h">
+      <rect class="helper" x="50" y="24" width="190" height="100"/>
+      <path class="curve" d="M50 124L160 24L240 124z"/>
+      <path class="helper" d="M160 24L160 124"/>
+      <text class="label" x="145" y="144" style="text-anchor:middle">base b</text>
+      <text class="label" x="250" y="78">h</text>
+    </svg>
+    <figcaption>The triangle takes a half of the rectangle, so its area is one half of base times height.</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">1. List</span><span class="work">base \(b\), height \(h\), and area \(A\). We know \(\dfrac{dh}{dt} = 1\) and \(\dfrac{dA}{dt} = 2\), and we need \(\dfrac{db}{dt}\).</span></li>
+        <li><span class="step">2. Relation</span><span class="work">\(A = \dfrac12bh\)</span></li>
+        <li><span class="step">3. Derivative</span><span class="work">\[\frac{dA}{dt} = \frac12\left(\frac{db}{dt}\,h + b\,\frac{dh}{dt}\right)\]</span></li>
+        <li><span class="step">4. Numbers</span><span class="work">find \(b\) from \(100 = \frac12\cdot b\cdot 10\), so \(b = 20\): \[2 = \frac12\left(\frac{db}{dt}\cdot 10 + 20\cdot 1\right)\]</span></li>
+        <li><span class="step">5. Solve</span><span class="work">\[2 = 5\frac{db}{dt} + 10\]\[\frac{db}{dt} = -\frac85\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>db/dt = &minus;8/5 cm/min, so the base is decreasing</p>
+    </div>
+  </details>
+</section>
+
+<section id="review">
+  <h2><span class="marker">Chapters 5&ndash;7 &middot; Review</span>What you should be able to do</h2>
+
+  <p>This list covers sections 5.1&ndash;5.3, 6.1&ndash;6.4, and 7.1.</p>
+
+  <!-- CORRECTED: problem I has 12 instead of 60 in the 2023 notes, but x = 5, y = 2 satisfy the equation only with 60. The answer does not depend on this number. -->
+
+  <ol type="A">
+    <li>Find the critical numbers for a given function and the open intervals on which it is increasing or decreasing. Examples: \(f(x) = 9 + 2x - x^3\) and \(f(x) = xe^{-x/4}\).</li>
+    <li>Use the First Derivative Test to find the relative maxima and minima. Examples: \(f(x) = 2x^4 - 16x^2 + 3\) and \(f(x) = x + \dfrac9x - 5\).</li>
+    <li>Use the second derivative to find the intervals of concavity up or down, and the inflection points. Examples: \(f(x) = 9 + 2x - x^3\) and \(f(x) = xe^{-x/4}\).</li>
+    <li>Use the Second Derivative Test to find if a critical number is a relative maximum or a relative minimum. Examples: \(f(x) = 2x^4 - 16x^2 + 3\) and \(f(x) = x + \dfrac{16}{x} - 5\).</li>
+    <li>Find where the absolute extrema on a given interval occur. For example: \(f(x) = (x^3+2)/x\) on the interval \([1/2, 2]\).</li>
+    <li>Solve optimization problems. Example: a campground owner has 1200 meters of fencing. She wants to enclose a rectangular field bordering a lake, with no fencing needed along the lake, but a separating fence in the middle. What are the dimensions of the field of maximum area?</li>
+    <li>Find \(dy/dx\) by implicit differentiation. Examples: \(\ln(x+y) = 4xy\) and \(e^y = x^2 + y^3\).</li>
+    <li>Find the equation of a tangent line to a curve using implicit differentiation. For example, the tangent at \((2, -3)\) to the curve \(xy - x^3 + 2y^2 = 4\).</li>
+    <li>Solve related rates problems with a given relation. Example: \(x^2y^2 = 60 + xy^3\), find \(dy/dt\) given \(x = 5\), \(y = 2\), and \(\dfrac{dx}{dt} = -4\).</li>
+    <li>Solve related rates problems with a geometric relation. Examples: see WeBWorK set 6.4.</li>
+    <li>Find indefinite integrals of power functions, such as those in WeBWorK 7.1a.</li>
+  </ol>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 300 160" role="img" aria-label="A rectangular field next to a lake. There is no fence along the lake. The fence has one side parallel to the lake and three sides of length x perpendicular to the lake, one of them in the middle">
+      <rect class="box" x="24" y="12" width="252" height="44"/>
+      <text class="label" x="150" y="39" style="text-anchor:middle">lake</text>
+      <path class="curve" d="M76 57V130H224V57M150 57V130"/>
+      <text class="label" x="66" y="98" style="text-anchor:end">x</text>
+    </svg>
+    <figcaption>The fence for problem F.</figcaption>
+  </figure>
+
+  <!-- ADDED: the answers to the review examples. The 2023 notes only list the examples. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">A</span><span class="work">First: critical numbers \(\pm\sqrt{2/3}\), increasing between them, decreasing on both sides. Second: critical number 4, increasing on \((-\infty, 4)\), decreasing on \((4, \infty)\).</span></li>
+        <li><span class="step">B</span><span class="work">First: relative maximum 3 at \(x = 0\), relative minima \(-29\) at \(x = \pm 2\). Second: relative maximum \(-11\) at \(x = -3\), relative minimum 1 at \(x = 3\).</span></li>
+        <li><span class="step">C</span><span class="work">First: \(f'' = -6x\), concave up on \((-\infty, 0)\), down on \((0, \infty)\), inflection point at 0. Second: \(f'' = e^{-x/4}\left(\frac{x}{16} - \frac12\right)\), concave down on \((-\infty, 8)\), up on \((8, \infty)\), inflection point at 8.</span></li>
+        <li><span class="step">D</span><span class="work">First: \(f'' = 24x^2 - 32\) is negative at 0 (maximum) and positive at \(\pm 2\) (minima). Second: \(f'' = 32/x^3\) is negative at \(-4\) (maximum) and positive at 4 (minimum).</span></li>
+        <li><span class="step">E</span><span class="work">absolute minimum at \(x = 1\), absolute maximum at \(x = 2\)</span></li>
+        <li><span class="step">F</span><span class="work">the area is \(x(1200 - 3x)\), so \(x = 200\) m, and the side along the lake is 600 m</span></li>
+        <li><span class="step">G</span><span class="work">\[\frac{dy}{dx} = \frac{4y(x+y) - 1}{1 - 4x(x+y)}\]\[\frac{dy}{dx} = \frac{2x}{e^y - 3y^2}\]</span></li>
+        <li><span class="step">H</span><span class="work">the slope is \(-\dfrac32\), and the line is \(y + 3 = -\dfrac32(x - 2)\)</span></li>
+        <li><span class="step">I</span><span class="work">\(\dfrac{dy}{dt} = 3.2\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>see each letter above</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize the five steps of the strategy.</li>
+    <li>Redo the ladder problem starting from a blank page. Why is one of the rates negative?</li>
+    <li>Do the review examples before looking at the answers.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 6.4</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 6.3 &mdash; Implicit differentiation</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Implicit differentiation</h1>
+  <p class="standfirst">Section 6.3. How to find the derivative when the equation is not solved for y, and how to use this for tangent lines.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">Implicit functions</a>
+  <a href="#practice">Two variables</a>
+  <a href="#method">The method</a>
+  <a href="#tangent">Tangent lines</a>
+  <a href="#more">More examples</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">6.3 &middot; Idea</span>Implicit functions</h2>
+
+  <p>An <strong>implicit function</strong> is given by an equation in which the dependent variable is <strong>not</strong> isolated on one side (&ldquo;not solved for \(y\)&rdquo; or perhaps cannot be solved). Compare:</p>
+
+  <ul>
+    <li>\(y = \sqrt{x^2+1}\) is solved for \(y\), so \(y\) is a function of \(x\).</li>
+    <li>\(y = \sqrt{x^2+y^3}\) and \(x^5 + y^3 + xy = 3\) are not solved for \(y\). But we can still consider \(y\) as a function of \(x\), an implicit function.</li>
+  </ul>
+
+  <p>In the first case we already know how to find \(y'\). For the other two, we need new ideas.</p>
+
+  <h3>The chain rule with y inside</h3>
+
+  <p>The first of these ideas is not very new. We already know from the Chain Rule section that it is possible to find derivatives of expressions like \(y^3\) with respect to the variable \(x\). Namely,</p>
+
+  \[(y^3)' = 3y^2\cdot y'\]
+
+  <p>because \(y\) is the inner function here, and its derivative is \(y'\). We should be careful with notation here, otherwise it is easy to get confused between</p>
+
+  \[(y^3)' = 3y^2y' \quad\text{and}\quad (x^3)' = 3x^2\]
+
+  <p>It may look like there are different rules for different letters, but this is not really what is going on. The point is that the independent variable here is \(x\), so we are taking derivatives with respect to \(x\). The quotient notation \(d/dx\) makes this more evident, and clears the possible confusion. Compare:</p>
+
+  \[\frac{d(y^3)}{dx} = 3y^2\frac{dy}{dx} \qquad \frac{d(x^3)}{dx} = 3x^2\]
+
+  <p>Is it clear how the first derivative is different from the second one? Here \(\dfrac{dy}{dx}\) is the same as \(y'\).</p>
+
+  <p>Another example: the sine is the outer function, and \(y\) is the inner function.</p>
+
+  \[\frac{d}{dx}(\sin y) = \underbrace{\cos y}_{\text{outer}}\cdot\underbrace{\frac{dy}{dx}}_{\text{inner}}\]
+
+  <p>That said, it is okay to use the prime notation, as long as it is clear what it means: \((\sin y)' = \cos y\cdot y'\) because \(y\) is a function of \(x\), but \((\sin x)' = \cos x\) because \(x\) is just a variable.</p>
+</section>
+
+<section id="practice">
+  <h2><span class="marker">6.3 &middot; Practice</span>Differentiating formulas with two variables</h2>
+
+  <p>Before moving forward, let us practice finding the derivatives of expressions that involve two variables.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find the derivative of \(x^5 + y^3 + xy\) with respect to \(x\), considering \(y\) as a function of \(x\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Terms</span><span class="work">this is a sum. Its first two terms are \[(x^5)' = 5x^4 \qquad (y^3)' = 3y^2y'\]</span></li>
+        <li><span class="step">Product</span><span class="work">the last term is a product: \[(xy)' = (x)'y + x(y)' = y + xy'\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>5x&#8308; + 3y&sup2;y&prime; + y + xy&prime;</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find the derivative of \(\sqrt{x^2+y^3}\) with respect to \(x\), considering \(y\) as a function of \(x\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Power chain</span><span class="work">\[\left((x^2+y^3)^{1/2}\right)'\]\[= \frac12(x^2+y^3)^{-1/2}\cdot(x^2+y^3)'\]</span></li>
+        <li><span class="step">Inner part</span><span class="work">\[= \frac12(x^2+y^3)^{-1/2}\cdot(2x + 3y^2y')\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/2)(x&sup2; + y&sup3;)<sup>&minus;1/2</sup>(2x + 3y&sup2;y&prime;)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> Find the derivative of \(\sin(u^2w^3)\) with respect to \(u\), considering \(w\) as a function of \(u\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Chain rule</span><span class="work">\[(\sin(u^2w^3))' = \cos(u^2w^3)\cdot(u^2w^3)'\]</span></li>
+        <li><span class="step">Product rule</span><span class="work">\[= \cos(u^2w^3)\cdot\left((u^2)'w^3 + u^2(w^3)'\right)\]</span></li>
+        <li><span class="step">Derivatives</span><span class="work">\[= \cos(u^2w^3)\cdot\left(2uw^3 + u^2\cdot 3w^2w'\right)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>cos(u&sup2;w&sup3;)&middot;(2uw&sup3; + 3u&sup2;w&sup2;w&prime;)</p>
+    </div>
+  </details>
+</section>
+
+<section id="method">
+  <h2><span class="marker">6.3 &middot; Method</span>The method of implicit differentiation</h2>
+
+  <p>Given an implicit function such as \(x^5 + y^3 + xy = 3\), we can take the derivative of <strong>both sides with respect to \(x\)</strong> and then <strong>solve for \(y'\)</strong>. The first part is calculus, and the second is algebra. This is the method of implicit differentiation.</p>
+
+  <div class="card">
+    <p class="card-label">Implicit differentiation</p>
+    <ol>
+      <li>Take the derivative of both sides with respect to \(x\).</li>
+      <li>Collect the terms with \(y'\) on the left, and the others on the right.</li>
+      <li>Factor out \(y'\), and divide by the other factor.</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p><strong>1.</strong> Apply it to the above example, \(x^5 + y^3 + xy = 3\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivative</span><span class="work">we found the derivative of the left side before, and \((3)' = 0\): \[5x^4 + 3y^2y' + y + xy' = 0\]</span></li>
+        <li><span class="step">Collect</span><span class="work">\[3y^2y' + xy' = -5x^4 - y\]</span></li>
+        <li><span class="step">Factor</span><span class="work">\[(3y^2 + x)y' = -5x^4 - y\]</span></li>
+        <li><span class="step">Divide</span><span class="work">\[y' = \frac{-5x^4 - y}{3y^2 + x}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y&prime; = (&minus;5x&#8308; &minus; y)/(3y&sup2; + x)</p>
+      <p>We could use \(\dfrac{dy}{dx}\) instead of \(y'\) here.</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find \(\dfrac{dy}{dx}\) by implicit differentiation, given \(y\cos x = 4x^2 - 3y^2\).</p>
+  </div>
+
+  <!-- CORRECTED: in the 2023 notes the factor cos x was lost in the first line, and the answer had 1 + 6y in the denominator. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Left side</span><span class="work">product rule: \[\frac{d}{dx}(y\cos x) = \frac{dy}{dx}\cos x + y\cdot(-\sin x)\]</span></li>
+        <li><span class="step">Right side</span><span class="work">\[\frac{d}{dx}(4x^2 - 3y^2) = 8x - 6y\frac{dy}{dx}\]</span></li>
+        <li><span class="step">Equal</span><span class="work">\[\frac{dy}{dx}\cos x - y\sin x = 8x - 6y\frac{dy}{dx}\]</span></li>
+        <li><span class="step">Collect</span><span class="work">\[\frac{dy}{dx}\cos x + 6y\frac{dy}{dx} = 8x + y\sin x\]</span></li>
+        <li><span class="step">Factor</span><span class="work">\[(\cos x + 6y)\frac{dy}{dx} = 8x + y\sin x\]</span></li>
+        <li><span class="step">Divide</span><span class="work">\[\frac{dy}{dx} = \frac{8x + y\sin x}{\cos x + 6y}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>dy/dx = (8x + y sin x)/(cos x + 6y)</p>
+    </div>
+  </details>
+</section>
+
+<section id="tangent">
+  <h2><span class="marker">6.3 &middot; Application</span>Tangent lines</h2>
+
+  <p>Implicit equations are often used to describe curves on a plane, starting with the basic equation of a circle such as \(x^2 + y^2 = 25\). To find the tangent line to a curve we need its slope, that is \(dy/dx\).</p>
+
+  <p>The circle equation is simple enough to be solved for \(y\). But we do not even need to do that in order to find \(y'\).</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find the tangent line to the circle \(x^2 + y^2 = 25\) at the point \((-3, 4)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivative</span><span class="work">of both sides: \[2x + 2yy' = 0\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[y' = \frac{-2x}{2y} = -\frac{x}{y}\]</span></li>
+        <li><span class="step">Slope</span><span class="work">at the point we have \(x = -3\) and \(y = 4\): \[y' = -\frac{-3}{4} = \frac34\]</span></li>
+        <li><span class="step">Line</span><span class="work">\[y - 4 = \frac34(x + 3)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y &minus; 4 = (3/4)(x + 3)</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 340 262" role="img" aria-label="The circle of radius 5 centered at the origin, with the tangent line at the point negative 3, 4 in its upper left part. The tangent line goes up from left to right">
+          <path class="axis" d="M20 148H326M160 252V14"/>
+          <path class="mark" d="M330 148l-8 -4.5v9zM160 10l-4.5 8h9z"/>
+          <text class="label" x="328" y="166" style="text-anchor:end">x</text>
+          <text class="label" x="169" y="22">y</text>
+          <circle class="curve" cx="160" cy="148" r="90"/>
+          <path class="curve-2" d="M23.2 138.1L161.8 34.1"/>
+          <path class="axis" d="M106 144L106 152"/>
+          <path class="axis" d="M156 76L164 76"/>
+          <path class="helper" d="M106 148L106 76"/>
+          <path class="helper" d="M106 76L160 76"/>
+          <circle class="dot" cx="106" cy="76" r="4.2"/>
+          <text class="label-soft" x="106" y="166" style="text-anchor:middle">−3</text>
+          <text class="label-soft" x="167" y="81">4</text>
+          <text class="label-key" x="96" y="66" style="text-anchor:end">(−3, 4)</text>
+          <text class="label-soft" x="253" y="166">5</text>
+        </svg>
+        <figcaption>The circle \(x^2 + y^2 = 25\) and its tangent line at \((-3, 4)\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <p>Here is an example of some historical interest: the <strong>Folium of Descartes</strong> (<em>folium</em> means leaf), with an implicit equation of the form \(x^3 + y^3 - cxy = 0\), where \(c\) is some constant.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 340 310" role="img" aria-label="The folium of Descartes. The curve comes from the upper left, passes through the origin, makes a leaf-shaped loop in the first quadrant, passes through the origin again and goes to the lower right. Both ends approach a dashed slanted line. The tangent line at the point 2, 1 on the lower side of the loop is drawn">
+      <path class="axis" d="M14 130H326M178 302V12"/>
+      <path class="mark" d="M330 130l-8 -4.5v9zM178 8l-4.5 8h9z"/>
+      <text class="label" x="328" y="148" style="text-anchor:end">x</text>
+      <text class="label" x="187" y="20">y</text>
+      <path class="axis" d="M34 126L34 134"/>
+      <path class="axis" d="M174 274L182 274"/>
+      <path class="axis" d="M70 126L70 134"/>
+      <path class="axis" d="M174 238L182 238"/>
+      <path class="axis" d="M106 126L106 134"/>
+      <path class="axis" d="M174 202L182 202"/>
+      <path class="axis" d="M142 126L142 134"/>
+      <path class="axis" d="M174 166L182 166"/>
+      <path class="axis" d="M214 126L214 134"/>
+      <path class="axis" d="M174 94L182 94"/>
+      <path class="axis" d="M250 126L250 134"/>
+      <path class="axis" d="M174 58L182 58"/>
+      <path class="axis" d="M286 126L286 134"/>
+      <path class="axis" d="M174 22L182 22"/>
+      <path class="helper" d="M19.6 25.6L289.6 295.6"/>
+      <path class="curve" d="M22.8 26L31.3 34.1L39.1 41.6L46.2 48.3L52.9 54.6L59.1 60.3L64.8 65.6L70.3 70.4L75.4 75L80.2 79.2L84.8 83.1L89.1 86.8L93.3 90.3L97.3 93.5L101.1 96.5L104.8 99.3L108.4 102L111.8 104.5L115.2 106.8L118.4 109L121.6 111.1L124.7 113L127.8 114.9L130.8 116.6L133.7 118.1L136.6 119.6L139.5 121L142.4 122.2L145.2 123.4L148 124.5L150.7 125.4L153.5 126.3L156.2 127.1L159 127.8L161.7 128.4L164.4 128.9L167.1 129.3L169.9 129.6L172.6 129.8L175.3 130L178 130L178 130L181.2 129.9L184.4 129.7L187.6 129.4L190.7 129L193.9 128.4L197.1 127.7L200.3 126.9L203.6 126L206.8 124.9L210 123.6L213.2 122.3L216.4 120.8L219.5 119.2L222.7 117.4L225.8 115.5L228.9 113.5L231.9 111.3L234.9 109L237.8 106.6L240.7 104L243.4 101.4L246 98.6L248.5 95.8L250.9 92.9L253.1 89.8L255.2 86.8L257 83.7L258.7 80.5L260.2 77.4L261.4 74.3L262.4 71.2L263.1 68.2L263.5 65.3L263.7 62.4L263.6 59.7L263.2 57.2L262.6 54.8L261.7 52.7L260.5 50.7L259 49L257.3 47.5L255.3 46.3L253.2 45.4L250.8 44.8L248.3 44.4L245.6 44.3L242.7 44.5L239.8 44.9L236.8 45.6L233.7 46.6L230.6 47.8L227.5 49.3L224.3 51L221.2 52.8L218.2 54.9L215.1 57.1L212.2 59.5L209.4 62L206.6 64.6L204 67.3L201.4 70.2L199 73.1L196.7 76.1L194.5 79.1L192.5 82.2L190.6 85.3L188.8 88.5L187.2 91.6L185.7 94.8L184.4 98L183.1 101.2L182 104.4L181.1 107.7L180.3 110.9L179.6 114.1L179 117.3L178.6 120.4L178.3 123.6L178.1 126.8L178 130L178 130L178 132.7L178.2 135.4L178.4 138.1L178.7 140.9L179.1 143.6L179.6 146.3L180.2 149L180.9 151.8L181.7 154.5L182.6 157.3L183.5 160L184.6 162.8L185.8 165.6L187 168.5L188.4 171.4L189.9 174.3L191.4 177.2L193.1 180.2L195 183.3L196.9 186.4L199 189.6L201.2 192.8L203.5 196.2L206 199.6L208.7 203.2L211.5 206.9L214.5 210.7L217.7 214.7L221.2 218.9L224.9 223.2L228.8 227.8L233 232.6L237.6 237.7L242.4 243.2L247.7 248.9L253.4 255.1L259.7 261.8L266.4 268.9L273.9 276.7L282 285.2"/>
+      <path class="curve-2" d="M205 150.2L300.4 31"/>
+      <circle class="dot" cx="250" cy="94" r="4.2"/>
+      <text class="label-key" x="260" y="106">(2, 1)</text>
+      <text class="label-soft" x="106" y="148" style="text-anchor:middle">−2</text>
+      <text class="label-soft" x="250" y="148" style="text-anchor:middle">2</text>
+      <text class="label-soft" x="170" y="207" style="text-anchor:end">−2</text>
+      <text class="label-soft" x="170" y="63" style="text-anchor:end">2</text>
+    </svg>
+    <figcaption>The folium of Descartes with \(c = \frac92\), and its tangent line at the point \((2, 1)\). The thin dashed line is an asymptote.</figcaption>
+  </figure>
+
+  <p>Descartes came up with this curve in 1638. He dared Fermat, who had just found a method for tangent lines, to find its tangent at any point. Fermat did it with ease, although Descartes himself could not. (See <a href="https://en.wikipedia.org/wiki/Folium_of_Descartes">Wikipedia</a>.)</p>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find the tangent line at the point \((2, 1)\) to the curve \(x^3 + y^3 - \dfrac92xy = 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivative</span><span class="work">\[3x^2 + 3y^2y' - \frac92(y + xy') = 0\]</span></li>
+        <li><span class="step">Collect</span><span class="work">\[3y^2y' - \frac92xy' = -3x^2 + \frac92y\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[y' = \frac{-3x^2 + \frac92y}{3y^2 - \frac92x}\]</span></li>
+        <li><span class="step">Slope</span><span class="work">plug in \(x = 2\) and \(y = 1\): \[\frac{-12 + \frac92}{3 - 9} = \frac{-24 + 9}{-12} = \frac{15}{12} = \frac54\]</span></li>
+        <li><span class="step">Line</span><span class="work">\[y - 1 = \frac54(x - 2)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y &minus; 1 = (5/4)(x &minus; 2)</p>
+    </div>
+  </details>
+</section>
+
+<section id="more">
+  <h2><span class="marker">6.3 &middot; Practice</span>Additional examples</h2>
+
+  <p>Find \(dy/dx\) by implicit differentiation.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(e^{x^2y^3} = x + y + xy\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Left side</span><span class="work">use \((e^u)' = e^u\cdot u'\), then the product rule: \[(e^{x^2y^3})' = e^{x^2y^3}\cdot(x^2y^3)'\]\[= e^{x^2y^3}\left(2xy^3 + x^2\cdot 3y^2y'\right)\]</span></li>
+        <li><span class="step">Right side</span><span class="work">\[(x + y + xy)' = 1 + y' + y + xy'\]</span></li>
+        <li><span class="step">Equal</span><span class="work">\[2xy^3e^{x^2y^3} + 3x^2y^2e^{x^2y^3}y'\]\[= 1 + y' + y + xy'\]</span></li>
+        <li><span class="step">Collect</span><span class="work">\[\left(3x^2y^2e^{x^2y^3} - 1 - x\right)y'\]\[= 1 + y - 2xy^3e^{x^2y^3}\]</span></li>
+        <li><span class="step">Divide</span><span class="work">\[y' = \frac{1 + y - 2xy^3e^{x^2y^3}}{3x^2y^2e^{x^2y^3} - 1 - x}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y&prime; = (1 + y &minus; 2xy&sup3;e<sup>x&sup2;y&sup3;</sup>)/(3x&sup2;y&sup2;e<sup>x&sup2;y&sup3;</sup> &minus; 1 &minus; x)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\ln(x + y^2) = \dfrac{x}{y}\)</p>
+  </div>
+
+  <!-- ADDED: the solution. The 2023 notes only state this problem. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Left side</span><span class="work">logarithmic chain rule: \[\left(\ln(x+y^2)\right)' = \frac{1 + 2yy'}{x + y^2}\]</span></li>
+        <li><span class="step">Right side</span><span class="work">quotient rule: \[\left(\frac{x}{y}\right)' = \frac{y - xy'}{y^2}\]</span></li>
+        <li><span class="step">Denominators</span><span class="work">set them equal and multiply by \(y^2(x+y^2)\): \[y^2(1 + 2yy') = (y - xy')(x + y^2)\]</span></li>
+        <li><span class="step">Expand</span><span class="work">\[y^2 + 2y^3y' = xy + y^3 - (x^2 + xy^2)y'\]</span></li>
+        <li><span class="step">Collect</span><span class="work">\[(2y^3 + x^2 + xy^2)y' = xy + y^3 - y^2\]</span></li>
+        <li><span class="step">Divide</span><span class="work">\[y' = \frac{xy + y^3 - y^2}{2y^3 + x^2 + xy^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y&prime; = (xy + y&sup3; &minus; y&sup2;)/(2y&sup3; + x&sup2; + xy&sup2;)</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Practice the chain rule with \(y\) inside: find \((y^5)'\), \((e^y)'\), and \((x^2y)'\), with \(y\) a function of \(x\).</li>
+    <li>Redo the example \(y\cos x = 4x^2 - 3y^2\) starting from a blank page.</li>
+    <li>Find the tangent line to the circle \(x^2 + y^2 = 25\) at the point \((3, 4)\). Compare it to the one at \((-3, 4)\).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 6.3</p>
+</footer>
+
+</div>
+</body>
+</html>

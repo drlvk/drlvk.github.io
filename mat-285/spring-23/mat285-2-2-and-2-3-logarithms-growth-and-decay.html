@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 2.2 part 2 and 2.3 &mdash; Properties of logarithms, growth and decay</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Properties of logarithms, growth and decay</h1>
+  <p class="standfirst">The second part of section 2.2, and section 2.3. How logarithms turn multiplication into addition, how to change the base, and how exponential functions describe growth and radioactive decay.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#operations">Why logarithms</a>
+  <a href="#inside">Exponentials</a>
+  <a href="#outside">Logarithms</a>
+  <a href="#breaking">Breaking into parts</a>
+  <a href="#combining">Combining</a>
+  <a href="#changelog">Change of base: logarithms</a>
+  <a href="#changeexp">Change of base: exponentials</a>
+  <a href="#growth">Growth and decay</a>
+  <a href="#decay">Radioactive decay</a>
+  <a href="#carbon">Carbon dating</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="operations">
+  <h2><span class="marker">2.2 &middot; Idea</span>Properties of logarithms</h2>
+
+  <p>Recall that \(y = \log_a x\) if \(a^y = x\).</p>
+
+  <p>Some arithmetic operations are easier to do than others.</p>
+
+  <ol>
+    <li>Addition is the easiest.</li>
+    <li>Multiplication is more difficult: it represents repeated addition.</li>
+    <li>Raising to a power (exponentiation) is yet more difficult: it represents repeated multiplication.</li>
+  </ol>
+
+  <p>Compare \(12 + 34\) (easy), \(12\cdot 34\) (moderate), and \(12^{34}\) (hard).</p>
+
+  <p>Logarithms were invented to reduce the arithmetic complexity: using them, one can replace multiplication by addition, and exponentiation by multiplication.</p>
+
+  <div class="note">
+    <p class="card-label">Not the same numbers</p>
+    <p>This does not mean that \(12\cdot 34\) becomes the same as \(12 + 34\). Logarithms convert multiplication of two numbers into addition of two <strong>different</strong> numbers.</p>
+  </div>
+</section>
+
+<section id="inside">
+  <h2><span class="marker">2.2 &middot; Recall</span>Exponential functions: simpler on the inside</h2>
+
+  <p>Recall the properties of exponential functions.</p>
+
+  <div class="card">
+    <p class="card-label">Exponential functions</p>
+    <ul class="keys">
+      <li>Multiplication outside turns into addition inside: \[a^x\, a^y = a^{x+y}\]</li>
+      <li>Division outside turns into subtraction inside: \[\frac{a^x}{a^y} = a^{x-y}\]</li>
+      <li>Raising to a power outside turns into multiplication inside: \[(a^x)^y = a^{xy}\]</li>
+    </ul>
+  </div>
+
+  <p>For exponential functions, things are <strong>simpler on the inside</strong>: we have a simpler operation inside of the exponential function than on the outside of it.</p>
+</section>
+
+<section id="outside">
+  <h2><span class="marker">2.2 &middot; Tool</span>Logarithms: simpler on the outside</h2>
+
+  <p>A logarithmic function is the inverse of an exponential function, so it turns all of the properties of the exponential function inside out.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>Multiplication inside becomes addition outside: \[\log_a(xy) = \log_a x + \log_a y\]</li>
+      <li>Division inside becomes subtraction outside: \[\log_a\left(\frac{x}{y}\right) = \log_a x - \log_a y\]</li>
+      <li>Raising to a power inside becomes multiplication outside: \[\log_a(x^r) = r\log_a x\]</li>
+    </ul>
+  </div>
+
+  <p>For example:</p>
+
+  <ul>
+    <li>\(\log_5(12\cdot 34) = \log_5 12 + \log_5 34\)</li>
+    <li>\(\ln(7x) = \ln 7 + \ln x\)</li>
+    <li>\(\ln\left(\dfrac{x}{100}\right) = \ln x - \ln 100\)</li>
+    <li>\(\ln(2^{1000}) = 1000\ln 2\)</li>
+    <li>\(\ln\sqrt{x} = \ln(x^{1/2}) = \dfrac12\ln x\)</li>
+  </ul>
+
+  <div class="note">
+    <p class="card-label">But not this</p>
+    <p>There is no such rule for addition inside of a logarithm. We cannot break up \(\log_5(12 + 34)\) or \(\ln(7 + x)\) in this way.</p>
+  </div>
+</section>
+
+<section id="breaking">
+  <h2><span class="marker">2.2 &middot; Method</span>Breaking logarithms into parts</h2>
+
+  <p>Let&rsquo;s start with concrete numbers.</p>
+
+  <div class="problem">
+    <p>If we wanted to express \(\log 30\) in another way, what properties of the number 30 would we use?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">30 = 5 &middot; 6</span><span class="work">\[\log 30 = \log 5 + \log 6\]</span></li>
+        <li><span class="step">30 = 3 &middot; 10</span><span class="work">\[\log 30 = \log 3 + \log 10\]</span></li>
+        <li><span class="step">30 = 2 &middot; 15</span><span class="work">\[\log 30 = \log 2 + \log 15\]</span></li>
+        <li><span class="step">30 = 2 &middot; 3 &middot; 5</span><span class="work">\[\log 30 = \log 2 + \log 3 + \log 5\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>Its factors. Each way of factoring 30 gives a different sum.</p>
+      <p>On a calculator, each of these sums is approximately 1.4771, the same as \(\log 30\).</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What can we do with \(\ln 1{,}000{,}000{,}000{,}000\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Power of 10</span><span class="work">\[\ln 1{,}000{,}000{,}000{,}000 = \ln(10^{12})\]</span></li>
+        <li><span class="step">Bring it out</span><span class="work">\[\ln(10^{12}) = 12\ln 10\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>12 ln 10 &asymp; 27.631</p>
+    </div>
+  </details>
+
+  <p>Next, try this with formulas.</p>
+
+  <div class="problem">
+    <p>Break into parts: \(\log(5x^3)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Product</span><span class="work">\[\log(5x^3) = \log 5 + \log(x^3)\]</span></li>
+        <li><span class="step">Power</span><span class="work">\[= \log 5 + 3\log x\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>log 5 + 3 log x</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Break into parts: \(\ln\dfrac{(4 - x)\sqrt{x}}{(3x + 2)^2}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Quotient</span><span class="work">\[\ln\big((4-x)\sqrt{x}\big) - \ln\big((3x+2)^2\big)\]</span></li>
+        <li><span class="step">Product</span><span class="work">\[\ln(4-x) + \ln\sqrt{x} - \ln\big((3x+2)^2\big)\]</span></li>
+        <li><span class="step">Powers</span><span class="work">\[\ln(4-x) + \tfrac12\ln x - 2\ln(3x+2)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>ln(4 &minus; x) + (1/2) ln x &minus; 2 ln(3x + 2)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Break into parts: \(\log_2\dfrac{16}{3^x}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Quotient</span><span class="work">\[\log_2 16 - \log_2(3^x)\]</span></li>
+        <li><span class="step">Power</span><span class="work">\[\log_2 16 - x\log_2 3\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\(\log_2 16 = 4\) because \(2^4 = 16\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>4 &minus; x log<sub>2</sub> 3</p>
+    </div>
+  </details>
+</section>
+
+<section id="combining">
+  <h2><span class="marker">2.2 &middot; Method</span>Combining logarithms</h2>
+
+  <p>To solve an equation containing multiple logarithms, we may need to combine them into one, reading the properties from right to left. For example,</p>
+
+  \[\log_a x + \log_a y = \log_a(xy)\]
+
+  \[\log_a x - \log_a y = \log_a\frac{x}{y}\]
+
+  <div class="problem">
+    <p>Solve the equation \(\ln(x + 5) - \ln x = \dfrac12\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Combine</span><span class="work">\[\ln\left(\frac{x+5}{x}\right) = \frac12\]</span></li>
+        <li><span class="step">Exponential form</span><span class="work">\[\frac{x+5}{x} = e^{1/2}\]</span></li>
+        <li><span class="step">Divide</span><span class="work">\[1 + \frac5x = e^{1/2}\]</span></li>
+        <li><span class="step">Subtract 1</span><span class="work">\[\frac5x = e^{1/2} - 1\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[x = \frac{5}{e^{1/2} - 1}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x = 5 / (e<sup>1/2</sup> &minus; 1) &asymp; 7.71</p>
+    </div>
+  </details>
+</section>
+
+<section id="changelog">
+  <h2><span class="marker">2.2 &middot; Tool</span>Change of base formula for logarithms</h2>
+
+  <p>The properties of logarithms work with any base: breaking a logarithm base 7 into several others, we still get logarithms base 7. But sometimes we may want to change the base, because:</p>
+
+  <ul>
+    <li>the TI 83/84 only calculates decimal \(\log x\) and natural \(\ln x\) logarithms;</li>
+    <li>in calculus, the natural logarithm \(\ln x\) works much better than any other.</li>
+  </ul>
+
+  <p>Because this is a calculus course, we will only need the change of base to the natural logarithm.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[\log_a x = \frac{\ln x}{\ln a}\]</li>
+    </ul>
+  </div>
+
+  <p>For example, we can express \(\log_2 7\) as \(\dfrac{\ln 7}{\ln 2}\), which is approximately 2.807. Or we can graph the function \(y = \log_2 x\) on a calculator by entering \(\ln(x)/\ln(2)\).</p>
+</section>
+
+<section id="changeexp">
+  <h2><span class="marker">2.2 &middot; Tool</span>Change of base formula for exponential functions</h2>
+
+  <p>We can change any exponential function into one with base \(e\). Indeed, \(a = e^{\ln a}\). For example, \(5 = e^{\ln 5}\), just as \(5 = (\sqrt5)^2\). It follows that</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[a^x = \left(e^{\ln a}\right)^x = e^{x\ln a}\]</li>
+    </ul>
+  </div>
+
+  <p>We just get the extra factor of \(\ln a\) in the exponent. For example, \(7^x = e^{x\ln 7}\).</p>
+
+  <p>Notice how this mirrors the change of base for logarithms, where we <strong>divide</strong> by the same \(\ln a\).</p>
+
+  <div class="problem">
+    <p>The U.S. population of bald eagles has been estimated as \(f(t) = 487\cdot 1.0723^t\), where \(t\) is the number of years since 1963. Rewrite this as an exponential function with base \(e\). What does it give for 2023?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Change base</span><span class="work">\[f(t) = 487\cdot e^{t\ln 1.0723}\]</span></li>
+        <li><span class="step">Compute</span><span class="work">\(\ln 1.0723 \approx 0.0698\), so \[f(t) = 487\,e^{0.0698t}\]</span></li>
+        <li><span class="step">In 2023</span><span class="work">\(t = 60\): \[487\,e^{0.0698\cdot 60} \approx 32089\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f(t) = 487e<sup>0.0698t</sup>; about 32,089 in 2023</p>
+    </div>
+  </details>
+</section>
+
+<section id="growth">
+  <h2><span class="marker">2.3 &middot; Application</span>Growth and decay</h2>
+
+  <p>Let&rsquo;s generalize the example of the eagle population. Suppose we are tracking some quantity \(y\) (population, price, or amount of something) as a function of time \(t\). It is convenient to measure \(t\) so that \(t = 0\) corresponds to the beginning of our observations. Let \(y_0\) be the quantity observed at the initial time \(t = 0\).</p>
+
+  <p>Sometimes, the quantity \(y\) at time \(t\) turns out to be equal to \(y_0e^{kt}\) with some constant \(k\).</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[y = y_0e^{kt}\]</li>
+      <li><strong>exponential growth</strong> if \(k &gt; 0\)</li>
+      <li><strong>exponential decay</strong> if \(k &lt; 0\)</li>
+    </ul>
+  </div>
+
+  <p>For eagles, \(y_0 = 487\) and \(k = 0.0698\), so we have exponential growth.</p>
+
+  <p>Here are the graphs with \(y_0 = 10\) and \(k\) equal to 0.1, 0.5, \(-0.1\), and \(-0.5\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 232" role="img" aria-label="Four exponential curves starting at height 10. With k equal to 0.5 and 0.1 they rise, the first one much faster. With k equal to negative 0.1 and negative 0.5 they fall toward the t axis">
+      <path class="axis" d="M24 206H366M50 224V14"/>
+      <path class="mark" d="M370 206l-8 -4.5v9zM50 10l-4.5 8h9z"/>
+      <text class="label" x="368" y="224" style="text-anchor:end">t</text>
+      <text class="label" x="59" y="22">y</text>
+      <path class="curve" d="M50 164L51.9 163L53.9 161.9L55.8 160.8L57.7 159.7L59.7 158.6L61.6 157.4L63.5 156.3L65.5 155L67.4 153.8L69.3 152.5L71.3 151.2L73.2 149.9L75.1 148.5L77.1 147.1L79 145.6L80.9 144.2L82.9 142.7L84.8 141.1L86.7 139.5L88.7 137.9L90.6 136.2L92.5 134.5L94.5 132.8L96.4 131L98.3 129.2L100.3 127.3L102.2 125.3L104.1 123.4L106.1 121.4L108 119.3L109.9 117.2L111.9 115L113.8 112.8L115.7 110.5L117.7 108.1L119.6 105.7L121.5 103.3L123.5 100.8L125.4 98.2L127.3 95.6L129.3 92.9L131.2 90.1L133.1 87.3L135.1 84.4L137 81.4L138.9 78.3L140.9 75.2L142.8 72L144.7 68.7L146.7 65.4L148.6 61.9L150.5 58.4L152.5 54.8L154.4 51.1L156.3 47.3L158.3 43.4L160.2 39.5L162.1 35.4L164.1 31.2L166 26.9"/>
+      <path class="curve" d="M50 164L54.3 163.5L58.5 163.1L62.8 162.6L67.1 162.2L71.3 161.7L75.6 161.2L79.9 160.7L84.1 160.3L88.4 159.8L92.7 159.3L96.9 158.8L101.2 158.3L105.5 157.8L109.7 157.2L114 156.7L118.3 156.2L122.5 155.6L126.8 155.1L131.1 154.6L135.3 154L139.6 153.5L143.9 152.9L148.1 152.3L152.4 151.7L156.7 151.2L160.9 150.6L165.2 150L169.5 149.4L173.7 148.8L178 148.2L182.3 147.5L186.5 146.9L190.8 146.3L195.1 145.6L199.3 145L203.6 144.3L207.9 143.7L212.1 143L216.4 142.3L220.7 141.7L224.9 141L229.2 140.3L233.5 139.6L237.7 138.8L242 138.1L246.3 137.4L250.5 136.7L254.8 135.9L259.1 135.2L263.3 134.4L267.6 133.6L271.9 132.9L276.1 132.1L280.4 131.3L284.7 130.5L288.9 129.7L293.2 128.9L297.5 128L301.7 127.2L306 126.3"/>
+      <path class="curve-2" d="M50 164L54.3 164.4L58.5 164.9L62.8 165.3L67.1 165.8L71.3 166.2L75.6 166.6L79.9 167L84.1 167.4L88.4 167.8L92.7 168.2L96.9 168.6L101.2 169L105.5 169.4L109.7 169.8L114 170.2L118.3 170.6L122.5 171L126.8 171.3L131.1 171.7L135.3 172.1L139.6 172.4L143.9 172.8L148.1 173.1L152.4 173.5L156.7 173.8L160.9 174.2L165.2 174.5L169.5 174.8L173.7 175.2L178 175.5L182.3 175.8L186.5 176.1L190.8 176.5L195.1 176.8L199.3 177.1L203.6 177.4L207.9 177.7L212.1 178L216.4 178.3L220.7 178.6L224.9 178.9L229.2 179.2L233.5 179.5L237.7 179.7L242 180L246.3 180.3L250.5 180.6L254.8 180.8L259.1 181.1L263.3 181.4L267.6 181.6L271.9 181.9L276.1 182.1L280.4 182.4L284.7 182.6L288.9 182.9L293.2 183.1L297.5 183.4L301.7 183.6L306 183.9"/>
+      <path class="curve-2" d="M50 164L54.3 166.2L58.5 168.2L62.8 170.2L67.1 172.1L71.3 173.8L75.6 175.5L79.9 177.1L84.1 178.6L88.4 180L92.7 181.4L96.9 182.6L101.2 183.9L105.5 185L109.7 186.1L114 187.1L118.3 188.1L122.5 189L126.8 189.9L131.1 190.8L135.3 191.5L139.6 192.3L143.9 193L148.1 193.7L152.4 194.3L156.7 194.9L160.9 195.5L165.2 196L169.5 196.6L173.7 197.1L178 197.5L182.3 198L186.5 198.4L190.8 198.8L195.1 199.1L199.3 199.5L203.6 199.8L207.9 200.2L212.1 200.5L216.4 200.8L220.7 201L224.9 201.3L229.2 201.5L233.5 201.8L237.7 202L242 202.2L246.3 202.4L250.5 202.6L254.8 202.8L259.1 202.9L263.3 203.1L267.6 203.2L271.9 203.4L276.1 203.5L280.4 203.6L284.7 203.8L288.9 203.9L293.2 204L297.5 204.1L301.7 204.2L306 204.3"/>
+      <circle class="dot" cx="50" cy="164" r="4.2"/>
+      <text class="label-key" x="40" y="168" style="text-anchor:end">10</text>
+      <text class="label" x="175" y="34.9">k = 0.5</text>
+      <text class="label" x="314" y="130.3">k = 0.1</text>
+      <text class="label-soft" x="314" y="187.9">k = −0.1</text>
+      <text class="label-soft" x="174" y="189.1">k = −0.5</text>
+    </svg>
+    <figcaption>The graphs of \(y = 10e^{kt}\). All start at \(y_0 = 10\). Growth (solid) for \(k &gt; 0\), decay (dashed) for \(k &lt; 0\).</figcaption>
+  </figure>
+</section>
+
+<section id="decay">
+  <h2><span class="marker">2.3 &middot; Application</span>Radioactive decay</h2>
+
+  <p>The speed of decay of a radioactive material is usually measured by its <strong>half-life</strong> \(T\), which indicates how long it takes for the amount to be reduced in half.</p>
+
+  <p>Take the formula \(y = y_0e^{kt}\), where \(k &lt; 0\) since this is decay. Equating \(y\) to half of the initial amount, \(y_0/2\), we find the relation between \(k\) and \(T\):</p>
+
+  \[e^{kT} = \frac12\]
+
+  \[kT = \ln\left(\frac12\right) = -\ln 2\]
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[k = \frac{-\ln 2}{T}\]</li>
+      <li>\[T = \frac{-\ln 2}{k}\]</li>
+    </ul>
+  </div>
+
+  <p>A long half-life means that \(k\) is close to 0, that is, slow decay.</p>
+
+  <table>
+    <caption>Half-lives of some isotopes</caption>
+    <thead><tr><th scope="col">Isotope</th><th scope="col">Half-life</th></tr></thead>
+    <tbody>
+      <tr><td>Uranium-238, the most common isotope of uranium</td><td>4,500,000,000 years</td></tr>
+      <tr><td>Uranium-235, used in nuclear reactors</td><td>700,000,000 years</td></tr>
+      <tr><td>Carbon-14, an unstable isotope of carbon</td><td>5,600 years</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ROUNDING: the 2023 notes have -0.000123 and, in the next example, -0.0014. Both were cut off rather than rounded. -->
+
+  <p>For example, carbon-14 has \(k = \dfrac{-\ln 2}{5600} \approx -0.000124\).</p>
+
+  <div class="problem">
+    <p>Find the half-life of a radioactive material that is reduced by 10% in 72 hours.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">After 72 hours</span><span class="work">\(t = 72\) and 90% is left, so \(y = 0.9y_0\)</span></li>
+        <li><span class="step">Substitute</span><span class="work">\[0.9y_0 = y_0e^{72k}\]</span></li>
+        <li><span class="step">Cancel</span><span class="work">\[0.9 = e^{72k}\]</span></li>
+        <li><span class="step">Take ln</span><span class="work">\[\ln 0.9 = 72k\]</span></li>
+        <li><span class="step">Solve for k</span><span class="work">\[k = \frac{\ln 0.9}{72} \approx -0.00146\]</span></li>
+        <li><span class="step">Half-life</span><span class="work">\[T = \frac{-\ln 2}{k} = \frac{-72\ln 2}{\ln 0.9} \approx 474\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>about 474 hours</p>
+      <p>In the last step, use the exact formula for \(k\), not the rounded value.</p>
+    </div>
+  </details>
+</section>
+
+<section id="carbon">
+  <h2><span class="marker">2.3 &middot; Application</span>Carbon dating</h2>
+
+  <p>The idea of <strong>carbon dating</strong> is that organic materials contain both the stable isotope carbon-12 and the unstable carbon-14. By comparing their amounts, one can determine how much carbon-14 was there originally (for example, when the plant died). This information leads to an estimate of the age of the sample.</p>
+
+  <div class="problem">
+    <p>A sample contains 75% of its original carbon-14. How old is it?</p>
+  </div>
+
+  <!-- ADDED: the 2023 notes state this example but do not solve it. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Set up</span><span class="work">\(y = 0.75y_0\), so \[0.75 = e^{kt}\]</span></li>
+        <li><span class="step">Take ln</span><span class="work">\[\ln 0.75 = kt\]</span></li>
+        <li><span class="step">Solve</span><span class="work">with \(k = \dfrac{-\ln 2}{5600}\), \[t = \frac{\ln 0.75}{k} = \frac{-5600\ln 0.75}{\ln 2} \approx 2324\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>about 2,300 years old</p>
+      <p>The answer is less than one half-life, as it should be, since more than half of the carbon-14 is still there.</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize the three properties of logarithms and the two change of base formulas.</li>
+    <li>Redo the examples of breaking logarithms into parts with the solutions hidden.</li>
+    <li>Be able to derive \(k = \frac{-\ln 2}{T}\) from \(y = y_0e^{kt}\).</li>
+    <li>Redo the 72-hour example starting from a blank page.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Sections 2.2 part 2 and 2.3</p>
+</footer>
+
+</div>
+</body>
+</html>

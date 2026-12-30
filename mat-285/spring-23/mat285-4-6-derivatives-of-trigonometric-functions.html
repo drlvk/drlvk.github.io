@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 4.6 &mdash; Derivatives of trigonometric functions</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Derivatives of trigonometric functions</h1>
+  <p class="standfirst">Section 4.6. Sine and cosine flip-flop. From them we get the other four trigonometric functions, and then combine everything with the chain rule.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#sincos">Sine and cosine</a>
+  <a href="#other">Tangent and secant</a>
+  <a href="#table">Table</a>
+  <a href="#composition">Composition</a>
+  <a href="#practice">More practice</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="sincos">
+  <h2><span class="marker">4.6 &middot; Rule</span>The derivatives of sine and cosine</h2>
+
+  <p>The sine and cosine have a flip-flopping pattern of derivatives:</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[(\sin x)' = \cos x\]</li>
+      <li>\[(\cos x)' = -\sin x\]</li>
+    </ul>
+    <p>This works only when \(x\) is measured in <strong>radians</strong>, not in degrees.</p>
+  </div>
+
+  <p>The textbook has a proof of these formulas but we do not need to go through it. Instead, let&rsquo;s see why these formulas make sense from the graphs of \(\sin x\) and \(\cos x\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 366" role="img" aria-label="The graphs of sine, solid, and cosine, dashed, drawn twice. Top: at 0 the sine has slope 1 and the cosine has value 1; at pi over 2 the sine has slope 0 and the cosine has value 0. Bottom: at 0 the cosine has slope 0 and the sine has value 0; at pi over 2 the cosine has slope negative 1 and the sine has value 1; at 3 pi over 2 the cosine has slope 1 and the sine has value negative 1">
+      <path class="axis" d="M8 88H462M112 164V16"/>
+      <path class="mark" d="M466 88l-8 -4.5v9zM112 12l-4.5 8h9z"/>
+      <text class="label" x="464" y="106" style="text-anchor:end">x</text>
+      <text class="label" x="121" y="24">y</text>
+      <path class="curve" d="M13.3 120.7L17 123.4L20.6 125.8L24.3 128L27.9 129.8L31.6 131.3L35.2 132.5L38.9 133.3L42.6 133.8L46.2 134L49.9 133.8L53.5 133.3L57.2 132.4L60.8 131.2L64.5 129.6L68.2 127.8L71.8 125.6L75.5 123.1L79.1 120.4L82.8 117.5L86.4 114.3L90.1 110.9L93.8 107.4L97.4 103.6L101.1 99.8L104.7 95.9L108.4 91.9L112.1 87.9L115.7 83.9L119.4 80L123 76.1L126.7 72.2L130.3 68.5L134 65L137.7 61.6L141.3 58.4L145 55.5L148.6 52.8L152.3 50.3L155.9 48.2L159.6 46.3L163.3 44.8L166.9 43.6L170.6 42.7L174.2 42.2L177.9 42L181.5 42.2L185.2 42.7L188.9 43.5L192.5 44.7L196.2 46.3L199.8 48.1L203.5 50.2L207.1 52.7L210.8 55.4L214.5 58.3L218.1 61.5L221.8 64.8L225.4 68.4L229.1 72.1L232.8 75.9L236.4 79.8L240.1 83.8L243.7 87.8L247.4 91.8L251 95.7L254.7 99.6L258.4 103.5L262 107.2L265.7 110.7L269.3 114.1L273 117.3L276.6 120.3L280.3 123L284 125.5L287.6 127.7L291.3 129.5L294.9 131.1L298.6 132.3L302.2 133.2L305.9 133.8L309.6 134L313.2 133.9L316.9 133.4L320.5 132.5L324.2 131.4L327.8 129.9L331.5 128.1L335.2 125.9L338.8 123.5L342.5 120.9L346.1 117.9L349.8 114.8L353.4 111.4L357.1 107.9L360.8 104.2L364.4 100.4L368.1 96.5L371.7 92.5L375.4 88.5L379.1 84.5L382.7 80.6L386.4 76.6L390 72.8L393.7 69.1L397.3 65.5L401 62.1L404.7 58.9L408.3 55.9L412 53.2L415.6 50.7L419.3 48.5L422.9 46.6L426.6 45L430.3 43.7L433.9 42.8L437.6 42.2L441.2 42L444.9 42.1L448.5 42.6L452.2 43.4"/>
+      <path class="curve-2" d="M13.3 120.3L17 117.4L20.6 114.2L24.3 110.8L27.9 107.2L31.6 103.5L35.2 99.7L38.9 95.8L42.6 91.8L46.2 87.8L49.9 83.8L53.5 79.8L57.2 75.9L60.8 72.1L64.5 68.4L68.2 64.9L71.8 61.5L75.5 58.3L79.1 55.4L82.8 52.7L86.4 50.3L90.1 48.1L93.8 46.3L97.4 44.7L101.1 43.5L104.7 42.7L108.4 42.2L112.1 42L115.7 42.2L119.4 42.7L123 43.6L126.7 44.8L130.3 46.3L134 48.2L137.7 50.3L141.3 52.8L145 55.5L148.6 58.4L152.3 61.6L155.9 65L159.6 68.5L163.3 72.2L166.9 76L170.6 79.9L174.2 83.9L177.9 87.9L181.5 91.9L185.2 95.9L188.9 99.8L192.5 103.6L196.2 107.3L199.8 110.9L203.5 114.3L207.1 117.4L210.8 120.4L214.5 123.1L218.1 125.6L221.8 127.7L225.4 129.6L229.1 131.2L232.8 132.4L236.4 133.3L240.1 133.8L243.7 134L247.4 133.8L251 133.3L254.7 132.5L258.4 131.3L262 129.8L265.7 128L269.3 125.9L273 123.4L276.6 120.8L280.3 117.8L284 114.7L287.6 111.3L291.3 107.8L294.9 104.1L298.6 100.3L302.2 96.4L305.9 92.4L309.6 88.4L313.2 84.4L316.9 80.4L320.5 76.5L324.2 72.7L327.8 69L331.5 65.4L335.2 62L338.8 58.8L342.5 55.8L346.1 53.1L349.8 50.6L353.4 48.4L357.1 46.5L360.8 45L364.4 43.7L368.1 42.8L371.7 42.2L375.4 42L379.1 42.1L382.7 42.6L386.4 43.4L390 44.6L393.7 46.1L397.3 47.9L401 50L404.7 52.4L408.3 55L412 57.9L415.6 61.1L419.3 64.4L422.9 68L426.6 71.6L430.3 75.4L433.9 79.3L437.6 83.3L441.2 87.3L444.9 91.3L448.5 95.3L452.2 99.2"/>
+      <path class="grid" d="M46 84V92M178 84V92M243.9 84V92M309.9 84V92M375.9 84V92M441.9 84V92"/>
+      <path class="axis" d="M91.8 110.2L132.2 65.8"/>
+      <circle class="dot" cx="112" cy="88" r="4.2"/>
+      <path class="axis" d="M156 42L200 42"/>
+      <circle class="dot" cx="178" cy="42" r="4.2"/>
+      <text class="label" x="132" y="106">slope 1</text>
+      <text class="label" x="178" y="32" style="text-anchor:middle">slope 0</text>
+      <text class="label-soft" x="341.9" y="36" style="text-anchor:end">cos x</text>
+      <text class="label-soft" x="427.9" y="34" style="text-anchor:middle">sin x</text>
+      <text class="label-soft" x="249.9" y="81">π</text>
+      <text class="label-soft" x="380.9" y="105">2π</text>
+      <path class="axis" d="M8 272H462M112 348V200"/>
+      <path class="mark" d="M466 272l-8 -4.5v9zM112 196l-4.5 8h9z"/>
+      <text class="label" x="464" y="290" style="text-anchor:end">x</text>
+      <text class="label" x="121" y="208">y</text>
+      <path class="curve" d="M13.3 304.7L17 307.4L20.6 309.8L24.3 312L27.9 313.8L31.6 315.3L35.2 316.5L38.9 317.3L42.6 317.8L46.2 318L49.9 317.8L53.5 317.3L57.2 316.4L60.8 315.2L64.5 313.6L68.2 311.8L71.8 309.6L75.5 307.1L79.1 304.4L82.8 301.5L86.4 298.3L90.1 294.9L93.8 291.4L97.4 287.6L101.1 283.8L104.7 279.9L108.4 275.9L112.1 271.9L115.7 267.9L119.4 264L123 260.1L126.7 256.2L130.3 252.5L134 249L137.7 245.6L141.3 242.4L145 239.5L148.6 236.8L152.3 234.3L155.9 232.2L159.6 230.3L163.3 228.8L166.9 227.6L170.6 226.7L174.2 226.2L177.9 226L181.5 226.2L185.2 226.7L188.9 227.5L192.5 228.7L196.2 230.3L199.8 232.1L203.5 234.2L207.1 236.7L210.8 239.4L214.5 242.3L218.1 245.5L221.8 248.8L225.4 252.4L229.1 256.1L232.8 259.9L236.4 263.8L240.1 267.8L243.7 271.8L247.4 275.8L251 279.7L254.7 283.6L258.4 287.5L262 291.2L265.7 294.7L269.3 298.1L273 301.3L276.6 304.3L280.3 307L284 309.5L287.6 311.7L291.3 313.5L294.9 315.1L298.6 316.3L302.2 317.2L305.9 317.8L309.6 318L313.2 317.9L316.9 317.4L320.5 316.5L324.2 315.4L327.8 313.9L331.5 312.1L335.2 309.9L338.8 307.5L342.5 304.9L346.1 301.9L349.8 298.8L353.4 295.4L357.1 291.9L360.8 288.2L364.4 284.4L368.1 280.5L371.7 276.5L375.4 272.5L379.1 268.5L382.7 264.6L386.4 260.6L390 256.8L393.7 253.1L397.3 249.5L401 246.1L404.7 242.9L408.3 239.9L412 237.2L415.6 234.7L419.3 232.5L422.9 230.6L426.6 229L430.3 227.7L433.9 226.8L437.6 226.2L441.2 226L444.9 226.1L448.5 226.6L452.2 227.4"/>
+      <path class="curve-2" d="M13.3 304.3L17 301.4L20.6 298.2L24.3 294.8L27.9 291.2L31.6 287.5L35.2 283.7L38.9 279.8L42.6 275.8L46.2 271.8L49.9 267.8L53.5 263.8L57.2 259.9L60.8 256.1L64.5 252.4L68.2 248.9L71.8 245.5L75.5 242.3L79.1 239.4L82.8 236.7L86.4 234.3L90.1 232.1L93.8 230.3L97.4 228.7L101.1 227.5L104.7 226.7L108.4 226.2L112.1 226L115.7 226.2L119.4 226.7L123 227.6L126.7 228.8L130.3 230.3L134 232.2L137.7 234.3L141.3 236.8L145 239.5L148.6 242.4L152.3 245.6L155.9 249L159.6 252.5L163.3 256.2L166.9 260L170.6 263.9L174.2 267.9L177.9 271.9L181.5 275.9L185.2 279.9L188.9 283.8L192.5 287.6L196.2 291.3L199.8 294.9L203.5 298.3L207.1 301.4L210.8 304.4L214.5 307.1L218.1 309.6L221.8 311.7L225.4 313.6L229.1 315.2L232.8 316.4L236.4 317.3L240.1 317.8L243.7 318L247.4 317.8L251 317.3L254.7 316.5L258.4 315.3L262 313.8L265.7 312L269.3 309.9L273 307.4L276.6 304.8L280.3 301.8L284 298.7L287.6 295.3L291.3 291.8L294.9 288.1L298.6 284.3L302.2 280.4L305.9 276.4L309.6 272.4L313.2 268.4L316.9 264.4L320.5 260.5L324.2 256.7L327.8 253L331.5 249.4L335.2 246L338.8 242.8L342.5 239.8L346.1 237.1L349.8 234.6L353.4 232.4L357.1 230.5L360.8 229L364.4 227.7L368.1 226.8L371.7 226.2L375.4 226L379.1 226.1L382.7 226.6L386.4 227.4L390 228.6L393.7 230.1L397.3 231.9L401 234L404.7 236.4L408.3 239L412 241.9L415.6 245.1L419.3 248.4L422.9 252L426.6 255.6L430.3 259.4L433.9 263.3L437.6 267.3L441.2 271.3L444.9 275.3L448.5 279.3L452.2 283.2"/>
+      <path class="grid" d="M46 268V276M178 268V276M243.9 268V276M309.9 268V276M375.9 268V276M441.9 268V276"/>
+      <path class="axis" d="M90 226L134 226"/>
+      <circle class="dot" cx="112" cy="226" r="4.2"/>
+      <path class="axis" d="M157.7 249.8L198.2 294.2"/>
+      <circle class="dot" cx="178" cy="272" r="4.2"/>
+      <path class="axis" d="M289.7 294.2L330.1 249.8"/>
+      <circle class="dot" cx="309.9" cy="272" r="4.2"/>
+      <text class="label" x="104" y="218" style="text-anchor:end">slope 0</text>
+      <text class="label" x="174" y="302" style="text-anchor:end">slope −1</text>
+      <text class="label" x="295.9" y="263" style="text-anchor:end">slope 1</text>
+      <circle class="hole" cx="178" cy="226" r="4.2"/>
+      <circle class="hole" cx="309.9" cy="318" r="4.2"/>
+      <circle class="hole" cx="112" cy="272" r="4.2"/>
+      <text class="label-soft" x="182" y="216">value 1</text>
+      <text class="label-soft" x="309.9" y="336" style="text-anchor:middle">value −1</text>
+    </svg>
+    <figcaption>Sine is solid, cosine is dashed. Top: the slope of sine is the value of cosine. Bottom: the slope of cosine is the value of sine with the opposite sign.</figcaption>
+  </figure>
+
+  <table>
+    <caption>Comparing slopes and values</caption>
+    <thead><tr><th scope="col">At</th><th scope="col">Slope of sine</th><th scope="col">Value of cosine</th><th scope="col">Slope of cosine</th><th scope="col">Value of sine</th></tr></thead>
+    <tbody>
+      <tr><td>\(x = 0\)</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>\(x = \dfrac{\pi}{2}\)</td><td>0</td><td>0</td><td>&minus;1</td><td>1</td></tr>
+      <tr><td>\(x = \dfrac{3\pi}{2}\)</td><td>0</td><td>0</td><td>1</td><td>&minus;1</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="other">
+  <h2><span class="marker">4.6 &middot; Rule</span>Tangent and secant</h2>
+
+  <p>We can find the derivatives of the tangent and secant functions. Recall \(\tan x = \dfrac{\sin x}{\cos x}\) and \(\sec x = \dfrac{1}{\cos x}\).</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find \((\tan x)'\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Quotient rule</span><span class="work">\[\frac{(\sin x)'\cos x - \sin x(\cos x)'}{(\cos x)^2}\]</span></li>
+        <li><span class="step">Derivatives</span><span class="work">\[= \frac{\cos x\cos x - \sin x(-\sin x)}{(\cos x)^2}\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">recall \(\cos^2 x + \sin^2 x = 1\): \[= \frac{\cos^2 x + \sin^2 x}{(\cos x)^2} = \frac{1}{\cos^2 x} = \sec^2 x\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(tan x)&prime; = sec&sup2; x</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 214 192" role="img" aria-label="The unit circle with a right triangle inside it. The hypotenuse is a radius of length 1, the horizontal leg is cosine x and the vertical leg is sine x">
+          <circle class="axis" cx="104" cy="96" r="84"/>
+          <path class="curve" d="M104 96L138.3 19.3"/>
+          <path class="curve" d="M104 96L138.3 96"/>
+          <path class="curve" d="M138.3 96L138.3 19.3"/>
+          <path class="axis" d="M129.3 96L129.3 87L138.3 87"/>
+          <circle class="dot" cx="138.3" cy="19.3" r="4.2"/>
+          <text class="label" x="114.2" y="57.7" style="text-anchor:end">1</text>
+          <text class="label" x="121.2" y="113" style="text-anchor:middle">cos x</text>
+          <text class="label" x="144.3" y="68">sin x</text>
+        </svg>
+        <figcaption>The Pythagorean theorem on the unit circle.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find \((\sec x)'\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">as a negative power: \(\dfrac{1}{\cos x} = (\cos x)^{-1}\)</span></li>
+        <li><span class="step">Power chain</span><span class="work">\[\left((\cos x)^{-1}\right)' = -1(\cos x)^{-2}(\cos x)'\]\[= (\cos x)^{-2}\sin x\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[= \frac{\sin x}{(\cos x)(\cos x)} = \frac{\sin x}{\cos x}\cdot\frac{1}{\cos x}\]\[= \tan x\,\sec x\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(sec x)&prime; = sec x tan x</p>
+    </div>
+  </details>
+
+  <p>You should remember these.</p>
+</section>
+
+<section id="table">
+  <h2><span class="marker">4.6 &middot; Reference</span>The table of trigonometric derivatives</h2>
+
+  <p>The derivatives of complementary trigonometric functions (cotangent, cosecant) have a minus sign, and otherwise are obtained by &ldquo;translating&rdquo; the formulas above into complementary functions.</p>
+
+  <ul>
+    <li>\((\tan x)' = \sec^2 x\). Therefore, \((\cot x)' = -\csc^2 x\).</li>
+    <li>\((\sec x)' = \sec x\tan x\). Therefore, \((\csc x)' = -\csc x\cot x\).</li>
+  </ul>
+
+  <p>Notice that the derivative of cosine also follows this pattern.</p>
+
+  <table>
+    <caption>Trigonometric derivatives</caption>
+    <thead><tr><th scope="col">Function</th><th scope="col">&ldquo;Co-&rdquo; function</th></tr></thead>
+    <tbody>
+      <tr><td>\((\sin x)' = \cos x\)</td><td>\((\cos x)' = -\sin x\)</td></tr>
+      <tr><td>\((\tan x)' = \sec^2 x\)</td><td>\((\cot x)' = -\csc^2 x\)</td></tr>
+      <tr><td>\((\sec x)' = \sec x\tan x\)</td><td>\((\csc x)' = -\csc x\cot x\)</td></tr>
+    </tbody>
+  </table>
+
+  <p>The derivative of a &ldquo;co-&rdquo; function has a minus sign.</p>
+</section>
+
+<section id="composition">
+  <h2><span class="marker">4.6 &middot; Practice</span>Composition involving trigonometric functions</h2>
+
+  <h3>Trigonometric function inside</h3>
+
+  <p>Trigonometric functions are often raised to a power, like in the famous identity \(\sin^2 x + \cos^2 x = 1\).</p>
+
+  <p>It is traditional to write the powers of trigonometric functions like \(\sin^2 x\) and \(\cos^2 x\) instead of \((\sin x)^2\) and \((\cos x)^2\). But both forms are correct, and they mean the same thing.</p>
+
+  <p>We can find the derivatives of such powers using the Power Chain Rule, \((u^a)' = a\,u^{a-1}\cdot u'\).</p>
+
+  <div class="problem">
+    <p>Find the derivatives of \(\sin^2 x\) and \(\cos^3 x\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First</span><span class="work">\[(\sin^2 x)' = 2(\sin x)^1(\sin x)'\]\[= 2\sin x\cos x\]</span></li>
+        <li><span class="step">Second</span><span class="work">\[(\cos^3 x)' = 3(\cos x)^2(\cos x)'\]\[= -3\cos^2 x\sin x\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>2 sin x cos x &nbsp;&middot;&nbsp; &minus;3 cos&sup2; x sin x</p>
+    </div>
+  </details>
+
+  <h3>Trigonometric function outside</h3>
+
+  <p>In these formulas the trigonometric functions were on the <strong>inside</strong>. Compare to the following compositions, where the <strong>outer</strong> function is trigonometric: \(\sin(4x)\), \(\;\cos(x^3)\), \(\;\tan(\ln x + e^x)\).</p>
+
+  <p>How do we find the derivatives of these? We need the Chain Rule again but this time in its general form.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[\big(f(u)\big)' = f'(u)\cdot u'\]</li>
+    </ul>
+    <p>The outer function is called \(f\) here and the inner expression is called \(u\).</p>
+  </div>
+
+  <div class="problem">
+    <p>Find the derivatives: &nbsp; <strong>1.</strong> \(\sin(4x)\) &nbsp;&nbsp; <strong>2.</strong> \(\cos(x^3)\) &nbsp;&nbsp; <strong>3.</strong> \(\tan(\ln x + e^x)\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">1</span><span class="work">\[(\sin(4x))' = \cos(4x)\cdot(4x)'\]\[= 4\cos(4x)\]</span></li>
+        <li><span class="step">2</span><span class="work">\[(\cos(x^3))' = -\sin(x^3)\cdot(x^3)'\]\[= -\sin(x^3)\,(3x^2)\]</span></li>
+        <li><span class="step">3</span><span class="work">\[\sec^2(\ln x + e^x)\cdot(\ln x + e^x)'\]\[= \sec^2(\ln x + e^x)\left(\frac1x + e^x\right)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1) 4 cos(4x) &nbsp; (2) &minus;3x&sup2; sin(x&sup3;) &nbsp; (3) sec&sup2;(ln x + e<sup>x</sup>)(1/x + e<sup>x</sup>)</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Which one is inside?</p>
+    <p>Contrast \(\cos(x^3)\) with \((\cos x)^3\). In the second one the cosine is the inner function: \(\left((\cos x)^3\right)' = 3(\cos x)^2(-\sin x)\).</p>
+    <p>Also, \(4\cos 4x\) means the same as \(4\cos(4x)\).</p>
+  </div>
+</section>
+
+<section id="practice">
+  <h2><span class="marker">4.6 &middot; Practice</span>Additional examples for practice</h2>
+
+  <p>Keep the table of trigonometric derivatives nearby. Find the derivatives of the following functions.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(y = x^2\sec x\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Product rule</span><span class="work">\[y' = (x^2)'\sec x + (x^2)(\sec x)'\]\[= (2x)\sec x + x^2\sec x\tan x\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y&prime; = 2x sec x + x&sup2; sec x tan x</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(y = \dfrac{\tan x}{3x+5}\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Quotient rule</span><span class="work">\[\frac{(\tan x)'(3x+5) - (\tan x)(3x+5)'}{(3x+5)^2}\]\[= \frac{\sec^2 x\,(3x+5) - 3\tan x}{(3x+5)^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y&prime; = [(3x + 5) sec&sup2; x &minus; 3 tan x]/(3x + 5)&sup2;</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> \(y = e^{\cos 4x}\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Exponential chain</span><span class="work">use \((e^u)' = e^u\,u'\): \[y' = e^{\cos 4x}(\cos 4x)'\]</span></li>
+        <li><span class="step">Chain again</span><span class="work">\[= e^{\cos 4x}(-\sin 4x)(4x)'\]\[= -4e^{\cos 4x}\sin 4x\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y&prime; = &minus;4e<sup>cos 4x</sup> sin 4x</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>4.</strong> \(y = \tan(\ln(3x^4))\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Chain rule</span><span class="work">this is the tangent of some expression, so use \((\tan u)' = \sec^2 u\cdot u'\): \[y' = \sec^2(\ln(3x^4))\cdot(\ln(3x^4))'\]</span></li>
+        <li><span class="step">Inner part</span><span class="work">let&rsquo;s use the properties of ln here: \[\ln(3x^4) = \ln 3 + \ln(x^4) = \ln 3 + 4\ln x\]so its derivative is \(4/x\)</span></li>
+        <li><span class="step">Put together</span><span class="work">\[y' = \sec^2(\ln(3x^4))\cdot\frac4x\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y&prime; = (4/x) sec&sup2;(ln(3x&#8308;))</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> \(y = \left(\sin(3x) + \cot(x^3)\right)^4\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Power chain</span><span class="work">the outer function is the power of 4: \[y' = 4\left(\sin(3x) + \cot(x^3)\right)^3\cdot u'\]where \(u = \sin(3x) + \cot(x^3)\)</span></li>
+        <li><span class="step">Inner part</span><span class="work">each term needs the chain rule: \[u' = 3\cos(3x) - \csc^2(x^3)\,(3x^2)\]</span></li>
+        <li><span class="step">Put together</span><span class="work">\[y' = 4\left(\sin(3x) + \cot(x^3)\right)^3\]\[{}\cdot\left(3\cos(3x) - \csc^2(x^3)\,(3x^2)\right)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y&prime; = 4(sin(3x) + cot(x&sup3;))&sup3;(3 cos(3x) &minus; 3x&sup2; csc&sup2;(x&sup3;))</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize the table of trigonometric derivatives. The right column is the left column translated, with a minus sign.</li>
+    <li>For \(\cos(x^3)\) and \((\cos x)^3\), name the inner and the outer function.</li>
+    <li>Redo the five practice examples starting from a blank page.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 4.6</p>
+</footer>
+
+</div>
+</body>
+</html>

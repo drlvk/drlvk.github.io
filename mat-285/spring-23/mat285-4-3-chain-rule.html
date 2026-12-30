@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 4.3 &mdash; The chain rule</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>The chain rule</h1>
+  <p class="standfirst">Section 4.3. How to find the derivative of a composition, one function inside of another. The power chain rule, and a strategy for choosing which rule to use.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#review">Rules so far</a>
+  <a href="#chain">The chain rule</a>
+  <a href="#identify">Intermediate expression</a>
+  <a href="#power">Power chain rule</a>
+  <a href="#abstract">Abstract function</a>
+  <a href="#choice">Quotient or chain?</a>
+  <a href="#replace">Without quotient rule</a>
+  <a href="#strategy">Strategy</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="review">
+  <h2><span class="marker">4.3 &middot; Review</span>The rules we have so far</h2>
+
+  <p>Today we consider another important rule for derivatives, the Chain Rule. But first, let&rsquo;s review the rules we have so far.</p>
+
+  <div class="card">
+    <p class="card-label">Rules for derivatives</p>
+    <ul class="keys">
+      <li>Power rule: \((x^a)' = ax^{a-1}\)</li>
+      <li>Rules for constants: stand-alone constants disappear, constant factors survive.</li>
+      <li>Sum: \((u + v)' = u' + v'\)</li>
+      <li>Difference: \((u - v)' = u' - v'\)</li>
+      <li>Product: \((uv)' = u'v + uv'\)</li>
+      <li>Quotient: \(\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}\)</li>
+    </ul>
+  </div>
+
+  <p>The first two rules allow us to handle very simple functions like \(3x^4 + 6\). The other four correspond to the four arithmetic operations with which more complicated functions are built. To find the derivative of a complicated function, we should <strong>recognize how it was built</strong>.</p>
+
+  <div class="problem">
+    <p>Find the derivative of the following functions.</p>
+    <p><strong>1.</strong> \(f(x) = \dfrac{x+3}{x^2-7}\) &nbsp;&nbsp; <strong>2.</strong> \(g(x) = (3 - \sqrt{x})(2x + 1)\) &nbsp;&nbsp; <strong>3.</strong> \(h(z) = \dfrac{5 - 2z}{z^2 + 4}\)</p>
+  </div>
+
+  <!-- ADDED: the last line of the first solution. The 2023 notes stop after writing the quotient rule. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">1. Quotient</span><span class="work">\[\frac{(x+3)'(x^2-7) - (x+3)(x^2-7)'}{(x^2-7)^2}\]\[= \frac{(x^2-7) - (x+3)(2x)}{(x^2-7)^2}\]</span></li>
+        <li><span class="step">2. Product</span><span class="work">recall that \(\sqrt{x} = x^{1/2}\): \[(3-\sqrt{x})'(2x+1)\]\[{} + (3-\sqrt{x})(2x+1)'\]\[= \left(-\tfrac12 x^{-1/2}\right)(2x+1)\]\[{} + (3-\sqrt{x})\cdot 2\]</span></li>
+        <li><span class="step">3. Quotient</span><span class="work">\[\frac{(5-2z)'(z^2+4) - (5-2z)(z^2+4)'}{(z^2+4)^2}\]\[= \frac{(-2)(z^2+4) - (5-2z)(2z)}{(z^2+4)^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>the last line of each part. No further algebra is needed.</p>
+    </div>
+  </details>
+</section>
+
+<section id="chain">
+  <h2><span class="marker">4.3 &middot; Rule</span>The derivative of a composition</h2>
+
+  <p>But something is missing so far. There are <strong>five</strong> ways to combine functions: addition, subtraction, multiplication, division, and <strong>composition</strong>.</p>
+
+  <p>How do we find the derivative of a function built by composition, such as \(y = \sqrt{x^2+4}\)? (No, this does not simplify to \(x + 2\).) It is the composition of \(\sqrt{x}\) and \(x^2 + 4\).</p>
+
+  <p>Think of the formula \(y = \sqrt{x^2+4}\) as a <strong>chain of production</strong>: the variable \(x\) is the raw material, from which an intermediate product \(x^2+4\) is made, and then the final product is made from the intermediate by taking the square root.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 410 112" role="img" aria-label="A chain of two machines. The variable x goes into the first machine, x squared plus 4. The intermediate product u comes out and goes into the second machine, the square root of u. The final product y comes out">
+      <rect class="box" x="76" y="29" width="90" height="34" rx="3"/>
+      <rect class="box" x="262" y="29" width="50" height="34" rx="3"/>
+      <text class="label" x="24" y="51" style="text-anchor:middle">x</text>
+      <path class="axis" d="M38 46L66 46"/>
+      <path class="mark" d="M71 46L63 50.2L63 41.8z"/>
+      <text class="node" x="102" y="51">x</text>
+      <text class="node sup" x="110" y="45">2</text>
+      <text class="node" x="120" y="51">+ 4</text>
+      <path class="axis" d="M171 46L195 46"/>
+      <path class="mark" d="M200 46L192 50.2L192 41.8z"/>
+      <text class="label-key" x="214" y="51" style="text-anchor:middle">u</text>
+      <path class="axis" d="M228 46L252 46"/>
+      <path class="mark" d="M257 46L249 50.2L249 41.8z"/>
+      <text class="node" x="287" y="51" style="text-anchor:middle">√u</text>
+      <path class="axis" d="M317 46L345 46"/>
+      <path class="mark" d="M350 46L342 50.2L342 41.8z"/>
+      <text class="label" x="364" y="51" style="text-anchor:middle">y</text>
+      <text class="label-soft" x="10" y="92">raw material</text>
+      <text class="label-soft" x="214" y="92" style="text-anchor:middle">intermediate product</text>
+      <text class="label-soft" x="364" y="92" style="text-anchor:middle">final product</text>
+    </svg>
+    <figcaption>The formula \(y = \sqrt{x^2+4}\) as a chain of production. The output of the first machine is \(u = x^2 + 4\), and it is the input of the second machine.</figcaption>
+  </figure>
+
+  <p>Let&rsquo;s give a name to the intermediate product: \(u = x^2 + 4\). Then \(y = \sqrt{u}\) where \(u = x^2+4\). Both are simple functions whose derivatives we know:</p>
+
+  \[\frac{dy}{du} = \frac12 u^{-1/2} \quad\text{or}\quad \frac{1}{2\sqrt{u}}\]
+
+  \[\frac{du}{dx} = 2x\]
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <p>The <strong>Chain Rule</strong> says that the derivative of the composite function is the product of these derivatives:</p>
+    <ul class="keys">
+      <li>\[\frac{dy}{dx} = \frac{dy}{du}\,\frac{du}{dx}\]</li>
+    </ul>
+    <p>&ldquo;Derivative of \(y\) with respect to \(x\)&rdquo; = &ldquo;derivative of \(y\) with respect to \(u\)&rdquo; times &ldquo;derivative of \(u\) with respect to \(x\)&rdquo;.</p>
+    <p>The fraction-like notation for derivatives helps remember this rule: imagine canceling \(du\) on the right.</p>
+  </div>
+
+  <p>In our example,</p>
+
+  \[\frac{dy}{dx} = \left(\frac12 u^{-1/2}\right)(2x)\]
+
+  \[= \frac12(x^2+4)^{-1/2}(2x)\]
+
+  <div class="note">
+    <p class="card-label">The last step</p>
+    <p>Additional algebra work is required after using the chain rule: express the result in terms of the original variable \(x\). Here we substituted the formula for \(u\).</p>
+  </div>
+</section>
+
+<section id="identify">
+  <h2><span class="marker">4.3 &middot; Practice</span>Identifying the intermediate expression</h2>
+
+  <p>We can use the Chain Rule to find the derivative of any composition of two functions. The main step is to <strong>recognize</strong> that the formula we have is a composition.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find the derivative of the function \(y = \left(3 - \sqrt{x}\right)^8\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Intermediate</span><span class="work">\(u = 3 - \sqrt{x}\), so \(y = u^8\)</span></li>
+        <li><span class="step">Derivatives</span><span class="work">\[\frac{du}{dx} = -\frac{1}{2\sqrt{x}} \qquad \frac{dy}{du} = 8u^7\]</span></li>
+        <li><span class="step">Multiply</span><span class="work">\[\frac{dy}{dx} = \left(-\frac{1}{2\sqrt{x}}\right)(8u^7)\]</span></li>
+        <li><span class="step">Back to x</span><span class="work">\[= \left(-\frac{1}{2\sqrt{x}}\right)\cdot 8\left(3 - \sqrt{x}\right)^7\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y&prime; = (&minus;1/(2&radic;x))&middot;8(3 &minus; &radic;x)&#8311;</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> A more complicated example: find \(f'(x)\) for \(f(x) = \dfrac{1}{\left(x^3 + \frac2x\right)^4}\). This looks like a quotient. How else can we interpret this function?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">\[f(x) = \left(x^3 + \frac2x\right)^{-4}\]</span></li>
+        <li><span class="step">Intermediate</span><span class="work">this is the composition of \(u = x^3 + \dfrac2x\) with \(u^{-4}\)</span></li>
+        <li><span class="step">Chain rule</span><span class="work">\[f'(x) = \underbrace{\left(3x^2 - \frac{2}{x^2}\right)}_{u'}\cdot(-4u^{-5})\]</span></li>
+        <li><span class="step">Back to x</span><span class="work">\[= \left(3x^2 - \frac{2}{x^2}\right)\cdot(-4)\left(x^3 + \frac2x\right)^{-5}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = &minus;4(3x&sup2; &minus; 2/x&sup2;)(x&sup3; + 2/x)&#8315;&#8309;</p>
+    </div>
+  </details>
+</section>
+
+<section id="power">
+  <h2><span class="marker">4.3 &middot; Rule</span>The power chain rule</h2>
+
+  <p>In the previous example the outer function is just raising to a power. This happens often. For convenience we isolate this case as the <strong>Power Chain Rule</strong>.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <p>When \(u\) is some expression and \(a\) is a number,</p>
+    <ul class="keys">
+      <li>\[(u^a)' = au^{a-1}\,u'\]</li>
+    </ul>
+    <p>Same as the Power Rule, except we also have the derivative of the inner function.</p>
+  </div>
+
+  <div class="problem">
+    <p>Find \(\left((x^3 - 2)^5\right)'\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Pattern</span><span class="work">here \(u = x^3 - 2\) and \(a = 5\)</span></li>
+        <li><span class="step">Power chain</span><span class="work">\[5(x^3-2)^4\cdot(x^3-2)'\]\[= 5(x^3-2)^4(3x^2)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>5(x&sup3; &minus; 2)&#8308;(3x&sup2;)</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Base matters</p>
+    <p>How is this different from the power rule that we started with, \((x^a)' = ax^{a-1}\)? There the base is the variable. In the power chain rule, the base is an expression.</p>
+  </div>
+</section>
+
+<section id="abstract">
+  <h2><span class="marker">4.3 &middot; Practice</span>Examples with an abstract function</h2>
+
+  <p>Suppose \(h\) is a function such that</p>
+
+  <ul>
+    <li>\(h(2) = 3\)</li>
+    <li>\(h'(2) = -5\)</li>
+    <li>\(h(8) = -2\)</li>
+    <li>\(h'(8) = 7\)</li>
+  </ul>
+
+  <div class="problem">
+    <p><strong>1.</strong> Let \(f(x) = h(x)^3\). Find the derivative \(f'(2)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Inner, outer</span><span class="work">the inner function is \(h\), and the outer function raises to the power 3</span></li>
+        <li><span class="step">Power chain</span><span class="work">\[f'(x) = 3h(x)^2\cdot h'(x)\]</span></li>
+        <li><span class="step">Plug in 2</span><span class="work">\[f'(2) = 3h(2)^2\cdot h'(2)\]\[= 3(3)^2\cdot(-5) = 3\cdot 9\cdot(-5) = -135\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(2) = &minus;135</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> Let \(g(x) = h(x^3)\). Find the derivative \(g'(2)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Inner, outer</span><span class="work">now the inner function is \(x^3\), and the outer function is \(h\)</span></li>
+        <li><span class="step">Chain rule</span><span class="work">\[g'(x) = h'(x^3)\cdot(3x^2)\]</span></li>
+        <li><span class="step">Plug in 2</span><span class="work">since \(2^3 = 8\), \[g'(2) = h'(8)\cdot(3\cdot 2^2)\]\[= 7\cdot 3\cdot 4 = 84\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>g&prime;(2) = 84</p>
+    </div>
+  </details>
+</section>
+
+<section id="choice">
+  <h2><span class="marker">4.3 &middot; Strategy</span>Choice: quotient rule or chain rule?</h2>
+
+  <p>Sometimes we can choose between the Quotient Rule and the Chain Rule, because the denominator can be written as a negative power.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> A simple example: find \(y'\) given \(y = \dfrac{3}{x^4+5}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Quotient rule</span><span class="work">this is clearly a quotient and we can treat it as such: \[y' = \frac{(3)'(x^4+5) - (3)(x^4+5)'}{(x^4+5)^2}\]\[= \frac{(-3)(4x^3)}{(x^4+5)^2} = \frac{-12x^3}{(x^4+5)^2}\]</span></li>
+        <li><span class="step">Power chain</span><span class="work">but we can also rewrite this function using a negative power, \(y = 3(x^4+5)^{-1}\), and use the power chain rule with \(a = -1\): \[y' = 3(-1)(x^4+5)^{-2}\cdot(x^4+5)'\]\[= -3(x^4+5)^{-2}(4x^3) = \frac{-12x^3}{(x^4+5)^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y&prime; = &minus;12x&sup3;/(x&#8308; + 5)&sup2;, both ways</p>
+    </div>
+  </details>
+
+  <p>Here is a more clear-cut case: it&rsquo;s better not to use the Quotient Rule here.</p>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find \(y'\) given \(y = \dfrac{4}{(x^3+2x+1)^5}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">\[y = 4(x^3 + 2x + 1)^{-5}\]</span></li>
+        <li><span class="step">Pattern</span><span class="work">\(u = x^3 + 2x + 1\) and \(a = -5\)</span></li>
+        <li><span class="step">Power chain</span><span class="work">\[y' = 4(-5)(x^3 + 2x + 1)^{-6}\]\[{}\cdot (x^3 + 2x + 1)'\]\[= -20(x^3 + 2x + 1)^{-6}(3x^2+2)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y&prime; = &minus;20(x&sup3; + 2x + 1)&#8315;&#8310;(3x&sup2; + 2)</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Rule of thumb</p>
+    <p>Generally, when the denominator is raised to some power, the Chain Rule is easier to use than the Quotient Rule.</p>
+  </div>
+</section>
+
+<section id="replace">
+  <h2><span class="marker">4.3 &middot; Strategy</span>Chain and product rules can replace the quotient rule</h2>
+
+  <p>If you strongly dislike the Quotient Rule (or forgot it during an exam) there is always the option of changing the quotient to a <strong>product</strong> involving some negative power. Then you can use the product rule followed by the power chain rule.</p>
+
+  <div class="problem">
+    <p>In the following example, try both ways to find \(f'(x)\) and see which one is easier. \[f(x) = \frac{2x-5}{(x^2+4)^3}\]</p>
+  </div>
+
+  <!-- ADDED: the quotient rule steps and the comparison. The 2023 notes work out only the product rule version. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">As a product</span><span class="work">the product rule matches \(f\): \[f(x) = (2x-5)\cdot(x^2+4)^{-3}\]</span></li>
+        <li><span class="step">Product rule</span><span class="work">\[f'(x) = (2x-5)'(x^2+4)^{-3}\]\[{} + (2x-5)\left[(x^2+4)^{-3}\right]'\]</span></li>
+        <li><span class="step">Power chain</span><span class="work">\[= 2(x^2+4)^{-3}\]\[{} + (2x-5)(-3)(x^2+4)^{-4}(x^2+4)'\]\[= 2(x^2+4)^{-3}\]\[{} + (2x-5)(-3)(x^2+4)^{-4}(2x)\]</span></li>
+        <li><span class="step">Quotient rule</span><span class="work">the other way also needs the power chain rule, for \(v = (x^2+4)^3\): \[f'(x) = \frac{2v - (2x-5)v'}{v^2}\]where \(v' = 3(x^2+4)^2(2x)\) and \(v^2 = (x^2+4)^6\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = 2(x&sup2; + 4)&#8315;&sup3; + (2x &minus; 5)(&minus;3)(x&sup2; + 4)&#8315;&#8308;(2x)</p>
+      <p>Both answers simplify to \(\dfrac{-10x^2 + 30x + 8}{(x^2+4)^4}\).</p>
+    </div>
+  </details>
+</section>
+
+<section id="strategy">
+  <h2><span class="marker">4.3 &middot; Summary</span>Strategy for derivatives</h2>
+
+  <h3>First consider simple rules</h3>
+
+  <!-- ADDED: the final results of the examples in this list. In the 2023 notes most of them are left unfinished. -->
+
+  <ul>
+    <li>Is a function the <strong>sum</strong> or <strong>difference</strong> of some terms? Deal with the terms one by one: \[(3x - x^2 + \sqrt2)'\]\[= (3x)' - (x^2)' + (\sqrt2)'\]\[= 3 - 2x + 0\]</li>
+    <li>Does it have a <strong>constant factor</strong>? Move it outside of the derivative: \[(4x^2)' = 4(x^2)' = 8x\]</li>
+    <li>Same for division by a constant: \[\left(\frac{\sqrt{x}}{5}\right)' = \left(\frac15\sqrt{x}\right)'\]\[= \frac15(\sqrt{x})' = \frac{1}{10\sqrt{x}}\]</li>
+    <li>If an expression has <strong>no variable</strong> inside, its derivative is zero: \((\sqrt2)' = 0\). Also \((2^4)'\) is not \(4\cdot 2^3\), it&rsquo;s 0.</li>
+    <li>And for the <strong>powers</strong> of \(x\) we have the rule \((x^a)' = ax^{a-1}\).</li>
+  </ul>
+
+  <h3>Advanced rules</h3>
+
+  <p>Fit one of the following patterns to your entire function, everything inside of \((\;)'\). If it helps, draw boxes around the building blocks. The building blocks are marked \(u\) and \(v\) below.</p>
+
+  <table>
+    <caption>Patterns for derivatives</caption>
+    <thead><tr><th scope="col">Pattern in a function</th><th scope="col">Rule to use</th><th scope="col">Pattern for derivative</th></tr></thead>
+    <tbody>
+      <tr><td>\(u\cdot v\)</td><td>Product</td><td>\(u'\cdot v + u\cdot v'\)</td></tr>
+      <tr><td>\(\dfrac{u}{v}\)</td><td>Quotient</td><td>\(\dfrac{u'\cdot v - u\cdot v'}{v^2}\)</td></tr>
+      <tr><td>\(u^a\)</td><td>Power chain</td><td>\(a\,u^{a-1}\cdot u'\)</td></tr>
+    </tbody>
+  </table>
+
+  <p>After writing down the pattern for the derivative, deal with each part that still has &prime; hanging over it. This is a separate computation of the derivative, for which the process starts over.</p>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize the chain rule and the power chain rule.</li>
+    <li>For \(h(x)^3\) and \(h(x^3)\), name the inner and the outer function before opening the solutions.</li>
+    <li>Redo \(\dfrac{4}{(x^3+2x+1)^5}\) starting from a blank page, without the quotient rule.</li>
+    <li>Copy the table of patterns by hand and keep it next to you while doing homework.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 4.3</p>
+</footer>
+
+</div>
+</body>
+</html>

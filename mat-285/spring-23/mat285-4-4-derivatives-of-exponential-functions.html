@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 4.4 &mdash; Derivatives of exponential functions</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Derivatives of exponential functions</h1>
+  <p class="standfirst">Section 4.4. Why the number e is the best base for calculus, the exponential chain rule, other bases, and logistic functions.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#warmup">Warm-up</a>
+  <a href="#recognize">Power or exponential?</a>
+  <a href="#ex">The number e</a>
+  <a href="#chain">Exponential chain rule</a>
+  <a href="#bases">Other bases</a>
+  <a href="#combine">Combinations</a>
+  <a href="#logistic">Logistic functions</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="warmup">
+  <h2><span class="marker">4.4 &middot; Warm-up</span>Power, product, and quotient rules</h2>
+
+  <div class="problem">
+    <p>Find the derivative of \(f(x) = x^4\sqrt{x} + \dfrac{x^3+1}{4x^4+3}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First term</span><span class="work">one way is the product rule: \[(x^4)'\sqrt{x} + x^4(\sqrt{x})'\]\[= 4x^3\sqrt{x} + x^4\frac{1}{2\sqrt{x}}\]</span></li>
+        <li><span class="step">Better way</span><span class="work">combine the powers: \(x^4\sqrt{x} = x^4x^{1/2} = x^{4.5} = x^{9/2}\). The derivative is \[\frac92 x^{7/2}\]</span></li>
+        <li><span class="step">Second term</span><span class="work">quotient rule with \(u = x^3+1\) and \(v = 4x^4+3\): \[\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}\]\[= \frac{3x^2(4x^4+3) - (x^3+1)(16x^3)}{(4x^4+3)^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = (9/2)x<sup>7/2</sup> + [3x&sup2;(4x&#8308; + 3) &minus; 16x&sup3;(x&sup3; + 1)]/(4x&#8308; + 3)&sup2;</p>
+    </div>
+  </details>
+</section>
+
+<section id="recognize">
+  <h2><span class="marker">4.4 &middot; Idea</span>Power functions and exponential functions</h2>
+
+  <p>Recognize the difference between:</p>
+
+  <ul>
+    <li><strong>Power functions</strong> like \(x^3\), where the variable is in the base. For these the derivative is found by the power rule, \((x^p)' = px^{p-1}\).</li>
+    <li><strong>Exponential functions</strong> like \(3^x\), where the variable is in the exponent. Here the derivative is <strong>not</strong> &ldquo;\(x\,3^{x-1}\)&rdquo;. The power rule works only for constant powers.</li>
+  </ul>
+
+  <div class="problem">
+    <p>Let&rsquo;s sort these functions accordingly: \(\;\sqrt{x}\), \(\;2^x\), \(\;x^{3/2}\), \(\;(\sqrt2)^x\), \(\;e^x\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Power</span><span class="work">\(\sqrt{x}\), because it is \(x^{1/2}\); and \(x^{3/2}\)</span></li>
+        <li><span class="step">Exponential</span><span class="work">\(2^x\), \((\sqrt2)^x\), and \(e^x\), because \(e \approx 2.71828\) is a number</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&radic;x and x<sup>3/2</sup> are power functions; the other three are exponential</p>
+    </div>
+  </details>
+</section>
+
+<section id="ex">
+  <h2><span class="marker">4.4 &middot; Rule</span>The derivative of the natural exponential function</h2>
+
+  <p>Recall the base of the natural logarithm, \(e = 2.71828\ldots\) It often appears as the base of exponential functions as well. And the reason is that this is the &ldquo;best&rdquo; value of the base for doing calculus. The exponential function with base \(e\) has a remarkably simple derivative.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[(e^x)' = e^x\]</li>
+    </ul>
+  </div>
+
+  <p>This does not work for any other base: the number \(e = 2.71828\ldots\) is special.</p>
+</section>
+
+<section id="chain">
+  <h2><span class="marker">4.4 &middot; Rule</span>The exponential chain rule</h2>
+
+  <p>When the exponential function is composed with another, for example \(y = e^{3x^2+2}\), we need the chain rule. Recall how it works: we have \(y = e^u\) (outer function) where \(u = 3x^2+2\) (inner function), so the derivative of \(y\) is the product of two intermediate derivatives, \(\dfrac{dy}{du} = e^u\) and \(\dfrac{du}{dx} = 6x\).</p>
+
+  \[\frac{dy}{dx} = \frac{dy}{du}\,\frac{du}{dx} = e^u\cdot(6x) = e^{3x^2+2}(6x)\]
+
+  <p>It may be easier to remember this as the <strong>Exponential Chain Rule</strong>.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[(e^u)' = e^u\cdot u'\]</li>
+      <li>(original function) &middot; (derivative of the exponent)</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Find the derivatives: &nbsp; <strong>1.</strong> \(e^{4-5x}\) &nbsp;&nbsp; <strong>2.</strong> \(e^{\sqrt{x}}\) &nbsp;&nbsp; <strong>3.</strong> \(\sqrt{e^x}\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">1</span><span class="work">\[(e^{4-5x})' = e^{4-5x}\cdot(4-5x)'\]\[= e^{4-5x}\cdot(-5)\]</span></li>
+        <li><span class="step">2</span><span class="work">\[(e^{\sqrt{x}})' = e^{\sqrt{x}}\cdot(\sqrt{x})' = e^{\sqrt{x}}\,\frac{1}{2\sqrt{x}}\]</span></li>
+        <li><span class="step">3, one way</span><span class="work">the outer function is the square root, so use the power chain rule: \[\left((e^x)^{1/2}\right)' = \frac12(e^x)^{-1/2}\cdot(e^x)'\]\[= \frac12(e^x)^{-1/2}\,e^x\]</span></li>
+        <li><span class="step">3, better way</span><span class="work">simplify first: \((e^x)^{1/2} = e^{x/2}\), so \[(e^{x/2})' = e^{x/2}\cdot\left(\frac{x}{2}\right)' = e^{x/2}\cdot\frac12\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1) &minus;5e<sup>4&minus;5x</sup> &nbsp; (2) e<sup>&radic;x</sup>/(2&radic;x) &nbsp; (3) (1/2)e<sup>x/2</sup></p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Powers inside and outside</p>
+    <p>\(e^{x^3}\) means \(e^{(x^3)}\), and no simplification is possible. But \((e^x)^3\) simplifies to \(e^{3x}\).</p>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Compare these two forms of the chain rule</p>
+    <ul class="keys">
+      <li>Power, with the variable in the base: \((u^a)' = au^{a-1}\cdot u'\)</li>
+      <li>Exponential, with the variable in the exponent: \((e^u)' = e^u\cdot u'\)</li>
+    </ul>
+    <p>The logic is the same in both cases: we have the product of two derivatives, outer and inner.</p>
+  </div>
+</section>
+
+<section id="bases">
+  <h2><span class="marker">4.4 &middot; Rule</span>Other bases</h2>
+
+  <p>What if we need to find the derivative of an exponential function with another base, such as \(2^x\) or \(10^x\)?</p>
+
+  <p>Recall that logarithmic and exponential functions are the inverses of each other:</p>
+
+  \[a = e^{\ln a}\]
+
+  <p>Raising both sides to power \(x\), we find:</p>
+
+  \[a^x = \left(e^{\ln a}\right)^x = e^{x\cdot\ln a}\]
+
+  <p>This may look like a more complicated way to write the same function, but it actually helps us in finding its derivative:</p>
+
+  \[(a^x)' = \left(e^{x\cdot\ln a}\right)' = e^{x\cdot\ln a}\cdot(x\cdot\ln a)'\]
+
+  \[= e^{x\cdot\ln a}\cdot(\ln a) = a^x\ln a\]
+
+  <p>So, the exponential functions with other bases get an extra constant factor \(\ln a\) in their derivative.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[(a^x)' = a^x\ln a\]</li>
+      <li>With the chain rule: \((a^u)' = a^u(\ln a)\,u'\)</li>
+    </ul>
+    <p>When the base is \(e\), this simplifies because \(\ln e = 1\).</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>1.</strong> Given \(f(x) = 2^x\), find \(f'(3)\). Compare the result with the estimate of the same rate of change in section 3.3.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivative</span><span class="work">\[f'(x) = 2^x\ln 2\]</span></li>
+        <li><span class="step">Plug in 3</span><span class="work">\[f'(3) = 2^3\ln 2 = 8\ln 2\]</span></li>
+        <li><span class="step">Compare</span><span class="work">\(8\ln 2 \approx 5.5452\). In section 3.3 we estimated it as 5.545, by using a tiny \(h\) in the difference quotient.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(3) = 8 ln 2</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find the tangent line to the graph of \(y = 2^x\) at the point \((3, 8)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivative</span><span class="work">\(y' = 2^x\ln 2\)</span></li>
+        <li><span class="step">Slope</span><span class="work">plug in \(x = 3\): the slope is \(8\ln 2\)</span></li>
+        <li><span class="step">Line</span><span class="work">use \(y - y_1 = m(x - x_1)\): \[y - 8 = (8\ln 2)(x - 3)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y &minus; 8 = (8 ln 2)(x &minus; 3)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> Find the derivative of \(10^{x^2+x}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Chain rule</span><span class="work">\[10^{x^2+x}(\ln 10)(x^2+x)'\]\[= 10^{x^2+x}(\ln 10)(2x+1)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>10<sup>x&sup2; + x</sup>(ln 10)(2x + 1)</p>
+    </div>
+  </details>
+</section>
+
+<section id="combine">
+  <h2><span class="marker">4.4 &middot; Practice</span>Combinations with other derivative rules</h2>
+
+  <p>If the exponential function is just one of several parts of a formula, we need other derivative rules as well.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> If \(f(x) = x^3e^x\), find (a) \(f'(x)\) and (b) \(f'(2)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Product rule</span><span class="work">\[f'(x) = (x^3)'e^x + (x^3)(e^x)'\]\[= 3x^2e^x + x^3e^x\]</span></li>
+        <li><span class="step">Plug in 2</span><span class="work">\[f'(2) = 3\cdot 2^2e^2 + 2^3e^2\]\[= 12e^2 + 8e^2 = 20e^2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 3x&sup2;e<sup>x</sup> + x&sup3;e<sup>x</sup> &nbsp; (b) 20e&sup2;</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find the derivative of \(f(x) = \dfrac{e^{4-3x}}{x+2}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Quotient rule</span><span class="work">\[\frac{(e^{4-3x})'(x+2) - e^{4-3x}(x+2)'}{(x+2)^2}\]</span></li>
+        <li><span class="step">Chain rule</span><span class="work">the inner derivative is \((4-3x)' = -3\): \[= \frac{e^{4-3x}(-3)(x+2) - e^{4-3x}}{(x+2)^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = [&minus;3e<sup>4&minus;3x</sup>(x + 2) &minus; e<sup>4&minus;3x</sup>]/(x + 2)&sup2;</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> Find the derivative of \(f(x) = 5^{\sqrt{x^2+1}}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Exponential chain</span><span class="work">\[f'(x) = 5^{\sqrt{x^2+1}}(\ln 5)\left(\sqrt{x^2+1}\right)'\]</span></li>
+        <li><span class="step">Power chain</span><span class="work">\[\left((x^2+1)^{1/2}\right)'\]\[= \frac12(x^2+1)^{-1/2}\cdot(x^2+1)'\]</span></li>
+        <li><span class="step">Put together</span><span class="work">\[5^{\sqrt{x^2+1}}(\ln 5)\cdot\frac12(x^2+1)^{-1/2}(2x)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = 5<sup>&radic;(x&sup2; + 1)</sup>(ln 5)(1/2)(x&sup2; + 1)<sup>&minus;1/2</sup>(2x)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>4.</strong> (WeBWorK) Find the derivative of \(f(t) = \left(e^{t^2} + 8t\right)^4\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Power chain</span><span class="work">the outer function is the 4th power: \[f'(t) = 4\left(e^{t^2} + 8t\right)^3\cdot\left(e^{t^2} + 8t\right)'\]</span></li>
+        <li><span class="step">Inner part</span><span class="work">\[\left(e^{t^2}\right)' = e^{t^2}\cdot(t^2)' = e^{t^2}(2t)\]\[(8t)' = 8\]</span></li>
+        <li><span class="step">Put together</span><span class="work">\[f'(t) = 4\left(e^{t^2} + 8t\right)^3\left(e^{t^2}(2t) + 8\right)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(t) = 4(e<sup>t&sup2;</sup> + 8t)&sup3;(2te<sup>t&sup2;</sup> + 8)</p>
+    </div>
+  </details>
+</section>
+
+<section id="logistic">
+  <h2><span class="marker">4.4 &middot; Application</span>Logistic functions</h2>
+
+  <p><strong>Exponential</strong> functions \(e^{kt}\) are used to model <strong>unlimited growth</strong>. <strong>Logistic</strong> functions are used to model <strong>limited growth</strong>, where the population or other quantity cannot exceed some point, say \(L\). They can be written as</p>
+
+  \[P(t) = \frac{L}{1 + e^{-k(t-a)}}\]
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 196" role="img" aria-label="Two graphs. Left: the exponential function e to the k t, which starts low and grows faster and faster without limit. Right: the logistic function P of t, an S-shaped curve that rises from near 0, passes height L over 2 at time a, and levels off just below the dashed horizontal line at height L">
+      <path class="axis" d="M10 160H202M58 184V18"/>
+      <path class="mark" d="M206 160l-8 -4.5v9zM58 14l-4.5 8h9z"/>
+      <text class="label" x="204" y="178" style="text-anchor:end">t</text>
+      <text class="label" x="67" y="26">y</text>
+      <path class="curve" d="M11.8 150.9L14.5 150.5L17.2 150L19.8 149.6L22.5 149.1L25.2 148.6L27.9 148L30.5 147.5L33.2 146.9L35.9 146.3L38.6 145.6L41.2 145L43.9 144.3L46.6 143.5L49.3 142.8L52 142L54.6 141.1L57.3 140.2L60 139.3L62.7 138.3L65.3 137.3L68 136.3L70.7 135.2L73.4 134L76 132.8L78.7 131.5L81.4 130.2L84.1 128.8L86.7 127.4L89.4 125.8L92.1 124.2L94.8 122.6L97.5 120.8L100.1 119L102.8 117.1L105.5 115.1L108.2 113L110.8 110.8L113.5 108.5L116.2 106.1L118.9 103.6L121.5 100.9L124.2 98.2L126.9 95.3L129.6 92.3L132.2 89.1L134.9 85.8L137.6 82.3L140.3 78.7L143 74.9L145.6 70.9L148.3 66.8L151 62.4L153.7 57.9L156.3 53.1L159 48.1L161.7 42.9L164.4 37.4L167 31.7L169.7 25.7L172.4 19.4"/>
+      <text class="label-soft" x="74" y="52">unlimited growth</text>
+      <path class="axis" d="M250 160H466M300 184V18"/>
+      <path class="mark" d="M470 160l-8 -4.5v9zM300 14l-4.5 8h9z"/>
+      <text class="label" x="468" y="178" style="text-anchor:end">t</text>
+      <text class="label" x="309" y="26">y</text>
+      <path class="curve" d="M252.8 158.3L256.1 158.1L259.5 157.8L262.8 157.5L266.2 157.1L269.5 156.7L272.9 156.2L276.2 155.6L279.6 155L282.9 154.2L286.3 153.4L289.6 152.4L293 151.4L296.3 150.2L299.7 148.8L303 147.3L306.4 145.6L309.7 143.7L313.1 141.6L316.4 139.3L319.8 136.8L323.2 134.1L326.5 131.1L329.9 127.9L333.2 124.6L336.6 121L339.9 117.3L343.3 113.5L346.6 109.6L350 105.6L353.3 101.6L356.7 97.6L360 93.7L363.4 89.9L366.7 86.2L370.1 82.7L373.4 79.4L376.8 76.3L380.1 73.4L383.5 70.7L386.9 68.2L390.2 65.9L393.6 63.9L396.9 62L400.3 60.4L403.6 58.9L407 57.6L410.3 56.4L413.7 55.3L417 54.4L420.4 53.6L423.7 52.9L427.1 52.3L430.4 51.7L433.8 51.2L437.1 50.8L440.5 50.5L443.8 50.1L447.2 49.9L450.5 49.6L453.9 49.4"/>
+      <path class="curve-2" d="M254 48L462 48"/>
+      <path class="helper" d="M351.3 160L351.3 104"/>
+      <path class="helper" d="M300 104L351.3 104"/>
+      <circle class="dot" cx="351.3" cy="104" r="4.2"/>
+      <text class="label" x="294" y="42" style="text-anchor:end">L</text>
+      <text class="label-soft" x="294" y="109" style="text-anchor:end">L/2</text>
+      <text class="label" x="351.3" y="178" style="text-anchor:middle">a</text>
+      <text class="label-soft" x="386" y="36" style="text-anchor:middle">limited growth</text>
+      <text class="label-soft" x="383.7" y="98">y = P(t)</text>
+    </svg>
+    <figcaption>Left: exponential growth \(e^{kt}\). Right: the graph of a logistic function \(y = P(t)\). It stays below \(L\), and it equals \(L/2\) when \(t = a\).</figcaption>
+  </figure>
+
+  <p>You do not need to memorize the formula. An explanation of the letters:</p>
+
+  <ul>
+    <li>\(t\) is the time variable</li>
+    <li>\(P(t)\) is the population at time \(t\)</li>
+    <li>\(L\) is the bound on population growth: it cannot exceed \(L\)</li>
+    <li>\(k\) is related to the rate of growth</li>
+    <li>\(a\) is the time at which the population is \(L/2\), the half of what is possible</li>
+  </ul>
+
+  <div class="problem">
+    <p>Find \(P'(t)\), which is the rate of change of the population.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Quotient rule</span><span class="work">\[\frac{(L)'\left(1 + e^{-k(t-a)}\right) - L\left(1 + e^{-k(t-a)}\right)'}{\left(1 + e^{-k(t-a)}\right)^2}\]</span></li>
+        <li><span class="step">Derivatives</span><span class="work">\(L\) is a constant, so \((L)' = 0\). The exponent \(-k(t-a)\) has derivative \(-k\): \[= \frac{-L\,e^{-k(t-a)}\cdot(-k)}{\left(1 + e^{-k(t-a)}\right)^2}\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[= \frac{Lk\,e^{-k(t-a)}}{\left(1 + e^{-k(t-a)}\right)^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>P&prime;(t) = Lke<sup>&minus;k(t&minus;a)</sup>/(1 + e<sup>&minus;k(t&minus;a)</sup>)&sup2;</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize \((e^u)' = e^u\cdot u'\) and \((a^x)' = a^x\ln a\).</li>
+    <li>Explain to yourself why \((3^x)'\) is not \(x\,3^{x-1}\).</li>
+    <li>Redo the derivatives of \(\sqrt{e^x}\) and \(5^{\sqrt{x^2+1}}\) starting from a blank page.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 4.4</p>
+</footer>
+
+</div>
+</body>
+</html>

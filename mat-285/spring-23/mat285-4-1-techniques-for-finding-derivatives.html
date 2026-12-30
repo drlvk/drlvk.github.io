@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 4.1 &mdash; Techniques for finding derivatives</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Techniques for finding derivatives</h1>
+  <p class="standfirst">Section 4.1. Rules that replace the definition: constants, powers, constant factors, sums and differences. How to use them for tangent lines.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#recall">Recall</a>
+  <a href="#notation">Notation</a>
+  <a href="#constant">Constants</a>
+  <a href="#power">Power rule</a>
+  <a href="#factor">Constant factors</a>
+  <a href="#sums">Sums and differences</a>
+  <a href="#more">More examples</a>
+  <a href="#tangent">Tangent lines</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="recall">
+  <h2><span class="marker">4.1 &middot; Recall</span>The definition we have been using</h2>
+
+  <p>Recall that by definition, the derivative of a function \(y = f(x)\) is</p>
+
+  \[f'(x) = \lim_{h\to 0}\frac{f(x+h) - f(x)}{h}\]
+</section>
+
+<section id="notation">
+  <h2><span class="marker">4.1 &middot; Notation</span>Other notation for the derivative</h2>
+
+  <p>Sometimes you will see different notation for the derivative in the book:</p>
+
+  \[\frac{dy}{dx} \quad\text{or}\quad \frac{d}{dx}f(x) \quad\text{or}\quad D_x[f(x)]\]
+
+  <p>All these mean the same thing. The most often used are \(f'(x)\) and \(\dfrac{dy}{dx}\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 320 84" role="img" aria-label="A function drawn as a machine: the input x enters a box labeled f, and the output y leaves it">
+      <rect class="box" x="132" y="23" width="56" height="34" rx="3"/>
+      <text class="label" x="40" y="45" style="text-anchor:middle">x</text>
+      <path class="axis" d="M54 40L121 40"/>
+      <path class="mark" d="M126 40L118 44.2L118 35.8z"/>
+      <text class="label" x="160" y="45" style="text-anchor:middle">f</text>
+      <path class="axis" d="M194 40L261 40"/>
+      <path class="mark" d="M266 40L258 44.2L258 35.8z"/>
+      <text class="label" x="280" y="45" style="text-anchor:middle">y</text>
+      <text class="label-soft" x="40" y="68" style="text-anchor:middle">input</text>
+      <text class="label-soft" x="280" y="68" style="text-anchor:middle">output</text>
+    </svg>
+    <figcaption>The input is \(x\), and the output is \(y = f(x)\).</figcaption>
+  </figure>
+
+  <p>The quotient notation \(\dfrac{dy}{dx}\) (also known as the <strong>Leibniz notation</strong>) is convenient when we want to emphasize the output variable \(y\). For example,</p>
+
+  \[\frac{dp}{dq}\]
+
+  <p>looks like the rate of change of price \(p\) when quantity \(q\) changes. This is more informative than \(f'(q)\).</p>
+
+  <div class="note">
+    <p class="card-label">One symbol, not an actual quotient</p>
+    <p>It is important that \(dy\) or \(dx\) or \(dp\) or \(dq\) here do not mean &ldquo;\(d\) multiplied by something&rdquo;. The letter \(d\) stands for &ldquo;difference&rdquo;.</p>
+    <p>So \(\dfrac{dy}{dx}\) reminds us that this derivative is the limit of the difference of \(y\)-values divided by the difference of \(x\)-values.</p>
+  </div>
+</section>
+
+<section id="constant">
+  <h2><span class="marker">4.1 &middot; Rule</span>The derivative of a constant</h2>
+
+  <p>Instead of using the definition each time we need a derivative of something, we can use the <strong>Rules for Derivatives</strong>. There will be many of them; this is what Chapter 4 is about.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>The derivative of a <strong>constant function</strong> is zero: \((c)' = 0\).</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Does this make sense intuitively? How does this follow from the definition?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Intuition</span><span class="work">the graph of a constant function is a horizontal line, and the slope of a horizontal line is 0</span></li>
+        <li><span class="step">Definition</span><span class="work">suppose \(f(x) = c\), some number, for all \(x\). Then \[\lim_{h\to 0}\frac{f(x+h) - f(x)}{h} = \lim_{h\to 0}\frac{c - c}{h}\]\[= \lim_{h\to 0}\frac{0}{h} = 0\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(c)&prime; = 0</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 474 190" role="img" aria-label="Two graphs. Left: a horizontal line, the graph of a constant function. Right: a wavy curve that is not constant, with short horizontal tangent segments at its two peaks and two low points">
+          <path class="axis" d="M12 150H192M46 176V20"/>
+          <path class="mark" d="M196 150l-8 -4.5v9zM46 16l-4.5 8h9z"/>
+          <text class="label" x="194" y="168" style="text-anchor:end">x</text>
+          <text class="label" x="55" y="28">y</text>
+          <path class="curve" d="M16 86L188 86"/>
+          <text class="label-soft" x="60" y="76">constant function</text>
+          <text class="label" x="60" y="108">y = some number</text>
+          <path class="axis" d="M258 150H466M270 176V20"/>
+          <path class="mark" d="M470 150l-8 -4.5v9zM270 16l-4.5 8h9z"/>
+          <text class="label" x="468" y="168" style="text-anchor:end">x</text>
+          <text class="label" x="279" y="28">y</text>
+          <path class="curve" d="M270 110L271.3 106.3L272.7 102.8L274 99.3L275.3 95.9L276.7 92.6L278 89.3L279.3 86.2L280.7 83.2L282 80.2L283.3 77.4L284.7 74.7L286 72.1L287.4 69.6L288.7 67.2L290 64.9L291.4 62.7L292.7 60.7L294 58.7L295.4 56.9L296.7 55.3L298 53.7L299.4 52.3L300.7 51L302 49.9L303.4 48.9L304.7 48.1L306 47.3L307.4 46.8L308.7 46.4L310 46.1L311.4 46L312.7 46.1L314 46.4L315.4 46.9L316.7 47.6L318 48.5L319.4 49.5L320.7 50.8L322.1 52.1L323.4 53.7L324.7 55.3L326.1 57.1L327.4 59L328.7 60.9L330.1 63L331.4 65.1L332.7 67.3L334.1 69.6L335.4 71.9L336.7 74.2L338.1 76.5L339.4 78.9L340.7 81.2L342.1 83.6L343.4 85.9L344.7 88.1L346.1 90.3L347.4 92.5L348.7 94.6L350.1 96.6L351.4 98.5L352.7 100.3L354.1 101.9L355.4 103.5L356.8 104.9L358.1 106.2L359.4 107.3L360.8 108.2L362.1 109L363.4 109.5L364.8 109.9L366.1 110L367.4 109.9L368.8 109.7L370.1 109.4L371.4 108.9L372.8 108.3L374.1 107.6L375.4 106.8L376.8 105.9L378.1 104.9L379.4 103.9L380.8 102.7L382.1 101.5L383.4 100.2L384.8 98.9L386.1 97.5L387.5 96.1L388.8 94.7L390.1 93.3L391.5 91.8L392.8 90.4L394.1 88.9L395.5 87.4L396.8 86L398.1 84.6L399.5 83.2L400.8 81.9L402.1 80.6L403.5 79.4L404.8 78.3L406.1 77.2L407.5 76.2L408.8 75.3L410.1 74.5L411.5 73.7L412.8 73.1L414.1 72.7L415.5 72.3L416.8 72.1L418.1 72L419.5 72.1L420.8 72.4L422.2 73L423.5 73.7L424.8 74.6L426.2 75.6L427.5 76.8L428.8 78.1L430.2 79.5L431.5 80.9L432.8 82.4L434.2 83.9L435.5 85.5L436.8 87L438.2 88.5L439.5 90L440.8 91.4L442.2 92.7L443.5 93.9L444.8 95L446.2 96L447.5 96.7L448.8 97.4L450.2 97.8L451.5 98L452.8 98L454.2 97.8L455.5 97.5L456.9 97.1L458.2 96.6L459.5 95.9L460.9 95.1L462.2 94.2L463.5 93.2L464.9 92L466.2 90.7L467.5 89.2L468.9 87.7L470.2 86"/>
+          <path class="axis" d="M294.6 46L328.6 46"/>
+          <circle class="dot" cx="311.6" cy="46" r="4.2"/>
+          <path class="grid" d="M311.6 146V154"/>
+          <path class="axis" d="M349.2 110L383.2 110"/>
+          <circle class="dot" cx="366.2" cy="110" r="4.2"/>
+          <path class="grid" d="M366.2 146V154"/>
+          <path class="axis" d="M401.2 72L435.2 72"/>
+          <circle class="dot" cx="418.2" cy="72" r="4.2"/>
+          <path class="grid" d="M418.2 146V154"/>
+          <path class="axis" d="M435 98L469 98"/>
+          <circle class="dot" cx="452" cy="98" r="4.2"/>
+          <path class="grid" d="M452 146V154"/>
+          <text class="label-soft" x="346" y="30">not a constant function</text>
+        </svg>
+        <figcaption>The derivative is 0 wherever the tangent line is horizontal. For a constant function this happens everywhere. For a function that is not constant, it happens only at some points.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <p>For example, if \(f(x) = \ln(5)\), then \(f'(x) = 0\). If \(g(x) = 7 + \sqrt{3}\), then \(g'(x) = 0\). There is no variable in these formulas, so they are constants.</p>
+</section>
+
+<section id="power">
+  <h2><span class="marker">4.1 &middot; Rule</span>The power rule</h2>
+
+  <p>We already used the definition to find the derivatives of certain powers of \(x\):</p>
+
+  \[(x)' = 1 \qquad (x^2)' = 2x \qquad (x^3)' = 3x^2\]
+
+  <p>The last one was on WeBWorK. As a refresher, here is the first one: if \(f(x) = x\), then</p>
+
+  \[f'(x) = \lim_{h\to 0}\frac{(x+h) - x}{h} = \lim_{h\to 0}\frac{h}{h} = 1\]
+
+  <p>This can go on, but the computations take more and more algebra: imagine expanding \((x+h)^4 - x^4\). Instead we just record (and remember) the formula for the derivative of \(x^n\), which works for any power \(n\).</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[(x^n)' = nx^{n-1}\]</li>
+      <li>The old exponent is the new coefficient.</li>
+      <li>The old exponent minus 1 is the new exponent.</li>
+    </ul>
+    <p>The exponent \(n\) can be any number, including negative and fractional ones.</p>
+  </div>
+
+  <p>This &ldquo;power rule&rdquo; can handle some functions that do not look like powers. Rewrite them as powers first.</p>
+
+  <div class="problem">
+    <p>Find the derivatives of the following functions.</p>
+    <p><strong>1.</strong> \(f(x) = x^5\) &nbsp;&nbsp; <strong>2.</strong> \(f(x) = \dfrac{1}{x}\) &nbsp;&nbsp; <strong>3.</strong> \(f(x) = \sqrt{x}\) &nbsp;&nbsp; <strong>4.</strong> \(f(x) = x^2\sqrt{x}\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">1</span><span class="work">\(f'(x) = 5x^4\)</span></li>
+        <li><span class="step">2</span><span class="work">rewrite as \(f(x) = x^{-1}\). The new exponent is \(-1 - 1 = -2\): \[f'(x) = (-1)x^{-2} = \frac{-1}{x^2}\]</span></li>
+        <li><span class="step">3</span><span class="work">rewrite as \(f(x) = x^{1/2}\). The new exponent is \(\frac12 - 1 = -\frac12\): \[f'(x) = \frac12 x^{-1/2} = \frac{1}{2\sqrt{x}}\]</span></li>
+        <li><span class="step">4</span><span class="work">use \(x^a x^b = x^{a+b}\): \(f(x) = x^{2 + \frac12} = x^{5/2}\). The new exponent is \(\frac52 - 1 = \frac52 - \frac22 = \frac32\): \[f'(x) = \frac52 x^{3/2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1) 5x&#8308; &nbsp; (2) &minus;1/x&sup2; &nbsp; (3) 1/(2&radic;x) &nbsp; (4) (5/2)x<sup>3/2</sup></p>
+      <p>The power \(x^{3/2}\) can also be written with a root: \(x^{3/2} = \left(\sqrt{x}\right)^3 = x\sqrt{x}\), because \(x^{3/2} = x^1 \cdot x^{1/2}\).</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Which form is better?</p>
+    <p>Both forms, like \((-1)x^{-2}\) and \(\dfrac{-1}{x^2}\), are correct. The quotient form is better for doing algebra. The negative exponent form is better for doing calculus.</p>
+  </div>
+</section>
+
+<section id="factor">
+  <h2><span class="marker">4.1 &middot; Rule</span>The constant factor rule</h2>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>The <strong>constant factor rule</strong>: for any function \(f\) and any number \(c\), the derivative of \(cf\) is \(cf'\).</li>
+    </ul>
+    <p>That is, we simply pull a constant factor out of the derivative.</p>
+  </div>
+
+  <p>For example,</p>
+
+  \[(3x^2)' = 3(x^2)' = 3(2x) = 6x\]
+
+  <p>How does this compare to the fact that the derivative of a constant is 0? It all depends on how a constant is involved in the equation.</p>
+
+  <ul>
+    <li>A <strong>stand-alone</strong> constant simply disappears in the derivative: \((3)' = 0\), and \[(5x + 3)' = (5x)' + (3)'\]\[= 5(x)' + 0 = 5\]</li>
+    <li>But a constant that is <strong>attached to a function by multiplication</strong> survives.</li>
+  </ul>
+
+  <p>Adding a constant does not change the slope of a function.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 300 220" role="img" aria-label="Three lines. The line y equals x is not steep. The lines y equals 5x and y equals 5x plus 3 are steep and parallel to each other">
+      <path class="axis" d="M14 168H288M120 212V14"/>
+      <path class="mark" d="M292 168l-8 -4.5v9zM120 10l-4.5 8h9z"/>
+      <text class="label" x="290" y="186" style="text-anchor:end">x</text>
+      <text class="label" x="129" y="22">y</text>
+      <path class="curve-2" d="M42 207L258 99"/>
+      <path class="curve" d="M103.5 209.2L178.5 21.8"/>
+      <path class="curve" d="M85.5 209.2L160.5 21.8"/>
+      <text class="label" x="260" y="93" style="text-anchor:end">y = x</text>
+      <text class="label" x="186.5" y="35">y = 5x</text>
+      <text class="label" x="111" y="99" style="text-anchor:end">y = 5x + 3</text>
+    </svg>
+    <figcaption>Adding 3 shifts the line \(y = 5x\) up, and its slope stays the same. Multiplying by 5 does change the slope.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Here is a tricky example: find \(f'(x)\) for \(f(x) = \sqrt{5x}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Algebra first</span><span class="work">what algebra rule can be used? The square root distributes over multiplication: \[\sqrt{5x} = \sqrt{5}\,\sqrt{x}\]</span></li>
+        <li><span class="step">Constant out</span><span class="work">\(\sqrt{5}\) is a constant factor: \[\left(\sqrt{5}\,\sqrt{x}\right)' = \sqrt{5}\left(\sqrt{x}\right)'\]</span></li>
+        <li><span class="step">Power rule</span><span class="work">\[\sqrt{5}\cdot\frac12 x^{-1/2} = \frac{\sqrt{5}}{2\sqrt{x}}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = &radic;5/(2&radic;x)</p>
+    </div>
+  </details>
+
+  <h3>Division involving constants</h3>
+
+  <p>We considered what happens when some formula is multiplied by a constant. What if it is <strong>divided</strong> by it?</p>
+
+  <p>Division by a constant is multiplication by its reciprocal: for example, division by 3 is the same as multiplication by \(1/3\). So, when you are looking for the derivative of \(\dfrac{x^3}{7}\), think of it as \(\dfrac17 x^3\) and use the constant factor rule.</p>
+
+  \[\left(\frac{x^3}{7}\right)' = \frac17(x^3)' = \frac17(3x^2) = \frac37 x^2\]
+
+  <div class="problem">
+    <p>What should we do to find the derivative of \(\dfrac{7}{x^3}\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">here the constant is on top, and the power of \(x\) is in the denominator: \[\frac{7}{x^3} = 7x^{-3}\]</span></li>
+        <li><span class="step">Differentiate</span><span class="work">\[(7x^{-3})' = 7(x^{-3})' = 7(-3)x^{-4}\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[= \frac{-21}{x^4}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;21/x&#8308;</p>
+    </div>
+  </details>
+</section>
+
+<section id="sums">
+  <h2><span class="marker">4.1 &middot; Rule</span>Sums and differences of functions</h2>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <p>The derivative can be distributed over \(+\) and \(-\) signs:</p>
+    <ul class="keys">
+      <li>\((f + g)' = f' + g'\)</li>
+      <li>\((f - g)' = f' - g'\)</li>
+    </ul>
+    <p>This <strong>does not</strong> work for products and quotients. We will get to them later.</p>
+  </div>
+
+  <p>Why does this work? If we plug \(x + h\) into \(f(x) + g(x)\), we get \(f(x+h) + g(x+h)\). So the definition says that \((f+g)'\) is</p>
+
+  \[\lim_{h\to 0}\frac{f(x+h) + g(x+h) - (f(x) + g(x))}{h}\]
+
+  \[= \lim_{h\to 0}\frac{f(x+h) - f(x)}{h}\]
+
+  \[{} + \lim_{h\to 0}\frac{g(x+h) - g(x)}{h}\]
+
+  \[= f'(x) + g'(x)\]
+
+  <p>With these rules we can handle any function that is the sum or difference of powers of \(x\), with any constant coefficients.</p>
+
+  <div class="problem">
+    <p>Find the derivative: \(\left(5x^3 + 7x^2 - \dfrac{x}{3} + 24\right)'\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Distribute</span><span class="work">\[(5x^3)' + (7x^2)' - \left(\frac{x}{3}\right)' + (24)'\]</span></li>
+        <li><span class="step">One term</span><span class="work">the third term is a division by a constant: \[\left(\frac{x}{3}\right)' = \left(\frac13 \cdot x\right)' = \frac13(x)' = \frac13\]</span></li>
+        <li><span class="step">Put together</span><span class="work">\[5(3x^2) + 7(2x) - \frac13 + 0\]\[= 15x^2 + 14x - \frac13\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>15x&sup2; + 14x &minus; 1/3</p>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Follow-up observations</p>
+    <ul class="keys">
+      <li>If \(f(x)\) is a polynomial, then its derivative \(f'(x)\) is also a polynomial.</li>
+      <li>If \(f(x)\) is a polynomial of degree \(d\), then \(f'(x)\) is a polynomial of degree \(d - 1\), because \((cx^d)' = c\cdot d\cdot x^{d-1}\).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="more">
+  <h2><span class="marker">4.1 &middot; Practice</span>More examples</h2>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find the derivative: \(\left(\sqrt{x} + \dfrac{3}{x^2}\right)'\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">as powers: \(\sqrt{x} = x^{1/2}\) and \(\dfrac{3}{x^2} = 3x^{-2}\)</span></li>
+        <li><span class="step">Differentiate</span><span class="work">\[(x^{1/2})' + (3x^{-2})'\]\[= \frac12 x^{-1/2} + 3(-2)x^{-3}\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[= \frac{1}{2\sqrt{x}} - \frac{6}{x^3}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>1/(2&radic;x) &minus; 6/x&sup3;</p>
+      <p>The form \(\frac12 x^{-1/2} - 6x^{-3}\) is also correct.</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> If \(f(x) = (6x + 2)\left(\sqrt{x} - \dfrac{5}{x}\right)\), what is \(f'(x)\)? Be careful.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Expand first</span><span class="work">the derivative cannot be distributed over a product, so multiply out: \[f(x) = 6x\sqrt{x} + 6x\left(-\frac5x\right)\]\[{} + 2\sqrt{x} + 2\left(-\frac5x\right)\]</span></li>
+        <li><span class="step">As powers</span><span class="work">\[f(x) = 6x^{3/2} - 30 + 2x^{1/2} - 10x^{-1}\]</span></li>
+        <li><span class="step">Differentiate</span><span class="work">\[f'(x) = 6\cdot\frac32 x^{1/2} - 0 + 2\cdot\frac12 x^{-1/2}\]\[{} - 10(-1)x^{-2}\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[f'(x) = 9\sqrt{x} + \frac{1}{\sqrt{x}} + \frac{10}{x^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = 9&radic;x + 1/&radic;x + 10/x&sup2;</p>
+    </div>
+  </details>
+</section>
+
+<section id="tangent">
+  <h2><span class="marker">4.1 &middot; Application</span>Tangent lines</h2>
+
+  <p>Some problems involving derivatives ask for the equation of a tangent line to the graph of some function \(y = f(x)\). Remember: you need the slope and a point.</p>
+
+  <p>Having the \(x\)-coordinate is enough information, because:</p>
+
+  <ul>
+    <li>We can find the \(y\)-coordinate from the \(x\)-coordinate, using \(y = f(x)\).</li>
+    <li>The slope is the derivative \(f'(x)\) <strong>evaluated at the given point</strong>.</li>
+  </ul>
+
+  <div class="note">
+    <p class="card-label">A number, not a formula</p>
+    <p>The slope of the tangent line is a number. After finding the formula for \(f'(x)\), plug in the given value of \(x\).</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find the tangent line to the graph \(y = 6x - x\sqrt{x}\) at the point with \(x = 4\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Point</span><span class="work">\(x = 4\), and \[y = 6\cdot 4 - 4\sqrt{4} = 24 - 8 = 16\]</span></li>
+        <li><span class="step">Derivative</span><span class="work">\[f'(x) = \left(6x - x^{3/2}\right)' = 6 - \frac32 x^{1/2}\]\[= 6 - \frac32\sqrt{x}\]</span></li>
+        <li><span class="step">Slope</span><span class="work">evaluate it at \(x = 4\): \[f'(4) = 6 - \frac32\sqrt{4} = 3\]</span></li>
+        <li><span class="step">Line</span><span class="work">\[y - 16 = 3(x - 4)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y &minus; 16 = 3(x &minus; 4)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> (WeBWorK example) For what values of \(x\) does the graph of \(f(x) = 2x^3 + 3x^2 - 12x - 8\) have a horizontal tangent line?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>A horizontal line has slope 0, so this means \(f'(x) = 0\). So we need to find \(f'(x)\) and then solve \(f'(x) = 0\).</p>
+      <ol class="ledger">
+        <li><span class="step">Derivative</span><span class="work">\[f'(x) = 2(3x^2) + 3(2x) - 12 - 0\]\[= 6x^2 + 6x - 12\]</span></li>
+        <li><span class="step">Set to zero</span><span class="work">\[6x^2 + 6x - 12 = 0\]\[6(x^2 + x - 2) = 0\]</span></li>
+        <li><span class="step">Factor</span><span class="work">\[(x + 2)(x - 1) = 0\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x = &minus;2 and x = 1</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize the power rule, and the rules for constants, sums, and differences.</li>
+    <li>Redo the derivatives of \(\dfrac1x\), \(\sqrt{x}\), \(\sqrt{5x}\), and \(\dfrac{7}{x^3}\) starting from a blank page.</li>
+    <li>Check the answer to the first tangent line problem: the line \(y - 16 = 3(x - 4)\) must pass through \((4, 16)\), and it is the same line as \(y = 3x + 4\).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 4.1</p>
+</footer>
+
+</div>
+</body>
+</html>

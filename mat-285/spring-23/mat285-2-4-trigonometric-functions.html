@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 2.4 &mdash; Trigonometric functions</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Trigonometric functions</h1>
+  <p class="standfirst">Section 2.4. How to measure angles, what sine, cosine, and tangent are, their values and graphs, and how to describe an oscillation by its period, frequency, and amplitude.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#angles">Measuring angles</a>
+  <a href="#triangles">Two triangles</a>
+  <a href="#definition">Definition</a>
+  <a href="#unit">Unit circle</a>
+  <a href="#values">Important values</a>
+  <a href="#graphs">Graphs</a>
+  <a href="#negative">Negative angles</a>
+  <a href="#equations">Trigonometric equations</a>
+  <a href="#transformations">Period, frequency, amplitude</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="angles">
+  <h2><span class="marker">2.4 &middot; Definition</span>Measuring angles</h2>
+
+  <p>The name &ldquo;trigonometric&rdquo; says these functions help us measure <strong>triangles</strong>. But before measuring triangles we need to measure <strong>angles</strong>. There are two standard ways to do that: degrees and radians.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>one complete rotation \(= 360\) degrees \(= 2\pi\) radians</li>
+      <li>right angle \(= 90\) degrees \(= \dfrac{\pi}{2}\) radians</li>
+    </ul>
+  </div>
+
+  <p>If we want to draw an angle of 1 degree, we divide a circle into 360 equal parts (easier said than done). Since there are 4 right angles in 360 degrees, each one is 90 degrees.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 410 140" role="img" aria-label="Three sketches. A full rotation of 360 degrees, a right angle of 90 degrees, and a right angle divided into three equal angles of 30 degrees">
+      <circle class="axis" cx="70" cy="66" r="48"/>
+      <path class="axis" d="M70 66L118 66"/>
+      <path class="curve" d="M93.8 63.1L93.1 59.6L91.9 56.2L90.2 53L88 50.1L85.4 47.6L82.4 45.5L79.2 43.8L75.8 42.7L72.2 42.1L68.6 42L65 42.5L61.5 43.6L58.2 45.1L55.2 47.1L52.5 49.5L50.3 52.4L48.4 55.5L47.1 58.9L46.3 62.4L46 66L46.3 69.6L47.1 73.1L48.4 76.5L50.3 79.6L52.5 82.5L55.2 84.9L58.2 86.9L61.5 88.4L65 89.5L68.6 90L72.2 89.9L75.8 89.3L79.2 88.2L82.4 86.5L85.4 84.4L88 81.9L90.2 79L91.9 75.8L93.1 72.4L93.8 68.9"/>
+      <path class="mark" d="M94.2 65.9L97.6 75.4L88.6 74.3z"/>
+      <text class="label-key" x="70" y="108" style="text-anchor:middle">360°</text>
+      <path class="axis" d="M170 20V110H260"/>
+      <path class="axis" d="M182 110L182 98L170 98"/>
+      <path class="curve" d="M210 110L210 108.4L209.9 106.9L209.7 105.3L209.5 103.7L209.2 102.2L208.9 100.7L208.5 99.1L208 97.6L207.5 96.2L207 94.7L206.3 93.3L205.6 91.8L204.9 90.5L204.1 89.1L203.3 87.8L202.4 86.5L201.4 85.2L200.4 84L199.4 82.8L198.3 81.7L197.2 80.6L196 79.6L194.8 78.6L193.5 77.6L192.2 76.7L190.9 75.9L189.5 75.1L188.2 74.4L186.7 73.7L185.3 73L183.8 72.5L182.4 72L180.9 71.5L179.3 71.1L177.8 70.8L176.3 70.5L174.7 70.3L173.1 70.1L171.6 70L170 70"/>
+      <text class="label-key" x="208" y="76">90°</text>
+      <path class="axis" d="M300 20V110H390"/>
+      <path class="axis" d="M300 110L377.9 65"/>
+      <path class="axis" d="M300 110L345 32.1"/>
+      <path class="curve" d="M340 110L340 108.4L339.9 106.9L339.7 105.3L339.5 103.7L339.2 102.2L338.9 100.7L338.5 99.1L338 97.6L337.5 96.2L337 94.7L336.3 93.3L335.6 91.8L334.9 90.5L334.1 89.1L333.3 87.8L332.4 86.5L331.4 85.2L330.4 84L329.4 82.8L328.3 81.7L327.2 80.6L326 79.6L324.8 78.6L323.5 77.6L322.2 76.7L320.9 75.9L319.5 75.1L318.2 74.4L316.7 73.7L315.3 73L313.8 72.5L312.4 72L310.9 71.5L309.3 71.1L307.8 70.8L306.3 70.5L304.7 70.3L303.1 70.1L301.6 70L300 70"/>
+      <text class="label-key" x="358.9" y="99.2" style="text-anchor:middle">30°</text>
+      <text class="label-key" x="343.1" y="71.9" style="text-anchor:middle">30°</text>
+      <text class="label-key" x="315.8" y="56.1" style="text-anchor:middle">30°</text>
+      <text class="label-soft" x="70" y="134" style="text-anchor:middle">complete rotation</text>
+      <text class="label-soft" x="215" y="134" style="text-anchor:middle">right angle</text>
+      <text class="label-soft" x="345" y="134" style="text-anchor:middle">three equal parts</text>
+    </svg>
+    <figcaption>Angles measured in degrees.</figcaption>
+  </figure>
+
+  <p>If we want to draw an angle of 1 radian, we draw a circular arc of the <strong>same length as the radius</strong>.</p>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 214 170" role="img" aria-label="A sector of a circle with radius 1 whose arc also has length 1. Its angle is 1 radian">
+      <path class="axis" d="M40 138L156 138"/>
+      <path class="axis" d="M40 138L102.7 40.4"/>
+      <path class="curve" d="M156 138L156 135.1L155.9 132.2L155.7 129.3L155.4 126.4L155.1 123.5L154.7 120.7L154.2 117.8L153.7 115L153.1 112.1L152.4 109.3L151.6 106.5L150.8 103.7L149.9 101L149 98.2L147.9 95.5L146.8 92.8L145.7 90.2L144.5 87.5L143.2 84.9L141.8 82.4L140.4 79.9L138.9 77.4L137.3 74.9L135.7 72.5L134.1 70.1L132.3 67.8L130.6 65.5L128.7 63.3L126.8 61.1L124.9 58.9L122.9 56.8L120.8 54.8L118.7 52.8L116.6 50.9L114.4 49L112.1 47.1L109.8 45.4L107.5 43.6L105.1 42L102.7 40.4"/>
+      <path class="axis" d="M70 138L70 137.3L70 136.5L69.9 135.8L69.9 135L69.8 134.3L69.7 133.5L69.5 132.8L69.4 132L69.2 131.3L69.1 130.6L68.9 129.9L68.7 129.1L68.4 128.4L68.2 127.7L67.9 127L67.6 126.3L67.3 125.6L67 125L66.7 124.3L66.3 123.6L66 123L65.6 122.3L65.2 121.7L64.8 121.1L64.3 120.4L63.9 119.8L63.4 119.3L62.9 118.7L62.5 118.1L62 117.6L61.4 117L60.9 116.5L60.4 116L59.8 115.5L59.2 115L58.6 114.5L58.1 114L57.5 113.6L56.8 113.2L56.2 112.8"/>
+      <text class="label-key" x="80" y="124">1 radian</text>
+      <text class="label-soft" x="98" y="156" style="text-anchor:middle">radius 1</text>
+      <text class="label-soft" x="158.8" y="76.4">arc</text>
+      <text class="label-soft" x="158.8" y="90.4">length 1</text>
+    </svg>
+    <figcaption>The arc has the same length as the radius.</figcaption>
+  </figure>
+
+  <p>The whole circle has length \(2\pi r\), so \(360^\circ = 2\pi\) radians. Therefore</p>
+
+  \[1 \text{ radian} = \frac{360^\circ}{2\pi} = \frac{180^\circ}{\pi} \approx 57^\circ\]
+</section>
+
+<section id="triangles">
+  <h2><span class="marker">2.4 &middot; Tool</span>Two important triangles</h2>
+
+  <p>Two right triangles come up most often. To label their angles, recall that the sum of the angles in a triangle is \(180^\circ\), or \(\pi\) radians.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 216" role="img" aria-label="Left: a right triangle with both legs equal to 1, hypotenuse square root of 2, and two angles of pi over 4. Right: a triangle with all sides equal to 1, cut in half by its height, which is square root of 3 over 2; the half has angles pi over 3 and pi over 6">
+      <path class="curve" d="M44 176V46L174 176z"/>
+      <path class="axis" d="M55 176L55 165L44 165"/>
+      <path class="axis" d="M155.6 157.6L155.3 158L154.9 158.4L154.6 158.7L154.2 159.1L153.9 159.5L153.6 159.9L153.3 160.3L153 160.7L152.7 161.1L152.4 161.6L152.1 162L151.8 162.4L151.6 162.9L151.3 163.3L151.1 163.7L150.8 164.2L150.6 164.7L150.4 165.1L150.2 165.6L150 166.1L149.8 166.5L149.6 167L149.4 167.5L149.3 168L149.1 168.5L149 168.9L148.8 169.4L148.7 169.9L148.6 170.4L148.5 170.9L148.4 171.4L148.3 171.9L148.2 172.4L148.2 172.9L148.1 173.5L148.1 174L148 174.5L148 175L148 175.5L148 176"/>
+      <path class="axis" d="M44 72L44.5 72L45 72L45.5 72L46 71.9L46.5 71.9L47.1 71.8L47.6 71.8L48.1 71.7L48.6 71.6L49.1 71.5L49.6 71.4L50.1 71.3L50.6 71.2L51.1 71L51.5 70.9L52 70.7L52.5 70.6L53 70.4L53.5 70.2L53.9 70L54.4 69.8L54.9 69.6L55.3 69.4L55.8 69.2L56.3 68.9L56.7 68.7L57.1 68.4L57.6 68.2L58 67.9L58.4 67.6L58.9 67.3L59.3 67L59.7 66.7L60.1 66.4L60.5 66.1L60.9 65.8L61.3 65.4L61.6 65.1L62 64.7L62.4 64.4"/>
+      <text class="label" x="35" y="115" style="text-anchor:end">1</text>
+      <text class="label" x="109" y="195" style="text-anchor:middle">1</text>
+      <text class="label" x="118" y="104">√2</text>
+      <text class="label-key" x="142" y="167" style="text-anchor:end">π/4</text>
+      <text class="label-key" x="53" y="90">π/4</text>
+      <path class="curve-2" d="M357 176H282L357 46.1"/>
+      <path class="curve" d="M357 46.1V176H432z"/>
+      <path class="axis" d="M368 176L368 165L357 165"/>
+      <path class="axis" d="M419 153.5L418.4 153.8L417.8 154.2L417.3 154.6L416.7 155L416.2 155.4L415.6 155.8L415.1 156.2L414.6 156.7L414.1 157.1L413.6 157.6L413.1 158.1L412.7 158.6L412.2 159.1L411.8 159.6L411.4 160.2L411 160.7L410.6 161.3L410.2 161.8L409.8 162.4L409.5 163L409.2 163.6L408.8 164.2L408.5 164.8L408.2 165.4L408 166.1L407.7 166.7L407.5 167.3L407.3 168L407.1 168.6L406.9 169.3L406.7 169.9L406.6 170.6L406.4 171.3L406.3 171.9L406.2 172.6L406.1 173.3L406.1 174L406 174.6L406 175.3L406 176"/>
+      <path class="axis" d="M308 176L308 175.3L308 174.6L307.9 174L307.9 173.3L307.8 172.6L307.7 171.9L307.6 171.3L307.4 170.6L307.3 169.9L307.1 169.3L306.9 168.6L306.7 168L306.5 167.3L306.3 166.7L306 166.1L305.8 165.4L305.5 164.8L305.2 164.2L304.8 163.6L304.5 163L304.2 162.4L303.8 161.8L303.4 161.3L303 160.7L302.6 160.2L302.2 159.6L301.8 159.1L301.3 158.6L300.9 158.1L300.4 157.6L299.9 157.1L299.4 156.7L298.9 156.2L298.4 155.8L297.8 155.4L297.3 155L296.7 154.6L296.2 154.2L295.6 153.8L295 153.5"/>
+      <path class="axis" d="M357 80.1L357.4 80.1L357.9 80.1L358.3 80.1L358.8 80L359.2 80L359.7 80L360.1 80L360.6 79.9L361 79.9L361.4 79.8L361.9 79.7L362.3 79.7L362.8 79.6L363.2 79.5L363.6 79.4L364.1 79.4L364.5 79.3L364.9 79.2L365.4 79.1L365.8 78.9L366.2 78.8L366.7 78.7L367.1 78.6L367.5 78.4L367.9 78.3L368.3 78.1L368.8 78L369.2 77.8L369.6 77.7L370 77.5L370.4 77.3L370.8 77.2L371.2 77L371.6 76.8L372 76.6L372.4 76.4L372.8 76.2L373.2 76L373.6 75.8L374 75.5"/>
+      <text class="label" x="309.5" y="111" style="text-anchor:end">1</text>
+      <text class="label" x="403.5" y="111">1</text>
+      <text class="label" x="350" y="121.4" style="text-anchor:end">√3/2</text>
+      <text class="label" x="394.5" y="195" style="text-anchor:middle">1/2</text>
+      <text class="label-key" x="401" y="167" style="text-anchor:end">π/3</text>
+      <text class="label-key" x="313" y="167">π/3</text>
+      <text class="label-key" x="362" y="98.1">π/6</text>
+      <text class="label-soft" x="109" y="210" style="text-anchor:middle">45-45-90</text>
+      <text class="label-soft" x="394.5" y="210" style="text-anchor:middle">30-60-90</text>
+    </svg>
+    <figcaption>The 45-45-90 triangle, and the 30-60-90 triangle (solid), which is half of an equilateral triangle.</figcaption>
+  </figure>
+
+  <p>To find the missing sides, use the <strong>Pythagorean theorem</strong>:</p>
+
+  \[(\text{hypotenuse})^2 = (\text{side 1})^2 + (\text{side 2})^2\]
+
+  <div class="problem">
+    <p>The 30-60-90 triangle is half of an equilateral triangle with side 1. So its hypotenuse is 1 and one of its sides is 1/2. Find the other side.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Set up</span><span class="work">\[1^2 = \left(\frac12\right)^2 + x^2\]</span></li>
+        <li><span class="step">Subtract</span><span class="work">\[x^2 = 1 - \frac14 = \frac34\]</span></li>
+        <li><span class="step">Take the root</span><span class="work">\[x = \sqrt{\frac34} = \frac{\sqrt3}{2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&radic;3 / 2</p>
+    </div>
+  </details>
+</section>
+
+<section id="definition">
+  <h2><span class="marker">2.4 &middot; Definition</span>Definition of trigonometric functions</h2>
+
+  <p>To define trigonometric functions, we mark a point \((x, y)\) on the coordinate plane, its distance \(r\) from \((0, 0)\), and the polar angle \(\theta\) (&ldquo;theta&rdquo;) measured counterclockwise from the positive \(x\)-axis.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 214" role="img" aria-label="A point x, y in the first quadrant, joined to the origin by a segment of length r. The angle theta is measured counterclockwise from the positive x axis. The horizontal side of the right triangle is x and the vertical side is y">
+      <path class="axis" d="M24 176H362M86 206V14"/>
+      <path class="mark" d="M366 176l-8 -4.5v9zM86 10l-4.5 8h9z"/>
+      <path class="curve" d="M86 176L240 56"/>
+      <path class="helper" d="M240 56V176"/>
+      <path class="axis" d="M130 176L130 175.3L130 174.5L129.9 173.8L129.9 173.1L129.8 172.4L129.8 171.6L129.7 170.9L129.6 170.2L129.5 169.5L129.4 168.8L129.3 168L129.1 167.3L129 166.6L128.8 165.9L128.7 165.2L128.5 164.5L128.3 163.8L128.1 163.1L127.8 162.4L127.6 161.7L127.4 161L127.1 160.3L126.9 159.7L126.6 159L126.3 158.3L126 157.6L125.7 157L125.4 156.3L125 155.7L124.7 155L124.3 154.4L124 153.8L123.6 153.1L123.2 152.5L122.8 151.9L122.4 151.3L122 150.7L121.6 150.1L121.1 149.5L120.7 149"/>
+      <path class="mark" d="M118.9 146.6L127.9 150.9L120.8 156.5z"/>
+      <path class="axis" d="M231 176L231 167L240 167"/>
+      <circle class="dot" cx="240" cy="56" r="4.2"/>
+      <text class="label-key" x="249" y="52">(x, y)</text>
+      <text class="label" x="155" y="108" style="text-anchor:end">r</text>
+      <text class="label" x="249" y="120">y</text>
+      <text class="label" x="163" y="194" style="text-anchor:middle">x</text>
+      <text class="label" x="138" y="160">θ</text>
+    </svg>
+    <figcaption>The angle \(\theta\) is measured counterclockwise from the positive \(x\)-axis.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">The three most important ones</p>
+    <ul class="keys">
+      <li><strong>Sine</strong>: \[\sin\theta = \frac{y}{r} = \frac{\text{opposite side}}{\text{hypotenuse}}\]</li>
+      <li><strong>Cosine</strong>: \[\cos\theta = \frac{x}{r} = \frac{\text{adjacent side}}{\text{hypotenuse}}\]</li>
+      <li><strong>Tangent</strong>: \[\tan\theta = \frac{y}{x} = \frac{\sin\theta}{\cos\theta} = \frac{\text{opposite side}}{\text{adjacent side}}\]</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="card-label">The other three</p>
+    <p>These come up less often, but we need them too.</p>
+    <ul class="keys">
+      <li><strong>Cosecant</strong>: \[\csc\theta = \frac{r}{y} = \frac{1}{\sin\theta}\]</li>
+      <li><strong>Secant</strong>: \[\sec\theta = \frac{r}{x} = \frac{1}{\cos\theta}\]</li>
+      <li><strong>Cotangent</strong>: \[\cot\theta = \frac{x}{y} = \frac{1}{\tan\theta}\]</li>
+    </ul>
+  </div>
+</section>
+
+<section id="unit">
+  <h2><span class="marker">2.4 &middot; Definition</span>The unit circle</h2>
+
+  <p>The formulas look simpler when \(r = 1\), that is, when we consider a point \((x, y)\) on the <strong>unit circle</strong>. Then the cosine and sine are just the \(x\) and \(y\) coordinates of that point.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 214" role="img" aria-label="The unit circle with a point on it in the second quadrant. Its horizontal coordinate is cosine theta and its vertical coordinate is sine theta">
+      <path class="axis" d="M86 108H294M190 206V10"/>
+      <circle class="curve" cx="190" cy="108" r="78"/>
+      <path class="axis" d="M190 108L154 38.8"/>
+      <path class="helper" d="M154 108V38.8H190"/>
+      <path class="axis" d="M216 108L216 106.7L215.9 105.3L215.7 104L215.5 102.7L215.2 101.4L214.8 100.1L214.3 98.9L213.8 97.6L213.3 96.4L212.7 95.3L212 94.1L211.2 93L210.4 91.9L209.6 90.9L208.7 89.9L207.7 89L206.7 88.1L205.7 87.3L204.6 86.5L203.5 85.8L202.3 85.1L201.2 84.5L199.9 84L198.7 83.5L197.4 83.1L196.1 82.7L194.8 82.5L193.5 82.2L192.2 82.1L190.9 82L189.5 82L188.2 82.1L186.9 82.2L185.6 82.4L184.3 82.6L183 83L181.7 83.4L180.4 83.8L179.2 84.3L178 84.9"/>
+      <path class="mark" d="M175.4 86.3L181.3 78.2L185.4 86.2z"/>
+      <circle class="dot" cx="154" cy="38.8" r="4.2"/>
+      <text class="label-key" x="145" y="34.8" style="text-anchor:end">(cos θ, sin θ)</text>
+      <text class="label" x="212" y="86">θ</text>
+      <text class="label-soft" x="154" y="125" style="text-anchor:middle">cos θ</text>
+      <text class="label-soft" x="197" y="55.8">sin θ</text>
+      <text class="label-soft" x="274" y="125">1</text>
+    </svg>
+    <figcaption>On the unit circle, \(x = \cos\theta\) and \(y = \sin\theta\). Both are between \(-1\) and 1.</figcaption>
+  </figure>
+
+  <p>The Pythagorean theorem says that in a right triangle, the square of the hypotenuse is equal to the sum of the squares of the two other sides. On the unit circle this becomes \(x^2 + y^2 = 1\), or, written in trigonometric functions:</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[\sin^2\theta + \cos^2\theta = 1\]</li>
+    </ul>
+  </div>
+
+  <p>It would be more logical to write \(\cos^2\theta + \sin^2\theta = 1\), matching the terms in \(x^2 + y^2 = 1\). But somehow people want to put the sine function first, even though it corresponds to the second coordinate \(y\).</p>
+</section>
+
+<section id="values">
+  <h2><span class="marker">2.4 &middot; Method</span>Important values of trigonometric functions</h2>
+
+  <p>Once we know the values of sine and cosine, the other functions are easy to compute from them. So we focus on \(\sin\theta\) and \(\cos\theta\).</p>
+
+  <div class="problem">
+    <p>Use the 30-60-90 triangle to find the sine and cosine of \(\dfrac{\pi}{6}\) and \(\dfrac{\pi}{3}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Sine</span><span class="work">\[\sin\frac{\pi}{6} = \frac{\text{opposite}}{\text{hypotenuse}} = \frac{1/2}{1} = \frac12\]</span></li>
+        <li><span class="step">Cosine</span><span class="work">\[\cos\frac{\pi}{6} = \frac{\text{adjacent}}{\text{hypotenuse}} = \frac{\sqrt3/2}{1} = \frac{\sqrt3}{2}\]</span></li>
+        <li><span class="step">Sine</span><span class="work">\[\sin\frac{\pi}{3} = \frac{\sqrt3/2}{1} = \frac{\sqrt3}{2}\]</span></li>
+        <li><span class="step">Cosine</span><span class="work">\[\cos\frac{\pi}{3} = \frac{1/2}{1} = \frac12\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>sin &pi;/6 = 1/2, &nbsp; cos &pi;/6 = &radic;3/2, &nbsp; sin &pi;/3 = &radic;3/2, &nbsp; cos &pi;/3 = 1/2</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Use the 45-45-90 triangle to find the sine, cosine, and tangent of \(\dfrac{\pi}{4}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Sine</span><span class="work">\[\sin\frac{\pi}{4} = \frac{1}{\sqrt2} = \frac{\sqrt2}{2}\]</span></li>
+        <li><span class="step">Cosine</span><span class="work">is the same: \(\cos\dfrac{\pi}{4} = \dfrac{\sqrt2}{2}\)</span></li>
+        <li><span class="step">Tangent</span><span class="work">\[\tan\frac{\pi}{4} = \frac{\text{opposite}}{\text{adjacent}} = \frac11 = 1\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>sin &pi;/4 = &radic;2/2, &nbsp; cos &pi;/4 = &radic;2/2, &nbsp; tan &pi;/4 = 1</p>
+    </div>
+  </details>
+
+  <p>The &ldquo;edge cases&rdquo; 0 and \(\dfrac{\pi}{2}\) are also important, even though there is no triangle to draw for them. For these, and for larger angles, one can refer to the unit circle, where \(\sin\theta = y\) and \(\cos\theta = x\). Or to a calculator.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 220" role="img" aria-label="Left: the unit circle with the points 1 comma 0 at angle 0, and 0 comma 1 at angle pi over 2. Right: the unit circle with the point 0 comma negative 1 at angle 3 pi over 2">
+      <path class="axis" d="M16 108H208M112 198V18"/>
+      <circle class="curve" cx="112" cy="108" r="70"/>
+      <path class="axis" d="M254 108H446M350 198V18"/>
+      <circle class="curve" cx="350" cy="108" r="70"/>
+      <circle class="dot" cx="182" cy="108" r="4.2"/>
+      <circle class="dot" cx="112" cy="38" r="4.2"/>
+      <text class="label-key" x="187" y="100">(1, 0)</text>
+      <text class="label-key" x="121" y="32">(0, 1)</text>
+      <path class="axis" d="M138 108L138 107L137.9 106L137.8 104.9L137.7 103.9L137.5 102.9L137.3 101.9L137 100.9L136.7 100L136.4 99L136 98.1L135.6 97.1L135.2 96.2L134.7 95.3L134.2 94.4L133.6 93.6L133 92.7L132.4 91.9L131.8 91.1L131.1 90.4L130.4 89.6L129.6 88.9L128.9 88.2L128.1 87.6L127.3 87L126.4 86.4L125.6 85.8L124.7 85.3L123.8 84.8L122.9 84.4L121.9 84L121 83.6L120 83.3L119.1 83L118.1 82.7L117.1 82.5L116.1 82.3L115.1 82.2L114 82.1L113 82L112 82"/>
+      <path class="mark" d="M109 82L118 77.5L118 86.5z"/>
+      <text class="label" x="133" y="82">π/2</text>
+      <text class="label-soft" x="187" y="125">angle 0</text>
+      <path class="axis" d="M380 108L379.8 104.5L379.2 101L378.1 97.6L376.7 94.4L374.9 91.3L372.8 88.5L370.4 86L367.6 83.7L364.7 81.8L361.5 80.3L358.1 79.1L354.7 78.4L351.2 78L347.6 78.1L344.1 78.6L340.7 79.5L337.4 80.8L334.3 82.4L331.4 84.4L328.8 86.8L326.4 89.4L324.4 92.3L322.8 95.4L321.5 98.7L320.6 102.1L320.1 105.6L320 109.2L320.4 112.7L321.1 116.1L322.3 119.5L323.8 122.7L325.7 125.6L328 128.4L330.5 130.8L333.3 132.9L336.4 134.7L339.6 136.1L343 137.2L346.5 137.8L350 138"/>
+      <path class="mark" d="M353 138L344 142.5L344 133.5z"/>
+      <circle class="dot" cx="350" cy="178" r="4.2"/>
+      <text class="label-key" x="359" y="197">(0, −1)</text>
+      <text class="label" x="343" y="70" style="text-anchor:end">3π/2</text>
+    </svg>
+    <figcaption>The coordinates of each point are \((\cos\theta, \sin\theta)\) for its angle \(\theta\).</figcaption>
+  </figure>
+
+  <ul>
+    <li>Angle 0 gives the point \((1, 0)\), so \(\cos 0 = 1\) and \(\sin 0 = 0\).</li>
+    <li>Angle \(\dfrac{\pi}{2}\) gives the point \((0, 1)\), so \(\cos\dfrac{\pi}{2} = 0\) and \(\sin\dfrac{\pi}{2} = 1\).</li>
+    <li>Angle \(\dfrac{3\pi}{2}\) gives the point \((0, -1)\), so \(\cos\dfrac{3\pi}{2} = 0\) and \(\sin\dfrac{3\pi}{2} = -1\).</li>
+  </ul>
+
+  <table>
+    <caption>Worth memorizing</caption>
+    <thead><tr><th scope="col">\(\theta\)</th><th scope="col">\(\sin\theta\)</th><th scope="col">\(\cos\theta\)</th></tr></thead>
+    <tbody>
+      <tr><td>\(0\)</td><td>\(0\)</td><td>\(1\)</td></tr>
+      <tr><td>\(\pi/6\)</td><td>\(1/2\)</td><td>\(\sqrt3/2\)</td></tr>
+      <tr><td>\(\pi/4\)</td><td>\(\sqrt2/2\)</td><td>\(\sqrt2/2\)</td></tr>
+      <tr><td>\(\pi/3\)</td><td>\(\sqrt3/2\)</td><td>\(1/2\)</td></tr>
+      <tr><td>\(\pi/2\)</td><td>\(1\)</td><td>\(0\)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="graphs">
+  <h2><span class="marker">2.4 &middot; Graphs</span>Graphs of trigonometric functions</h2>
+
+  <div class="note">
+    <p class="card-label">Radian mode</p>
+    <p>When plotting trigonometric functions with a calculator, make sure it is in the radian mode. On a TI 83/84, press <strong>MODE</strong> and choose RADIAN, not DEGREE.</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 150" role="img" aria-label="The graphs of sine and cosine. Sine is 0 at 0 and rises to 1 at pi over 2. Cosine is 1 at 0 and drops to 0 at pi over 2">
+      <path class="grid" d="M34.1 68V76M100 68V76M232 68V76M297.9 68V76M363.9 68V76M429.9 68V76"/>
+      <path class="axis" d="M8 72H462M166 134V14"/>
+      <path class="mark" d="M466 72l-8 -4.5v9zM166 10l-4.5 8h9z"/>
+      <text class="label" x="464" y="90" style="text-anchor:end">x</text>
+      <text class="label" x="175" y="22">y</text>
+      <path class="curve" d="M14.8 52.5L17.9 55.5L21 58.5L24.1 61.6L27.2 64.8L30.2 68L33.3 71.3L36.4 74.5L39.5 77.7L42.6 80.9L45.7 84L48.8 87.1L51.9 90.1L55 93L58.1 95.8L61.2 98.5L64.2 101L67.3 103.3L70.4 105.5L73.5 107.5L76.6 109.3L79.7 110.9L82.8 112.3L85.9 113.5L89 114.5L92 115.2L95.1 115.7L98.2 116L101.3 116L104.4 115.8L107.5 115.3L110.6 114.6L113.7 113.7L116.8 112.5L119.9 111.2L123 109.6L126 107.8L129.1 105.9L132.2 103.7L135.3 101.4L138.4 98.9L141.5 96.2L144.6 93.5L147.7 90.6L150.8 87.6L153.8 84.6L156.9 81.4L160 78.2L163.1 75L166.2 71.8L169.3 68.5L172.4 65.3L175.5 62.2L178.6 59L181.7 56L184.8 53L187.8 50.1L190.9 47.4L194 44.8L197.1 42.3L200.2 40L203.3 37.9L206.4 35.9L209.5 34.2L212.6 32.6L215.7 31.3L218.7 30.2L221.8 29.3L224.9 28.6L228 28.2L231.1 28L234.2 28.1L237.3 28.4L240.4 28.9L243.5 29.6L246.6 30.6L249.6 31.8L252.7 33.3L255.8 34.9L258.9 36.7L262 38.8L265.1 41L268.2 43.4L271.3 45.9L274.4 48.6L277.5 51.4L280.5 54.3L283.6 57.3L286.7 60.4L289.8 63.5L292.9 66.7L296 70L299.1 73.2L302.2 76.4L305.3 79.6L308.4 82.8L311.4 85.9L314.5 88.9L317.6 91.9L320.7 94.7L323.8 97.4L326.9 100L330 102.4L333.1 104.7L336.2 106.7L339.2 108.6L342.3 110.3L345.4 111.8L348.5 113.1L351.6 114.1L354.7 114.9L357.8 115.5L360.9 115.9L364 116L367.1 115.9L370.1 115.5L373.2 114.9L376.3 114.1L379.4 113L382.5 111.8L385.6 110.3L388.7 108.6L391.8 106.7L394.9 104.6L398 102.3L401.1 99.9L404.1 97.3L407.2 94.6L410.3 91.8L413.4 88.8L416.5 85.8L419.6 82.7L422.7 79.5L425.8 76.3L428.9 73.1L431.9 69.8L435 66.6L438.1 63.4L441.2 60.3L444.3 57.2L447.4 54.2"/>
+      <path class="curve-2" d="M14.8 111.5L17.9 112.8L21 113.9L24.1 114.8L27.2 115.4L30.2 115.8L33.3 116L36.4 115.9L39.5 115.6L42.6 115.1L45.7 114.3L48.8 113.3L51.9 112.1L55 110.7L58.1 109L61.2 107.2L64.2 105.1L67.3 102.9L70.4 100.5L73.5 98L76.6 95.3L79.7 92.5L82.8 89.6L85.9 86.6L89 83.5L92 80.3L95.1 77.1L98.2 73.9L101.3 70.6L104.4 67.4L107.5 64.2L110.6 61L113.7 57.9L116.8 54.9L119.9 52L123 49.2L126 46.5L129.1 43.9L132.2 41.5L135.3 39.2L138.4 37.2L141.5 35.3L144.6 33.6L147.7 32.1L150.8 30.9L153.8 29.8L156.9 29L160 28.4L163.1 28.1L166.2 28L169.3 28.1L172.4 28.5L175.5 29.1L178.6 30L181.7 31L184.8 32.3L187.8 33.8L190.9 35.5L194 37.4L197.1 39.5L200.2 41.8L203.3 44.2L206.4 46.8L209.5 49.5L212.6 52.4L215.7 55.3L218.7 58.4L221.8 61.5L224.9 64.6L228 67.9L231.1 71.1L234.2 74.3L237.3 77.5L240.4 80.7L243.5 83.9L246.6 87L249.6 90L252.7 92.9L255.8 95.7L258.9 98.3L262 100.8L265.1 103.2L268.2 105.4L271.3 107.4L274.4 109.2L277.5 110.9L280.5 112.3L283.6 113.5L286.7 114.4L289.8 115.2L292.9 115.7L296 116L299.1 116L302.2 115.8L305.3 115.3L308.4 114.7L311.4 113.7L314.5 112.6L317.6 111.3L320.7 109.7L323.8 107.9L326.9 106L330 103.8L333.1 101.5L336.2 99L339.2 96.4L342.3 93.6L345.4 90.8L348.5 87.8L351.6 84.7L354.7 81.6L357.8 78.4L360.9 75.2L364 71.9L367.1 68.7L370.1 65.5L373.2 62.3L376.3 59.2L379.4 56.1L382.5 53.2L385.6 50.3L388.7 47.5L391.8 44.9L394.9 42.4L398 40.1L401.1 38L404.1 36L407.2 34.3L410.3 32.7L413.4 31.3L416.5 30.2L419.6 29.3L422.7 28.6L425.8 28.2L428.9 28L431.9 28.1L435 28.3L438.1 28.8L441.2 29.6L444.3 30.6L447.4 31.8"/>
+      <circle class="dot" cx="166" cy="72" r="4.2"/>
+      <circle class="dot" cx="166" cy="28" r="4.2"/>
+      <circle class="dot" cx="232" cy="72" r="4.2"/>
+      <circle class="dot" cx="232" cy="28" r="4.2"/>
+      <text class="label-soft" x="229" y="90" style="text-anchor:end">π/2</text>
+      <text class="label-soft" x="434.9" y="90">2π</text>
+      <text class="label-soft" x="291.9" y="90" style="text-anchor:end">π</text>
+      <text class="label-key" x="262.6" y="26.2">y = sin x</text>
+      <text class="label-soft" x="372.2" y="44.7" style="text-anchor:end">y = cos x</text>
+    </svg>
+    <figcaption>Sine (solid) rises from 0 to 1 on the interval \([0, \pi/2]\). Cosine (dashed) starts with the value 1 and drops down to 0 at \(\pi/2\).</figcaption>
+  </figure>
+
+  <p>Notice the <strong>periodic</strong> nature of these functions: both sine and cosine have period \(2\pi\).</p>
+
+  \[\cos(x + 2\pi) = \cos x\]
+
+  \[\sin(x + 2\pi) = \sin x\]
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 190" role="img" aria-label="Cosine above and sine below, each drawn from negative 2 pi to 6 pi, with the part from 0 to 2 pi highlighted. The same wave repeats four times">
+      <path class="axis" d="M10 46L424 46"/>
+      <path class="curve" d="M20 20L21.9 20.2L23.9 20.8L25.9 21.8L27.8 23.2L29.8 25L31.7 27L33.7 29.4L35.7 32.1L37.6 34.9L39.6 38L41.5 41.1L43.5 44.4L45.5 47.6L47.4 50.9L49.4 54L51.3 57.1L53.3 59.9L55.3 62.6L57.2 65L59.2 67L61.1 68.8L63.1 70.2L65.1 71.2L67 71.8L69 72L71 71.8L72.9 71.2L74.9 70.2L76.8 68.8L78.8 67L80.8 65L82.7 62.6L84.7 59.9L86.6 57.1L88.6 54L90.6 50.9L92.5 47.6L94.5 44.4L96.4 41.1L98.4 38L100.4 34.9L102.3 32.1L104.3 29.4L106.2 27L108.2 25L110.2 23.2L112.1 21.8L114.1 20.8L116 20.2L118 20L120 20.2L121.9 20.8L123.9 21.8L125.8 23.2L127.8 25L129.8 27L131.7 29.4L133.7 32.1L135.6 34.9L137.6 38L139.6 41.1L141.5 44.4L143.5 47.6L145.4 50.9L147.4 54L149.4 57.1L151.3 59.9L153.3 62.6L155.2 65L157.2 67L159.2 68.8L161.1 70.2L163.1 71.2L165 71.8L167 72L169 71.8L170.9 71.2L172.9 70.2L174.9 68.8L176.8 67L178.8 65L180.7 62.6L182.7 59.9L184.7 57.1L186.6 54L188.6 50.9L190.5 47.6L192.5 44.4L194.5 41.1L196.4 38L198.4 34.9L200.3 32.1L202.3 29.4L204.3 27L206.2 25L208.2 23.2L210.1 21.8L212.1 20.8L214.1 20.2L216 20L218 20.2L219.9 20.8L221.9 21.8L223.9 23.2L225.8 25L227.8 27L229.7 29.4L231.7 32.1L233.7 34.9L235.6 38L237.6 41.1L239.5 44.4L241.5 47.6L243.5 50.9L245.4 54L247.4 57.1L249.3 59.9L251.3 62.6L253.3 65L255.2 67L257.2 68.8L259.1 70.2L261.1 71.2L263.1 71.8L265 72L267 71.8L268.9 71.2L270.9 70.2L272.9 68.8L274.8 67L276.8 65L278.7 62.6L280.7 59.9L282.7 57.1L284.6 54L286.6 50.9L288.6 47.6L290.5 44.4L292.5 41.1L294.4 38L296.4 34.9L298.4 32.1L300.3 29.4L302.3 27L304.2 25L306.2 23.2L308.2 21.8L310.1 20.8L312.1 20.2L314 20L316 20.2L318 20.8L319.9 21.8L321.9 23.2L323.8 25L325.8 27L327.8 29.4L329.7 32.1L331.7 34.9L333.6 38L335.6 41.1L337.6 44.4L339.5 47.6L341.5 50.9L343.4 54L345.4 57.1L347.4 59.9L349.3 62.6L351.3 65L353.2 67L355.2 68.8L357.2 70.2L359.1 71.2L361.1 71.8L363 72L365 71.8L367 71.2L368.9 70.2L370.9 68.8L372.8 67L374.8 65L376.8 62.6L378.7 59.9L380.7 57.1L382.6 54L384.6 50.9L386.6 47.6L388.5 44.4L390.5 41.1L392.4 38L394.4 34.9L396.4 32.1L398.3 29.4L400.3 27L402.3 25L404.2 23.2L406.2 21.8L408.1 20.8L410.1 20.2L412.1 20"/>
+      <path class="band" d="M118 20L119.6 20.1L121.3 20.6L122.9 21.3L124.5 22.2L126.2 23.5L127.8 25L129.4 26.7L131.1 28.6L132.7 30.7L134.3 33L136 35.4L137.6 38L139.2 40.6L140.9 43.3L142.5 46L144.1 48.7L145.8 51.4L147.4 54L149 56.6L150.7 59L152.3 61.3L153.9 63.4L155.6 65.3L157.2 67L158.8 68.5L160.5 69.8L162.1 70.7L163.7 71.4L165.4 71.9L167 72L168.6 71.9L170.3 71.4L171.9 70.7L173.5 69.8L175.2 68.5L176.8 67L178.4 65.3L180.1 63.4L181.7 61.3L183.3 59L185 56.6L186.6 54L188.2 51.4L189.9 48.7L191.5 46L193.1 43.3L194.8 40.6L196.4 38L198 35.4L199.7 33L201.3 30.7L202.9 28.6L204.6 26.7L206.2 25L207.8 23.5L209.5 22.2L211.1 21.3L212.8 20.6L214.4 20.1L216 20"/>
+      <path class="axis" d="M20 42L20 50"/>
+      <text class="label-soft" x="25" y="63">−2π</text>
+      <path class="axis" d="M118 42L118 50"/>
+      <text class="label-soft" x="123" y="63">0</text>
+      <path class="axis" d="M216 42L216 50"/>
+      <text class="label-soft" x="221" y="63">2π</text>
+      <path class="axis" d="M314 42L314 50"/>
+      <text class="label-soft" x="319" y="63">4π</text>
+      <path class="axis" d="M412.1 42L412.1 50"/>
+      <text class="label-soft" x="417.1" y="63">6π</text>
+      <text class="label" x="470" y="32" style="text-anchor:end">y = cos x</text>
+      <path class="axis" d="M10 138L424 138"/>
+      <path class="curve" d="M20 138L21.9 134.7L23.9 131.5L25.9 128.4L27.8 125.5L29.8 122.7L31.7 120.2L33.7 118L35.7 116L37.6 114.5L39.6 113.3L41.5 112.5L43.5 112.1L45.5 112.1L47.4 112.5L49.4 113.3L51.3 114.5L53.3 116L55.3 118L57.2 120.2L59.2 122.7L61.1 125.5L63.1 128.4L65.1 131.5L67 134.7L69 138L71 141.3L72.9 144.5L74.9 147.6L76.8 150.5L78.8 153.3L80.8 155.8L82.7 158L84.7 160L86.6 161.5L88.6 162.7L90.6 163.5L92.5 163.9L94.5 163.9L96.4 163.5L98.4 162.7L100.4 161.5L102.3 160L104.3 158L106.2 155.8L108.2 153.3L110.2 150.5L112.1 147.6L114.1 144.5L116 141.3L118 138L120 134.7L121.9 131.5L123.9 128.4L125.8 125.5L127.8 122.7L129.8 120.2L131.7 118L133.7 116L135.6 114.5L137.6 113.3L139.6 112.5L141.5 112.1L143.5 112.1L145.4 112.5L147.4 113.3L149.4 114.5L151.3 116L153.3 118L155.2 120.2L157.2 122.7L159.2 125.5L161.1 128.4L163.1 131.5L165 134.7L167 138L169 141.3L170.9 144.5L172.9 147.6L174.9 150.5L176.8 153.3L178.8 155.8L180.7 158L182.7 160L184.7 161.5L186.6 162.7L188.6 163.5L190.5 163.9L192.5 163.9L194.5 163.5L196.4 162.7L198.4 161.5L200.3 160L202.3 158L204.3 155.8L206.2 153.3L208.2 150.5L210.1 147.6L212.1 144.5L214.1 141.3L216 138L218 134.7L219.9 131.5L221.9 128.4L223.9 125.5L225.8 122.7L227.8 120.2L229.7 118L231.7 116L233.7 114.5L235.6 113.3L237.6 112.5L239.5 112.1L241.5 112.1L243.5 112.5L245.4 113.3L247.4 114.5L249.3 116L251.3 118L253.3 120.2L255.2 122.7L257.2 125.5L259.1 128.4L261.1 131.5L263.1 134.7L265 138L267 141.3L268.9 144.5L270.9 147.6L272.9 150.5L274.8 153.3L276.8 155.8L278.7 158L280.7 160L282.7 161.5L284.6 162.7L286.6 163.5L288.6 163.9L290.5 163.9L292.5 163.5L294.4 162.7L296.4 161.5L298.4 160L300.3 158L302.3 155.8L304.2 153.3L306.2 150.5L308.2 147.6L310.1 144.5L312.1 141.3L314 138L316 134.7L318 131.5L319.9 128.4L321.9 125.5L323.8 122.7L325.8 120.2L327.8 118L329.7 116L331.7 114.5L333.6 113.3L335.6 112.5L337.6 112.1L339.5 112.1L341.5 112.5L343.4 113.3L345.4 114.5L347.4 116L349.3 118L351.3 120.2L353.2 122.7L355.2 125.5L357.2 128.4L359.1 131.5L361.1 134.7L363 138L365 141.3L367 144.5L368.9 147.6L370.9 150.5L372.8 153.3L374.8 155.8L376.8 158L378.7 160L380.7 161.5L382.6 162.7L384.6 163.5L386.6 163.9L388.5 163.9L390.5 163.5L392.4 162.7L394.4 161.5L396.4 160L398.3 158L400.3 155.8L402.3 153.3L404.2 150.5L406.2 147.6L408.1 144.5L410.1 141.3L412.1 138"/>
+      <path class="band" d="M118 138L119.6 135.3L121.3 132.6L122.9 130L124.5 127.4L126.2 125L127.8 122.7L129.4 120.6L131.1 118.7L132.7 117L134.3 115.5L136 114.2L137.6 113.3L139.2 112.6L140.9 112.1L142.5 112L144.1 112.1L145.8 112.6L147.4 113.3L149 114.2L150.7 115.5L152.3 117L153.9 118.7L155.6 120.6L157.2 122.7L158.8 125L160.5 127.4L162.1 130L163.7 132.6L165.4 135.3L167 138L168.6 140.7L170.3 143.4L171.9 146L173.5 148.6L175.2 151L176.8 153.3L178.4 155.4L180.1 157.3L181.7 159L183.3 160.5L185 161.8L186.6 162.7L188.2 163.4L189.9 163.9L191.5 164L193.1 163.9L194.8 163.4L196.4 162.7L198 161.8L199.7 160.5L201.3 159L202.9 157.3L204.6 155.4L206.2 153.3L207.8 151L209.5 148.6L211.1 146L212.8 143.4L214.4 140.7L216 138"/>
+      <path class="axis" d="M20 134L20 142"/>
+      <text class="label-soft" x="25" y="155">−2π</text>
+      <path class="axis" d="M118 134L118 142"/>
+      <text class="label-soft" x="123" y="155">0</text>
+      <path class="axis" d="M216 134L216 142"/>
+      <text class="label-soft" x="221" y="155">2π</text>
+      <path class="axis" d="M314 134L314 142"/>
+      <text class="label-soft" x="319" y="155">4π</text>
+      <path class="axis" d="M412.1 134L412.1 142"/>
+      <text class="label-soft" x="417.1" y="155">6π</text>
+      <text class="label" x="470" y="124" style="text-anchor:end">y = sin x</text>
+    </svg>
+    <figcaption>One period of each function is highlighted. The same shape repeats every \(2\pi\).</figcaption>
+  </figure>
+
+  <!-- ADDED: the 2023 notes mention a sketch of the tangent function but do not have one. -->
+
+  <p>The tangent function is \(\dfrac{\sin x}{\cos x}\), so it is undefined where \(\cos x = 0\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 208" role="img" aria-label="The graph of tangent: separate rising branches, each going from far below to far above between two dashed vertical lines at odd multiples of pi over 2">
+      <path class="axis" d="M10 104H370M184 200V12"/>
+      <path class="mark" d="M374 104l-8 -4.5v9zM184 8l-4.5 8h9z"/>
+      <text class="label" x="372" y="122" style="text-anchor:end">x</text>
+      <text class="label" x="193" y="20">y</text>
+      <path class="curve" d="M36.4 194.2L37.5 182.7L38.6 173.7L39.7 166.4L40.8 160.3L41.9 155.2L43 150.9L44.1 147.1L45.2 143.7L46.3 140.8L47.4 138.2L48.5 135.8L49.6 133.6L50.7 131.7L51.8 129.8L52.9 128.2L54 126.6L55.1 125.1L56.2 123.8L57.3 122.5L58.4 121.3L59.5 120.1L60.6 119L61.7 118L62.8 117L63.8 116L64.9 115.1L66 114.2L67.1 113.3L68.2 112.4L69.3 111.6L70.4 110.8L71.5 110L72.6 109.2L73.7 108.5L74.8 107.7L75.9 106.9L77 106.2L78.1 105.5L79.2 104.7L80.3 104L81.4 103.3L82.5 102.5L83.6 101.8L84.7 101.1L85.8 100.3L86.9 99.5L88 98.8L89.1 98L90.2 97.2L91.3 96.4L92.4 95.6L93.5 94.7L94.6 93.8L95.7 92.9L96.8 92L97.9 91L99 90L100.1 89L101.2 87.9L102.3 86.7L103.4 85.5L104.5 84.2L105.6 82.9L106.7 81.4L107.8 79.8L108.9 78.2L110 76.3L111.1 74.4L112.2 72.2L113.3 69.8L114.4 67.2L115.5 64.3L116.6 60.9L117.7 57.1L118.8 52.8L119.9 47.7L121 41.6L122.1 34.3L123.2 25.3L124.3 13.8"/>
+      <path class="curve" d="M140.1 194.2L141.2 182.7L142.3 173.7L143.4 166.4L144.5 160.3L145.6 155.2L146.6 150.9L147.7 147.1L148.8 143.7L149.9 140.8L151 138.2L152.1 135.8L153.2 133.6L154.3 131.7L155.4 129.8L156.5 128.2L157.6 126.6L158.7 125.1L159.8 123.8L160.9 122.5L162 121.3L163.1 120.1L164.2 119L165.3 118L166.4 117L167.5 116L168.6 115.1L169.7 114.2L170.8 113.3L171.9 112.4L173 111.6L174.1 110.8L175.2 110L176.3 109.2L177.4 108.5L178.5 107.7L179.6 106.9L180.7 106.2L181.8 105.5L182.9 104.7L184 104L185.1 103.3L186.2 102.5L187.3 101.8L188.4 101.1L189.5 100.3L190.6 99.5L191.7 98.8L192.8 98L193.9 97.2L195 96.4L196.1 95.6L197.2 94.7L198.3 93.8L199.4 92.9L200.5 92L201.6 91L202.7 90L203.8 89L204.9 87.9L206 86.7L207.1 85.5L208.2 84.2L209.3 82.9L210.4 81.4L211.5 79.8L212.6 78.2L213.7 76.3L214.8 74.4L215.9 72.2L217 69.8L218.1 67.2L219.2 64.3L220.3 60.9L221.4 57.1L222.4 52.8L223.5 47.7L224.6 41.6L225.7 34.3L226.8 25.3L227.9 13.8"/>
+      <path class="curve" d="M243.7 194.2L244.8 182.7L245.9 173.7L247 166.4L248.1 160.3L249.2 155.2L250.3 150.9L251.4 147.1L252.5 143.7L253.6 140.8L254.7 138.2L255.8 135.8L256.9 133.6L258 131.7L259.1 129.8L260.2 128.2L261.3 126.6L262.4 125.1L263.5 123.8L264.6 122.5L265.7 121.3L266.8 120.1L267.9 119L269 118L270.1 117L271.2 116L272.3 115.1L273.4 114.2L274.5 113.3L275.6 112.4L276.7 111.6L277.8 110.8L278.9 110L280 109.2L281.1 108.5L282.2 107.7L283.3 106.9L284.4 106.2L285.5 105.5L286.6 104.7L287.7 104L288.8 103.3L289.9 102.5L291 101.8L292.1 101.1L293.2 100.3L294.3 99.5L295.4 98.8L296.5 98L297.6 97.2L298.7 96.4L299.8 95.6L300.9 94.7L302 93.8L303.1 92.9L304.2 92L305.2 91L306.3 90L307.4 89L308.5 87.9L309.6 86.7L310.7 85.5L311.8 84.2L312.9 82.9L314 81.4L315.1 79.8L316.2 78.2L317.3 76.3L318.4 74.4L319.5 72.2L320.6 69.8L321.7 67.2L322.8 64.3L323.9 60.9L325 57.1L326.1 52.8L327.2 47.7L328.3 41.6L329.4 34.3L330.5 25.3L331.6 13.8"/>
+      <path class="helper" d="M28.5 14L28.5 196"/>
+      <path class="helper" d="M132.2 14L132.2 196"/>
+      <path class="helper" d="M235.8 14L235.8 196"/>
+      <path class="helper" d="M339.5 14L339.5 196"/>
+      <text class="label-soft" x="127.2" y="122" style="text-anchor:end">−π/2</text>
+      <text class="label-soft" x="240.8" y="122">π/2</text>
+      <circle class="dot" cx="184" cy="104" r="4.2"/>
+    </svg>
+    <figcaption>The graph of \(y = \tan x\). The dashed lines are where \(\cos x = 0\), so the tangent is undefined.</figcaption>
+  </figure>
+</section>
+
+<section id="negative">
+  <h2><span class="marker">2.4 &middot; Definition</span>Negative angles</h2>
+
+  <p>On the coordinate plane, angles are normally measured in the <strong>counterclockwise</strong> direction from the positive \(x\)-axis. The counterclockwise direction is considered to be &ldquo;positive&rdquo;. The opposite, clockwise, direction is &ldquo;negative&rdquo;, so it is represented by negative angles, such as \(-\dfrac{\pi}{4}\) and \(-\dfrac{\pi}{2}\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 190" role="img" aria-label="Left: from the positive x axis, counterclockwise is the positive direction and clockwise is the negative direction. Right: the angles negative pi over 4 and negative pi over 2, drawn clockwise below the x axis">
+      <path class="axis" d="M20 95H206M110 180V10"/>
+      <path class="mark" d="M210 95l-8 -4.5v9z"/>
+      <path class="curve" d="M173.7 88.6L173.4 86.6L173.2 84.6L172.8 82.7L172.4 80.7L171.9 78.8L171.4 76.9L170.8 74.9L170.1 73.1L169.4 71.2L168.6 69.3L167.8 67.5L166.9 65.7L166 64L165 62.2L163.9 60.5L162.8 58.9L161.7 57.2L160.5 55.6L159.2 54.1L157.9 52.6L156.6 51.1L155.2 49.7L153.7 48.3L152.2 46.9L150.7 45.6L149.2 44.4L147.6 43.2L145.9 42L144.2 40.9L142.5 39.9L140.8 38.9L139 38L137.2 37.1L135.4 36.3L133.6 35.5L131.7 34.8L129.8 34.1L127.9 33.6L126 33L124 32.6"/>
+      <path class="mark" d="M121.1 31.9L130.9 29.5L128.9 38.3z"/>
+      <path class="curve-2" d="M173.7 101.4L173.4 103.4L173.2 105.4L172.8 107.3L172.4 109.3L171.9 111.2L171.4 113.1L170.8 115.1L170.1 116.9L169.4 118.8L168.6 120.7L167.8 122.5L166.9 124.3L166 126L165 127.8L163.9 129.5L162.8 131.1L161.7 132.8L160.5 134.4L159.2 135.9L157.9 137.4L156.6 138.9L155.2 140.3L153.7 141.7L152.2 143.1L150.7 144.4L149.2 145.6L147.6 146.8L145.9 148L144.2 149.1L142.5 150.1L140.8 151.1L139 152L137.2 152.9L135.4 153.7L133.6 154.5L131.7 155.2L129.8 155.9L127.9 156.4L126 157L124 157.4"/>
+      <path class="mark" d="M121.1 158.1L128.9 151.7L130.9 160.5z"/>
+      <text class="label" x="166" y="42">positive</text>
+      <text class="label-soft" x="166" y="156">negative</text>
+      <path class="axis" d="M262 40H446M282 180V20"/>
+      <path class="mark" d="M450 40l-8 -4.5v9z"/>
+      <path class="curve" d="M282 40L370 128"/>
+      <path class="curve" d="M282 40L282 164"/>
+      <path class="axis" d="M338 40L338 41.1L338 42.2L337.9 43.3L337.8 44.4L337.7 45.5L337.6 46.6L337.5 47.7L337.3 48.8L337.1 49.8L336.9 50.9L336.7 52L336.5 53.1L336.2 54.1L335.9 55.2L335.6 56.3L335.3 57.3L334.9 58.3L334.5 59.4L334.1 60.4L333.7 61.4L333.3 62.4L332.9 63.4L332.4 64.4L331.9 65.4L331.4 66.4L330.9 67.4L330.3 68.3L329.7 69.3L329.2 70.2L328.6 71.1L327.9 72L327.3 72.9L326.6 73.8L326 74.7L325.3 75.5L324.6 76.4L323.9 77.2L323.1 78L322.4 78.8L321.6 79.6"/>
+      <path class="mark" d="M319.5 81.7L322.7 72.2L329 78.5z"/>
+      <path class="axis" d="M378 40L377.9 43.8L377.7 47.5L377.3 51.3L376.8 55L376.2 58.7L375.3 62.4L374.4 66.1L373.3 69.7L372.1 73.2L370.7 76.7L369.2 80.2L367.5 83.6L365.8 86.9L363.9 90.2L361.8 93.3L359.7 96.4L357.4 99.4L355 102.3L352.5 105.2L349.9 107.9L347.2 110.5L344.3 113L341.4 115.4L338.4 117.7L335.3 119.8L332.2 121.9L328.9 123.8L325.6 125.5L322.2 127.2L318.7 128.7L315.2 130.1L311.7 131.3L308.1 132.4L304.4 133.3L300.7 134.2L297 134.8L293.3 135.3L289.5 135.7L285.8 135.9L282 136"/>
+      <path class="mark" d="M279 136L288 131.5L288 140.5z"/>
+      <text class="label-key" x="342" y="66">−π/4</text>
+      <text class="label-key" x="326" y="150">−π/2</text>
+      <text class="label" x="444" y="58" style="text-anchor:end">x</text>
+      <text class="label" x="204" y="113" style="text-anchor:end">x</text>
+    </svg>
+    <figcaption>Positive angles are measured counterclockwise, and negative angles clockwise.</figcaption>
+  </figure>
+
+  <p>How does the change of sign affect trigonometric functions? Referring to the unit circle, consider the effect on the \(x\)-coordinate and on the \(y\)-coordinate.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 200" role="img" aria-label="The unit circle with points at angles theta and negative theta. They are directly above and below each other, with the same x coordinate and opposite y coordinates">
+      <path class="axis" d="M80 100H280M180 194V6"/>
+      <circle class="curve" cx="180" cy="100" r="74"/>
+      <path class="axis" d="M180 100L228.8 44.4"/>
+      <path class="axis" d="M180 100L228.8 155.6"/>
+      <path class="helper" d="M228.8 44.4L228.8 155.6"/>
+      <path class="axis" d="M206 100L206 99.4L206 98.9L205.9 98.3L205.9 97.8L205.9 97.2L205.8 96.7L205.7 96.1L205.6 95.6L205.5 95.1L205.4 94.5L205.3 94L205.2 93.4L205 92.9L204.9 92.4L204.7 91.9L204.5 91.3L204.3 90.8L204.1 90.3L203.9 89.8L203.7 89.3L203.5 88.8L203.2 88.3L203 87.8L202.7 87.3L202.4 86.8L202.1 86.4L201.8 85.9L201.5 85.4L201.2 85L200.9 84.5L200.6 84.1L200.2 83.7L199.9 83.2L199.5 82.8L199.1 82.4L198.8 82L198.4 81.6L198 81.2L197.6 80.8L197.2 80.5"/>
+      <path class="mark" d="M194.9 78.5L204.6 81L198.7 87.8z"/>
+      <path class="axis" d="M206 100L206 100.6L206 101.1L205.9 101.7L205.9 102.2L205.9 102.8L205.8 103.3L205.7 103.9L205.6 104.4L205.5 104.9L205.4 105.5L205.3 106L205.2 106.6L205 107.1L204.9 107.6L204.7 108.1L204.5 108.7L204.3 109.2L204.1 109.7L203.9 110.2L203.7 110.7L203.5 111.2L203.2 111.7L203 112.2L202.7 112.7L202.4 113.2L202.1 113.6L201.8 114.1L201.5 114.6L201.2 115L200.9 115.5L200.6 115.9L200.2 116.3L199.9 116.8L199.5 117.2L199.1 117.6L198.8 118L198.4 118.4L198 118.8L197.6 119.2L197.2 119.5"/>
+      <path class="mark" d="M194.9 121.5L198.7 112.2L204.6 119z"/>
+      <circle class="dot" cx="228.8" cy="44.4" r="4.2"/>
+      <circle class="dot" cx="228.8" cy="155.6" r="4.2"/>
+      <text class="label-key" x="237.8" y="41.4">(x, y)</text>
+      <text class="label-key" x="237.8" y="166.6">(x, −y)</text>
+      <text class="label" x="211" y="91">θ</text>
+      <text class="label" x="210" y="118">−θ</text>
+    </svg>
+    <figcaption>The points for \(\theta\) and \(-\theta\) have the same \(x\)-coordinate and opposite \(y\)-coordinates.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\(\cos(-\theta) = \cos\theta\). Cosine is an <strong>even</strong> function.</li>
+      <li>\(\sin(-\theta) = -\sin\theta\). Sine is an <strong>odd</strong> function.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="equations">
+  <h2><span class="marker">2.4 &middot; Method</span>Solving trigonometric equations</h2>
+
+  <p>Trigonometric equations have multiple solutions.</p>
+
+  <div class="problem">
+    <p>The equation \(2\cos\theta = 1\) has a solution \(\theta = \dfrac{\pi}{3}\), but it is not the only one. Find all solutions in the interval \([0, 2\pi]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Isolate</span><span class="work">\[\cos\theta = \frac12\]</span></li>
+        <li><span class="step">From the table</span><span class="work">\[\theta = \frac{\pi}{3}\]</span></li>
+        <li><span class="step">By symmetry</span><span class="work">\[\theta = 2\pi - \frac{\pi}{3} = \frac{5\pi}{3}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&pi;/3 and 5&pi;/3</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 164" role="img" aria-label="The graph of cosine from 0 to 2 pi and the horizontal line at height one half. They meet at pi over 3 and at 5 pi over 3">
+          <path class="axis" d="M24 82H350M44 150V16"/>
+          <path class="curve" d="M44 28L48.8 28.3L53.6 29.2L58.5 30.6L63.3 32.7L68.1 35.2L72.9 38.3L77.7 41.9L82.5 45.9L87.4 50.3L92.2 55L97 60L101.8 65.3L106.6 70.8L111.4 76.4L116.3 82L121.1 87.6L125.9 93.2L130.7 98.7L135.5 104L140.3 109L145.2 113.7L150 118.1L154.8 122.1L159.6 125.7L164.4 128.8L169.2 131.3L174.1 133.4L178.9 134.8L183.7 135.7L188.5 136L193.3 135.7L198.1 134.8L203 133.4L207.8 131.3L212.6 128.8L217.4 125.7L222.2 122.1L227.1 118.1L231.9 113.7L236.7 109L241.5 104L246.3 98.7L251.1 93.2L256 87.6L260.8 82L265.6 76.4L270.4 70.8L275.2 65.3L280 60L284.9 55L289.7 50.3L294.5 45.9L299.3 41.9L304.1 38.3L308.9 35.2L313.8 32.7L318.6 30.6L323.4 29.2L328.2 28.3L333 28"/>
+          <path class="curve-2" d="M30 55L350 55"/>
+          <path class="helper" d="M92.2 82L92.2 55"/>
+          <circle class="dot" cx="92.2" cy="55" r="4.2"/>
+          <path class="helper" d="M284.9 82L284.9 55"/>
+          <circle class="dot" cx="284.9" cy="55" r="4.2"/>
+          <text class="label-soft" x="38" y="49" style="text-anchor:end">1/2</text>
+          <text class="label-key" x="88.2" y="100" style="text-anchor:middle">π/3</text>
+          <text class="label-key" x="288.9" y="100" style="text-anchor:middle">5π/3</text>
+          <text class="label-soft" x="333" y="100" style="text-anchor:middle">2π</text>
+        </svg>
+        <figcaption>The solutions \(\frac{\pi}{3}\) and \(2\pi - \frac{\pi}{3}\) are at the same distance from the two ends of the interval.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find all solutions of \(\sin\theta = -\dfrac{\sqrt2}{2}\) in the interval \([0, 2\pi]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">From the table</span><span class="work">\(\sin\dfrac{\pi}{4} = \dfrac{\sqrt2}{2}\)</span></li>
+        <li><span class="step">Change sign</span><span class="work">\(\sin\left(-\dfrac{\pi}{4}\right) = -\dfrac{\sqrt2}{2}\), but \(-\dfrac{\pi}{4}\) is not in the interval</span></li>
+        <li><span class="step">Add a period</span><span class="work">\[\theta = 2\pi - \frac{\pi}{4} = \frac{7\pi}{4}\]</span></li>
+        <li><span class="step">The other one</span><span class="work">on the unit circle, the point across the \(y\)-axis has the same height: \[\theta = \pi + \frac{\pi}{4} = \frac{5\pi}{4}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>5&pi;/4 and 7&pi;/4</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 164" role="img" aria-label="The graph of sine from 0 to 2 pi and the horizontal line at height negative square root of 2 over 2. They meet at 5 pi over 4 and at 7 pi over 4">
+          <path class="axis" d="M24 82H350M44 150V16"/>
+          <path class="curve" d="M44 82L48.8 76.4L53.6 70.8L58.5 65.3L63.3 60L68.1 55L72.9 50.3L77.7 45.9L82.5 41.9L87.4 38.3L92.2 35.2L97 32.7L101.8 30.6L106.6 29.2L111.4 28.3L116.3 28L121.1 28.3L125.9 29.2L130.7 30.6L135.5 32.7L140.3 35.2L145.2 38.3L150 41.9L154.8 45.9L159.6 50.3L164.4 55L169.2 60L174.1 65.3L178.9 70.8L183.7 76.4L188.5 82L193.3 87.6L198.1 93.2L203 98.7L207.8 104L212.6 109L217.4 113.7L222.2 118.1L227.1 122.1L231.9 125.7L236.7 128.8L241.5 131.3L246.3 133.4L251.1 134.8L256 135.7L260.8 136L265.6 135.7L270.4 134.8L275.2 133.4L280 131.3L284.9 128.8L289.7 125.7L294.5 122.1L299.3 118.1L304.1 113.7L308.9 109L313.8 104L318.6 98.7L323.4 93.2L328.2 87.6L333 82"/>
+          <path class="curve-2" d="M44 120.2L350 120.2"/>
+          <path class="helper" d="M224.6 82L224.6 120.2"/>
+          <circle class="dot" cx="224.6" cy="120.2" r="4.2"/>
+          <path class="helper" d="M296.9 82L296.9 120.2"/>
+          <circle class="dot" cx="296.9" cy="120.2" r="4.2"/>
+          <text class="label-soft" x="54" y="113.2">−√2/2</text>
+          <text class="label-key" x="224.6" y="73" style="text-anchor:middle">5π/4</text>
+          <text class="label-key" x="296.9" y="73" style="text-anchor:middle">7π/4</text>
+          <text class="label-soft" x="337" y="73" style="text-anchor:middle">2π</text>
+        </svg>
+        <figcaption>Two solutions in the interval \([0, 2\pi]\).</figcaption>
+      </figure>
+
+      <p>The unit circle may help to find both solutions.</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 224" role="img" aria-label="The unit circle with points at angles pi over 4, 5 pi over 4, and 7 pi over 4. The last two are in the lower half, both at height negative square root of 2 over 2">
+          <path class="axis" d="M84 110H296M190 210V10"/>
+          <circle class="curve" cx="190" cy="110" r="80"/>
+          <path class="curve-2" d="M90 166.6L290 166.6"/>
+          <path class="axis" d="M190 110L246.6 53.4"/>
+          <circle class="dot" cx="246.6" cy="53.4" r="4.2"/>
+          <path class="axis" d="M190 110L133.4 166.6"/>
+          <circle class="dot" cx="133.4" cy="166.6" r="4.2"/>
+          <path class="axis" d="M190 110L246.6 166.6"/>
+          <circle class="dot" cx="246.6" cy="166.6" r="4.2"/>
+          <path class="axis" d="M212 110L212 109.6L212 109.1L212 108.7L211.9 108.3L211.9 107.8L211.8 107.4L211.8 107L211.7 106.6L211.7 106.1L211.6 105.7L211.5 105.3L211.4 104.9L211.3 104.4L211.2 104L211.1 103.6L210.9 103.2L210.8 102.8L210.6 102.4L210.5 102L210.3 101.6L210.2 101.2L210 100.8L209.8 100.4L209.6 100L209.4 99.6L209.2 99.3L209 98.9L208.8 98.5L208.5 98.1L208.3 97.8L208 97.4L207.8 97.1L207.5 96.7L207.3 96.4L207 96L206.7 95.7L206.4 95.4L206.2 95.1L205.9 94.8L205.6 94.4"/>
+          <path class="mark" d="M203.4 92.3L213 95.5L206.6 101.9z"/>
+          <text class="label" x="218" y="101">π/4</text>
+          <text class="label-key" x="121.4" y="184.6" style="text-anchor:end">5π/4</text>
+          <text class="label-key" x="258.6" y="184.6">7π/4</text>
+        </svg>
+        <figcaption>The points at height \(y = -\frac{\sqrt2}{2}\) correspond to the angles \(\pi + \frac{\pi}{4}\) and \(2\pi - \frac{\pi}{4}\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="transformations">
+  <h2><span class="marker">2.4 &middot; Application</span>Transformations</h2>
+
+  <p>The function \(\sin(3x)\) oscillates 3 times as quickly as \(\sin x\). Its period is \(\dfrac{2\pi}{3}\).</p>
+
+  <p>The function \(5\sin x\) oscillates just as quickly as \(\sin x\), but its maximum value is 5 instead of 1.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 176" role="img" aria-label="Left: sine of 3x oscillates three times while sine of x, dashed, oscillates once. Right: 5 sine x has the same period as sine x, dashed, but is five times as tall">
+      <path class="axis" d="M12 78L232 78"/>
+      <path class="axis" d="M20 150V10"/>
+      <path class="curve-2" d="M20 78L23.4 73.8L26.7 69.7L30.1 65.6L33.4 61.7L36.8 58L40.1 54.5L43.5 51.2L46.8 48.3L50.2 45.6L53.5 43.4L56.9 41.5L60.2 40L63.6 38.9L66.9 38.2L70.3 38L73.6 38.2L77 38.9L80.3 40L83.7 41.5L87 43.4L90.4 45.6L93.7 48.3L97.1 51.2L100.4 54.5L103.8 58L107.1 61.7L110.5 65.6L113.8 69.7L117.2 73.8L120.5 78L123.9 82.2L127.2 86.3L130.6 90.4L133.9 94.3L137.3 98L140.6 101.5L144 104.8L147.3 107.7L150.7 110.4L154 112.6L157.4 114.5L160.7 116L164.1 117.1L167.4 117.8L170.8 118L174.1 117.8L177.5 117.1L180.8 116L184.2 114.5L187.6 112.6L190.9 110.4L194.3 107.7L197.6 104.8L201 101.5L204.3 98L207.7 94.3L211 90.4L214.4 86.3L217.7 82.2L221.1 78"/>
+      <path class="curve" d="M20 78L21.7 71.7L23.4 65.6L25 59.8L26.7 54.5L28.4 49.7L30.1 45.6L31.7 42.4L33.4 40L35.1 38.5L36.8 38L38.4 38.5L40.1 40L41.8 42.4L43.5 45.6L45.1 49.7L46.8 54.5L48.5 59.8L50.2 65.6L51.8 71.7L53.5 78L55.2 84.3L56.9 90.4L58.5 96.2L60.2 101.5L61.9 106.3L63.6 110.4L65.2 113.6L66.9 116L68.6 117.5L70.3 118L71.9 117.5L73.6 116L75.3 113.6L77 110.4L78.6 106.3L80.3 101.5L82 96.2L83.7 90.4L85.3 84.3L87 78L88.7 71.7L90.4 65.6L92 59.8L93.7 54.5L95.4 49.7L97.1 45.6L98.7 42.4L100.4 40L102.1 38.5L103.8 38L105.5 38.5L107.1 40L108.8 42.4L110.5 45.6L112.2 49.7L113.8 54.5L115.5 59.8L117.2 65.6L118.9 71.7L120.5 78L122.2 84.3L123.9 90.4L125.6 96.2L127.2 101.5L128.9 106.3L130.6 110.4L132.3 113.6L133.9 116L135.6 117.5L137.3 118L139 117.5L140.6 116L142.3 113.6L144 110.4L145.7 106.3L147.3 101.5L149 96.2L150.7 90.4L152.4 84.3L154 78L155.7 71.7L157.4 65.6L159.1 59.8L160.7 54.5L162.4 49.7L164.1 45.6L165.8 42.4L167.4 40L169.1 38.5L170.8 38L172.5 38.5L174.1 40L175.8 42.4L177.5 45.6L179.2 49.7L180.8 54.5L182.5 59.8L184.2 65.6L185.9 71.7L187.6 78L189.2 84.3L190.9 90.4L192.6 96.2L194.3 101.5L195.9 106.3L197.6 110.4L199.3 113.6L201 116L202.6 117.5L204.3 118L206 117.5L207.7 116L209.3 113.6L211 110.4L212.7 106.3L214.4 101.5L216 96.2L217.7 90.4L219.4 84.3L221.1 78"/>
+      <text class="label-soft" x="223.1" y="71" style="text-anchor:middle">2π</text>
+      <text class="label" x="120" y="170" style="text-anchor:middle">y = sin(3x)</text>
+      <path class="axis" d="M252 78L472 78"/>
+      <path class="axis" d="M260 150V10"/>
+      <path class="curve-2" d="M260 78L263.4 76.6L266.7 75.3L270.1 74L273.4 72.7L276.8 71.5L280.1 70.4L283.5 69.3L286.8 68.3L290.2 67.5L293.5 66.7L296.9 66.1L300.2 65.6L303.6 65.3L306.9 65.1L310.3 65L313.6 65.1L317 65.3L320.3 65.6L323.7 66.1L327 66.7L330.4 67.5L333.7 68.3L337.1 69.3L340.4 70.4L343.8 71.5L347.1 72.7L350.5 74L353.8 75.3L357.2 76.6L360.5 78L363.9 79.4L367.2 80.7L370.6 82L373.9 83.3L377.3 84.5L380.6 85.6L384 86.7L387.3 87.7L390.7 88.5L394 89.3L397.4 89.9L400.7 90.4L404.1 90.7L407.4 90.9L410.8 91L414.1 90.9L417.5 90.7L420.8 90.4L424.2 89.9L427.6 89.3L430.9 88.5L434.3 87.7L437.6 86.7L441 85.6L444.3 84.5L447.7 83.3L451 82L454.4 80.7L457.7 79.4L461.1 78"/>
+      <path class="curve" d="M260 78L261.7 74.6L263.4 71.2L265 67.8L266.7 64.5L268.4 61.2L270.1 57.9L271.7 54.7L273.4 51.6L275.1 48.5L276.8 45.5L278.4 42.6L280.1 39.8L281.8 37.1L283.5 34.5L285.1 32L286.8 29.7L288.5 27.5L290.2 25.4L291.8 23.5L293.5 21.7L295.2 20.1L296.9 18.6L298.5 17.3L300.2 16.2L301.9 15.2L303.6 14.4L305.2 13.8L306.9 13.4L308.6 13.1L310.3 13L311.9 13.1L313.6 13.4L315.3 13.8L317 14.4L318.6 15.2L320.3 16.2L322 17.3L323.7 18.6L325.3 20.1L327 21.7L328.7 23.5L330.4 25.4L332 27.5L333.7 29.7L335.4 32L337.1 34.5L338.7 37.1L340.4 39.8L342.1 42.6L343.8 45.5L345.5 48.5L347.1 51.6L348.8 54.7L350.5 57.9L352.2 61.2L353.8 64.5L355.5 67.8L357.2 71.2L358.9 74.6L360.5 78L362.2 81.4L363.9 84.8L365.6 88.2L367.2 91.5L368.9 94.8L370.6 98.1L372.3 101.3L373.9 104.4L375.6 107.5L377.3 110.5L379 113.4L380.6 116.2L382.3 118.9L384 121.5L385.7 124L387.3 126.3L389 128.5L390.7 130.6L392.4 132.5L394 134.3L395.7 135.9L397.4 137.4L399.1 138.7L400.7 139.8L402.4 140.8L404.1 141.6L405.8 142.2L407.4 142.6L409.1 142.9L410.8 143L412.5 142.9L414.1 142.6L415.8 142.2L417.5 141.6L419.2 140.8L420.8 139.8L422.5 138.7L424.2 137.4L425.9 135.9L427.6 134.3L429.2 132.5L430.9 130.6L432.6 128.5L434.3 126.3L435.9 124L437.6 121.5L439.3 118.9L441 116.2L442.6 113.4L444.3 110.5L446 107.5L447.7 104.4L449.3 101.3L451 98.1L452.7 94.8L454.4 91.5L456 88.2L457.7 84.8L459.4 81.4L461.1 78"/>
+      <text class="label-soft" x="463.1" y="71" style="text-anchor:middle">2π</text>
+      <text class="label" x="360" y="170" style="text-anchor:middle">y = 5 sin x</text>
+    </svg>
+    <figcaption>Dashed: \(y = \sin x\). A factor inside changes how quickly the function oscillates. A factor outside changes how high it goes.</figcaption>
+  </figure>
+
+  <p>In applications, the oscillating behavior of something is usually described with the words frequency, amplitude, and phase. What are they?</p>
+
+  <h3>Frequency</h3>
+
+  <p><strong>Frequency</strong> is the number of periods in one unit of time. That is, \(f = \dfrac{1}{T}\), where \(T\) is the period.</p>
+
+  <div class="problem">
+    <p>What is the frequency of \(\sin(10x)\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Period</span><span class="work">\[T = \frac{2\pi}{10}\]</span></li>
+        <li><span class="step">Frequency</span><span class="work">\[f = \frac{1}{T} = \frac{10}{2\pi}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>10/(2&pi;) = 5/&pi; &asymp; 1.59</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What is a sine function with frequency 440 (<a href="https://en.wikipedia.org/wiki/A440_(pitch_standard)">standard tuning for the note \(A_4\)</a>)?</p>
+  </div>
+
+  <!-- ADDED: the 2023 notes ask this question but do not answer it. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Pattern</span><span class="work">as above, \(\sin(bx)\) has frequency \(\dfrac{b}{2\pi}\)</span></li>
+        <li><span class="step">Set equal</span><span class="work">\[\frac{b}{2\pi} = 440\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[b = 880\pi\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>sin(880&pi;x), where x is time in seconds</p>
+    </div>
+  </details>
+
+  <h3>Amplitude</h3>
+
+  <p><strong>Amplitude</strong> is half of the difference between the maximum and minimum values. So the functions \(a\sin x\) and \(a\cos(8x)\) and \(a\sin(7x - 3) + 12\) have the same amplitude, \(|a|\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 150" role="img" aria-label="A wave oscillating between a maximum and a minimum level. The amplitude A is the distance from the middle level to the maximum">
+      <path class="axis" d="M16 132L366 132"/>
+      <path class="curve" d="M24 62L25.4 58.8L26.8 55.6L28.2 52.5L29.7 49.5L31.1 46.6L32.5 43.8L33.9 41.2L35.3 38.7L36.7 36.5L38.1 34.5L39.6 32.7L41 31.2L42.4 30L43.8 29.1L45.2 28.4L46.6 28.1L48 28L49.4 28.3L50.9 28.8L52.3 29.7L53.7 30.8L55.1 32.2L56.5 33.9L57.9 35.8L59.3 38L60.8 40.3L62.2 42.9L63.6 45.6L65 48.5L66.4 51.5L67.8 54.6L69.2 57.7L70.7 60.9L72.1 64.1L73.5 67.3L74.9 70.5L76.3 73.5L77.7 76.5L79.1 79.3L80.5 82L82 84.5L83.4 86.8L84.8 88.9L86.2 90.7L87.6 92.3L89 93.6L90.4 94.6L91.9 95.4L93.3 95.8L94.7 96L96.1 95.8L97.5 95.4L98.9 94.6L100.3 93.6L101.8 92.3L103.2 90.7L104.6 88.9L106 86.8L107.4 84.5L108.8 82L110.2 79.3L111.7 76.5L113.1 73.5L114.5 70.5L115.9 67.3L117.3 64.1L118.7 60.9L120.1 57.7L121.5 54.6L123 51.5L124.4 48.5L125.8 45.6L127.2 42.9L128.6 40.3L130 38L131.4 35.8L132.9 33.9L134.3 32.2L135.7 30.8L137.1 29.7L138.5 28.8L139.9 28.3L141.3 28L142.8 28.1L144.2 28.4L145.6 29.1L147 30L148.4 31.2L149.8 32.7L151.2 34.5L152.6 36.5L154.1 38.7L155.5 41.2L156.9 43.8L158.3 46.6L159.7 49.5L161.1 52.5L162.5 55.6L164 58.8L165.4 62L166.8 65.2L168.2 68.4L169.6 71.5L171 74.5L172.4 77.4L173.9 80.2L175.3 82.8L176.7 85.3L178.1 87.5L179.5 89.5L180.9 91.3L182.3 92.8L183.7 94L185.2 94.9L186.6 95.6L188 95.9L189.4 96L190.8 95.7L192.2 95.2L193.6 94.3L195.1 93.2L196.5 91.8L197.9 90.1L199.3 88.2L200.7 86L202.1 83.7L203.5 81.1L205 78.4L206.4 75.5L207.8 72.5L209.2 69.4L210.6 66.3L212 63.1L213.4 59.9L214.9 56.7L216.3 53.5L217.7 50.5L219.1 47.5L220.5 44.7L221.9 42L223.3 39.5L224.7 37.2L226.2 35.1L227.6 33.3L229 31.7L230.4 30.4L231.8 29.4L233.2 28.6L234.6 28.2L236.1 28L237.5 28.2L238.9 28.6L240.3 29.4L241.7 30.4L243.1 31.7L244.5 33.3L246 35.1L247.4 37.2L248.8 39.5L250.2 42L251.6 44.7L253 47.5L254.4 50.5L255.8 53.5L257.3 56.7L258.7 59.9L260.1 63.1L261.5 66.3L262.9 69.4L264.3 72.5L265.7 75.5L267.2 78.4L268.6 81.1L270 83.7L271.4 86L272.8 88.2L274.2 90.1L275.6 91.8L277.1 93.2L278.5 94.3L279.9 95.2L281.3 95.7L282.7 96L284.1 95.9L285.5 95.6L287 94.9L288.4 94L289.8 92.8L291.2 91.3L292.6 89.5L294 87.5L295.4 85.3L296.8 82.8L298.3 80.2L299.7 77.4L301.1 74.5L302.5 71.5L303.9 68.4L305.3 65.2L306.7 62"/>
+      <path class="helper" d="M16 28L366 28"/>
+      <path class="helper" d="M16 62L366 62"/>
+      <path class="helper" d="M16 96L366 96"/>
+      <path class="axis" d="M332 61V29"/>
+      <text class="label-key" x="340" y="50">A</text>
+      <text class="label-soft" x="366" y="22" style="text-anchor:end">maximum</text>
+      <text class="label-soft" x="366" y="111" style="text-anchor:end">minimum</text>
+    </svg>
+    <figcaption>The amplitude \(A\) is half of the difference between the maximum and minimum values.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>What are the amplitude and frequency of \(7\cos(5x)\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Amplitude</span><span class="work">\(A = 7\)</span></li>
+        <li><span class="step">Frequency</span><span class="work">\(f = \dfrac{5}{2\pi}\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>7 and 5/(2&pi;)</p>
+    </div>
+  </details>
+
+  <h3>Phase shift</h3>
+
+  <p>Finally, <strong>phase shift</strong> \(p\) means that we replace \(x\) by \(x - p\) in the function. For example, \(\sin(7x - 3)\) has phase shift \(p = \dfrac37\), because</p>
+
+  \[\sin(7x - 3) = \sin\left(7\left(x - \frac37\right)\right)\]
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize the table of sine and cosine values. It is easier if you can draw the two triangles it comes from.</li>
+    <li>Draw the unit circle and find the point for each angle in the table.</li>
+    <li>Sketch \(\sin x\) and \(\cos x\) from memory, and mark where each one is 0 and where it is 1.</li>
+    <li>Set your calculator to the radian mode.</li>
+    <li>Redo \(\sin\theta = -\frac{\sqrt2}{2}\) with the solution hidden.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 2.4</p>
+</footer>
+
+</div>
+</body>
+</html>

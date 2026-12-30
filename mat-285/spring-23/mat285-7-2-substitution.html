@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 7.2 &mdash; Substitution</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Substitution</h1>
+  <p class="standfirst">Section 7.2. The chain rule read backwards: how to integrate a function that has another function inside of it. At the end: solutions of three review problems.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">Substitution</a>
+  <a href="#linear">Linear substitution</a>
+  <a href="#cannot">When it does not help</a>
+  <a href="#strategy">Strategy</a>
+  <a href="#review">Review problems</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">7.2 &middot; Idea</span>The idea of substitution</h2>
+
+  <p>The method of substitution greatly expands our ability to integrate functions.</p>
+
+  <p>We already know that \(\int\cos x\,dx = \sin x + C\), because \((\sin x)' = \cos x\). But what is the integral of \(\cos(3x)\)?</p>
+
+  <p>Some might guess \(\sin(3x)\), but since \((\sin(3x))' = 3\cos(3x)\), this does not quite work. The chain rule \((f(u))' = f'(u)u'\) gets in the way by contributing \((3x)' = 3\).</p>
+
+  <p>So, if we are going to integrate \(\cos u\), we need \(u'\) to be a factor in that integral, according to \((\sin u)' = \cos(u)\,u'\). When the factor \(u'\) is a constant, it can always be manufactured with a bit of algebra. Here we divide and multiply by 3.</p>
+
+  \[\int \cos(3x)\,dx = \int \frac13\underbrace{\cos(3x)\,3}_{(\sin(3x))'}\,dx\]
+
+  \[= \frac13\sin(3x) + C\]
+
+  <h3>The new variable</h3>
+
+  <p>The quotient notation for derivatives is helpful here: when \(u = 3x\) we have \(\dfrac{du}{dx} = 3\), which is formally rearranged as \(du = 3\,dx\). The integral had \(3\,dx\), which became \(du\) after the substitution. We can write:</p>
+
+  \[\int\frac13\cos(\underbrace{3x}_{u})\,\underbrace{3\,dx}_{du} = \int \frac13\cos u\,du\]
+
+  \[= \frac13\sin u + C = \frac13\sin(3x) + C\]
+
+  <p>Note that at the end we need to go back to the original variable: the substitution is only temporary.</p>
+
+  <div class="card">
+    <p class="card-label">The substitution rule</p>
+    <ul class="keys">
+      <li>In general, substitution \(u = g(x)\) looks like this: \[\int f(g(x))\,g'(x)\,dx = \int f(u)\,du\]</li>
+    </ul>
+    <p>&ldquo;Substitution Rule is the Chain Rule read backwards.&rdquo;</p>
+  </div>
+
+  <!-- CORRECTED: the 2023 notes say "computing the derivative of f(u)". -->
+
+  <p>This can be verified by computing the derivative of \(F(u)\), where \(F\) is an antiderivative of \(f\).</p>
+</section>
+
+<section id="linear">
+  <h2><span class="marker">7.2 &middot; Practice</span>Linear substitution</h2>
+
+  <p>The easiest substitution is <strong>linear</strong> substitution, like \(u = 3x\) or \(u = -4x + 2\). In this case \(du/dx\) is a constant, like 3 or \(-4\) in these examples. We can always arrange to have a suitable constant in the integral, by dividing and multiplying by it.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int e^{-4x+2}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = -4x + 2\), so \(du = -4\,dx\), and \(dx = -\dfrac14\,du\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int e^u\left(-\frac14\right)du = -\frac14e^u + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= -\frac14e^{-4x+2} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;(1/4)e<sup>&minus;4x + 2</sup> + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\displaystyle\int\sqrt{7 + \frac{x}{5}}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = 7 + \dfrac{x}{5}\), so \(du = \dfrac15\,dx\), and \(dx = 5\,du\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int\sqrt{u}\cdot 5\,du = 5\,\frac{u^{3/2}}{3/2} + C\]\[= \frac{10}{3}u^{3/2} + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= \frac{10}{3}\left(7 + \frac{x}{5}\right)^{3/2} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(10/3)(7 + x/5)<sup>3/2</sup> + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> \(\displaystyle\int x\sqrt{x-5}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = x - 5\), so \(du = dx\). Also \(x = u + 5\).</span></li>
+        <li><span class="step">Expand</span><span class="work">\[\int (u+5)\sqrt{u}\,du\]\[= \int (u^{3/2} + 5u^{1/2})\,du\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[= \frac25u^{5/2} + \frac{10}{3}u^{3/2} + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= \frac25(x-5)^{5/2} + \frac{10}{3}(x-5)^{3/2} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(2/5)(x &minus; 5)<sup>5/2</sup> + (10/3)(x &minus; 5)<sup>3/2</sup> + C</p>
+    </div>
+  </details>
+
+  <p>The last example reminds us that in general, the variable may appear in the integral several times, so expressing everything in terms of the new variable may take work.</p>
+</section>
+
+<section id="cannot">
+  <h2><span class="marker">7.2 &middot; Caution</span>Sometimes substitution cannot help</h2>
+
+  <p>It is important to recognize that substitution does not always work. In \(\int\cos(x^2)\,dx\) we want to make the substitution \(u = x^2\), but this requires \(du = 2x\,dx\) and we do not have that factor of \(2x\). If we try to create it, the variable \(x = \sqrt{u}\) appears in the denominator:</p>
+
+  \[\int\cos(x^2)\,\frac{1}{2x}\,2x\,dx = \int\cos(u)\,\frac{1}{2\sqrt{u}}\,du\]
+
+  <p>This does not lead anywhere. If the given integral was slightly different, the substitution would work.</p>
+
+  <div class="problem">
+    <p>\(\displaystyle\int x\cos(x^2)\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = x^2\), so \(du = 2x\,dx\), and \(x\,dx = \dfrac12\,du\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int\cos(u)\,\frac12\,du = \frac12\sin u + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= \frac12\sin(x^2) + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/2) sin(x&sup2;) + C</p>
+    </div>
+  </details>
+
+  <p>The absence of 2 or of another constant factor is not a problem for substitution. We can always create it by dividing and multiplying by the same number.</p>
+</section>
+
+<section id="strategy">
+  <h2><span class="marker">7.2 &middot; Method</span>Strategy for substitution</h2>
+
+  <div class="card">
+    <p class="card-label">Four steps</p>
+    <ol>
+      <li>Choose a part of the expression that sits under a root, or is raised to a power, or is in the denominator, or is inside of a function (trigonometric or exponential).</li>
+      <li>Write \(u =\) (that expression), and \(du = u'\,dx\).</li>
+      <li>Can you get rid of the old variable \(x\), so that only \(u\) remains? If not, this substitution does not work.</li>
+      <li>Is the integral something you can evaluate? If not, this substitution does not help.</li>
+    </ol>
+  </div>
+
+  <p>Let&rsquo;s practice.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int\frac{x}{x^2+1}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(x^2 + 1\) is in the denominator, so \(u = x^2 + 1\). Then \(du = 2x\,dx\), and \(x\,dx = \dfrac12\,du\).</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int\frac1u\cdot\frac12\,du = \frac12\ln|u| + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= \frac12\ln|x^2+1| + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/2) ln|x&sup2; + 1| + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\displaystyle\int\tan x\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">\[\int\frac{\sin x}{\cos x}\,dx\]</span></li>
+        <li><span class="step">Substitute</span><span class="work">\(u = \cos x\), so \(du = -\sin x\,dx\), and \(\sin x\,dx = -du\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int\frac1u\,(-1)\,du = -\ln|u| + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= -\ln|\cos x| + C\]</span></li>
+        <li><span class="step">Check</span><span class="work">\[(-\ln|\cos x|)' = -\frac{1}{\cos x}(\cos x)'\]\[= -\frac{1}{\cos x}(-\sin x) = \tan x\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;ln|cos x| + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> \(\displaystyle\int\frac{x}{\sqrt{1-x^2}}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Choose</span><span class="work">should we use \(\sqrt{1-x^2}\) (the denominator) or \(1 - x^2\) (under the root)? Prefer the simpler substitution, \(u = 1 - x^2\).</span></li>
+        <li><span class="step">Substitute</span><span class="work">\(du = -2x\,dx\), so \(x\,dx = -\dfrac12\,du\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int u^{-1/2}\left(-\frac12\right)du = -\frac12\cdot\frac{u^{1/2}}{1/2} + C\]\[= -\sqrt{u} + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= -\sqrt{1-x^2} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;&radic;(1 &minus; x&sup2;) + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>4.</strong> \(\displaystyle\int\frac{x^3}{x^2+1}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = x^2 + 1\), so \(x\,dx = \dfrac12\,du\). Also \(x^2 = u - 1\).</span></li>
+        <li><span class="step">Rewrite</span><span class="work">\[\int\frac{x^2\cdot x}{x^2+1}\,dx = \int\frac{u-1}{u}\cdot\frac12\,du\]\[= \frac12\int(1 - u^{-1})\,du\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[= \frac12(u - \ln|u|) + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= \frac12\left(x^2 + 1 - \ln|x^2+1|\right) + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/2)(x&sup2; + 1 &minus; ln|x&sup2; + 1|) + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> \(\displaystyle\int\sin^4x\cos x\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\((\sin x)^4\) has \(\sin x\) raised to a power, so \(u = \sin x\), and \(du = \cos x\,dx\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int u^4\,du = \frac{u^5}{5} + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= \frac{(\sin x)^5}{5} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(sin x)&#8309;/5 + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>6.</strong> \(\displaystyle\int e^x\sin(e^x+4)\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = e^x + 4\), so \(du = e^x\,dx\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int\sin u\,du = -\cos u + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= -\cos(e^x+4) + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;cos(e<sup>x</sup> + 4) + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>7.</strong> \(\displaystyle\int\sec^7x\tan x\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = \sec x\), so \(du = \sec x\tan x\,dx\)</span></li>
+        <li><span class="step">Rewrite</span><span class="work">\[\int(\sec x)^6\,\underbrace{\sec x\tan x\,dx}_{du} = \int u^6\,du\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[= \frac{u^7}{7} + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= \frac{(\sec x)^7}{7} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(sec x)&#8311;/7 + C</p>
+    </div>
+  </details>
+</section>
+
+<section id="review">
+  <h2><span class="marker">Chapters 5&ndash;6 &middot; Review</span>Solutions of three review problems</h2>
+
+  <p>The complete list of what you should be able to do is at the end of the <a href="mat285-6-4-related-rates.html#review">page for section 6.4</a>. Here are the solutions of problems D, E, and F from that list.</p>
+
+  <div class="problem">
+    <p><strong>D.</strong> Use the Second Derivative Test to find if a critical number is a relative maximum or a relative minimum. Example: \(f(x) = 2x^4 - 16x^2 + 3\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Critical</span><span class="work">solve \(f'(x) = 0\): \[f'(x) = 8x^3 - 32x = 8x(x^2 - 4)\]\[= 8x(x-2)(x+2) = 0\]so \(x = 0\), \(x = 2\), or \(x = -2\)</span></li>
+        <li><span class="step">Second</span><span class="work">\[f''(x) = (8x^3 - 32x)' = 24x^2 - 32\]</span></li>
+        <li><span class="step">Signs</span><span class="work">\[f''(0) = -32 &lt; 0\]\[f''(2) = 96 - 32 &gt; 0\]\[f''(-2) = 96 - 32 &gt; 0\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>relative maximum at x = 0; relative minima at x = 2 and x = &minus;2</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>E.</strong> Find where the absolute extrema on a given interval occur. For example: \(f(x) = (x^3+2)/x\) on the interval \([1/2, 2]\).</p>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Plan</p>
+    <ul class="keys">
+      <li>Find the critical numbers.</li>
+      <li>Plug them into \(f\) (<strong>not</strong> into \(f'\)). Also plug in the endpoints, 1/2 and 2.</li>
+      <li>Choose the \(x\)-values where the largest and smallest values of \(f\) are achieved.</li>
+    </ul>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivative</span><span class="work">\[f'(x) = (x^2 + 2x^{-1})' = 2x - \frac{2}{x^2}\]\[= \frac{2x^3 - 2}{x^2}\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\(2x^3 - 2 = 0\), so \(x^3 = 1\), and \(x = 1\)</span></li>
+        <li><span class="step">Values</span><span class="work">\[f(1) = \frac{1+2}{1} = 3\]\[f(1/2) = \frac{1/8 + 2}{1/2} = \frac{17}{4} = 4.25\]\[f(2) = \frac{8+2}{2} = 5\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>absolute maximum (5) at x = 2; absolute minimum (3) at x = 1</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>F.</strong> A campground owner has 1200 meters of fencing. She wants to enclose a rectangular field bordering a lake, with no fencing needed along the lake, but a separating fence in the middle. What are the dimensions of the field of maximum area?</p>
+  </div>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 300 176" role="img" aria-label="A rectangular field next to a lake. There is no fence along the lake. The side parallel to the lake has length y. Three sides perpendicular to the lake have length x, one of them in the middle">
+      <rect class="box" x="24" y="12" width="252" height="44"/>
+      <text class="label" x="150" y="39" style="text-anchor:middle">lake</text>
+      <path class="curve" d="M76 57V130H224V57M150 57V130"/>
+      <text class="label" x="66" y="98" style="text-anchor:end">x</text>
+      <text class="label" x="160" y="98">x</text>
+      <text class="label" x="234" y="98">x</text>
+      <text class="label" x="150" y="150" style="text-anchor:middle">y</text>
+    </svg>
+    <figcaption>The fence is \(3x + y\). There is no fence along the lake.</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Function</span><span class="work">the area is \(xy\), and \(3x + y = 1200\), so \(y = 1200 - 3x\): \[f(x) = x(1200 - 3x) = 1200x - 3x^2\]</span></li>
+        <li><span class="step">Derivative</span><span class="work">\(f'(x) = 1200 - 6x\), so the critical number is \(x = 200\)</span></li>
+        <li><span class="step">Other side</span><span class="work">\(y = 1200 - 3\cdot 200 = 600\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>200 m by 600 m, with the 600 m side along the lake</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart: f prime is positive before 200 and negative after 200, so there is a maximum at 200">
+          <path class="axis" d="M44 30L446 30"/>
+          <path class="axis" d="M44 66L446 66"/>
+          <path class="axis" d="M44 106L446 106"/>
+          <text class="label" x="14" y="53">f′</text>
+          <text class="label" x="14" y="91">f</text>
+          <text class="label-soft" x="44" y="20" style="text-anchor:middle">0</text>
+          <text class="label-soft" x="446" y="20" style="text-anchor:middle">400</text>
+          <path class="axis" d="M245 26L245 106"/>
+          <text class="label" x="245" y="20" style="text-anchor:middle">200</text>
+          <text class="label-key" x="245" y="122" style="text-anchor:middle">rel max</text>
+          <text class="label-key" x="144.5" y="53" style="text-anchor:middle">+</text>
+          <path class="axis" d="M124.5 96L160 78.2"/>
+          <path class="mark" d="M164.5 76L159.2 83.3L155.5 75.8z"/>
+          <text class="label-key" x="345.5" y="53" style="text-anchor:middle">−</text>
+          <path class="axis" d="M325.5 76L361 93.8"/>
+          <path class="mark" d="M365.5 96L356.5 96.2L360.2 88.7z"/>
+        </svg>
+        <figcaption>Sign chart for \(f'(x) = 1200 - 6x\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize the four steps of the strategy.</li>
+    <li>Check the answers to three of the practice problems by taking their derivatives.</li>
+    <li>Decide which of these can be done by substitution: \(\int x\,e^{x^2}\,dx\) and \(\int e^{x^2}\,dx\).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 7.2</p>
+</footer>
+
+</div>
+</body>
+</html>

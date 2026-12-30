@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 3.1 part 2 and 3.2 &mdash; Infinite limits, limits at infinity, continuity</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Infinite limits, limits at infinity, continuity</h1>
+  <p class="standfirst">The second part of section 3.1, and section 3.2. What happens when a denominator tends to 0 or the variable tends to infinity, and which functions have limits equal to their values.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#warmup">Warm-up</a>
+  <a href="#infinite">Infinite limits</a>
+  <a href="#signs">Finding infinite limits</a>
+  <a href="#atinfinity">Limits at infinity</a>
+  <a href="#strategy">Strategy</a>
+  <a href="#practice">Additional practice</a>
+  <a href="#continuity">Continuity</a>
+  <a href="#continuousdomain">Continuous on the domain</a>
+  <a href="#cases">Case-defined functions</a>
+  <a href="#constant">Unknown constant</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="warmup">
+  <h2><span class="marker">3.1 &middot; Warm-up</span>A limit with a square root</h2>
+
+  <p>When a formula contains a difference with a square root, the identity \((A - B)(A + B) = A^2 - B^2\) helps.</p>
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to 13}\frac{\sqrt{x + 12} - 5}{x - 13}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Plug in 13</span><span class="work">we get \(\frac00\)</span></li>
+        <li><span class="step">Multiply</span><span class="work">top and bottom by \(\sqrt{x+12} + 5\): \[\frac{(\sqrt{x+12} - 5)(\sqrt{x+12} + 5)}{(x-13)(\sqrt{x+12} + 5)}\]</span></li>
+        <li><span class="step">Use the identity</span><span class="work">\[\frac{x + 12 - 25}{(x-13)(\sqrt{x+12} + 5)}\]</span></li>
+        <li><span class="step">Cancel</span><span class="work">the numerator is \(x - 13\): \[\frac{1}{\sqrt{x+12} + 5}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\[\frac{1}{\sqrt{13+12} + 5} = \frac{1}{10}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>1/10</p>
+    </div>
+  </details>
+</section>
+
+<section id="infinite">
+  <h2><span class="marker">3.1 &middot; Definition</span>Infinite limits</h2>
+
+  <p>Sometimes one finds statements of this form:</p>
+
+  \[\lim_{x\to a} f(x) = \infty\]
+
+  <p>This is saying: the limit of \(f(x)\) as \(x \to a\) <strong>does not exist</strong>, but we do observe a clear pattern in its behavior: \(f(x)\) grows large and positive. If, instead, it grows large and negative, we would write</p>
+
+  \[\lim_{x\to a} f(x) = -\infty\]
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 196" role="img" aria-label="Left: a graph rising to positive infinity on both sides of a dashed vertical line at a. Right: a graph falling to negative infinity on both sides of a dashed vertical line at a">
+      <path class="axis" d="M14 164L218 164"/>
+      <path class="mark" d="M222 164l-8 -4.5v9z"/>
+      <path class="helper" d="M118 14L118 164"/>
+      <path class="curve" d="M106.8 25.3L105.3 55.4L103.8 76.7L102.4 92.2L100.9 104L99.4 113.1L98 120.2L96.5 126L95.1 130.7L93.6 134.6L92.1 137.8L90.7 140.5L89.2 142.8L87.7 144.8L86.3 146.6L84.8 148.1L83.4 149.4L81.9 150.5L80.4 151.6L79 152.5L77.5 153.3L76 154L74.6 154.7L73.1 155.3L71.7 155.8L70.2 156.3L68.7 156.8L67.3 157.2L65.8 157.6L64.3 157.9L62.9 158.2L61.4 158.5L60 158.8L58.5 159L57 159.3L55.6 159.5L54.1 159.7L52.6 159.9L51.2 160.1L49.7 160.2L48.2 160.4L46.8 160.5L45.3 160.7L43.9 160.8L42.4 160.9L40.9 161L39.5 161.2L38 161.3L36.6 161.4L35.1 161.4L33.6 161.5L32.2 161.6L30.7 161.7L29.2 161.8L27.8 161.8L26.3 161.9L24.9 162L23.4 162L21.9 162.1L20.5 162.2L19 162.2"/>
+      <path class="curve" d="M129.2 25.3L130.7 55.4L132.2 76.7L133.6 92.2L135.1 104L136.6 113.1L138 120.2L139.5 126L140.9 130.7L142.4 134.6L143.9 137.8L145.3 140.5L146.8 142.8L148.3 144.8L149.7 146.6L151.2 148.1L152.6 149.4L154.1 150.5L155.6 151.6L157 152.5L158.5 153.3L160 154L161.4 154.7L162.9 155.3L164.3 155.8L165.8 156.3L167.3 156.8L168.7 157.2L170.2 157.6L171.7 157.9L173.1 158.2L174.6 158.5L176.1 158.8L177.5 159L179 159.3L180.4 159.5L181.9 159.7L183.4 159.9L184.8 160.1L186.3 160.2L187.8 160.4L189.2 160.5L190.7 160.7L192.1 160.8L193.6 160.9L195.1 161L196.5 161.2L198 161.3L199.4 161.4L200.9 161.4L202.4 161.5L203.8 161.6L205.3 161.7L206.8 161.8L208.2 161.8L209.7 161.9L211.1 162L212.6 162L214.1 162.1L215.5 162.2L217 162.2"/>
+      <text class="label" x="118" y="182" style="text-anchor:middle">a</text>
+      <text class="label-key" x="151" y="60">f(x) → ∞</text>
+      <path class="axis" d="M252 26L456 26"/>
+      <path class="mark" d="M460 26l-8 -4.5v9z"/>
+      <path class="helper" d="M356 26L356 182"/>
+      <path class="curve" d="M344.8 164.7L343.3 134.6L341.8 113.3L340.4 97.8L338.9 86L337.4 76.9L336 69.8L334.5 64L333.1 59.3L331.6 55.4L330.1 52.2L328.7 49.5L327.2 47.2L325.7 45.2L324.3 43.4L322.8 41.9L321.4 40.6L319.9 39.5L318.4 38.4L317 37.5L315.5 36.7L314 36L312.6 35.3L311.1 34.7L309.6 34.2L308.2 33.7L306.7 33.2L305.3 32.8L303.8 32.4L302.3 32.1L300.9 31.8L299.4 31.5L297.9 31.2L296.5 31L295 30.7L293.6 30.5L292.1 30.3L290.6 30.1L289.2 29.9L287.7 29.8L286.2 29.6L284.8 29.5L283.3 29.3L281.9 29.2L280.4 29.1L278.9 29L277.5 28.8L276 28.7L274.6 28.6L273.1 28.6L271.6 28.5L270.2 28.4L268.7 28.3L267.2 28.2L265.8 28.2L264.3 28.1L262.9 28L261.4 28L259.9 27.9L258.5 27.8L257 27.8"/>
+      <path class="curve" d="M367.2 164.7L368.7 134.6L370.2 113.3L371.6 97.8L373.1 86L374.6 76.9L376 69.8L377.5 64L378.9 59.3L380.4 55.4L381.9 52.2L383.3 49.5L384.8 47.2L386.3 45.2L387.7 43.4L389.2 41.9L390.6 40.6L392.1 39.5L393.6 38.4L395 37.5L396.5 36.7L398 36L399.4 35.3L400.9 34.7L402.4 34.2L403.8 33.7L405.3 33.2L406.7 32.8L408.2 32.4L409.7 32.1L411.1 31.8L412.6 31.5L414.1 31.2L415.5 31L417 30.7L418.4 30.5L419.9 30.3L421.4 30.1L422.8 29.9L424.3 29.8L425.8 29.6L427.2 29.5L428.7 29.3L430.1 29.2L431.6 29.1L433.1 29L434.5 28.8L436 28.7L437.4 28.6L438.9 28.6L440.4 28.5L441.8 28.4L443.3 28.3L444.8 28.2L446.2 28.2L447.7 28.1L449.1 28L450.6 28L452.1 27.9L453.5 27.8L455 27.8"/>
+      <text class="label" x="356" y="17" style="text-anchor:middle">a</text>
+      <text class="label-key" x="389" y="142">f(x) → −∞</text>
+    </svg>
+    <figcaption>Infinite limits are visible on the graph as vertical asymptotes.</figcaption>
+  </figure>
+
+  <p>For example,</p>
+
+  \[\lim_{x\to 0}\frac{1}{x^2} = \infty\]
+
+  \[\lim_{x\to 0}\frac{-1}{x^2} = -\infty\]
+
+  <p>In the first one, we divide 1 by a tiny positive number, and the result is huge.</p>
+
+  <p>When working with infinite limits, we must pay careful attention to the <strong>sign</strong> of the function.</p>
+
+  <div class="card">
+    <p class="card-label">The function may be</p>
+    <ul class="keys">
+      <li>large and positive: the answer is \(\infty\)</li>
+      <li>large and negative: the answer is \(-\infty\)</li>
+      <li>large and of variable sign: neither of the above applies, so the most we can say is that the limit <strong>does not exist</strong> (DNE)</li>
+    </ul>
+  </div>
+
+  <p>An example of variable sign is \(\lim\limits_{x\to 0}\dfrac1x\). This limit does not exist, since the one-sided limits are different:</p>
+
+  \[\lim_{x\to 0^+}\frac1x = \infty\]
+
+  \[\lim_{x\to 0^-}\frac1x = -\infty\]
+
+  <figure class="fig">
+    <svg viewBox="0 0 300 192" role="img" aria-label="The graph of 1 over x. It rises to positive infinity to the right of 0 and falls to negative infinity to the left of 0">
+      <path class="axis" d="M16 96H284M150 186V10"/>
+      <path class="mark" d="M288 96l-8 -4.5v9zM150 6l-4.5 8h9z"/>
+      <text class="label" x="286" y="114" style="text-anchor:end">x</text>
+      <text class="label" x="141" y="18" style="text-anchor:end">y</text>
+      <path class="curve" d="M139.5 179.9L137.5 166.9L135.6 157.5L133.7 150.2L131.8 144.5L129.9 139.9L127.9 136.1L126 132.9L124.1 130.1L122.2 127.8L120.2 125.7L118.3 123.9L116.4 122.3L114.5 120.9L112.6 119.6L110.6 118.5L108.7 117.4L106.8 116.5L104.9 115.6L103 114.8L101 114.1L99.1 113.4L97.2 112.7L95.3 112.2L93.4 111.6L91.4 111.1L89.5 110.6L87.6 110.2L85.7 109.7L83.8 109.3L81.8 109L79.9 108.6L78 108.3L76.1 108L74.1 107.7L72.2 107.4L70.3 107.1L68.4 106.8L66.5 106.6L64.5 106.3L62.6 106.1L60.7 105.9L58.8 105.7L56.9 105.5L54.9 105.3L53 105.1L51.1 104.9L49.2 104.8L47.3 104.6L45.3 104.4L43.4 104.3L41.5 104.1L39.6 104L37.6 103.9L35.7 103.7L33.8 103.6L31.9 103.5L30 103.4L28 103.2L26.1 103.1L24.2 103"/>
+      <path class="curve" d="M160.5 12.1L162.5 25.1L164.4 34.5L166.3 41.8L168.2 47.5L170.1 52.1L172.1 55.9L174 59.1L175.9 61.9L177.8 64.2L179.8 66.3L181.7 68.1L183.6 69.7L185.5 71.1L187.4 72.4L189.4 73.5L191.3 74.6L193.2 75.5L195.1 76.4L197 77.2L199 77.9L200.9 78.6L202.8 79.3L204.7 79.8L206.6 80.4L208.6 80.9L210.5 81.4L212.4 81.8L214.3 82.3L216.2 82.7L218.2 83L220.1 83.4L222 83.7L223.9 84L225.9 84.3L227.8 84.6L229.7 84.9L231.6 85.2L233.5 85.4L235.5 85.7L237.4 85.9L239.3 86.1L241.2 86.3L243.1 86.5L245.1 86.7L247 86.9L248.9 87.1L250.8 87.2L252.7 87.4L254.7 87.6L256.6 87.7L258.5 87.9L260.4 88L262.4 88.1L264.3 88.3L266.2 88.4L268.1 88.5L270 88.6L272 88.8L273.9 88.9L275.8 89"/>
+    </svg>
+    <figcaption>The graph of \(y = 1/x\).</figcaption>
+  </figure>
+</section>
+
+<section id="signs">
+  <h2><span class="marker">3.1 &middot; Method</span>Finding infinite limits</h2>
+
+  <p>General approach: we may get an infinite limit when the denominator approaches <strong>zero</strong> and the <strong>numerator does not</strong>. Think of it as &ldquo;medium-size / tiny = huge&rdquo;. In this case we should study the sign of our function to determine if the answer is \(\infty\) or \(-\infty\) or DNE.</p>
+
+  <div class="card">
+    <p class="card-label">The sign of a quotient</p>
+    <ul class="keys">
+      <li>positive / positive = positive</li>
+      <li>negative / negative = positive</li>
+      <li>positive / negative = negative</li>
+      <li>negative / positive = negative</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to 0}\frac{x - 3}{5x^2}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Numerator</span><span class="work">\(x - 3 \to -3\), negative</span></li>
+        <li><span class="step">Denominator</span><span class="work">\(5x^2 \to 0\), positive</span></li>
+        <li><span class="step">Sign</span><span class="work">negative / positive = negative</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;&infin;</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to 0^-}\frac{4 - x}{x^3}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Numerator</span><span class="work">\(4 - x \to 4\), positive</span></li>
+        <li><span class="step">Denominator</span><span class="work">\(x^3 \to 0\), and it is negative since \(x &lt; 0\)</span></li>
+        <li><span class="step">Sign</span><span class="work">positive / negative = negative</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;&infin;</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to 2}\frac{x}{x^2 - 4}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Numerator</span><span class="work">\(x \to 2\), positive</span></li>
+        <li><span class="step">Denominator</span><span class="work">\(x^2 - 4 = (x - 2)(x + 2) \to 0\)</span></li>
+        <li><span class="step">Its sign</span><span class="work">\(x + 2\) is positive, but \(x - 2\) may be positive or negative</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>The sign varies, therefore the limit DNE.</p>
+    </div>
+  </details>
+</section>
+
+<section id="atinfinity">
+  <h2><span class="marker">3.1 &middot; Definition</span>Limits at infinity</h2>
+
+  <p>Think of the meaning of &ldquo;long-term behavior&rdquo;: it refers to what happens as the time variable becomes very large. The mathematical notation for this concept is \(\lim\limits_{x\to\infty} f(x)\), the limit at (positive) infinity. Similarly, we may consider \(\lim\limits_{x\to-\infty} f(x)\), the limit at negative infinity.</p>
+
+  <p>When such limits exist, they can be visualized as horizontal asymptotes.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 170" role="img" aria-label="A graph that approaches the height L far to the right and another height far to the left. Both heights are shown as dashed horizontal lines">
+      <path class="axis" d="M14 124H366M170 162V14"/>
+      <path class="mark" d="M370 124l-8 -4.5v9zM170 10l-4.5 8h9z"/>
+      <text class="label" x="368" y="142" style="text-anchor:end">x</text>
+      <text class="label" x="179" y="22">y</text>
+      <path class="helper" d="M170 56L366 56"/>
+      <path class="helper" d="M14 142L170 142"/>
+      <path class="curve" d="M18.2 142L21.1 142L23.9 142L26.8 142L29.6 142L32.5 142L35.4 142L38.2 142L41.1 142L43.9 142L46.8 142L49.7 142L52.5 142L55.4 142L58.2 142L61.1 142L64 142L66.8 142L69.7 142L72.5 142L75.4 142L78.3 142L81.1 142L84 142L86.8 142L89.7 142L92.6 142L95.4 141.9L98.3 141.9L101.1 141.9L104 141.9L106.9 141.9L109.7 141.9L112.6 141.9L115.4 142L118.3 142.1L121.2 142.3L124 142.6L126.9 143.1L129.7 143.7L132.6 144.5L135.5 145.3L138.3 146L141.2 146.6L144 146.8L146.9 146.5L149.8 145.5L152.6 143.7L155.5 141.1L158.3 137.8L161.2 133.8L164.1 129.1L166.9 123.9L169.8 118.2L172.6 112L175.5 105.4L178.4 98.5L181.2 91.2L184.1 83.8L186.9 76.3L189.8 68.8L192.7 61.6L195.5 54.8L198.4 48.4L201.2 42.6L204.1 37.4L207 32.9L209.8 28.9L212.7 25.6L215.5 22.9L218.4 20.8L221.3 19.2L224.1 18.1L227 17.6L229.8 17.6L232.7 18L235.6 18.9L238.4 20.2L241.3 22L244.1 24L247 26.4L249.9 29L252.7 31.8L255.6 34.8L258.4 37.8L261.3 40.9L264.2 43.9L267 46.9L269.9 49.7L272.7 52.4L275.6 54.8L278.5 57L281.3 58.8L284.2 60.4L287 61.7L289.9 62.7L292.8 63.4L295.6 63.8L298.5 64L301.3 63.9L304.2 63.7L307.1 63.3L309.9 62.9L312.8 62.3L315.6 61.7L318.5 61.1L321.4 60.5L324.2 59.9L327.1 59.3L329.9 58.8L332.8 58.3L335.7 57.9L338.5 57.5L341.4 57.2L344.2 57L347.1 56.8L350 56.6L352.8 56.4L355.7 56.3L358.5 56.2L361.4 56.2"/>
+      <text class="label-key" x="161" y="60" style="text-anchor:end">L</text>
+      <text class="label-soft" x="364" y="47" style="text-anchor:end">f(x) → L as x → ∞</text>
+    </svg>
+    <figcaption>Limits at infinity are visible on the graph as horizontal asymptotes.</figcaption>
+  </figure>
+
+  <p>The main idea is that when \(x\) is large, the greatest power of \(x\) in the function dominates the other powers and therefore determines the behavior of \(f(x)\).</p>
+
+  <div class="card">
+    <p class="card-label">Method</p>
+    <ul class="keys">
+      <li>Find the <strong>highest power in the denominator</strong>.</li>
+      <li>Divide both numerator and denominator by that highest power.</li>
+      <li>Use the fact that \(\dfrac1x\), \(\dfrac{1}{x^2}\), &hellip; tend to 0 at infinity.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to \infty}\frac{2x - x^3}{100 + 3x^3 - x^2}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Highest power</span><span class="work">in the denominator is \(x^3\)</span></li>
+        <li><span class="step">Divide by it</span><span class="work">\[\frac{\frac{2x}{x^3} - \frac{x^3}{x^3}}{\frac{100}{x^3} + \frac{3x^3}{x^3} - \frac{x^2}{x^3}} = \frac{\frac{2}{x^2} - 1}{\frac{100}{x^3} + 3 - \frac1x}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\[\frac{0 - 1}{0 + 3 - 0} = -\frac13\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;1/3</p>
+    </div>
+  </details>
+
+  <p>What happens when the highest powers of \(x\) in the numerator and denominator are not equal?</p>
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to \infty}\frac{2x - x^3}{100 + 3x^3 - x^5}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Highest power</span><span class="work">in the denominator is \(x^5\)</span></li>
+        <li><span class="step">Divide by it</span><span class="work">\[\frac{\frac{2x}{x^5} - \frac{x^3}{x^5}}{\frac{100}{x^5} + \frac{3x^3}{x^5} - \frac{x^5}{x^5}} = \frac{\frac{2}{x^4} - \frac{1}{x^2}}{\frac{100}{x^5} + \frac{3}{x^2} - 1}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\[\frac{0 - 0}{0 + 0 - 1} = 0\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>0</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Or the other way around: find \(\displaystyle\lim_{x\to \infty}\frac{2x - x^7}{100 + 3x^3 - x^5}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Highest power</span><span class="work">in the denominator is still \(x^5\)</span></li>
+        <li><span class="step">Divide by it</span><span class="work">\[\frac{\frac{2x}{x^5} - \frac{x^7}{x^5}}{\frac{100}{x^5} + \frac{3x^3}{x^5} - \frac{x^5}{x^5}} = \frac{\frac{2}{x^4} - x^2}{\frac{100}{x^5} + \frac{3}{x^2} - 1}\]</span></li>
+        <li><span class="step">Numerator</span><span class="work">tends to \(-\infty\)</span></li>
+        <li><span class="step">Denominator</span><span class="work">tends to \(-1\)</span></li>
+        <li><span class="step">Sign</span><span class="work">negative / negative = positive</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&infin;</p>
+    </div>
+  </details>
+</section>
+
+<section id="strategy">
+  <h2><span class="marker">3.1 &middot; Method</span>Strategy for limits (updated)</h2>
+
+  <p>The strategy for finding a limit \(\lim\limits_{x\to a} f(x)\):</p>
+
+  <div class="card">
+    <p class="card-label">Step by step</p>
+    <ol>
+      <li>Try to plug in \(x = a\) if \(a\) is a number. (For limits as \(x \to \pm\infty\), go to step 7.)</li>
+      <li>If \(f(a)\) exists and the function \(f\) is not case-defined, then the limit is \(f(a)\). If \(f\) is a case-defined function, go to 6.</li>
+      <li>If \(f(a)\) does not exist, this is because it has a denominator that turns to 0 when \(x = a\). Does the numerator also turn to 0? If yes, go to 4; if no, go to 5.</li>
+      <li>Factor both numerator and denominator, and cancel \((x - a)\), or whatever factor is responsible for these things being 0. Return to step 1.</li>
+      <li>This limit will be \(\infty\), \(-\infty\), or DNE, depending on the <strong>sign</strong> of the expression. Consistently positive: \(\infty\). Consistently negative: \(-\infty\). Inconsistent: DNE. Use the algebra of signs, for example negative / negative = positive. Remember: \(x \to a^+\) means \(x &gt; a\), approaching from the right; \(x \to a^-\) means \(x &lt; a\), from the left.</li>
+      <li>For case-defined functions, compare both one-sided limits. If they are the same number, that number is the limit. Otherwise the limit DNE.</li>
+      <li>Limits at infinity are determined by the highest powers of \(x\). Find the highest power in the denominator and divide both numerator and denominator by it. Then use the fact that terms like \(\dfrac1x\) or \(\dfrac{6}{x^3}\) tend to 0 at infinity.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="practice">
+  <h2><span class="marker">3.1 &middot; Practice</span>Additional practice</h2>
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to \infty}\frac{2x + 3 - 4x^2}{3x^2 + 1}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Which step</span><span class="work">this is a limit at infinity; the highest power in the denominator is \(x^2\)</span></li>
+        <li><span class="step">Divide by it</span><span class="work">\[\frac{\frac{2x}{x^2} + \frac{3}{x^2} - \frac{4x^2}{x^2}}{\frac{3x^2}{x^2} + \frac{1}{x^2}} = \frac{\frac2x + \frac{3}{x^2} - 4}{3 + \frac{1}{x^2}}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\[\frac{0 + 0 - 4}{3 + 0} = -\frac43\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;4/3</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to -\infty}(3x^3 - x^4)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Which step</span><span class="work">this is a limit at negative infinity, but there is no denominator</span></li>
+        <li><span class="step">Factor</span><span class="work">\[3x^3 - x^4 = x^3(3 - x)\]</span></li>
+        <li><span class="step">Each factor</span><span class="work">\(x^3 \to -\infty\) and \(3 - x \to \infty\)</span></li>
+        <li><span class="step">Sign</span><span class="work">negative \(\cdot\) positive = negative</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;&infin;</p>
+    </div>
+  </details>
+
+  <!-- ADDED: the 2023 notes state the next two limits but do not solve them. -->
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to \infty}\frac{2x + 3 - 4x^2}{3x^5 + 1}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Highest power</span><span class="work">in the denominator is \(x^5\)</span></li>
+        <li><span class="step">Divide by it</span><span class="work">\[\frac{\frac{2}{x^4} + \frac{3}{x^5} - \frac{4}{x^3}}{3 + \frac{1}{x^5}}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\[\frac{0 + 0 - 0}{3 + 0} = 0\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>0</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to 3^-}\frac{2x + 3 - 4x^2}{9 - x^2}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Which step</span><span class="work">3 is a number, so plug it in: the denominator is 0 and the numerator is not</span></li>
+        <li><span class="step">Numerator</span><span class="work">\(2x + 3 - 4x^2 \to 6 + 3 - 36 = -27\), negative</span></li>
+        <li><span class="step">Denominator</span><span class="work">\(9 - x^2 \to 0\), and it is positive since \(x &lt; 3\)</span></li>
+        <li><span class="step">Sign</span><span class="work">negative / positive = negative</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;&infin;</p>
+    </div>
+  </details>
+</section>
+
+<section id="continuity">
+  <h2><span class="marker">3.2 &middot; Definition</span>Continuity</h2>
+
+  <p>Recall that the limit of \(f(x)\) as \(x \to a\) is <strong>not</strong> the same concept as plugging \(x = a\) into the function \(f\). But often, these two different concepts produce the same value.</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <ul class="keys">
+      <li>A function is <strong>continuous</strong> at a point \(a\) if it has both a value and a limit there, and they are the same: \[\lim_{x\to a} f(x) = f(a)\]</li>
+      <li>A point at which a function is <strong>not</strong> continuous is called a <strong>point of discontinuity</strong>.</li>
+    </ul>
+  </div>
+
+  <p>What does all of this mean in terms of the graph of \(f\)?</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 164" role="img" aria-label="Three graphs near a point a. In the first, the curve passes through the point without a break. In the second, the curve has an open circle at a and the value is a separate dot below it. In the third, the graph jumps at a">
+      <path class="axis" d="M14 126L148 126"/>
+      <path class="axis" d="M82 122L82 130"/>
+      <text class="label" x="82" y="144" style="text-anchor:middle">a</text>
+      <text class="label-soft" x="82" y="161" style="text-anchor:middle">continuous</text>
+      <path class="curve" d="M22 84L26 83.9L30 83.6L34 83L38 82.2L42 81.1L46 79.9L50 78.4L54 76.8L58 75L62 73.1L66 71L70 68.8L74 66.6L78 64.3L82 62L86 59.7L90 57.4L94 55.2L98 53L102 50.9L106 49L110 47.2L114 45.6L118 44.1L122 42.9L126 41.8L130 41L134 40.4L138 40.1L142 40"/>
+      <path class="helper" d="M82 126L82 62"/>
+      <circle class="dot" cx="82" cy="62" r="4.2"/>
+      <path class="axis" d="M172 126L306 126"/>
+      <path class="axis" d="M240 122L240 130"/>
+      <text class="label" x="240" y="144" style="text-anchor:middle">a</text>
+      <text class="label-soft" x="240" y="161" style="text-anchor:middle">value is not the limit</text>
+      <path class="curve" d="M180 84L184 83.9L188 83.6L192 83L196 82.2L200 81.1L204 79.9L208 78.4L212 76.8L216 75L220 73.1L224 71L228 68.8L232 66.6L236 64.3L240 62L244 59.7L248 57.4L252 55.2L256 53L260 50.9L264 49L268 47.2L272 45.6L276 44.1L280 42.9L284 41.8L288 41L292 40.4L296 40.1L300 40"/>
+      <circle class="hole" cx="240" cy="62" r="4.2"/>
+      <circle class="dot" cx="240" cy="102" r="4.2"/>
+      <path class="axis" d="M330 126L464 126"/>
+      <path class="axis" d="M398 122L398 130"/>
+      <text class="label" x="398" y="144" style="text-anchor:middle">a</text>
+      <text class="label-soft" x="398" y="161" style="text-anchor:middle">limit does not exist</text>
+      <path class="curve" d="M338 94L342 93.2L346 92.4L350 91.6L354 90.8L358 90L362 89.2L366 88.4L370 87.6L374 86.8L378 86L382 85.2L386 84.4L390 83.6L394 82.8L398 82"/>
+      <path class="curve" d="M398 42L402 41.1L406 40.2L410 39.4L414 38.5L418 37.6L422 36.7L426 35.8L430 35L434 34.1L438 33.2L442 32.3L446 31.4L450 30.6L454 29.7L458 28.8"/>
+      <circle class="dot" cx="398" cy="82" r="4.2"/>
+      <circle class="hole" cx="398" cy="42" r="4.2"/>
+    </svg>
+    <figcaption>Only the first function is continuous at \(a\).</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Use the graph to find the points of discontinuity.</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 224" role="img" aria-label="A graph with breaks at x equals 1, 2, 3, and 4. At 1 the graph jumps and the value is a separate dot. At 2 there is an open circle on the curve with a separate dot above it. At 3 the graph jumps between two open circles. At 4 the graph goes up to infinity on the left and down to negative infinity on the right">
+      <path class="axis" d="M10 168H366M30 216V12"/>
+      <path class="mark" d="M370 168l-8 -4.5v9zM30 8l-4.5 8h9z"/>
+      <text class="label" x="368" y="186" style="text-anchor:end">x</text>
+      <text class="label" x="39" y="20">y</text>
+      <path class="grid" d="M350 164V172"/>
+      <path class="curve" d="M35.1 131.4L36.1 130.3L37.1 129.1L38.1 128L39 126.8L40 125.7L41 124.5L42 123.4L43 122.2L44 121.1L44.9 119.9L45.9 118.8L46.9 117.7L47.9 116.5L48.9 115.4L49.8 114.2L50.8 113.1L51.8 111.9L52.8 110.8L53.8 109.6L54.7 108.5L55.7 107.3L56.7 106.2L57.7 105L58.7 103.9L59.7 102.7L60.6 101.6L61.6 100.4L62.6 99.3L63.6 98.2L64.6 97L65.5 95.9L66.5 94.7L67.5 93.6L68.5 92.4L69.5 91.3L70.4 90.1L71.4 89L72.4 87.8L73.4 86.7L74.4 85.5L75.4 84.4L76.3 83.2L77.3 82.1L78.3 81L79.3 79.8L80.3 78.7L81.2 77.5L82.2 76.4L83.2 75.2L84.2 74.1L85.2 72.9L86.1 71.8L87.1 70.6L88.1 69.5L89.1 68.3L90.1 67.2L91.1 66L92 64.9L93 63.7L94 62.6"/>
+      <circle class="hole" cx="94" cy="62.6" r="4.2"/>
+      <circle class="dot" cx="94" cy="110.2" r="4.2"/>
+      <path class="curve" d="M94 147.6L95.1 147.6L96.1 147.6L97.2 147.5L98.3 147.4L99.3 147.3L100.4 147.2L101.5 147L102.5 146.9L103.6 146.7L104.7 146.4L105.7 146.2L106.8 145.9L107.9 145.6L108.9 145.3L110 145L111.1 144.6L112.1 144.3L113.2 143.9L114.3 143.5L115.3 143L116.4 142.6L117.5 142.1L118.5 141.6L119.6 141.1L120.7 140.5L121.7 140L122.8 139.4L123.9 138.8L124.9 138.2L126 137.6L127.1 136.9L128.1 136.3L129.2 135.6L130.3 134.9L131.3 134.2L132.4 133.5L133.5 132.8L134.5 132L135.6 131.2L136.7 130.5L137.7 129.7L138.8 128.9L139.9 128.1L140.9 127.3L142 126.4L143.1 125.6L144.1 124.7L145.2 123.9L146.3 123L147.3 122.1L148.4 121.3L149.5 120.4L150.5 119.5L151.6 118.6L152.7 117.7L153.7 116.8L154.8 115.9L155.9 115L156.9 114.1L158 113.1"/>
+      <circle class="hole" cx="94" cy="147.6" r="4.2"/>
+      <path class="curve" d="M158 113.1L159.1 112.1L160.1 111.1L161.2 110.1L162.3 109.1L163.3 108.1L164.4 107.1L165.5 106.1L166.5 105.1L167.6 104.1L168.7 103.1L169.7 102.1L170.8 101.2L171.9 100.2L172.9 99.2L174 98.3L175.1 97.3L176.1 96.4L177.2 95.5L178.3 94.6L179.3 93.7L180.4 92.8L181.5 91.9L182.5 91L183.6 90.2L184.7 89.3L185.7 88.5L186.8 87.7L187.9 86.9L188.9 86.1L190 85.3L191.1 84.5L192.1 83.8L193.2 83.1L194.3 82.4L195.3 81.7L196.4 81L197.5 80.4L198.5 79.7L199.6 79.1L200.7 78.5L201.7 77.9L202.8 77.4L203.9 76.8L204.9 76.3L206 75.8L207.1 75.4L208.1 74.9L209.2 74.5L210.3 74.1L211.3 73.7L212.4 73.3L213.5 73L214.5 72.7L215.6 72.4L216.7 72.1L217.7 71.8L218.8 71.6L219.9 71.4L220.9 71.2L222 71.1"/>
+      <circle class="hole" cx="158" cy="113.1" r="4.2"/>
+      <circle class="dot" cx="158" cy="75.7" r="4.2"/>
+      <circle class="hole" cx="222" cy="71.1" r="4.2"/>
+      <path class="curve" d="M222 149.3L222.8 149.2L223.5 149.1L224.3 149L225 148.9L225.8 148.8L226.5 148.7L227.3 148.6L228 148.5L228.8 148.4L229.6 148.3L230.3 148.2L231.1 148.1L231.8 147.9L232.6 147.8L233.3 147.7L234.1 147.6L234.9 147.4L235.6 147.3L236.4 147.1L237.1 147L237.9 146.8L238.6 146.7L239.4 146.5L240.1 146.3L240.9 146.2L241.7 146L242.4 145.8L243.2 145.6L243.9 145.4L244.7 145.2L245.4 145L246.2 144.8L246.9 144.5L247.7 144.3L248.5 144L249.2 143.8L250 143.5L250.7 143.2L251.5 142.9L252.2 142.6L253 142.3L253.8 141.9L254.5 141.6L255.3 141.2L256 140.8L256.8 140.4L257.5 140L258.3 139.5L259 139L259.8 138.5L260.6 138L261.3 137.4L262.1 136.8L262.8 136.1L263.6 135.4L264.3 134.7L265.1 133.9L265.8 133L266.6 132.1L267.4 131.1L268.1 130L268.9 128.8L269.6 127.5L270.4 126.1L271.1 124.6L271.9 122.8L272.7 120.9L273.4 118.8L274.2 116.3L274.9 113.6L275.7 110.4L276.4 106.7L277.2 102.5L277.9 97.4L278.7 91.2L279.5 83.6L280.2 74.1L281 61.6L281.7 44.8L282.5 20.8"/>
+      <circle class="hole" cx="222" cy="149.3" r="4.2"/>
+      <path class="helper" d="M286 14L286 212"/>
+      <path class="curve" d="M289.5 207.4L290.3 186.3L291.1 171.8L291.9 161.1L292.7 152.9L293.5 146.3L294.3 141L295.2 136.6L296 132.8L296.8 129.6L297.6 126.8L298.4 124.4L299.2 122.3L300.1 120.5L300.9 118.9L301.7 117.5L302.5 116.3L303.3 115.3L304.1 114.4L304.9 113.6L305.8 113L306.6 112.5L307.4 112.1L308.2 111.8L309 111.5L309.8 111.4L310.6 111.4L311.5 111.4L312.3 111.5L313.1 111.7L313.9 111.9L314.7 112.1L315.5 112.5L316.3 112.8L317.2 113.2L318 113.6L318.8 114L319.6 114.5L320.4 115L321.2 115.4L322.1 115.9L322.9 116.4L323.7 116.8L324.5 117.3L325.3 117.7L326.1 118.2L326.9 118.5L327.8 118.9L328.6 119.2L329.4 119.5L330.2 119.8L331 120L331.8 120.2L332.6 120.3L333.5 120.4L334.3 120.4L335.1 120.4L335.9 120.3L336.7 120.2L337.5 120L338.4 119.8L339.2 119.5L340 119.2L340.8 118.8L341.6 118.4L342.4 117.9L343.2 117.4L344.1 116.9L344.9 116.3L345.7 115.6L346.5 115L347.3 114.3L348.1 113.6L348.9 112.8L349.8 112.1L350.6 111.3L351.4 110.5L352.2 109.7L353 108.9L353.8 108.1L354.7 107.3L355.5 106.6L356.3 105.8L357.1 105.1L357.9 104.3L358.7 103.6L359.5 103L360.4 102.3L361.2 101.7L362 101.2L362.8 100.7"/>
+      <path class="axis" d="M94 164L94 172"/>
+      <text class="label-key" x="94" y="187" style="text-anchor:middle">1</text>
+      <path class="axis" d="M158 164L158 172"/>
+      <text class="label-key" x="158" y="187" style="text-anchor:middle">2</text>
+      <path class="axis" d="M222 164L222 172"/>
+      <text class="label-key" x="222" y="187" style="text-anchor:middle">3</text>
+      <path class="axis" d="M286 164L286 172"/>
+      <text class="label-key" x="277" y="187" style="text-anchor:middle">4</text>
+    </svg>
+    <figcaption>Filled dots are the values of the function. Open circles are points that are not on the graph.</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">At 1</span><span class="work">the one-sided limits are different, so the limit does not exist</span></li>
+        <li><span class="step">At 2</span><span class="work">the limit exists, but it is not equal to the value of the function</span></li>
+        <li><span class="step">At 3</span><span class="work">the one-sided limits are different, and the function has no value</span></li>
+        <li><span class="step">At 4</span><span class="work">there is a vertical asymptote, so the limit does not exist</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>1, 2, 3, and 4</p>
+    </div>
+  </details>
+</section>
+
+<section id="continuousdomain">
+  <h2><span class="marker">3.2 &middot; Tool</span>Most functions are continuous where they are defined</h2>
+
+  <p>A function is <strong>continuous on its domain</strong> if it is continuous at every point where it is defined. (Note that a function can never be continuous at a point where it is not defined.)</p>
+
+  <p>Each of the following functions is continuous on its domain:</p>
+
+  <ul>
+    <li>polynomials;</li>
+    <li>rational functions;</li>
+    <li>radicals (roots);</li>
+    <li>exponential functions;</li>
+    <li>logarithms;</li>
+    <li>trigonometric functions;</li>
+    <li>the absolute value function;</li>
+    <li>combinations of everything above.</li>
+  </ul>
+
+  <p>This covers almost everything. For such functions, finding the points where the function is continuous is the same as finding its domain.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 170" role="img" aria-label="Left: the graph of the square root of x, starting at a filled dot at 0. Right: the graph of the natural logarithm, going down without end near the y axis">
+      <path class="axis" d="M14 126H216M36 160V14"/>
+      <path class="mark" d="M220 126l-8 -4.5v9zM36 10l-4.5 8h9z"/>
+      <text class="label" x="218" y="144" style="text-anchor:end">x</text>
+      <text class="label" x="45" y="22">y</text>
+      <path class="curve" d="M36 126L36.1 124L36.4 121.9L37 119.9L37.7 117.8L38.7 115.8L39.9 113.8L41.3 111.7L42.9 109.7L44.7 107.6L46.8 105.6L49.1 103.6L51.6 101.5L54.3 99.5L57.2 97.4L60.3 95.4L63.6 93.4L67.2 91.3L71 89.3L75 87.2L79.2 85.2L83.6 83.2L88.3 81.1L93.1 79.1L98.2 77L103.5 75L109 73L114.7 70.9L120.7 68.9L126.8 66.8L133.2 64.8L139.8 62.8L146.6 60.7L153.6 58.7L160.8 56.6L168.3 54.6L176 52.6L183.9 50.5L192 48.5L200.3 46.4L208.8 44.4"/>
+      <circle class="dot" cx="36" cy="126" r="4.2"/>
+      <text class="label-key" x="108" y="52.9">y = √x</text>
+      <text class="label-soft" x="102" y="146">continuous on [0, ∞)</text>
+      <path class="axis" d="M256 76H458M276 164V14"/>
+      <path class="mark" d="M462 76l-8 -4.5v9zM276 10l-4.5 8h9z"/>
+      <text class="label" x="460" y="94" style="text-anchor:end">x</text>
+      <text class="label" x="285" y="22">y</text>
+      <path class="curve" d="M277.5 159.9L278.9 141.1L280.4 129.9L281.8 122L283.2 115.8L284.7 110.7L286.1 106.4L287.6 102.7L289 99.4L290.4 96.5L291.9 93.8L293.3 91.4L294.8 89.2L296.2 87.1L297.6 85.2L299.1 83.4L300.5 81.7L301.9 80.1L303.4 78.6L304.8 77.1L306.2 75.8L307.7 74.5L309.1 73.2L310.6 72L312 70.9L313.4 69.8L314.9 68.7L316.3 67.7L317.8 66.7L319.2 65.8L320.6 64.9L322.1 64L323.5 63.1L324.9 62.3L326.4 61.5L327.8 60.7L329.2 59.9L330.7 59.2L332.1 58.5L333.6 57.8L335 57.1L336.4 56.4L337.9 55.7L339.3 55.1L340.8 54.5L342.2 53.8L343.6 53.2L345.1 52.7L346.5 52.1L347.9 51.5L349.4 51L350.8 50.4L352.2 49.9L353.7 49.4L355.1 48.8L356.6 48.3L358 47.8L359.4 47.4L360.9 46.9L362.3 46.4L363.8 45.9L365.2 45.5L366.6 45L368.1 44.6L369.5 44.2L370.9 43.7L372.4 43.3L373.8 42.9L375.2 42.5L376.7 42.1L378.1 41.7L379.6 41.3L381 40.9L382.4 40.5L383.9 40.2L385.3 39.8L386.8 39.4L388.2 39.1L389.6 38.7L391.1 38.4L392.5 38L393.9 37.7L395.4 37.3L396.8 37L398.2 36.7L399.7 36.3L401.1 36L402.6 35.7L404 35.4L405.4 35.1L406.9 34.8L408.3 34.4L409.8 34.1L411.2 33.8L412.6 33.6L414.1 33.3L415.5 33L416.9 32.7L418.4 32.4L419.8 32.1L421.2 31.8L422.7 31.6L424.1 31.3L425.6 31L427 30.7L428.4 30.5L429.9 30.2L431.3 30L432.8 29.7L434.2 29.4L435.6 29.2L437.1 28.9L438.5 28.7L439.9 28.4L441.4 28.2L442.8 28L444.2 27.7L445.7 27.5L447.1 27.2L448.6 27L450 26.8"/>
+      <text class="label-key" x="345" y="29.8">y = ln x</text>
+      <text class="label-soft" x="318" y="109.6">continuous on (0, ∞)</text>
+    </svg>
+    <figcaption>Each function is continuous at every point where it is defined.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Where is the function \(f(x) = \dfrac{5 + \sqrt{-x}}{4x - x^3}\) continuous?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Square root</span><span class="work">\(-x \ge 0\), so \(x \le 0\)</span></li>
+        <li><span class="step">Denominator</span><span class="work">must not be 0: \[4x - x^3 = x(2 - x)(2 + x)\] is 0 at \(0\), \(2\), and \(-2\)</span></li>
+        <li><span class="step">Combine</span><span class="work">\(x \le 0\), excluding 0 and \(-2\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>where it is defined: at x &lt; 0 except &minus;2</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Where is the function \(g(x) = \dfrac{\log(|x|) + \log(9 - x)}{3 - \cos x}\) continuous?</p>
+  </div>
+
+  <!-- ADDED: the 2023 notes state this example but do not solve it. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First log</span><span class="work">\(|x| &gt; 0\), so \(x \ne 0\)</span></li>
+        <li><span class="step">Second log</span><span class="work">\(9 - x &gt; 0\), so \(x &lt; 9\)</span></li>
+        <li><span class="step">Denominator</span><span class="work">\(\cos x\) is at most 1, so \(3 - \cos x\) is at least 2 and never 0</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>at x &lt; 9 except 0</p>
+    </div>
+  </details>
+</section>
+
+<section id="cases">
+  <h2><span class="marker">3.2 &middot; Method</span>Case-defined functions</h2>
+
+  <p>Case-defined functions require careful investigation at the points of transition, where different formulas apply on two sides of the point.</p>
+
+  <div class="card">
+    <p class="card-label">At a point of transition, find three things</p>
+    <ul class="keys">
+      <li>the limit from the left, \(\lim\limits_{x\to a^-} f(x)\)</li>
+      <li>the limit from the right, \(\lim\limits_{x\to a^+} f(x)\)</li>
+      <li>the function value at the point, \(f(a)\)</li>
+    </ul>
+    <p>If all three are equal, then the function is continuous at that point. Otherwise it is not.</p>
+  </div>
+
+  <div class="problem">
+    <p>Find all values \(x\) where the function is discontinuous: \[f(x) = \begin{cases} 2, &amp; x &lt; 3 \\ 2x - 4, &amp; 3 \le x \le 5 \\ 7 - x, &amp; x &gt; 5 \end{cases}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Transitions</span><span class="work">we need to consider \(x = 3\) and \(x = 5\)</span></li>
+        <li><span class="step">At 3, left</span><span class="work">\[\lim_{x\to 3^-} f(x) = \lim_{x\to 3^-} 2 = 2\]</span></li>
+        <li><span class="step">At 3, right</span><span class="work">\[\lim_{x\to 3^+} f(x) = \lim_{x\to 3^+}(2x - 4) = 2\]</span></li>
+        <li><span class="step">At 3, value</span><span class="work">\(f(3) = 2\cdot 3 - 4 = 2\), so \(f\) is continuous at 3</span></li>
+        <li><span class="step">At 5, left</span><span class="work">\[\lim_{x\to 5^-} f(x) = \lim_{x\to 5^-}(2x - 4) = 6\]</span></li>
+        <li><span class="step">At 5, right</span><span class="work">\[\lim_{x\to 5^+} f(x) = \lim_{x\to 5^+}(7 - x) = 2\]</span></li>
+        <li><span class="step">At 5, value</span><span class="work">\(f(5) = 6\), so the three numbers are not all equal</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>only at x = 5</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 214" role="img" aria-label="The graph of the case-defined function. It is horizontal at height 2 up to x equals 3, then rises to a filled dot at 5 comma 6. A separate piece starts at an open circle at 5 comma 2 and goes down">
+          <path class="axis" d="M20 176H366M44 206V14"/>
+          <path class="mark" d="M370 176l-8 -4.5v9zM44 10l-4.5 8h9z"/>
+          <text class="label" x="368" y="194" style="text-anchor:end">x</text>
+          <text class="label" x="53" y="22">y</text>
+          <path class="curve" d="M26 130L152 130"/>
+          <path class="curve" d="M152 130L224 38"/>
+          <path class="curve" d="M224 130L332 199"/>
+          <path class="helper" d="M224 176L224 38"/>
+          <path class="helper" d="M152 176L152 130"/>
+          <circle class="dot" cx="152" cy="130" r="4.2"/>
+          <circle class="dot" cx="224" cy="38" r="4.2"/>
+          <circle class="hole" cx="224" cy="130" r="4.2"/>
+          <text class="label-key" x="146" y="120" style="text-anchor:end">(3, 2)</text>
+          <text class="label-key" x="234" y="43">(5, 6)</text>
+          <text class="label-key" x="234" y="125">(5, 2)</text>
+          <text class="label-soft" x="152" y="194" style="text-anchor:middle">3</text>
+          <text class="label-soft" x="224" y="194" style="text-anchor:middle">5</text>
+        </svg>
+        <figcaption>The pieces meet at \(x = 3\), but there is a jump at \(x = 5\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="constant">
+  <h2><span class="marker">3.2 &middot; Method</span>Formulas with an unknown constant</h2>
+
+  <div class="problem">
+    <p>Find the value of the constant \(b\) that makes the following function continuous: \[f(x) = \begin{cases} 2x + b, &amp; x &lt; 3 \\ bx - 7, &amp; x \ge 3 \end{cases}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>What are we looking for? We want to avoid a jump at the point of transition, \(x = 3\). So the one-sided limits and the value need to be equal.</p>
+      <ol class="ledger">
+        <li><span class="step">Left</span><span class="work">\[\lim_{x\to 3^-} f(x) = 2\cdot 3 + b = 6 + b\]</span></li>
+        <li><span class="step">Right</span><span class="work">\[\lim_{x\to 3^+} f(x) = b\cdot 3 - 7 = 3b - 7\]</span></li>
+        <li><span class="step">Value</span><span class="work">\[f(3) = 3b - 7\]</span></li>
+        <li><span class="step">Set equal</span><span class="work">\[6 + b = 3b - 7\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[13 = 2b, \quad\text{so}\quad b = \frac{13}{2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>b = 13/2 = 6.5</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>For each limit on this page, say which step of the strategy it uses.</li>
+    <li>Redo the three limits at infinity, and explain why the answers are \(-\frac13\), 0, and \(\infty\).</li>
+    <li>Memorize the definition of continuity.</li>
+    <li>Redo the case-defined example with the solution hidden. Check all three numbers at each point.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Sections 3.1 part 2 and 3.2</p>
+</footer>
+
+</div>
+</body>
+</html>

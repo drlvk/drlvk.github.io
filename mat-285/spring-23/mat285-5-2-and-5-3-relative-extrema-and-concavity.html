@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 5.2&ndash;5.3 &mdash; Relative extrema and concavity</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Relative extrema and concavity</h1>
+  <p class="standfirst">Sections 5.2 and 5.3. The sign of the first derivative finds relative maxima and minima. The sign of the second derivative tells how the graph bends.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#extrema">Relative extrema</a>
+  <a href="#first">First-derivative test</a>
+  <a href="#higher">Higher derivatives</a>
+  <a href="#concavity">Concavity</a>
+  <a href="#inflection">Inflection points</a>
+  <a href="#signchart">Sign chart</a>
+  <a href="#second">Second-derivative test</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="extrema">
+  <h2><span class="marker">5.2 &middot; Definition</span>Relative extrema</h2>
+
+  <p>In the previous section we used the sign chart of \(f'\) to find where the function \(f\) is increasing or decreasing. The same sign chart also tells us where \(f\) attains its maximal and minimal values. These are often of interest in practice: maximization of profit, minimization of cost, and so on.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 190" role="img" aria-label="A wavy graph with three relative maxima, at the tops of the hills, and three relative minima, at the bottoms of the valleys">
+      <path class="axis" d="M12 160H426M34 172V18"/>
+      <path class="mark" d="M430 160l-8 -4.5v9zM34 14l-4.5 8h9z"/>
+      <text class="label" x="428" y="178" style="text-anchor:end">x</text>
+      <text class="label" x="43" y="26">y</text>
+      <path class="curve" d="M36.2 133L39.5 126.4L42.8 119.8L46.1 113.1L49.4 106.6L52.7 100.4L56 94.5L59.3 89L62.6 84.1L65.9 80L69.2 76.6L72.5 74.2L75.8 72.9L79.1 72.7L82.4 74.4L85.7 77.9L89 82.6L92.3 88.4L95.6 94.8L98.9 101.4L102.2 107.9L105.5 113.9L108.8 119.1L112.1 123L115.4 125.3L118.7 125.7L122 124.9L125.3 123L128.6 120.3L131.9 116.9L135.2 112.7L138.5 108.1L141.8 103L145.1 97.5L148.4 91.8L151.7 86L155 80.1L158.3 74.3L161.6 68.7L164.9 63.3L168.2 58.3L171.5 53.8L174.8 49.9L178.1 46.7L181.4 44.3L184.7 42.7L188 42.2L191.3 43L194.6 45.2L197.9 48.8L201.2 53.4L204.5 59L207.8 65.3L211.1 72.3L214.4 79.6L217.7 87.2L221 94.8L224.3 102.3L227.6 109.5L230.9 116.3L234.2 122.4L237.5 127.6L240.8 131.9L244.1 135.1L247.4 136.8L250.7 137.1L254 135.7L257.3 133L260.6 129.4L263.9 125.3L267.2 121.1L270.5 117.1L273.8 113.7L277.1 111.5L280.4 110.6L283.7 111.3L287 113.1L290.3 115.7L293.6 119L296.9 122.7L300.2 126.4L303.5 129.9L306.8 133L310.1 135.5L313.4 136.9L316.7 137.2L320 136.7L323.3 135.7L326.6 134.2L329.9 132.2L333.2 129.8L336.5 126.9L339.8 123.7L343.1 120.1L346.4 116.2L349.7 112L353 107.5L356.3 102.9L359.6 98L362.9 92.9L366.2 87.7L369.5 82.4L372.8 77L376.1 71.5L379.4 66.1L382.7 60.6L386 55.2L389.3 49.9L392.6 44.6L395.9 39.5L399.2 34.6"/>
+      <circle class="dot" cx="78" cy="72.6" r="4.2"/>
+      <text class="label-key" x="78" y="62.6" style="text-anchor:middle">max</text>
+      <circle class="dot" cx="117.6" cy="125.8" r="4.2"/>
+      <text class="label" x="117.6" y="178" style="text-anchor:middle">min</text>
+      <circle class="dot" cx="188" cy="42.2" r="4.2"/>
+      <text class="label-key" x="188" y="32.2" style="text-anchor:middle">max</text>
+      <circle class="dot" cx="249.6" cy="137.2" r="4.2"/>
+      <text class="label" x="249.6" y="178" style="text-anchor:middle">min</text>
+      <circle class="dot" cx="280.4" cy="110.6" r="4.2"/>
+      <text class="label-key" x="280.4" y="100.6" style="text-anchor:middle">max</text>
+      <circle class="dot" cx="315.6" cy="137.2" r="4.2"/>
+      <text class="label" x="315.6" y="178" style="text-anchor:middle">min</text>
+      <path class="helper" d="M117.6 130.8L117.6 160"/>
+      <path class="helper" d="M249.6 142.2L249.6 160"/>
+      <path class="helper" d="M315.6 142.2L315.6 160"/>
+    </svg>
+    <figcaption>Relative maxima are at the tops of the hills, and relative minima are at the bottoms of the valleys.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <ul class="keys">
+      <li>\(f\) has a <strong>relative maximum</strong> at \(c\) if \(f(c) \ge f(x)\) for all nearby points \(x\).</li>
+      <li>\(f\) has a <strong>relative minimum</strong> at \(c\) if \(f(c) \le f(x)\) for all nearby points \(x\).</li>
+    </ul>
+    <p>A <strong>relative extremum</strong> is either a relative maximum or a relative minimum.</p>
+  </div>
+
+  <div class="note">
+    <p class="card-label">Latin plurals</p>
+    <p>maximum (singular), maxima (plural)</p>
+    <p>minimum (singular), minima (plural)</p>
+    <p>extremum (singular), extrema (plural)</p>
+  </div>
+
+  <div class="problem">
+    <p>For the following function, let&rsquo;s find where its relative extrema occur (this means \(x\)) and what values it has there (this means \(y = f(x)\)).</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 420 310" role="img" aria-label="A graph. It comes down from the left to a smooth low point at negative 7, negative 2, rises to a smooth high point at negative 4, 3, falls to a sharp low point at negative 2, negative 2, and then rises to the right">
+      <path class="axis" d="M18 158H406M318 296V14"/>
+      <path class="mark" d="M410 158l-8 -4.5v9zM318 10l-4.5 8h9z"/>
+      <text class="label" x="408" y="176" style="text-anchor:end">x</text>
+      <text class="label" x="327" y="22">y</text>
+      <path class="axis" d="M46 154L46 162"/>
+      <path class="axis" d="M80 154L80 162"/>
+      <path class="axis" d="M114 154L114 162"/>
+      <path class="axis" d="M148 154L148 162"/>
+      <path class="axis" d="M182 154L182 162"/>
+      <path class="axis" d="M216 154L216 162"/>
+      <path class="axis" d="M250 154L250 162"/>
+      <path class="axis" d="M284 154L284 162"/>
+      <path class="axis" d="M352 154L352 162"/>
+      <path class="axis" d="M386 154L386 162"/>
+      <path class="axis" d="M314 260L322 260"/>
+      <path class="axis" d="M314 226L322 226"/>
+      <path class="axis" d="M314 192L322 192"/>
+      <path class="axis" d="M314 124L322 124"/>
+      <path class="axis" d="M314 90L322 90"/>
+      <path class="axis" d="M314 56L322 56"/>
+      <path class="curve" d="M34.1 69.6L36.8 93.9L39.5 115.5L42.2 134.7L44.9 151.5L47.6 166.1L50.3 178.7L53 189.4L55.7 198.4L58.4 205.8L61.1 211.8L63.8 216.4L66.5 220L69.2 222.5L71.9 224.3L74.6 225.3L77.3 225.9L80 226L82.7 225.7L85.4 224.6L88.1 223L90.8 220.7L93.5 217.9L96.2 214.5L98.9 210.7L101.6 206.4L104.3 201.7L107 196.6L109.7 191.2L112.4 185.5L115.1 179.5L117.8 173.4L120.5 167L123.2 160.4L125.9 153.8L128.6 147.1L131.3 140.4L134 133.6L136.7 126.9L139.4 120.3L142.1 113.8L144.7 107.5L147.4 101.3L150.1 95.4L152.8 89.7L155.5 84.4L158.2 79.4L160.9 74.7L163.6 70.5L166.3 66.8L169 63.5L171.7 60.8L174.4 58.7L177.1 57.1L179.8 56.2L182.5 56L185.2 56.4L187.9 57.2L190.6 58.5L193.3 60.4L196 62.8L198.7 65.7L201.4 69.1L204.1 73L206.8 77.5L209.5 82.5L212.2 88.1L214.9 94.2L217.6 100.9L220.3 108.1L223 115.9L225.7 124.2L228.4 133.2L231.1 142.7L233.8 152.8L236.5 163.5L239.2 174.8L241.9 186.7L244.6 199.2L247.3 212.3L250 226L250 226L253.4 207.8L256.8 191.3L260.2 176.3L263.6 162.8L267 150.6L270.4 139.7L273.8 129.9L277.2 121.2L280.6 113.5L284 106.6L287.4 100.4L290.8 95L294.2 90L297.6 85.6L301 81.4L304.4 77.6L307.8 73.9L311.2 70.3L314.6 66.6L318 62.8L321.4 59L324.8 55.4L328.2 52L331.6 48.8L335 45.8L338.4 43L341.8 40.3L345.2 37.7L348.6 35.3L352 33L355.4 30.9L358.8 28.9L362.2 26.9L365.6 25.1L369 23.3L372.4 21.6L375.8 19.9L379.2 18.3L382.6 16.7L386 15.2"/>
+      <circle class="dot" cx="80" cy="226" r="4.2"/>
+      <circle class="dot" cx="182" cy="56" r="4.2"/>
+      <circle class="dot" cx="250" cy="226" r="4.2"/>
+      <text class="label-soft" x="182" y="176" style="text-anchor:middle">−4</text>
+      <text class="label-soft" x="80" y="149" style="text-anchor:middle">−7</text>
+      <text class="label-soft" x="250" y="149" style="text-anchor:middle">−2</text>
+      <text class="label-soft" x="327" y="94">2</text>
+      <text class="label-soft" x="327" y="230">−2</text>
+    </svg>
+    <figcaption>The graph of \(y = f(x)\).</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Maximum</span><span class="work">at \(x = -4\), with \(f(-4) = 3\). The tangent line is horizontal, \(f' = 0\).</span></li>
+        <li><span class="step">Minimum</span><span class="work">at \(x = -7\), with \(f(-7) = -2\). Again \(f' = 0\).</span></li>
+        <li><span class="step">Minimum</span><span class="work">at \(x = -2\), with \(f(-2) = -2\). This is a sharp point, where \(f'\) does not exist.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>relative maximum 3 at x = &minus;4; relative minima &minus;2 at x = &minus;7 and &minus;2 at x = &minus;2</p>
+    </div>
+  </details>
+</section>
+
+<section id="first">
+  <h2><span class="marker">5.2 &middot; Method</span>First-derivative test for relative extrema</h2>
+
+  <p>A relative extremum cannot occur within an interval where the function is increasing or decreasing. Why? Because every point there has higher points nearby on one side, and lower points nearby on the other side.</p>
+
+  <p>This narrows the search for extrema to the values at which \(f\) is defined but the derivative is either 0 or undefined. Recall they are the <strong>critical numbers</strong> for \(f\).</p>
+
+  <p>Every relative extremum is a critical number. But not every critical number is a relative extremum. Consider \(f(x) = x^3\). Its derivative is \(f'(x) = 3x^2\), so \(f'(0) = 0\) and 0 is a critical number.</p>
+
+  <!-- CORRECTED: the word NOT is missing in the 2023 handwriting. -->
+
+  <p>But 0 is <strong>not</strong> a relative extremum.</p>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 250 190" role="img" aria-label="The graph of x cubed. At 0 it has a horizontal tangent line but it keeps rising through that point">
+      <path class="axis" d="M20 98H236M110 182V14"/>
+      <path class="mark" d="M240 98l-8 -4.5v9zM110 10l-4.5 8h9z"/>
+      <text class="label" x="238" y="116" style="text-anchor:end">x</text>
+      <text class="label" x="119" y="22">y</text>
+      <path class="curve" d="M40.8 178L43.6 168.8L46.4 160.3L49.1 152.5L51.9 145.4L54.7 139L57.4 133.1L60.2 127.9L63 123.2L65.7 119L68.5 115.3L71.3 112L74 109.2L76.8 106.8L79.6 104.8L82.3 103.1L85.1 101.7L87.9 100.6L90.6 99.8L93.4 99.1L96.2 98.6L98.9 98.3L101.7 98.1L104.5 98L107.2 98L110 98L112.8 98L115.5 98L118.3 97.9L121.1 97.7L123.8 97.4L126.6 96.9L129.4 96.2L132.1 95.4L134.9 94.3L137.7 92.9L140.4 91.2L143.2 89.2L146 86.8L148.7 84L151.5 80.7L154.3 77L157 72.8L159.8 68.1L162.6 62.9L165.3 57L168.1 50.6L170.9 43.5L173.6 35.7L176.4 27.2L179.2 18"/>
+      <circle class="dot" cx="110" cy="98" r="4.2"/>
+      <text class="label-soft" x="120" y="116">critical number 0</text>
+      <text class="label" x="199.2" y="34" style="text-anchor:end">x</text>
+      <text class="label sup" x="200.2" y="28">3</text>
+    </svg>
+    <figcaption>The graph of \(f(x) = x^3\).</figcaption>
+  </figure>
+
+  <p>To understand what happens at a critical number, we should find how the derivative changes its sign there.</p>
+
+  <div class="card">
+    <p class="card-label">First-derivative test</p>
+    <ol>
+      <li>Find \(f'(x)\).</li>
+      <li>Determine all critical numbers and mark them on the number axis, along with the endpoints of the domain of \(f\). Construct a sign chart that shows for each interval between the marked values whether \(f\) is increasing (\(f'(x) &gt; 0\)) or decreasing (\(f'(x) &lt; 0\)).</li>
+      <li>For each critical number in the domain of \(f\) determine whether \(f'(x)\) changes sign at it. The sign change \((+\ -)\) indicates a relative <strong>maximum</strong> and \((-\ +)\) indicates a relative <strong>minimum</strong>.</li>
+    </ol>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 140" role="img" aria-label="Left: a hill. The derivative is positive before the top and negative after it. Right: a valley. The derivative is negative before the bottom and positive after it">
+      <path class="curve" d="M34 102.9L40 94.4L46 86.5L52 79.3L58 72.7L64 66.7L70 61.2L76 56.5L82 52.3L88 48.7L94 45.7L100 43.4L106 41.7L112 40.5L118 40L124 40.1L130 40.9L136 42.2L142 44.1L148 46.7L154 49.8L160 53.6L166 58L172 63L178 68.6L184 74.8L190 81.7L196 89.1L202 97.2"/>
+      <circle class="dot" cx="120" cy="40" r="4.2"/>
+      <text class="label" x="60" y="44" style="text-anchor:middle">+</text>
+      <text class="label" x="180" y="44" style="text-anchor:middle">−</text>
+      <text class="label-key" x="120" y="132" style="text-anchor:middle">relative maximum</text>
+      <path class="curve" d="M270 45.1L276 53.6L282 61.5L288 68.7L294 75.3L300 81.3L306 86.8L312 91.5L318 95.7L324 99.3L330 102.3L336 104.6L342 106.3L348 107.5L354 108L360 107.9L366 107.2L372 105.8L378 103.9L384 101.3L390 98.2L396 94.4L402 90L408 85L414 79.4L420 73.2L426 66.3L432 58.9L438 50.8"/>
+      <circle class="dot" cx="356" cy="108" r="4.2"/>
+      <text class="label" x="296" y="56" style="text-anchor:middle">−</text>
+      <text class="label" x="416" y="56" style="text-anchor:middle">+</text>
+      <text class="label-key" x="356" y="132" style="text-anchor:middle">relative minimum</text>
+    </svg>
+    <figcaption>The signs of \(f'\) on both sides of a critical number. Left: \((+\ -)\). Right: \((-\ +)\).</figcaption>
+  </figure>
+
+  <div class="note">
+    <p class="card-label">Caution</p>
+    <p>If \(f\) itself is undefined at some point, that is not a critical number and cannot be a relative extremum.</p>
+  </div>
+
+  <p>For example, suppose that the critical numbers are 3, 6, and 11, and the sign chart looks like this. Then there is a relative maximum at 3 and a relative minimum at 11. At 6 there is no relative extremum.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart with critical numbers 3, 6, and 11. The signs of f prime are plus, minus, minus, plus. There is a relative maximum at 3 and a relative minimum at 11">
+      <path class="axis" d="M44 30L446 30"/>
+      <path class="axis" d="M44 66L446 66"/>
+      <path class="axis" d="M44 106L446 106"/>
+      <text class="label" x="14" y="53">f′</text>
+      <text class="label" x="14" y="91">f</text>
+      <text class="label-soft" x="44" y="20" style="text-anchor:middle">−∞</text>
+      <text class="label-soft" x="446" y="20" style="text-anchor:middle">∞</text>
+      <path class="axis" d="M144.5 26L144.5 106"/>
+      <text class="label" x="144.5" y="20" style="text-anchor:middle">3</text>
+      <text class="label-key" x="144.5" y="122" style="text-anchor:middle">rel max</text>
+      <path class="axis" d="M245 26L245 106"/>
+      <text class="label" x="245" y="20" style="text-anchor:middle">6</text>
+      <path class="axis" d="M345.5 26L345.5 106"/>
+      <text class="label" x="345.5" y="20" style="text-anchor:middle">11</text>
+      <text class="label-key" x="345.5" y="122" style="text-anchor:middle">rel min</text>
+      <text class="label-key" x="94.2" y="53" style="text-anchor:middle">+</text>
+      <path class="axis" d="M74.2 96L109.8 78.2"/>
+      <path class="mark" d="M114.2 76L109 83.3L105.2 75.8z"/>
+      <text class="label-key" x="194.8" y="53" style="text-anchor:middle">−</text>
+      <path class="axis" d="M174.8 76L210.3 93.8"/>
+      <path class="mark" d="M214.8 96L205.7 96.2L209.5 88.7z"/>
+      <text class="label-key" x="295.2" y="53" style="text-anchor:middle">−</text>
+      <path class="axis" d="M275.2 76L310.8 93.8"/>
+      <path class="mark" d="M315.2 96L306.2 96.2L310 88.7z"/>
+      <text class="label-key" x="395.8" y="53" style="text-anchor:middle">+</text>
+      <path class="axis" d="M375.8 96L411.3 78.2"/>
+      <path class="mark" d="M415.8 76L410.5 83.3L406.7 75.8z"/>
+    </svg>
+    <figcaption>The sign changes \((+\ -)\) at 3 and \((-\ +)\) at 11. There is no sign change at 6.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find the relative extrema of the function \(f(x) = 3x + \dfrac3x + 5\).</p>
+  </div>
+
+  <!-- CORRECTED: the 2023 handwriting says that 0 is a critical number, with the word NOT missing. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">since \((3x^{-1})' = 3(-1)x^{-2} = -\dfrac{3}{x^2}\), \[f'(x) = 3 - \frac{3}{x^2}\]</span></li>
+        <li><span class="step">Step 2</span><span class="work">solve \(3 - \dfrac{3}{x^2} = 0\): \[3 = \frac{3}{x^2}, \qquad 3x^2 = 3, \qquad x^2 = 1\]so \(x = 1\) or \(x = -1\)</span></li>
+        <li><span class="step">Mark 0 too</span><span class="work">\(f'\) is undefined at \(x = 0\), so we mark it on the sign chart. But it is <strong>not</strong> a critical number for \(f\), since \(f\) is undefined there.</span></li>
+        <li><span class="step">Signs</span><span class="work">\(f'(-2) &gt; 0\), \(\;f'(-\frac12) &lt; 0\), \(\;f'(\frac12) &lt; 0\), \(\;f'(2) &gt; 0\)</span></li>
+        <li><span class="step">Step 3</span><span class="work">at \(x = -1\) we have a relative maximum, \[f(-1) = -3 - 3 + 5 = -1\]At \(x = 1\) we have a relative minimum, \[f(1) = 3 + 3 + 5 = 11\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>relative maximum &minus;1 at x = &minus;1; relative minimum 11 at x = 1</p>
+      <p>The derivative can also be factored, which makes both solutions visible: \(3 - \dfrac{3}{x^2} = \dfrac{3x^2 - 3}{x^2} = \dfrac{3(x-1)(x+1)}{x^2}\).</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart with marks at negative 1, 0, and 1, where the line at 0 is thick. The signs of f prime are plus, minus, minus, plus. There is a relative maximum at negative 1 and a relative minimum at 1">
+          <path class="axis" d="M44 30L446 30"/>
+          <path class="axis" d="M44 66L446 66"/>
+          <path class="axis" d="M44 106L446 106"/>
+          <text class="label" x="14" y="53">f′</text>
+          <text class="label" x="14" y="91">f</text>
+          <text class="label-soft" x="44" y="20" style="text-anchor:middle">−∞</text>
+          <text class="label-soft" x="446" y="20" style="text-anchor:middle">∞</text>
+          <path class="axis" d="M144.5 26L144.5 106"/>
+          <text class="label" x="144.5" y="20" style="text-anchor:middle">−1</text>
+          <text class="label-key" x="144.5" y="122" style="text-anchor:middle">rel max</text>
+          <path class="band" d="M245 26L245 106"/>
+          <text class="label" x="245" y="20" style="text-anchor:middle">0</text>
+          <path class="axis" d="M345.5 26L345.5 106"/>
+          <text class="label" x="345.5" y="20" style="text-anchor:middle">1</text>
+          <text class="label-key" x="345.5" y="122" style="text-anchor:middle">rel min</text>
+          <text class="label-key" x="94.2" y="53" style="text-anchor:middle">+</text>
+          <path class="axis" d="M74.2 96L109.8 78.2"/>
+          <path class="mark" d="M114.2 76L109 83.3L105.2 75.8z"/>
+          <text class="label-key" x="194.8" y="53" style="text-anchor:middle">−</text>
+          <path class="axis" d="M174.8 76L210.3 93.8"/>
+          <path class="mark" d="M214.8 96L205.7 96.2L209.5 88.7z"/>
+          <text class="label-key" x="295.2" y="53" style="text-anchor:middle">−</text>
+          <path class="axis" d="M275.2 76L310.8 93.8"/>
+          <path class="mark" d="M315.2 96L306.2 96.2L310 88.7z"/>
+          <text class="label-key" x="395.8" y="53" style="text-anchor:middle">+</text>
+          <path class="axis" d="M375.8 96L411.3 78.2"/>
+          <path class="mark" d="M415.8 76L410.5 83.3L406.7 75.8z"/>
+        </svg>
+        <figcaption>Sign chart for \(f'(x) = 3 - 3/x^2\).</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 236" role="img" aria-label="The graph of 3x plus 3 over x plus 5. The left branch has a high point at x equals negative 1, y equals negative 1. The right branch has a low point at x equals 1, y equals 11">
+          <path class="axis" d="M12 142H366M180 228V12"/>
+          <path class="mark" d="M370 142l-8 -4.5v9zM180 8l-4.5 8h9z"/>
+          <text class="label" x="368" y="160" style="text-anchor:end">x</text>
+          <text class="label" x="171" y="20" style="text-anchor:end">y</text>
+          <path class="curve" d="M16.2 191.3L17.9 190.5L19.7 189.8L21.4 189L23.2 188.2L24.9 187.5L26.6 186.7L28.4 186L30.1 185.2L31.8 184.5L33.6 183.7L35.3 183L37.1 182.2L38.8 181.5L40.5 180.7L42.3 180L44 179.2L45.8 178.5L47.5 177.7L49.2 177L51 176.3L52.7 175.5L54.4 174.8L56.2 174.1L57.9 173.4L59.7 172.6L61.4 171.9L63.1 171.2L64.9 170.5L66.6 169.8L68.4 169.1L70.1 168.4L71.8 167.7L73.6 167L75.3 166.3L77 165.6L78.8 164.9L80.5 164.3L82.3 163.6L84 162.9L85.7 162.3L87.5 161.6L89.2 161L90.9 160.3L92.7 159.7L94.4 159.1L96.2 158.4L97.9 157.8L99.6 157.2L101.4 156.6L103.1 156.1L104.9 155.5L106.6 154.9L108.3 154.4L110.1 153.9L111.8 153.3L113.5 152.8L115.3 152.4L117 151.9L118.8 151.4L120.5 151L122.2 150.6L124 150.3L125.7 149.9L127.5 149.6L129.2 149.3L130.9 149.1L132.7 148.9L134.4 148.7L136.1 148.6L137.9 148.6L139.6 148.6L141.4 148.7L143.1 148.9L144.8 149.2L146.6 149.6L148.3 150.2L150.1 150.9L151.8 151.8L153.5 152.9L155.3 154.3L157 156L158.7 158.1L160.5 160.8L162.2 164.2L164 168.4L165.7 173.9L167.4 181.1L169.2 190.9L170.9 204.8L172.7 225.6"/>
+          <path class="curve" d="M188.4 6L190 21L191.6 31.7L193.2 39.6L194.7 45.7L196.3 50.4L197.9 54.1L199.5 57.2L201.1 59.6L202.7 61.6L204.3 63.3L205.9 64.6L207.4 65.8L209 66.7L210.6 67.4L212.2 68L213.8 68.5L215.4 68.8L217 69.1L218.5 69.3L220.1 69.4L221.7 69.4L223.3 69.4L224.9 69.3L226.5 69.2L228.1 69L229.7 68.8L231.2 68.6L232.8 68.4L234.4 68.1L236 67.8L237.6 67.4L239.2 67.1L240.8 66.7L242.3 66.3L243.9 65.9L245.5 65.4L247.1 65L248.7 64.5L250.3 64L251.9 63.5L253.5 63.1L255 62.5L256.6 62L258.2 61.5L259.8 61L261.4 60.4L263 59.9L264.6 59.3L266.1 58.7L267.7 58.2L269.3 57.6L270.9 57L272.5 56.4L274.1 55.8L275.7 55.2L277.3 54.6L278.8 54L280.4 53.4L282 52.8L283.6 52.1L285.2 51.5L286.8 50.9L288.4 50.2L289.9 49.6L291.5 49L293.1 48.3L294.7 47.7L296.3 47L297.9 46.4L299.5 45.7L301.1 45.1L302.6 44.4L304.2 43.7L305.8 43.1L307.4 42.4L309 41.7L310.6 41.1L312.2 40.4L313.7 39.7L315.3 39.1L316.9 38.4L318.5 37.7L320.1 37L321.7 36.3L323.3 35.7L324.9 35L326.4 34.3L328 33.6L329.6 32.9L331.2 32.2"/>
+          <circle class="dot" cx="138" cy="148.6" r="4.2"/>
+          <circle class="dot" cx="222" cy="69.4" r="4.2"/>
+          <path class="helper" d="M222 142L222 69.4"/>
+          <text class="label-key" x="132" y="134.6" style="text-anchor:middle">(−1, −1)</text>
+          <text class="label-key" x="228" y="91.4">(1, 11)</text>
+          <text class="label-soft" x="222" y="159" style="text-anchor:middle">1</text>
+        </svg>
+        <figcaption>The graph of \(f(x) = 3x + \frac3x + 5\). The relative maximum is lower than the relative minimum. This can happen because the graph has two separate parts.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find the relative extrema of the function \(f(x) = 3x + \dfrac{3}{x-6} + 5\).</p>
+  </div>
+
+  <!-- ADDED: the signs, the conclusion, and the values. The 2023 notes stop with an empty sign chart. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">\[f'(x) = 3 - \frac{3}{(x-6)^2}\]</span></li>
+        <li><span class="step">Step 2</span><span class="work">\[3 = \frac{3}{(x-6)^2}, \qquad (x-6)^2 = 1\]so \(x - 6 = 1\) or \(x - 6 = -1\), which means \(x = 7\) or \(x = 5\). Also mark 6, where \(f\) is undefined.</span></li>
+        <li><span class="step">Signs</span><span class="work">\(f'(4) &gt; 0\), \(\;f'(5.5) &lt; 0\), \(\;f'(6.5) &lt; 0\), \(\;f'(8) &gt; 0\)</span></li>
+        <li><span class="step">Step 3</span><span class="work">relative maximum at 5: \[f(5) = 15 - 3 + 5 = 17\]Relative minimum at 7: \[f(7) = 21 + 3 + 5 = 29\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>relative maximum 17 at x = 5; relative minimum 29 at x = 7</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart with marks at 5, 6, and 7, where the line at 6 is thick. The signs of f prime are plus, minus, minus, plus. There is a relative maximum at 5 and a relative minimum at 7">
+          <path class="axis" d="M44 30L446 30"/>
+          <path class="axis" d="M44 66L446 66"/>
+          <path class="axis" d="M44 106L446 106"/>
+          <text class="label" x="14" y="53">f′</text>
+          <text class="label" x="14" y="91">f</text>
+          <text class="label-soft" x="44" y="20" style="text-anchor:middle">−∞</text>
+          <text class="label-soft" x="446" y="20" style="text-anchor:middle">∞</text>
+          <path class="axis" d="M144.5 26L144.5 106"/>
+          <text class="label" x="144.5" y="20" style="text-anchor:middle">5</text>
+          <text class="label-key" x="144.5" y="122" style="text-anchor:middle">rel max</text>
+          <path class="band" d="M245 26L245 106"/>
+          <text class="label" x="245" y="20" style="text-anchor:middle">6</text>
+          <path class="axis" d="M345.5 26L345.5 106"/>
+          <text class="label" x="345.5" y="20" style="text-anchor:middle">7</text>
+          <text class="label-key" x="345.5" y="122" style="text-anchor:middle">rel min</text>
+          <text class="label-key" x="94.2" y="53" style="text-anchor:middle">+</text>
+          <path class="axis" d="M74.2 96L109.8 78.2"/>
+          <path class="mark" d="M114.2 76L109 83.3L105.2 75.8z"/>
+          <text class="label-key" x="194.8" y="53" style="text-anchor:middle">−</text>
+          <path class="axis" d="M174.8 76L210.3 93.8"/>
+          <path class="mark" d="M214.8 96L205.7 96.2L209.5 88.7z"/>
+          <text class="label-key" x="295.2" y="53" style="text-anchor:middle">−</text>
+          <path class="axis" d="M275.2 76L310.8 93.8"/>
+          <path class="mark" d="M315.2 96L306.2 96.2L310 88.7z"/>
+          <text class="label-key" x="395.8" y="53" style="text-anchor:middle">+</text>
+          <path class="axis" d="M375.8 96L411.3 78.2"/>
+          <path class="mark" d="M415.8 76L410.5 83.3L406.7 75.8z"/>
+        </svg>
+        <figcaption>Sign chart for \(f'(x) = 3 - 3/(x-6)^2\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="higher">
+  <h2><span class="marker">5.3 &middot; Definition</span>Higher derivatives</h2>
+
+  <p>We know that \(f'(x)\) is the rate of change of the function \(f(x)\). For example, if \(f(x) = x^5\) then \(f'(x) = 5x^4\).</p>
+
+  <p>But \(f'(x)\) is also a function, so it has its own derivative, which is the rate of change of the rate of change. It could be written as \((f'(x))'\) but there is better notation: \(f''(x)\), read &ldquo;f double prime of x&rdquo;. We call \(f''(x)\) the <strong>second derivative</strong> of \(f\). In our example,</p>
+
+  \[f''(x) = (5x^4)' = 5\cdot 4x^3 = 20x^3\]
+
+  <p>This can continue: the derivative of \(f''(x)\) is the <strong>third</strong> derivative of \(f\), and is denoted \(f'''(x)\). In our example,</p>
+
+  \[f'''(x) = (20x^3)' = 20\cdot 3x^2 = 60x^2\]
+
+  <p>With more than three primes this notation becomes unreadable: \(f'''''''(x)\)? So, derivatives of orders higher than 3 are usually written differently, with the order of the derivative in parentheses (to avoid confusion with raising to a power): \(f^{(4)}(x)\) is the fourth derivative of \(f\). In our example,</p>
+
+  \[f^{(4)}(x) = (60x^2)' = 60\cdot 2x = 120x\]
+
+  <p>There are no special rules for finding these &ldquo;higher derivatives&rdquo;: we just repeat the same process several times.</p>
+
+  <div class="note">
+    <p class="card-label">Suggestions</p>
+    <p>When you need \(f''\) and your formula for \(f'\) is messy, simplify it before taking the derivative again. Also, remember that negative exponents are easier to handle than quotients.</p>
+  </div>
+
+  <div class="problem">
+    <p>Given \(g(x) = \dfrac{\ln x}{x}\), find \(g''(x)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First derivative</span><span class="work">\[g'(x) = \frac{(\ln x)'\cdot x - (\ln x)(x)'}{x^2}\]\[= \frac{\frac1x\cdot x - \ln x}{x^2} = \frac{1 - \ln x}{x^2}\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">we need this before finding \(g''\): \[g'(x) = x^{-2}(1 - \ln x)\]\[= x^{-2} - x^{-2}\ln x\]</span></li>
+        <li><span class="step">Product rule</span><span class="work">\[g''(x) = (x^{-2})'\]\[{} - \left[(x^{-2})'\ln x + x^{-2}(\ln x)'\right]\]</span></li>
+        <li><span class="step">Derivatives</span><span class="work">\[= -2x^{-3} - \left[-2x^{-3}\ln x + x^{-2}\cdot\tfrac1x\right]\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[= -\frac{2}{x^3} + \frac{2}{x^3}\ln x - \frac{1}{x^3}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>g&prime;&prime;(x) = &minus;2/x&sup3; + (2/x&sup3;) ln x &minus; 1/x&sup3;</p>
+      <p>The terms can be combined: \(g''(x) = \dfrac{2\ln x - 3}{x^3}\).</p>
+    </div>
+  </details>
+</section>
+
+<section id="concavity">
+  <h2><span class="marker">5.3 &middot; Definition</span>Concavity</h2>
+
+  <p>The first derivative of a function \(f\) tells us if the graph of \(f\) is rising (\(f' &gt; 0\)) or falling (\(f' &lt; 0\)). There are other ways to describe a graph, by how it is curved.</p>
+
+  <ul>
+    <li><strong>concave up</strong> means the curve bends upward</li>
+    <li><strong>concave down</strong> means the curve bends downward</li>
+  </ul>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 112" role="img" aria-label="Four pieces of curves. Rising and concave down, rising and concave up, falling and concave up, falling and concave down">
+      <path class="curve" d="M22 80Q44 22 98 16"/>
+      <text class="label-soft" x="60" y="102" style="text-anchor:middle">concave down</text>
+      <path class="curve" d="M140 80Q194 74 216 16"/>
+      <text class="label-soft" x="178" y="102" style="text-anchor:middle">concave up</text>
+      <path class="curve" d="M258 16Q280 74 334 80"/>
+      <text class="label-soft" x="296" y="102" style="text-anchor:middle">concave up</text>
+      <path class="curve" d="M376 16Q430 22 452 80"/>
+      <text class="label-soft" x="414" y="102" style="text-anchor:middle">concave down</text>
+    </svg>
+    <figcaption>A rising curve can bend either way, and so can a falling curve.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Consider a few examples: \(\;y = x^2\), \(\;y = -x^2\), \(\;y = \sqrt{x}\) (where \(x &gt; 0\)), \(\;y = \dfrac1x\). Is the graph concave up or concave down?</p>
+  </div>
+
+  <!-- ADDED: the answers and the four graphs. In the 2023 notes these functions are only listed. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Concave up</span><span class="work">\(y = x^2\)</span></li>
+        <li><span class="step">Concave down</span><span class="work">\(y = -x^2\) and \(y = \sqrt{x}\)</span></li>
+        <li><span class="step">Both</span><span class="work">\(y = \dfrac1x\) is concave down when \(x &lt; 0\) and concave up when \(x &gt; 0\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>up, down, down, and both for 1/x</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 474 150" role="img" aria-label="Four small graphs. x squared is concave up. Negative x squared is concave down. The square root of x is concave down. 1 over x is concave down for negative x and concave up for positive x">
+          <path class="axis" d="M14 96L108 96"/>
+          <path class="axis" d="M60 12L60 116"/>
+          <path class="curve" d="M16.3 35.2L19.9 44.9L23.6 53.8L27.2 61.8L30.9 69L34.5 75.3L38.2 80.8L41.8 85.4L45.4 89.2L49.1 92.2L52.7 94.3L56.4 95.6L60 96L63.6 95.6L67.3 94.3L70.9 92.2L74.6 89.2L78.2 85.4L81.8 80.8L85.5 75.3L89.1 69L92.8 61.8L96.4 53.8L100.1 44.9L103.7 35.2"/>
+          <text class="label" x="60" y="142" style="text-anchor:middle">x</text>
+          <text class="label sup" x="65" y="136">2</text>
+          <path class="axis" d="M132 40L226 40"/>
+          <path class="axis" d="M178 12L178 116"/>
+          <path class="curve" d="M134.3 100.8L137.9 91.1L141.6 82.2L145.2 74.2L148.9 67L152.5 60.7L156.2 55.2L159.8 50.6L163.4 46.8L167.1 43.8L170.7 41.7L174.4 40.4L178 40L181.6 40.4L185.3 41.7L188.9 43.8L192.6 46.8L196.2 50.6L199.8 55.2L203.5 60.7L207.1 67L210.8 74.2L214.4 82.2L218.1 91.1L221.7 100.8"/>
+          <text class="label" x="181" y="142" style="text-anchor:middle">−x</text>
+          <text class="label sup" x="188" y="136">2</text>
+          <path class="axis" d="M254 96L326 96"/>
+          <path class="axis" d="M268 12L268 116"/>
+          <path class="curve" d="M268 96L268.1 93.7L268.3 91.4L268.8 89.1L269.4 86.8L270.1 84.5L271.1 82.2L272.2 79.9L273.5 77.6L274.9 75.3L276.6 73.1L278.4 70.8L280.4 68.5L282.5 66.2L284.8 63.9L287.3 61.6L290 59.3L292.8 57L295.8 54.7L299 52.4L302.3 50.1L305.8 47.8L309.5 45.5L313.4 43.2L317.4 40.9"/>
+          <text class="label" x="290" y="142" style="text-anchor:middle">√x</text>
+          <path class="axis" d="M368 68L462 68"/>
+          <path class="axis" d="M414 12L414 116"/>
+          <path class="curve" d="M423.1 14.3L425 23.6L426.9 30.1L428.8 35L430.7 38.7L432.6 41.7L434.5 44.1L436.4 46.2L438.3 47.9L440.2 49.3L442.1 50.6L444 51.7L445.9 52.7L447.8 53.5L449.7 54.3L451.6 55L453.5 55.6L455.4 56.2L457.3 56.7L459.2 57.2L461.1 57.6"/>
+          <path class="curve" d="M404.9 121.7L403 112.4L401.1 105.9L399.2 101L397.3 97.3L395.4 94.3L393.5 91.9L391.6 89.8L389.7 88.1L387.8 86.7L385.9 85.4L384 84.3L382.1 83.3L380.2 82.5L378.3 81.7L376.4 81L374.5 80.4L372.6 79.8L370.7 79.3L368.8 78.8L366.9 78.4"/>
+          <text class="label" x="414" y="142" style="text-anchor:middle">1/x</text>
+        </svg>
+        <figcaption>The graphs of \(x^2\), \(-x^2\), \(\sqrt{x}\), and \(\frac1x\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <p>The concavity can be described in terms of the slope:</p>
+
+  <ul>
+    <li>concave up = the slope is increasing</li>
+    <li>concave down = the slope is decreasing</li>
+  </ul>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 150" role="img" aria-label="Left: a curve bending upward with three tangent lines. They go from falling to flat to rising, so the slope increases. Right: a curve bending downward. Its tangent lines go from rising to flat to falling, so the slope decreases">
+      <path class="curve" d="M32 24.8L40 37.1L48 48.3L56 58.3L64 67.1L72 74.8L80 81.3L88 86.6L96 90.7L104 93.6L112 95.4L120 96L128 95.4L136 93.6L144 90.7L152 86.6L160 81.3L168 74.8L176 67.1L184 58.3L192 48.3L200 37.1L208 24.8"/>
+      <path class="axis" d="M39.9 40.6L80.1 85.1"/>
+      <circle class="dot" cx="60" cy="62.9" r="4.2"/>
+      <path class="axis" d="M90 96L150 96"/>
+      <circle class="dot" cx="120" cy="96" r="4.2"/>
+      <path class="axis" d="M159.9 85.1L200.1 40.6"/>
+      <circle class="dot" cx="180" cy="62.9" r="4.2"/>
+      <text class="label" x="120" y="124" style="text-anchor:middle">concave up</text>
+      <text class="label-soft" x="120" y="142" style="text-anchor:middle">the slope increases</text>
+      <path class="curve" d="M268 99.2L276 86.9L284 75.7L292 65.7L300 56.9L308 49.2L316 42.7L324 37.4L332 33.3L340 30.4L348 28.6L356 28L364 28.6L372 30.4L380 33.3L388 37.4L396 42.7L404 49.2L412 56.9L420 65.7L428 75.7L436 86.9L444 99.2"/>
+      <path class="axis" d="M275.9 83.4L316.1 38.9"/>
+      <circle class="dot" cx="296" cy="61.1" r="4.2"/>
+      <path class="axis" d="M326 28L386 28"/>
+      <circle class="dot" cx="356" cy="28" r="4.2"/>
+      <path class="axis" d="M395.9 38.9L436.1 83.4"/>
+      <circle class="dot" cx="416" cy="61.1" r="4.2"/>
+      <text class="label" x="356" y="124" style="text-anchor:middle">concave down</text>
+      <text class="label-soft" x="356" y="142" style="text-anchor:middle">the slope decreases</text>
+    </svg>
+    <figcaption>Follow the tangent lines from left to right.</figcaption>
+  </figure>
+
+  <p>But the slope of the graph \(y = f(x)\) is just the derivative \(f'(x)\). And the rate of change of \(f'(x)\) is the second derivative \(f''(x)\).</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <p>Thus, a function \(f\) is:</p>
+    <ul class="keys">
+      <li><strong>concave up</strong> where \(f''(x) &gt; 0\)</li>
+      <li><strong>concave down</strong> where \(f''(x) &lt; 0\)</li>
+    </ul>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 460 116" role="img" aria-label="A sign chart for f double prime. Plus goes with a curve bending upward, and minus goes with a curve bending downward">
+      <path class="axis" d="M44 30L446 30"/>
+      <path class="axis" d="M44 66L446 66"/>
+      <path class="axis" d="M44 106L446 106"/>
+      <text class="label" x="14" y="53">f″</text>
+      <text class="label" x="14" y="91">f</text>
+      <path class="axis" d="M245 26L245 106"/>
+      <text class="label-key" x="144.5" y="53" style="text-anchor:middle">+</text>
+      <path class="curve" d="M118.5 77Q144.5 113 170.5 77"/>
+      <text class="label-key" x="345.5" y="53" style="text-anchor:middle">−</text>
+      <path class="curve" d="M319.5 97Q345.5 61 371.5 97"/>
+    </svg>
+    <figcaption>In the sign chart of \(f''\), the \(+\) sign goes with a curve that bends upward, and the \(-\) sign with a curve that bends downward.</figcaption>
+  </figure>
+</section>
+
+<section id="inflection">
+  <h2><span class="marker">5.3 &middot; Definition</span>Inflection points</h2>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <ul class="keys">
+      <li><strong>Inflection points</strong> are those points in the <strong>domain of \(f\)</strong> where \(f''\) <strong>changes its sign</strong>.</li>
+    </ul>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 130" role="img" aria-label="A wavy curve with a dot at each place where it changes from bending upward to bending downward or back">
+      <path class="curve" d="M24 90L27.6 93.2L31.1 96L34.7 98.4L38.2 100.5L41.8 102.1L45.3 103.2L48.9 103.8L52.4 104L56 103.7L59.5 102.8L63.1 101.6L66.6 99.8L70.2 97.6L73.7 95.1L77.3 92.1L80.8 88.9L84.4 85.3L87.9 81.6L91.5 77.7L95 73.6L98.6 69.5L102.1 65.5L105.7 61.5L109.2 57.6L112.8 53.9L116.3 50.4L119.9 47.2L123.4 44.3L127 41.8L130.5 39.8L134.1 38.1L137.6 36.9L141.2 36.2L144.7 36L148.3 36.3L151.8 37L155.4 38.3L158.9 40L162.5 42.1L166 44.6L169.6 47.5L173.1 50.7L176.7 54.2L180.2 58L183.8 61.9L187.3 65.9L190.9 70L194.4 74L198 78.1L201.5 82L205.1 85.7L208.6 89.2L212.2 92.4L215.7 95.3L219.3 97.9L222.9 100L226.4 101.7L230 103L233.5 103.7L237.1 104L240.6 103.8L244.2 103.1L247.7 101.9L251.3 100.3L254.8 98.2L258.4 95.7L261.9 92.9L265.5 89.7L269 86.2L272.6 82.5L276.1 78.6L279.7 74.6L283.2 70.5L286.8 66.4L290.3 62.4L293.9 58.5L297.4 54.7L301 51.2L304.5 47.9L308.1 45L311.6 42.4L315.2 40.2L318.7 38.5L322.3 37.2L325.8 36.3L329.4 36L332.9 36.2L336.5 36.8L340 37.9L343.6 39.5L347.1 41.5L350.7 44L354.2 46.8L357.8 49.9L361.3 53.4L364.9 57L368.4 60.9L372 64.9L375.5 69L379.1 73.1L382.6 77.1L386.2 81L389.7 84.8L393.3 88.4L396.8 91.7L400.4 94.7L403.9 97.3L407.5 99.5L411 101.3L414.6 102.7"/>
+      <circle class="dot" cx="98.2" cy="70" r="4.2"/>
+      <circle class="dot" cx="190.9" cy="70" r="4.2"/>
+      <circle class="dot" cx="283.7" cy="70" r="4.2"/>
+      <circle class="dot" cx="376.4" cy="70" r="4.2"/>
+    </svg>
+    <figcaption>At each inflection point the curve switches between bending upward and bending downward.</figcaption>
+  </figure>
+
+  <p>For example, the function \(f(x) = \dfrac1x\) does <strong>not</strong> have an inflection point at \(x = 0\). Its concavity changes there, but \(f\) is undefined at 0.</p>
+
+  <div class="problem">
+    <p>Find the inflection point of \(f(x) = x^3 - 3x + 2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivatives</span><span class="work">\[f'(x) = 3x^2 - 3\]\[f''(x) = 3\cdot 2x - 0 = 6x\]</span></li>
+        <li><span class="step">Signs</span><span class="work">\(f''\) is negative when \(x &lt; 0\) and positive when \(x &gt; 0\), so the sign changes at 0</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x = 0 (more precisely, x = 0 and y = f(0) = 2)</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart: f double prime is negative before 0 and positive after 0, so f is concave down, then concave up. There is an inflection point at 0">
+          <path class="axis" d="M44 30L446 30"/>
+          <path class="axis" d="M44 66L446 66"/>
+          <path class="axis" d="M44 106L446 106"/>
+          <text class="label" x="14" y="53">f″</text>
+          <text class="label" x="14" y="91">f</text>
+          <text class="label-soft" x="44" y="20" style="text-anchor:middle">−∞</text>
+          <text class="label-soft" x="446" y="20" style="text-anchor:middle">∞</text>
+          <path class="axis" d="M245 26L245 106"/>
+          <text class="label" x="245" y="20" style="text-anchor:middle">0</text>
+          <text class="label-key" x="245" y="122" style="text-anchor:middle">inflection</text>
+          <text class="label-key" x="144.5" y="53" style="text-anchor:middle">−</text>
+          <path class="curve" d="M118.5 97Q144.5 61 170.5 97"/>
+          <text class="label-key" x="345.5" y="53" style="text-anchor:middle">+</text>
+          <path class="curve" d="M319.5 77Q345.5 113 371.5 77"/>
+        </svg>
+        <figcaption>Sign chart for \(f''(x) = 6x\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <p>Inflection points are sometimes written in coordinates, like \((0, 2)\). But most problems ask just for the \(x\)-coordinate. The \(y\)-coordinate is what we get by plugging that \(x\) into our function.</p>
+</section>
+
+<section id="signchart">
+  <h2><span class="marker">5.3 &middot; Method</span>Sign chart for the second derivative</h2>
+
+  <p>To determine the concavity of \(f\), we need the sign chart of \(f''(x)\).</p>
+
+  <div class="card">
+    <p class="card-label">Two steps</p>
+    <ol>
+      <li>Find \(f''(x)\). Simplify and factor if possible.</li>
+      <li>Mark the points where \(f'' = 0\) (or undefined) on the number line, along with the endpoints of the domain of \(f\). Construct a sign chart that shows for each interval between the marked values whether \(f''(x) &gt; 0\) or \(f''(x) &lt; 0\).</li>
+    </ol>
+  </div>
+
+  <p>One way to determine the sign of \(f''\) for each interval is to pick some test point from it and plug it into \(f''\). The inflection points are those where the sign of \(f''\) changes and \(f\) is defined.</p>
+
+  <h3>Two cautions</h3>
+
+  <p>First, \(f''(c) = 0\) does not necessarily mean that \(c\) is an inflection point. Consider \(f(x) = x^4\). Here \(f'(x) = 4x^3\) and \(f''(x) = 12x^2\), so \(f'' = 0\) when \(x = 0\). But the test points \(-1\) and 1 both give the \(+\) sign, so there are no inflection points.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 460 116" role="img" aria-label="Sign chart: f double prime is positive on both sides of 0, so f is concave up on both sides">
+      <path class="axis" d="M44 30L446 30"/>
+      <path class="axis" d="M44 66L446 66"/>
+      <path class="axis" d="M44 106L446 106"/>
+      <text class="label" x="14" y="53">f″</text>
+      <text class="label" x="14" y="91">f</text>
+      <text class="label-soft" x="44" y="20" style="text-anchor:middle">−∞</text>
+      <text class="label-soft" x="446" y="20" style="text-anchor:middle">∞</text>
+      <path class="axis" d="M245 26L245 106"/>
+      <text class="label" x="245" y="20" style="text-anchor:middle">0</text>
+      <text class="label-key" x="144.5" y="53" style="text-anchor:middle">+</text>
+      <path class="curve" d="M118.5 77Q144.5 113 170.5 77"/>
+      <text class="label-key" x="345.5" y="53" style="text-anchor:middle">+</text>
+      <path class="curve" d="M319.5 77Q345.5 113 371.5 77"/>
+    </svg>
+    <figcaption>Sign chart for \(f''(x) = 12x^2\). There is no sign change.</figcaption>
+  </figure>
+
+  <p>Second, it may happen that \(c\) is an inflection point when \(f''(c)\) does not exist. Consider \(f(x) = x^{1/3}\):</p>
+
+  \[f'(x) = \frac13x^{-2/3}\]
+
+  \[f''(x) = \frac13\cdot\left(-\frac23\right)x^{-5/3} = \frac{-2}{9x^{5/3}}\]
+
+  <p>This is never equal to 0, and it is undefined at \(x = 0\). The test points \(-1\) and 1 give the signs \(+\) and \(-\). So there is an inflection point at \(x = 0\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart: f double prime is positive before 0 and negative after 0, so f is concave up, then concave down. There is an inflection point at 0">
+      <path class="axis" d="M44 30L446 30"/>
+      <path class="axis" d="M44 66L446 66"/>
+      <path class="axis" d="M44 106L446 106"/>
+      <text class="label" x="14" y="53">f″</text>
+      <text class="label" x="14" y="91">f</text>
+      <text class="label-soft" x="44" y="20" style="text-anchor:middle">−∞</text>
+      <text class="label-soft" x="446" y="20" style="text-anchor:middle">∞</text>
+      <path class="axis" d="M245 26L245 106"/>
+      <text class="label" x="245" y="20" style="text-anchor:middle">0</text>
+      <text class="label-key" x="245" y="122" style="text-anchor:middle">inflection</text>
+      <text class="label-key" x="144.5" y="53" style="text-anchor:middle">+</text>
+      <path class="curve" d="M118.5 77Q144.5 113 170.5 77"/>
+      <text class="label-key" x="345.5" y="53" style="text-anchor:middle">−</text>
+      <path class="curve" d="M319.5 97Q345.5 61 371.5 97"/>
+    </svg>
+    <figcaption>Sign chart for \(f''(x) = -\frac{2}{9}x^{-5/3}\).</figcaption>
+  </figure>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 300 150" role="img" aria-label="The graph of the cube root of x. It passes through 0 with a vertical tangent line, bending upward before 0 and downward after 0">
+      <path class="axis" d="M12 74H288M150 142V12"/>
+      <path class="mark" d="M292 74l-8 -4.5v9zM150 8l-4.5 8h9z"/>
+      <text class="label" x="290" y="92" style="text-anchor:end">x</text>
+      <text class="label" x="159" y="20">y</text>
+      <path class="curve" d="M24.5 126.8L39 124.7L52.3 122.6L64.5 120.4L75.6 118.3L85.8 116.2L94.9 114.1L103.2 112L110.5 109.9L117.1 107.8L122.9 105.7L128 103.6L132.4 101.4L136.1 99.3L139.3 97.2L142 95.1L144.1 93L145.9 90.9L147.2 88.8L148.3 86.7L149 84.6L149.5 82.4L149.8 80.3L149.9 78.2L150 76.1L150 74L150 71.9L150.1 69.8L150.2 67.7L150.5 65.6L151 63.4L151.7 61.3L152.8 59.2L154.1 57.1L155.9 55L158 52.9L160.7 50.8L163.9 48.7L167.6 46.6L172 44.4L177.1 42.3L182.9 40.2L189.5 38.1L196.8 36L205.1 33.9L214.2 31.8L224.4 29.7L235.5 27.6L247.7 25.4L261 23.3L275.5 21.2"/>
+      <circle class="dot" cx="150" cy="74" r="4.2"/>
+    </svg>
+    <figcaption>The graph of \(f(x) = x^{1/3}\).</figcaption>
+  </figure>
+
+  <h3>Example from WeBWorK</h3>
+
+  <div class="problem">
+    <p>Let \(f(x) = -x^4 - 10x^3 + 6x + 7\). Find the open intervals on which \(f\) is concave upward (downward). Also find the \(x\)-coordinates of all inflection points of \(f\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivatives</span><span class="work">we need \(f''\): \[f'(x) = -4x^3 - 30x^2 + 6\]\[f''(x) = -12x^2 - 60x\]</span></li>
+        <li><span class="step">Solve</span><span class="work">where is \(f''\) 0 or undefined? \[-12x(x + 5) = 0\]so \(x = 0\) or \(x = -5\)</span></li>
+        <li><span class="step">Test points</span><span class="work">\[f''(-10) = -1200 + 600 = -600\]\[f''(-1) = -12 + 60 = 48\]\[f''(1) = -12 - 60 = -72\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>concave up on (&minus;5, 0); concave down on (&minus;&infin;, &minus;5) and (0, &infin;); inflection points x = &minus;5 and x = 0</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart: f double prime is negative before negative 5, positive between negative 5 and 0, and negative after 0. There are inflection points at negative 5 and 0">
+          <path class="axis" d="M44 30L446 30"/>
+          <path class="axis" d="M44 66L446 66"/>
+          <path class="axis" d="M44 106L446 106"/>
+          <text class="label" x="14" y="53">f″</text>
+          <text class="label" x="14" y="91">f</text>
+          <text class="label-soft" x="44" y="20" style="text-anchor:middle">−∞</text>
+          <text class="label-soft" x="446" y="20" style="text-anchor:middle">∞</text>
+          <path class="axis" d="M178 26L178 106"/>
+          <text class="label" x="178" y="20" style="text-anchor:middle">−5</text>
+          <text class="label-key" x="178" y="122" style="text-anchor:middle">inflection</text>
+          <path class="axis" d="M312 26L312 106"/>
+          <text class="label" x="312" y="20" style="text-anchor:middle">0</text>
+          <text class="label-key" x="312" y="122" style="text-anchor:middle">inflection</text>
+          <text class="label-key" x="111" y="53" style="text-anchor:middle">−</text>
+          <path class="curve" d="M85 97Q111 61 137 97"/>
+          <text class="label-key" x="245" y="53" style="text-anchor:middle">+</text>
+          <path class="curve" d="M219 77Q245 113 271 77"/>
+          <text class="label-key" x="379" y="53" style="text-anchor:middle">−</text>
+          <path class="curve" d="M353 97Q379 61 405 97"/>
+        </svg>
+        <figcaption>Sign chart for \(f''(x) = -12x^2 - 60x\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="second">
+  <h2><span class="marker">5.3 &middot; Method</span>Second-derivative test</h2>
+
+  <p>Concavity helps us distinguish between relative maxima and minima.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>If \(f'(x) = 0\) and \(f''(x) &lt; 0\) at some point, then it is a relative <strong>maximum</strong>.</li>
+      <li>If \(f'(x) = 0\) and \(f''(x) &gt; 0\) at some point, then it is a relative <strong>minimum</strong>.</li>
+    </ul>
+    <p>These observations constitute the <strong>second-derivative test</strong>.</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 130" role="img" aria-label="Left: a curve bending downward with a horizontal tangent line at its top, a relative maximum. Right: a curve bending upward with a horizontal tangent line at its bottom, a relative minimum">
+      <path class="curve" d="M38 81.2L44 72.8L50 65.1L56 58L62 51.6L68 45.8L74 40.6L80 36.1L86 32.2L92 28.9L98 26.3L104 24.3L110 22.9L116 22.1L122 22L128 22.6L134 23.7L140 25.5L146 27.9L152 31L158 34.7L164 39L170 44L176 49.6L182 55.8L188 62.7L194 70.2L200 78.3"/>
+      <path class="axis" d="M84 22L156 22"/>
+      <circle class="dot" cx="120" cy="22" r="4.2"/>
+      <text class="label" x="120" y="104" style="text-anchor:middle">f″ &lt; 0</text>
+      <text class="label-key" x="120" y="122" style="text-anchor:middle">relative maximum</text>
+      <path class="curve" d="M274 22.8L280 31.2L286 38.9L292 46L298 52.4L304 58.2L310 63.4L316 67.9L322 71.8L328 75.1L334 77.7L340 79.7L346 81.1L352 81.9L358 82L364 81.4L370 80.3L376 78.5L382 76.1L388 73L394 69.3L400 65L406 60L412 54.4L418 48.2L424 41.3L430 33.8L436 25.7"/>
+      <path class="axis" d="M320 82L392 82"/>
+      <circle class="dot" cx="356" cy="82" r="4.2"/>
+      <text class="label" x="356" y="104" style="text-anchor:middle">f″ &gt; 0</text>
+      <text class="label-key" x="356" y="122" style="text-anchor:middle">relative minimum</text>
+    </svg>
+    <figcaption>In both pictures \(f' = 0\) at the marked point.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Four steps</p>
+    <ol>
+      <li>Find \(f'(x)\).</li>
+      <li>Solve \(f'(x) = 0\).</li>
+      <li>Find \(f''(x)\).</li>
+      <li>Plug each of the solutions from step 2 into \(f''(x)\) and make a conclusion based on the sign of the result.</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p>Use the second derivative test to classify the relative extrema of the function \(f(x) = x^4 - 18x^2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">\[f'(x) = 4x^3 - 36x = 4x(x^2 - 9)\]\[= 4x(x - 3)(x + 3)\]</span></li>
+        <li><span class="step">Step 2</span><span class="work">a product is 0 when one of the factors is 0: \(x = 0\), \(x = 3\), or \(x = -3\)</span></li>
+        <li><span class="step">Step 3</span><span class="work">\[f''(x) = (4x^3 - 36x)' = 12x^2 - 36\]</span></li>
+        <li><span class="step">Step 4</span><span class="work">\[f''(0) = 12\cdot 0^2 - 36 = -36 &lt; 0\]\[f''(3) = 12\cdot 9 - 36 = 72 &gt; 0\]\[f''(-3) = 12\cdot 9 - 36 = 72 &gt; 0\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>relative maximum at x = 0; relative minima at x = 3 and x = &minus;3</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize both tests: what the sign change of the first derivative means, and what the sign of the second derivative means.</li>
+    <li>Find the relative extrema of \(f(x) = x^4 - 18x^2\) with the first-derivative test, and compare the answers.</li>
+    <li>Give your own example of a function with \(f'(0) = 0\) that has no relative extremum at 0.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Sections 5.2 and 5.3</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 4.2 &mdash; Derivatives of products and quotients</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Derivatives of products and quotients</h1>
+  <p class="standfirst">Section 4.2. The derivative cannot be distributed over multiplication and division. The product rule, the quotient rule, and when neither one is needed.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#warmup">Warm-up</a>
+  <a href="#product">Product rule</a>
+  <a href="#not-product">No product rule needed</a>
+  <a href="#abstract">Abstract problem</a>
+  <a href="#quotient">Quotient rule</a>
+  <a href="#not-quotient">No quotient rule needed</a>
+  <a href="#word">Word problem</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="warmup">
+  <h2><span class="marker">4.2 &middot; Warm-up</span>What the derivative does not do</h2>
+
+  <p>Recall that the derivative can be distributed over \(+\) and \(-\) signs:</p>
+
+  \[(f + g)' = f' + g' \qquad (f - g)' = f' - g'\]
+
+  <p>For example,</p>
+
+  \[(x^4 - x^2 + 1)' = 4x^3 - 2x + 0\]
+
+  <p>This <strong>does not</strong> work for products and quotients.</p>
+
+  <div class="problem">
+    <p>Consider \(f(x) = x^5\) and \(g(x) = x^2\). Find the derivatives of \(fg\) and \(f/g\) and compare them to \(f'g'\) and \(f'/g'\).</p>
+  </div>
+
+  <!-- ADDED: the quotient steps. In the 2023 notes only the product is worked out. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Separately</span><span class="work">\(f'(x) = 5x^4\) and \(g'(x) = 2x\)</span></li>
+        <li><span class="step">Product</span><span class="work">\(f(x)g(x) = x^5 \cdot x^2 = x^7\), so its derivative is \(7x^6\)</span></li>
+        <li><span class="step">Compare</span><span class="work">\(f'(x)g'(x) = 5x^4 \cdot 2x = 10x^5\), which is <strong>not</strong> the derivative of \(f(x)g(x)\)</span></li>
+        <li><span class="step">Quotient</span><span class="work">\(\dfrac{f(x)}{g(x)} = \dfrac{x^5}{x^2} = x^3\), so its derivative is \(3x^2\)</span></li>
+        <li><span class="step">Compare</span><span class="work">\(\dfrac{f'(x)}{g'(x)} = \dfrac{5x^4}{2x} = \dfrac52 x^3\), which is not the same either</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(fg)&prime; = 7x&#8310;, but f&prime;g&prime; = 10x&#8309; &nbsp;&middot;&nbsp; (f/g)&prime; = 3x&sup2;, but f&prime;/g&prime; = (5/2)x&sup3;</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Two common mistakes</p>
+    <p>\((fg)'\) is <strong>not</strong> \(f'g'\), and \(\left(\dfrac{f}{g}\right)'\) is <strong>not</strong> \(\dfrac{f'}{g'}\).</p>
+  </div>
+</section>
+
+<section id="product">
+  <h2><span class="marker">4.2 &middot; Rule</span>The product rule</h2>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[(uv)' = u'v + uv'\]</li>
+    </ul>
+    <p>The derivative falls on the first factor only, then on the second one only.</p>
+  </div>
+
+  <p>It may help to draw a box around the first factor and a circle around the second one:</p>
+
+  \[(\square\,{\bigcirc})' = \square'\,{\bigcirc} + \square\,{\bigcirc}'\]
+
+  <h3>Why does this work?</h3>
+
+  <p>Think of \(u(x)\) as the quantity sold, and \(v(x)\) as the price per unit. Then the product \(u(x)v(x)\) is the total revenue.</p>
+
+  <p>If both \(u\) and \(v\) are increasing, the revenue will grow for <strong>two</strong> reasons:</p>
+
+  <ul>
+    <li>Greater sales volume contributes \(u'v\).</li>
+    <li>Higher price contributes \(uv'\).</li>
+  </ul>
+
+  <figure class="fig">
+    <svg viewBox="0 0 420 226" role="img" aria-label="A rectangle with width u, the quantity sold, and height v, the price, so its area is the revenue u times v. A strip added on the right, from selling more units, has area u prime v. A strip added on top, from the higher price, has area u v prime. The tiny corner where the two strips would meet is left empty">
+      <rect class="box" x="70" y="56" width="230" height="124"/>
+      <rect class="dot" x="300" y="56" width="30" height="124"/>
+      <rect class="dot" x="70" y="34" width="230" height="22"/>
+      <path class="helper" d="M300 34H330V56"/>
+      <text class="label" x="185" y="123" style="text-anchor:middle">revenue u · v</text>
+      <text class="label" x="185" y="200" style="text-anchor:middle">u</text>
+      <text class="label-soft" x="185" y="216" style="text-anchor:middle">quantity sold</text>
+      <text class="label" x="58" y="119" style="text-anchor:end">v</text>
+      <text class="label-soft" x="58" y="135" style="text-anchor:end">price</text>
+      <text class="label-key" x="340" y="119">u′v</text>
+      <text class="label-soft" x="340" y="135">more units</text>
+      <text class="label-key" x="185" y="24" style="text-anchor:middle">uv′</text>
+      <text class="label-soft" x="211" y="24">higher price</text>
+    </svg>
+    <figcaption>Revenue is the area \(uv\). Selling more units adds a strip on the right, about \(u'v\). A higher price adds a strip on top, about \(uv'\). The corner where both change at once is a small change times a small change, and it disappears in the limit.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Check that the rule works correctly for the example \(u(x) = x^5\) and \(v(x) = x^2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Product rule</span><span class="work">\[(x^5 \cdot x^2)' = (x^5)'(x^2) + (x^5)(x^2)'\]</span></li>
+        <li><span class="step">Compute</span><span class="work">\[= 5x^4(x^2) + x^5(2x)\]\[= 5x^6 + 2x^6 = 7x^6\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>7x&#8310;, the same as (x&#8311;)&prime;</p>
+    </div>
+  </details>
+</section>
+
+<section id="not-product">
+  <h2><span class="marker">4.2 &middot; Strategy</span>When not to use the product rule</h2>
+
+  <p>Not every derivative of a product needs to be computed with the product rule. Two situations when the product rule is unnecessary:</p>
+
+  <ol>
+    <li>A constant factor can be simply pulled out, like \[(7x^5)' = 7(x^5)' = 7(5x^4) = 35x^4\]</li>
+    <li>Two powers with the same base can be combined, like \[(x^2x^7)' = (x^9)' = 9x^8\]</li>
+  </ol>
+
+  <p>For some functions, this is really a matter of preference.</p>
+
+  <div class="problem">
+    <p>Find \(f'(x)\) where \(f(x) = (3x - 2)(x^2 + 1)\). There are two reasonable ways: (a) use the product rule; (b) expand the product. Which one is easier?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Product rule</span><span class="work">\[f'(x) = 3(x^2 + 1) + (3x - 2)(2x)\]\[= 3x^2 + 3 + 6x^2 - 4x\]\[= 9x^2 - 4x + 3\]</span></li>
+        <li><span class="step">Expand</span><span class="work">\[f(x) = 3x^3 + 3x - 2x^2 - 2\]\[f'(x) = 9x^2 + 3 - 4x\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = 9x&sup2; &minus; 4x + 3, both ways</p>
+    </div>
+  </details>
+</section>
+
+<section id="abstract">
+  <h2><span class="marker">4.2 &middot; Practice</span>An abstract problem</h2>
+
+  <p>The product rule also works when we do not have formulas for the functions, only some of their values.</p>
+
+  <div class="problem">
+    <p>Given \(f(3) = 2\), \(f'(3) = 7\), \(g(3) = 5\), and \(g'(3) = -4\), find \((fg)'\) at \(x = 3\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Product rule</span><span class="work">\[(fg)' = f'g + fg'\]</span></li>
+        <li><span class="step">Plug in 3</span><span class="work">\[f'(3)g(3) + f(3)g'(3)\]</span></li>
+        <li><span class="step">Compute</span><span class="work">\[= 7\cdot 5 + 2\cdot(-4) = 35 - 8 = 27\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>27</p>
+    </div>
+  </details>
+</section>
+
+<section id="quotient">
+  <h2><span class="marker">4.2 &middot; Rule</span>The quotient rule</h2>
+
+  <p>The rule for the derivative of a quotient is a bit more complicated.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}\]</li>
+    </ul>
+    <p>The numerator is like the product rule, but with the minus instead of plus. The denominator is simply squared, no derivatives there.</p>
+  </div>
+
+  <div class="note">
+    <p class="card-label">How to remember the minus sign</p>
+    <p>It may help to consider that the growth of the denominator \(v\) contributes <strong>negatively</strong> to the growth of the quotient.</p>
+    <p>For example, let \(u\) be the GDP of a country, and \(v\) its population. Then \(u/v\) is the GDP per capita. If the population grows faster than the GDP does, the GDP per capita goes down.</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>1.</strong> Try this on the function \(y = \dfrac1x\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Quotient rule</span><span class="work">\[\left(\frac1x\right)' = \frac{(1)'x - (1)(x)'}{x^2} = \frac{0 - 1}{x^2}\]\[= \frac{-1}{x^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y&prime; = &minus;1/x&sup2;</p>
+      <p>In this example the quotient rule was unnecessary: \((x^{-1})' = (-1)x^{-2} = \dfrac{-1}{x^2}\).</p>
+    </div>
+  </details>
+
+  <p>Here is a more reasonable example, where we do need the quotient rule.</p>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find \(f'(x)\) for \(f(x) = \dfrac{5x}{x^2 + 4}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Quotient rule</span><span class="work">\[\frac{(5x)'(x^2+4) - (5x)(x^2+4)'}{(x^2+4)^2}\]</span></li>
+        <li><span class="step">Derivatives</span><span class="work">\[= \frac{5(x^2+4) - (5x)(2x)}{(x^2+4)^2}\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[= \frac{5x^2 + 20 - 10x^2}{(x^2+4)^2} = \frac{20 - 5x^2}{(x^2+4)^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f&prime;(x) = (20 &minus; 5x&sup2;)/(x&sup2; + 4)&sup2;</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Do not split the denominator</p>
+    <p>This function is <strong>not</strong> \(\dfrac{5x}{x^2} + \dfrac{5x}{4}\). We cannot distribute \(+\) or \(-\) in the denominator.</p>
+  </div>
+</section>
+
+<section id="not-quotient">
+  <h2><span class="marker">4.2 &middot; Strategy</span>When not to use the quotient rule</h2>
+
+  <p>There is no need for the quotient rule when the quotient is really a product, for example:</p>
+
+  <ul>
+    <li>\(\dfrac{x^7}{5} = \dfrac15 x^7\) has a constant factor. Its derivative is \(\dfrac15(7x^6) = \dfrac75 x^6\).</li>
+    <li>\(\dfrac{3}{x^4} = 3x^{-4}\), so its derivative is \(3(-4)x^{-5} = \dfrac{-12}{x^5}\).</li>
+  </ul>
+
+  <p>Also, an expression like \(\dfrac{x^5 + 3}{x}\) can be expressed as a sum instead:</p>
+
+  \[\left(\frac{x^5+3}{x}\right)' = \left(\frac{x^5}{x} + \frac3x\right)'\]
+
+  \[= (x^4 + 3x^{-1})' = 4x^3 - 3x^{-2}\]
+
+  <p>But \(\dfrac{x^5+3}{x-2}\) cannot be split like that. For this function, use the quotient rule.</p>
+
+  <p>Sometimes we need to use the quotient rule but maybe not right away.</p>
+
+  <div class="problem">
+    <p>Find the derivative of \(\dfrac{x + 3}{3 - 4/x}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Algebra first</span><span class="work">multiply the top and bottom by \(x\): \[\frac{(x+3)\,x}{\left(3 - \frac4x\right)x} = \frac{x^2 + 3x}{3x - 4}\]</span></li>
+        <li><span class="step">Quotient rule</span><span class="work">with \(u = x^2 + 3x\) and \(v = 3x - 4\): \[\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{(3x-4)^2}\]</span></li>
+        <li><span class="step">Derivatives</span><span class="work">\[= \frac{(2x+3)(3x-4) - (x^2+3x)\cdot 3}{(3x-4)^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>[(2x + 3)(3x &minus; 4) &minus; 3(x&sup2; + 3x)]/(3x &minus; 4)&sup2;</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Quotients inside of quotients</p>
+    <p>Avoid quotients inside of quotients: they can be simplified with algebra.</p>
+  </div>
+</section>
+
+<section id="word">
+  <h2><span class="marker">4.2 &middot; Application</span>Marginal revenue</h2>
+
+  <div class="problem">
+    <p>Given the demand equation \(p = \dfrac{3000}{q + 15}\), find the marginal revenue function. Here \(p\) is the price and \(q\) is the quantity.</p>
+  </div>
+
+  <p>This is a two step problem:</p>
+
+  <ol>
+    <li>Find the total revenue, which is \(p\cdot q\).</li>
+    <li>Marginal revenue is the <strong>derivative</strong> of total revenue.</li>
+  </ol>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Total revenue</span><span class="work">\[p\cdot q = \frac{3000}{q+15}\cdot q = \frac{3000q}{q+15}\]</span></li>
+        <li><span class="step">Quotient rule</span><span class="work">\[\frac{(3000q)'(q+15) - (3000q)(q+15)'}{(q+15)^2}\]</span></li>
+        <li><span class="step">Derivatives</span><span class="work">\[= \frac{3000(q+15) - (3000q)\cdot 1}{(q+15)^2}\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\(3000q\) cancels, and \(3000\cdot 15 = 45000\): \[= \frac{45000}{(q+15)^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>Marginal revenue is 45000/(q + 15)&sup2;</p>
+      <p>Another way is to begin with the constant factor rule:</p>
+      \[\left(3000\cdot\frac{q}{q+15}\right)'\]
+      \[= 3000\cdot\frac{(q)'(q+15) - q(q+15)'}{(q+15)^2}\]
+      \[= 3000\cdot\frac{q + 15 - q}{(q+15)^2}\]
+      \[= 3000\cdot\frac{15}{(q+15)^2}\]
+      <p>This is the same answer, with smaller numbers along the way.</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize the product rule and the quotient rule, including the order of terms in the numerator.</li>
+    <li>Practice the quotient rule on \(\dfrac{x^5+3}{x-2}\). After simplifying, you should get \(\dfrac{4x^5 - 10x^4 - 3}{(x-2)^2}\).</li>
+    <li>Redo the marginal revenue problem starting from a blank page, both ways.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 4.2</p>
+</footer>
+
+</div>
+</body>
+</html>

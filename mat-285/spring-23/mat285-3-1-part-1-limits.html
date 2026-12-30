@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 3.1 part 1 &mdash; Limits</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Limits</h1>
+  <p class="standfirst">Section 3.1, part 1. What a limit is, how it differs from the value of a function, how to find it, and what to do when plugging in gives 0/0.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#intro">Algebra and calculus</a>
+  <a href="#definition">Definition</a>
+  <a href="#experiment">Experiments</a>
+  <a href="#vs">Limit vs value</a>
+  <a href="#rules">Rules</a>
+  <a href="#factoring">0/0: factor and cancel</a>
+  <a href="#onesided">One-sided limits</a>
+  <a href="#examples">Examples</a>
+  <a href="#strategy">Strategy</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="intro">
+  <h2><span class="marker">3.1 &middot; Idea</span>From algebra to calculus</h2>
+
+  <p>Today we begin the study of <strong>calculus</strong>; everything up to now was essentially algebra. Calculus is necessary to work with quantities that have variable <strong>rates of change</strong>.</p>
+
+  <p>Algebra is <strong>static</strong>: when we work with some function \(y = f(x)\), we think of \(x\) as representing some fixed number. We may plug a number into \(f\), record the output, and that is it. Or we may solve \(x^2 = 4\) and find that \(x = 2\) or \(x = -2\).</p>
+
+  <p>But calculus is <strong>dynamic</strong>: we think of \(x\) as changing, and of how the function \(f(x)\) is affected by that change.</p>
+</section>
+
+<section id="definition">
+  <h2><span class="marker">3.1 &middot; Definition</span>Definition of limit</h2>
+
+  <p>The mathematical concept of limit does not match the colloquial meaning of this word. It does <strong>not</strong> refer to limiting something, as in &ldquo;you must be this tall to ride&rdquo;. (Mathematically, this is an inequality, height \(\ge\) some number.)</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <ul class="keys">
+      <li>A function \(f(x)\) has <strong>limit</strong> \(L\) as \(x \to a\) if its values \(f(x)\) approach \(L\) when \(x\) approaches \(a\).</li>
+    </ul>
+  </div>
+
+  <p>Think of \(a\) as a fixed number on the horizontal axis, \(L\) as a fixed number on the vertical axis, and the points \((x, f(x))\) as floating around \((a, L)\), getting closer and closer.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 232" role="img" aria-label="A curve with an open circle at the point a, L. Arrows on the horizontal axis approach a from both sides, and arrows on the vertical axis approach L from both sides">
+      <path class="axis" d="M24 196H366M50 224V14"/>
+      <path class="mark" d="M370 196l-8 -4.5v9zM50 10l-4.5 8h9z"/>
+      <text class="label" x="368" y="214" style="text-anchor:end">x</text>
+      <text class="label" x="59" y="22">y</text>
+      <path class="curve" d="M101.2 113.8L105 115.3L108.9 116.6L112.7 117.7L116.6 118.6L120.4 119.3L124.2 119.8L128.1 120.1L131.9 120.2L135.8 120.2L139.6 120L143.4 119.7L147.3 119.3L151.1 118.7L155 118L158.8 117.2L162.6 116.2L166.5 115.2L170.3 114.1L174.2 112.9L178 111.6L181.8 110.3L185.7 108.9L189.5 107.4L193.4 106L197.2 104.4L201 102.9L204.9 101.3L208.7 99.7L212.6 98.1L216.4 96.6L220.2 95L224.1 93.5L227.9 91.9L231.8 90.5L235.6 89L239.4 87.7L243.3 86.3L247.1 85.1L251 83.9L254.8 82.8L258.6 81.8L262.5 80.9L266.3 80.2L270.2 79.5L274 79L277.8 78.6L281.7 78.3L285.5 78.2L289.4 78.2L293.2 78.4L297 78.8L300.9 79.3L304.7 80.1L308.6 81L312.4 82.2L316.2 83.6L320.1 85.1L323.9 86.9L327.8 89L331.6 91.3"/>
+      <path class="helper" d="M210 196L210 99.2"/>
+      <path class="helper" d="M50 99.2L210 99.2"/>
+      <circle class="hole" cx="210" cy="99.2" r="4.2"/>
+      <path class="axis" d="M146 187L197 187"/>
+      <path class="mark" d="M202 187L194 191.2L194 182.8z"/>
+      <path class="axis" d="M274 187L223 187"/>
+      <path class="mark" d="M218 187L226 182.8L226 191.2z"/>
+      <path class="axis" d="M60 141L60 108.6"/>
+      <path class="mark" d="M60 103.6L64.2 111.6L55.8 111.6z"/>
+      <path class="axis" d="M60 57.4L60 89.8"/>
+      <path class="mark" d="M60 94.8L55.8 86.8L64.2 86.8z"/>
+      <text class="label-key" x="210" y="214" style="text-anchor:middle">a</text>
+      <text class="label-key" x="41" y="103.2" style="text-anchor:end">L</text>
+      <text class="label-soft" x="309.2" y="69.2" style="text-anchor:end">y = f(x)</text>
+    </svg>
+    <figcaption>As \(x\) approaches \(a\) from both sides, the values \(f(x)\) approach \(L\). What happens at \(x = a\) itself does not matter.</figcaption>
+  </figure>
+
+  <p>The notation is</p>
+
+  \[\lim_{x\to a} f(x) = L\]
+
+  <p>This says that \(f(x)\) tends to \(L\) as \(x\) tends to \(a\). We can also write \(f(x) \to L\) as \(x \to a\).</p>
+</section>
+
+<section id="experiment">
+  <h2><span class="marker">3.1 &middot; Method</span>Finding limits experimentally</h2>
+
+  <p>To start with, let&rsquo;s try to find limits experimentally, using a calculator or a computer.</p>
+
+  <div class="problem">
+    <p>Estimate \(\displaystyle\lim_{x\to 1}\frac{2^x - 2}{x - 1}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Near 1</span><span class="work">plug numbers close to 1 into \(f(x) = \dfrac{2^x - 2}{x - 1}\)</span></li>
+        <li><span class="step">0.1 away</span><span class="work">\(f(1.1) \approx 1.4355\) and \(f(0.9) \approx 1.3393\)</span></li>
+        <li><span class="step">0.001 away</span><span class="work">\(f(1.001) \approx 1.3868\) and \(f(0.999) \approx 1.3858\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>The values of f approach 1.38&hellip; (or so we think).</p>
+      <p>An experiment like this suggests an answer, but does not prove it.</p>
+    </div>
+  </details>
+
+  <p>It may happen that \(f(x)\) does not approach any particular number when \(x \to a\). Then the limit <strong>does not exist</strong>, abbreviated DNE.</p>
+
+  <!-- CORRECTED: the four values in the 2023 notes (-0.9848, 0.9983, -0.5012, 0.5026) were computed in degree mode. These are in radians. The conclusion is the same. -->
+
+  <div class="problem">
+    <p>Estimate \(\displaystyle\lim_{x\to 0}\sin\left(\frac1x\right)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">0.001</span><span class="work">\(\sin(1/0.001) \approx 0.8269\)</span></li>
+        <li><span class="step">0.0003</span><span class="work">\(\sin(1/0.0003) \approx -0.1033\)</span></li>
+        <li><span class="step">0.000123</span><span class="work">\(\sin(1/0.000123) \approx -0.3527\)</span></li>
+        <li><span class="step">&minus;0.0000456</span><span class="work">\(\sin(-1/0.0000456) \approx -0.9980\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>The limit does not exist (DNE).</p>
+      <p>The values do not approach any number \(L\). (The calculator must be in radian mode.)</p>
+    </div>
+  </details>
+</section>
+
+<section id="vs">
+  <h2><span class="marker">3.1 &middot; Idea</span>Limit vs function value</h2>
+
+  <p>There is an important distinction between \(x \to a\) and \(x = a\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 410 86" role="img" aria-label="Two number lines. On the left, x is exactly at 1. On the right, x approaches 1 from both sides but is not equal to 1">
+      <path class="axis" d="M20 44L185 44"/>
+      <path class="axis" d="M225 44L390 44"/>
+      <circle class="dot" cx="102" cy="44" r="4.2"/>
+      <text class="label" x="102" y="66" style="text-anchor:middle">1</text>
+      <text class="label-key" x="102" y="26" style="text-anchor:middle">x = 1</text>
+      <circle class="hole" cx="307" cy="44" r="4.2"/>
+      <text class="label" x="307" y="66" style="text-anchor:middle">1</text>
+      <text class="label-key" x="307" y="20" style="text-anchor:middle">x → 1</text>
+      <path class="axis" d="M255 34L292 34"/>
+      <path class="mark" d="M297 34L289 38.2L289 29.8z"/>
+      <path class="axis" d="M359 34L322 34"/>
+      <path class="mark" d="M317 34L325 29.8L325 38.2z"/>
+    </svg>
+    <figcaption>\(x = 1\) is one number. \(x \to 1\) means that \(x\) is close to 1, but not equal to 1.</figcaption>
+  </figure>
+
+  <p>When \(x = 1\), the value of \(f(x)\) is just \(f(1)\): it is what we get by plugging the number 1 into the formula. It is a concept of algebra, not of calculus.</p>
+
+  <p>The notation \(x \to 1\) means \(x\) is <strong>not</strong> equal to 1 but is close to it. The limit \(\lim\limits_{x\to 1} f(x)\) could be the same number as \(f(1)\), or a different one.</p>
+
+  <div class="card">
+    <p class="card-label">Either one can exist without the other</p>
+    <ul class="keys">
+      <li>In many cases, the value \(f(a)\) is not defined at all, yet the limit \(\lim\limits_{x\to a} f(x)\) exists. For example, let \(f(x) = \dfrac{2^x - 2}{x - 1}\). Then \(f(1)\) is not defined because of division by 0, but \(\lim\limits_{x\to 1} f(x) \approx 1.38\).</li>
+      <li>It may also happen that \(f(a)\) exists but \(\lim\limits_{x\to a} f(x)\) does not. The next problem has an example.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Let \(f(x)\) be \(x\) rounded down to an integer. For example, \(f(3.7) = 3\) and \(f(4.23) = 4\). Then \(f(2) = 2\), but it is <strong>not</strong> true that \(f(x)\) approaches 2 as \(x \to 2\). Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Above 2</span><span class="work">\(f(2.001) = 2\)</span></li>
+        <li><span class="step">Below 2</span><span class="work">\(f(1.999) = 1\)</span></li>
+        <li><span class="step">Compare</span><span class="work">these values do not approach a single number \(L\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>The limit as x &rarr; 2 does not exist.</p>
+    </div>
+  </details>
+</section>
+
+<section id="rules">
+  <h2><span class="marker">3.1 &middot; Tool</span>Rules for finding limits</h2>
+
+  <p>For positive <strong>powers of</strong> \(x\), the limit \(\lim\limits_{x\to a} f(x)\) is the same as \(f(a)\). For example,</p>
+
+  \[\lim_{x\to 3} x^2 = 3^2 = 9\]
+
+  \[\lim_{x\to -2} x^3 = (-2)^3 = -8\]
+
+  <p>Limits distribute over <strong>sums, differences, and products</strong>. And constants can be pulled out of limits.</p>
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to 3}(4x^2 - 2x + 5)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Distribute</span><span class="work">\[\lim_{x\to 3}(4x^2) - \lim_{x\to 3}(2x) + \lim_{x\to 3}5\]</span></li>
+        <li><span class="step">Constants out</span><span class="work">\[4\lim_{x\to 3}x^2 - 2\lim_{x\to 3}x + \lim_{x\to 3}5\]</span></li>
+        <li><span class="step">Compute</span><span class="work">\[4\cdot 9 - 2\cdot 3 + 5 = 35\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>35</p>
+    </div>
+  </details>
+
+  <p>This shows that for any <strong>polynomial</strong> \(f\), limits are just the same as function values. For example,</p>
+
+  \[\lim_{x\to 4}\left(x^2 - \frac{x}{3} + 2\right) = 4^2 - \frac43 + 2 = \frac{50}{3}\]
+
+  <p>With <strong>quotients</strong> one must be careful: we can distribute the limit only if this does not create division by 0.</p>
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to 4}\frac{x^2 - x - 2}{3x - 6}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Plug in 4</span><span class="work">\[\frac{4^2 - 4 - 2}{3\cdot 4 - 6} = \frac{10}{6} = \frac53\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>5/3</p>
+      <p>The denominator is not 0, so this approach works.</p>
+    </div>
+  </details>
+</section>
+
+<section id="factoring">
+  <h2><span class="marker">3.1 &middot; Method</span>When we get 0/0</h2>
+
+  <p>Take the same function, but now with \(x \to 2\). Both the numerator and the denominator approach 0. If we tried to work as above, we would get \(\frac00\), which is not a meaningful computation.</p>
+
+  <div class="note">
+    <p class="card-label">Failing is not a proof</p>
+    <p>When an attempt to distribute the limit fails, one should not conclude that the limit does not exist. If we failed to find something, it&rsquo;s not a proof that it does not exist.</p>
+  </div>
+
+  <p>Instead, try to <strong>factor</strong> and cancel something in the formula <strong>before</strong> finding the limit.</p>
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to 2}\frac{x^2 - x - 2}{3x - 6}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Plug in 2</span><span class="work">\[\frac{2^2 - 2 - 2}{3\cdot 2 - 6} = \frac00\]</span></li>
+        <li><span class="step">Factor</span><span class="work">\[\frac{(x-2)(x+1)}{3(x-2)} = \frac{x+1}{3}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\[\lim_{x\to 2}\frac{x+1}{3} = \frac{2+1}{3} = 1\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>1</p>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Important notes</p>
+    <ul class="keys">
+      <li>Only a common <strong>factor</strong> can be canceled, not just any common part of two expressions.</li>
+      <li>Look for \((x - a)\) as a factor.</li>
+    </ul>
+  </div>
+
+  <p>For example, this is correct:</p>
+
+  \[\frac{x(x^2 + 1)}{3x} = \frac{x^2 + 1}{3}\]
+
+  <p>But we cannot cancel \(x\) in \(\dfrac{x^2 + x + 1}{x + 3}\), because here \(x\) is not a factor. It is added to other terms.</p>
+
+  <div class="problem">
+    <p>Find the limit, or determine that it does not exist: \(\displaystyle\lim_{x\to 4}\frac{x^2 - 9x + 20}{x^2 - 3x - 4}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Plug in 4</span><span class="work">we get \(\frac00\), so factor</span></li>
+        <li><span class="step">Factor</span><span class="work">\[\frac{(x-4)(x-5)}{(x-4)(x+1)} = \frac{x-5}{x+1}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\[\lim_{x\to 4}\frac{x-5}{x+1} = \frac{4-5}{4+1} = -\frac15\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;1/5</p>
+    </div>
+  </details>
+</section>
+
+<section id="onesided">
+  <h2><span class="marker">3.1 &middot; Definition</span>One-sided limits</h2>
+
+  <p>When we write \(\lim\limits_{x\to a} f(x) = L\), we mean that \(f(x)\) approaches \(L\) when \(x\) approaches \(a\) (while staying different from \(a\)). For some functions, the behavior of \(f(x)\) depends on whether \(x &lt; a\) or \(x &gt; a\). Think of case-defined functions. In such situations, <strong>one-sided limits</strong> are useful.</p>
+
+  <div class="card">
+    <p class="card-label">Notation</p>
+    <ul class="keys">
+      <li>\(x \to a^+\) means \(x\) approaches \(a\) <strong>from the right</strong>, so that \(x &gt; a\).</li>
+      <li>\(x \to a^-\) means \(x\) approaches \(a\) <strong>from the left</strong>, so that \(x &lt; a\).</li>
+    </ul>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 146" role="img" aria-label="Three number lines with a point a. On the first, x approaches a from the right. On the second, from the left. On the third, from both sides">
+      <path class="axis" d="M20 32L220 32"/>
+      <path class="axis" d="M120 27L120 37"/>
+      <text class="label" x="120" y="52" style="text-anchor:middle">a</text>
+      <path class="axis" d="M178 24L130 24"/>
+      <path class="mark" d="M125 24L133 19.8L133 28.2z"/>
+      <text class="label-key" x="268" y="36" style="text-anchor:end">x → a</text>
+      <text class="label-key sup" x="269" y="30">+</text>
+      <text class="label-soft" x="290" y="36">from the right</text>
+      <path class="axis" d="M20 76L220 76"/>
+      <path class="axis" d="M120 71L120 81"/>
+      <text class="label" x="120" y="96" style="text-anchor:middle">a</text>
+      <path class="axis" d="M62 68L110 68"/>
+      <path class="mark" d="M115 68L107 72.2L107 63.8z"/>
+      <text class="label-key" x="268" y="80" style="text-anchor:end">x → a</text>
+      <text class="label-key sup" x="269" y="74">−</text>
+      <text class="label-soft" x="290" y="80">from the left</text>
+      <path class="axis" d="M20 120L220 120"/>
+      <path class="axis" d="M120 115L120 125"/>
+      <text class="label" x="120" y="140" style="text-anchor:middle">a</text>
+      <path class="axis" d="M178 112L130 112"/>
+      <path class="mark" d="M125 112L133 107.8L133 116.2z"/>
+      <path class="axis" d="M62 112L110 112"/>
+      <path class="mark" d="M115 112L107 116.2L107 107.8z"/>
+      <text class="label-key" x="268" y="124" style="text-anchor:end">x → a</text>
+      <text class="label-soft" x="290" y="124">from both sides</text>
+    </svg>
+    <figcaption>One-sided limits use only the numbers on one side of \(a\).</figcaption>
+  </figure>
+
+  <div class="note">
+    <p class="card-label">Not a negative number</p>
+    <p>\(x \to 5^-\) is not about the number \(-5\). It&rsquo;s just about approaching the number 5 from the left.</p>
+  </div>
+
+  <div class="problem">
+    <p>Suppose that \(\lim\limits_{x\to 5^+} f(x) = 13\) but \(\lim\limits_{x\to 5^-} f(x) = 22\). What can we say about the ordinary (&ldquo;two-sided&rdquo;) limit \(\lim\limits_{x\to 5} f(x)\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>When \(x\) is near 5, \(f(x)\) is sometimes close to 13 and sometimes close to 22.</p>
+      <p class="answer"><span class="tag">Answer</span>The limit does not exist (DNE).</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 240" role="img" aria-label="A graph with a jump at x equals 5. The left piece ends at an open circle at height 22, and the right piece starts at an open circle at height 13">
+          <path class="axis" d="M24 214H366M52 232V14"/>
+          <path class="mark" d="M370 214l-8 -4.5v9zM52 10l-4.5 8h9z"/>
+          <text class="label" x="368" y="232" style="text-anchor:end">x</text>
+          <text class="label" x="61" y="22">y</text>
+          <path class="helper" d="M207 214L207 38"/>
+          <path class="helper" d="M52 110L207 110"/>
+          <path class="helper" d="M52 38L207 38"/>
+          <path class="curve" d="M52.6 45.2L55.2 45.8L57.8 46.3L60.3 46.6L62.9 46.8L65.5 46.8L68.1 46.6L70.6 46.2L73.2 45.7L75.8 45L78.3 44.1L80.9 43.2L83.5 42.1L86.1 41L88.6 39.8L91.2 38.6L93.8 37.3L96.4 36.1L98.9 34.9L101.5 33.8L104.1 32.8L106.7 31.8L109.2 31L111.8 30.3L114.4 29.8L116.9 29.4L119.5 29.2L122.1 29.2L124.7 29.4L127.2 29.7L129.8 30.2L132.4 30.8L135 31.6L137.5 32.5L140.1 33.6L142.7 34.7L145.2 35.9L147.8 37.1L150.4 38.3L153 39.6L155.5 40.8L158.1 41.9L160.7 43L163.3 44L165.8 44.8L168.4 45.5L171 46.1L173.6 46.5L176.1 46.7L178.7 46.8L181.3 46.7L183.8 46.4L186.4 46L189 45.3L191.6 44.6L194.1 43.7L196.7 42.7L199.3 41.6L201.9 40.5L204.4 39.2L207 38"/>
+          <path class="curve" d="M207 110L209.4 109.6L211.8 108.9L214.1 107.9L216.5 106.6L218.9 105.1L221.3 103.3L223.6 101.3L226 99.1L228.4 96.8L230.8 94.4L233.1 92L235.5 89.5L237.9 87.2L240.3 84.9L242.7 82.8L245 80.9L247.4 79.2L249.8 77.7L252.2 76.6L254.5 75.7L256.9 75.1L259.3 74.9L261.7 75L264 75.4L266.4 76.1L268.8 77.1L271.2 78.3L273.5 79.8L275.9 81.4L278.3 83.3L280.7 85.2L283.1 87.2L285.4 89.2L287.8 91.1L290.2 93L292.6 94.8L294.9 96.4L297.3 97.8L299.7 99L302.1 99.9L304.4 100.5L306.8 100.8L309.2 100.8L311.6 100.4L313.9 99.8L316.3 98.8L318.7 97.6L321.1 96L323.5 94.3L325.8 92.3L328.2 90.1L330.6 87.8L333 85.4L335.3 83L337.7 80.6L340.1 78.2L342.5 76L344.8 73.8L347.2 71.9L349.6 70.1"/>
+          <circle class="hole" cx="207" cy="38" r="4.2"/>
+          <circle class="hole" cx="207" cy="110" r="4.2"/>
+          <text class="label-soft" x="44" y="114" style="text-anchor:end">13</text>
+          <text class="label-soft" x="44" y="42" style="text-anchor:end">22</text>
+          <text class="label-soft" x="207" y="232" style="text-anchor:middle">5</text>
+          <text class="label-key" x="275.2" y="58">y = f(x)</text>
+        </svg>
+        <figcaption>To the left of 5, the values \(f(x)\) are close to 22. To the right of 5, they are close to 13.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">General facts</p>
+    <ul class="keys">
+      <li>If the one-sided limits are equal to the same number \(L\), then the ordinary limit is also equal to \(L\).</li>
+      <li>If the one-sided limits are <strong>not</strong> equal, the ordinary limit does not exist.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">3.1 &middot; Method</span>Examples of one-sided limits</h2>
+
+  <div class="problem">
+    <p>Find all three limits at \(a = 0\) for \(f(x) = \dfrac{x}{|x|}\).</p>
+  </div>
+
+  <!-- ADDED: the 2023 notes state this example but do not solve it. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Right</span><span class="work">if \(x &gt; 0\), then \(|x| = x\), so \(f(x) = 1\): \[\lim_{x\to 0^+} f(x) = 1\]</span></li>
+        <li><span class="step">Left</span><span class="work">if \(x &lt; 0\), then \(|x| = -x\), so \(f(x) = -1\): \[\lim_{x\to 0^-} f(x) = -1\]</span></li>
+        <li><span class="step">Two-sided</span><span class="work">the one-sided limits are not equal</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>1 from the right, &minus;1 from the left; the two-sided limit DNE</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 300 150" role="img" aria-label="The graph of x divided by the absolute value of x. It is at height negative 1 for negative x and at height 1 for positive x, with open circles at x equals 0">
+          <path class="axis" d="M20 74H284M150 142V12"/>
+          <path class="mark" d="M288 74l-8 -4.5v9zM150 8l-4.5 8h9z"/>
+          <text class="label" x="286" y="92" style="text-anchor:end">x</text>
+          <text class="label" x="159" y="20">y</text>
+          <path class="curve" d="M27.6 110L150 110"/>
+          <path class="curve" d="M150 38L272.4 38"/>
+          <circle class="hole" cx="150" cy="38" r="4.2"/>
+          <circle class="hole" cx="150" cy="110" r="4.2"/>
+          <text class="label-soft" x="140" y="42" style="text-anchor:end">1</text>
+          <text class="label-soft" x="160" y="114">−1</text>
+        </svg>
+        <figcaption>The graph of \(y = x/|x|\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find all three limits at \(a = 3\) for the case-defined function \[f(x) = \begin{cases} x^2 + 1, &amp; x \le 3 \\ 4x - 2, &amp; x &gt; 3 \end{cases}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">How it works</span><span class="work">\(f(1) = 1^2 + 1 = 2\) and \(f(4) = 4\cdot 4 - 2 = 14\)</span></li>
+        <li><span class="step">Left</span><span class="work">\[\lim_{x\to 3^-} f(x) = \lim_{x\to 3^-}(x^2 + 1) = 10\]</span></li>
+        <li><span class="step">Right</span><span class="work">\[\lim_{x\to 3^+} f(x) = \lim_{x\to 3^+}(4x - 2) = 10\]</span></li>
+        <li><span class="step">Two-sided</span><span class="work">both one-sided limits are 10</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>All three limits are 10.</p>
+    </div>
+  </details>
+</section>
+
+<section id="strategy">
+  <h2><span class="marker">3.1 &middot; Method</span>Strategy for limits (so far)</h2>
+
+  <p>The strategy for finding a limit \(\lim\limits_{x\to a} f(x)\):</p>
+
+  <div class="card">
+    <p class="card-label">Step by step</p>
+    <ol>
+      <li>Try to plug in \(x = a\).</li>
+      <li>If \(f(a)\) exists and the function \(f\) is not case-defined, then the limit is \(f(a)\). If \(f\) is a case-defined function, go to 6.</li>
+      <li>If \(f(a)\) does not exist, this is because it has a denominator that turns to 0 when \(x = a\). Does the numerator also turn to 0? If yes, go to 4; if no, go to 5.</li>
+      <li>Factor both numerator and denominator, and cancel \((x - a)\), or whatever factor is responsible for these things being 0. Return to step 1.</li>
+      <li>This case is in <a href="mat285-3-1-part-2-and-3-2-infinite-limits-and-continuity.html">part 2</a>.</li>
+      <li>For case-defined functions, compare both one-sided limits. If they are the same number, that number is the limit. Otherwise the limit DNE.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Redo the two 0/0 examples with the solutions hidden.</li>
+    <li>Be able to explain the difference between \(\lim\limits_{x\to 2} f(x)\) and \(f(2)\).</li>
+    <li>Say in words what \(x \to 5^-\) means.</li>
+    <li>Go through the strategy for limits, and find an example on this page for each step.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 3.1 part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

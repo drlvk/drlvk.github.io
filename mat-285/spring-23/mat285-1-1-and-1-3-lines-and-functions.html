@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 1.1 and 1.3 &mdash; Lines and functions</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Lines and functions</h1>
+  <p class="standfirst">Sections 1.1 and 1.3. The slope and the equations of a line, then functions: the notation, the domain, the graph, and the intercepts.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#outline">Course outline</a>
+  <a href="#coords">Coordinates</a>
+  <a href="#slope">Slope</a>
+  <a href="#pointslope">Point-slope equation</a>
+  <a href="#slopeint">Slope-intercept equation</a>
+  <a href="#parallel">Parallel and perpendicular</a>
+  <a href="#functions">Functions</a>
+  <a href="#vsequations">Functions vs equations</a>
+  <a href="#domain">Domain</a>
+  <a href="#graph">Graph</a>
+  <a href="#linear">Linear functions</a>
+  <a href="#range">Domain and range</a>
+  <a href="#intercepts">Intercepts</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="outline">
+  <div class="card">
+    <p class="card-label">Outline of the course</p>
+    <ol>
+      <li><strong>Pre-calculus</strong>: linear, exponential, logarithmic, and trigonometric functions.</li>
+      <li><strong>Differential calculus</strong>: limits and derivatives, with applications (related rates, optimization).</li>
+      <li><strong>Integral calculus</strong>: integrals and their relation to derivatives. This part continues in MAT 286.</li>
+    </ol>
+  </div>
+</section>
+
+
+<!-- ==================== Section 1.1 ==================== -->
+
+<section id="coords">
+  <h2><span class="marker">1.1 &middot; Definition</span>The coordinate system</h2>
+
+  <p>To study lines, or other curves, we need the concept of coordinates. The rectangular <strong>coordinate system</strong> consists of two axes: horizontal and vertical.</p>
+
+  <p>Every point of the plane is represented as a pair of numbers \((x, y)\), the <strong>coordinates</strong> of that point. They indicate how far to move from the <strong>origin</strong> \((0,0)\) in the horizontal direction, and how far in the vertical direction. Negative coordinates mean moving in the opposite direction: to the left, or down.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 240" role="img" aria-label="Coordinate plane with two points marked: 4 comma 2, up and to the right of the origin, and negative 1 comma negative 3, down and to the left">
+      <path class="grid" d="M58 108V116M94 108V116M166 108V116M202 108V116M238 108V116M274 108V116M310 108V116M346 108V116"/>
+      <path class="grid" d="M126 208H134M126 176H134M126 144H134M126 80H134M126 48H134"/>
+      <path class="axis" d="M30 112H362M130 230V16"/>
+      <path class="mark" d="M366 112l-8 -4.5v9zM130 12l-4.5 8h9z"/>
+      <text class="label" x="364" y="130" style="text-anchor:end">x</text>
+      <text class="label" x="139" y="24">y</text>
+      <path class="helper" d="M130 48H274V112"/>
+      <path class="helper" d="M130 208H94V112"/>
+      <text class="label-soft" x="274" y="130" style="text-anchor:middle">4</text>
+      <text class="label-soft" x="121" y="52" style="text-anchor:end">2</text>
+      <text class="label-soft" x="94" y="103" style="text-anchor:middle">−1</text>
+      <text class="label-soft" x="139" y="212">−3</text>
+      <circle class="dot" cx="274" cy="48" r="4.2"/>
+      <text class="label-key" x="284" y="41">(4, 2)</text>
+      <circle class="dot" cx="94" cy="208" r="4.2"/>
+      <text class="label-key" x="85" y="213" style="text-anchor:end">(−1, −3)</text>
+    </svg>
+    <figcaption>The point \((4, 2)\) has \(x = 4\) and \(y = 2\): from the origin, go 4 to the right and 2 up. For \((-1, -3)\), go 1 to the left and 3 down.</figcaption>
+  </figure>
+
+  <p>Often the horizontal axis is labeled \(x\) and the vertical one \(y\), but other letters may appear.</p>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 214 160" role="img" aria-label="Axes labeled q horizontally and p vertically, with a demand curve falling from the p axis to the q axis">
+      <path class="axis" d="M14 130H192M46 148V14"/>
+      <path class="mark" d="M196 130l-8 -4.5v9zM46 10l-4.5 8h9z"/>
+      <text class="label" x="194" y="148" style="text-anchor:end">q</text>
+      <text class="label" x="55" y="22">p</text>
+      <path class="curve" d="M46 32Q104 62 164 130"/>
+      <text class="label-soft" x="118" y="66">demand curve</text>
+    </svg>
+    <figcaption>A demand curve: price \(p\) against quantity \(q\).</figcaption>
+  </figure>
+
+  <p>On the vertical axis \(x = 0\), and on the horizontal axis \(y = 0\). We sometimes refer to the four <strong>quadrants</strong> of the coordinate plane. Quadrant 1 is where both coordinates are positive.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 212" role="img" aria-label="Left: points on the coordinate axes, with x equal to 0 on the vertical axis and y equal to 0 on the horizontal axis. Right: the four quadrants, numbered counterclockwise starting from the upper right">
+      <path class="axis" d="M14 108H222M106 204V14"/>
+      <path class="mark" d="M226 108l-8 -4.5v9zM106 10l-4.5 8h9z"/>
+      <text class="label-soft" x="115" y="22">x = 0 on this axis</text>
+      <text class="label-soft" x="224" y="99" style="text-anchor:end">y = 0 on this axis</text>
+      <circle class="dot" cx="34" cy="108" r="4.2"/>
+      <circle class="dot" cx="70" cy="108" r="4.2"/>
+      <circle class="dot" cx="106" cy="108" r="4.2"/>
+      <circle class="dot" cx="178" cy="108" r="4.2"/>
+      <circle class="dot" cx="106" cy="42" r="4.2"/>
+      <circle class="dot" cx="106" cy="174" r="4.2"/>
+      <text class="label-key" x="34" y="128" style="text-anchor:middle">(−2, 0)</text>
+      <text class="label-key" x="70" y="144" style="text-anchor:middle">(−1, 0)</text>
+      <text class="label-key" x="113" y="128">(0, 0)</text>
+      <text class="label-key" x="178" y="128" style="text-anchor:middle">(2, 0)</text>
+      <text class="label-key" x="116" y="47">(0, 3)</text>
+      <text class="label-key" x="116" y="179">(0, −3)</text>
+      <path class="axis" d="M256 108H456M358 204V14"/>
+      <path class="mark" d="M460 108l-8 -4.5v9zM358 10l-4.5 8h9z"/>
+      <text class="label" x="410" y="56" style="text-anchor:middle">1st</text>
+      <text class="label-soft" x="410" y="73" style="text-anchor:middle">x &gt; 0, y &gt; 0</text>
+      <text class="label" x="306" y="56" style="text-anchor:middle">2nd</text>
+      <text class="label-soft" x="306" y="73" style="text-anchor:middle">x &lt; 0, y &gt; 0</text>
+      <text class="label" x="306" y="152" style="text-anchor:middle">3rd</text>
+      <text class="label-soft" x="306" y="169" style="text-anchor:middle">x &lt; 0, y &lt; 0</text>
+      <text class="label" x="410" y="152" style="text-anchor:middle">4th</text>
+      <text class="label-soft" x="410" y="169" style="text-anchor:middle">x &gt; 0, y &lt; 0</text>
+    </svg>
+    <figcaption>Left: points on the axes have a zero coordinate. Right: the axes split the plane into four quadrants, numbered counterclockwise.</figcaption>
+  </figure>
+</section>
+
+<section id="slope">
+  <h2><span class="marker">1.1 &middot; Definition</span>The slope of a line</h2>
+
+  <p>The <strong>slope</strong> of a line measures how steep it is. It can be computed from any two points on the line.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 216" role="img" aria-label="A rising line with two points marked. A right triangle between them has a horizontal side labeled horizontal change and a vertical side labeled vertical change">
+      <path class="axis" d="M24 176H362M70 206V14"/>
+      <path class="mark" d="M366 176l-8 -4.5v9zM70 10l-4.5 8h9z"/>
+      <text class="label" x="364" y="194" style="text-anchor:end">x</text>
+      <text class="label" x="79" y="22">y</text>
+      <path class="curve" d="M28.4 185.8L313.2 12.2"/>
+      <path class="helper" d="M134 121.4H262V43.4"/>
+      <circle class="dot" cx="134" cy="121.4" r="4.2"/>
+      <circle class="dot" cx="262" cy="43.4" r="4.2"/>
+      <text class="label-key" x="128" y="111.4" style="text-anchor:end">first point</text>
+      <text class="label-key" x="254" y="33.4" style="text-anchor:end">second point</text>
+      <text class="label-soft" x="198" y="138.4" style="text-anchor:middle">horizontal change</text>
+      <text class="label-soft" x="270" y="86.4">vertical change</text>
+    </svg>
+    <figcaption>The slope compares the vertical change to the horizontal change between \((x_1, y_1)\) and \((x_2, y_2)\).</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[m = \frac{\text{difference of } y \text{ coordinates}}{\text{difference of } x \text{ coordinates}}\]</li>
+      <li>\[m = \frac{\text{vertical change}}{\text{horizontal change}}\]</li>
+      <li>\[m = \frac{y_2 - y_1}{x_2 - x_1} = \frac{y_1 - y_2}{x_1 - x_2}\]</li>
+    </ul>
+    <p>Either point can go first, as long as the order is the same on the top and on the bottom.</p>
+  </div>
+
+  <div class="problem">
+    <p>Find the slope of the line passing through the points \((3, 8)\) and \((5, 14)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Set up</span><span class="work">\[m = \frac{14 - 8}{5 - 3}\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[m = \frac{6}{2} = 3\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>m = 3</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>The population of Syracuse, measured in thousands of people, was 197 in 1970 and 149 in 2020. Find the slope of the line passing through these two data points.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>Let \(x\) be the year and \(y\) the population in thousands. The two points are \((1970, 197)\) and \((2020, 149)\).</p>
+      <ol class="ledger">
+        <li><span class="step">Set up</span><span class="work">\[m = \frac{149 - 197}{2020 - 1970}\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[m = \frac{-48}{50} = -0.96\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>m = &minus;0.96</p>
+      <p>The slope is negative because the population went down. Its units are thousands of people per year.</p>
+    </div>
+  </details>
+
+  <h3>What the slope tells you</h3>
+
+  <figure class="fig">
+    <svg viewBox="0 0 410 130" role="img" aria-label="Four small graphs: a line going up, a line going down, a horizontal line, and a vertical line">
+      <path class="axis" d="M6 58H86M46 100V16"/>
+      <path class="curve" d="M19 78L73 32"/>
+      <text class="label-soft" x="46" y="124" style="text-anchor:middle">positive</text>
+      <path class="axis" d="M112 58H192M152 100V16"/>
+      <path class="curve" d="M125 32L179 78"/>
+      <text class="label-soft" x="152" y="124" style="text-anchor:middle">negative</text>
+      <path class="axis" d="M218 58H298M258 100V16"/>
+      <path class="curve" d="M226 38L290 38"/>
+      <text class="label-soft" x="258" y="124" style="text-anchor:middle">zero</text>
+      <path class="axis" d="M324 58H404M364 100V16"/>
+      <path class="curve" d="M382 98L382 16"/>
+      <text class="label-soft" x="364" y="124" style="text-anchor:middle">undefined</text>
+    </svg>
+    <figcaption>The sign of the slope says which way the line goes. The slope of a vertical line is undefined.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">The four cases</p>
+    <ul class="keys">
+      <li><strong>Positive</strong> slope: as \(x\) increases, so does \(y\). The line goes up.</li>
+      <li><strong>Negative</strong> slope: as \(x\) increases, \(y\) decreases. The line goes down.</li>
+      <li><strong>Zero</strong> slope: no vertical change. The line is horizontal.</li>
+      <li><strong>Vertical</strong> line: the slope is <strong>undefined</strong>, since the horizontal change is 0 and we cannot divide by 0.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="pointslope">
+  <h2><span class="marker">1.1 &middot; Tool</span>Point-slope equation of a line</h2>
+
+  <p>Knowing the slope of the line is not enough to find its equation. Why? Because many different lines have the same slope.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 400 128" role="img" aria-label="Five parallel lines, all with slope 1. One point is marked, and the line through it is drawn solid while the others are dashed">
+      <path class="curve-2" d="M14 112L106 20"/>
+      <path class="curve-2" d="M72 112L164 20"/>
+      <path class="curve-2" d="M130 112L222 20"/>
+      <path class="curve-2" d="M188 112L280 20"/>
+      <path class="curve" d="M246 112L338 20"/>
+      <circle class="dot" cx="302" cy="56" r="4.2"/>
+      <text class="label-key" x="313" y="64">known point</text>
+    </svg>
+    <figcaption>All of these lines have slope 1. Knowing one point singles out one of them.</figcaption>
+  </figure>
+
+  <p>But if we know the slope \(m\) <strong>and</strong> some point \((x_1, y_1)\) on the line, its equation can be found.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>Point-slope equation: \[y - y_1 = m(x - x_1)\]</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Find the equation of the line for the Syracuse example, and use it to &ldquo;predict&rdquo; the population in 2050. Recall that the population, in thousands, was 197 in 1970 and 149 in 2020.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>We already found the slope \(m = -0.96\). Use the point \((2020, 149)\).</p>
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\[y - 149 = -0.96(x - 2020)\]</span></li>
+        <li><span class="step">Solve for y</span><span class="work">\[y = 149 - 0.96(x - 2020)\]</span></li>
+        <li><span class="step">Set x = 2050</span><span class="work">\[y = 149 - 0.96(30) = 120.2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y &minus; 149 = &minus;0.96(x &minus; 2020); about 120.2 thousand people in 2050</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 341 274" role="img" aria-label="Population of Syracuse falling from 197 thousand in 1970 to 149 thousand in 2020, with a dashed extension of the line reaching 120.2 thousand in 2050">
+          <path class="grid" d="M63.5 242V247 M125.5 242V247 M187.5 242V247 M249.5 242V247 M311.5 242V247 M43 209H48 M43 165H48 M43 121H48 M43 77H48 M43 33H48"/>
+          <path class="axis" d="M48 242H333 M48 242V16"/>
+          <path class="curve" d="M63.5 39.6L218.5 145.2"/>
+          <path class="curve-2" d="M218.5 145.2L311.5 208.6"/>
+          <circle class="dot" cx="63.5" cy="39.6" r="4.5"/>
+          <text class="label-key" x="72.5" y="30.6">197</text>
+          <circle class="dot" cx="218.5" cy="145.2" r="4.5"/>
+          <text class="label-key" x="227.5" y="136.2">149</text>
+          <circle class="dot" cx="311.5" cy="208.6" r="4.5"/>
+          <text class="label-key" x="269.5" y="228.6">120.2</text>
+          <text class="label-soft" x="63.5" y="261" style="text-anchor:middle">1970</text>
+          <text class="label-soft" x="125.5" y="261" style="text-anchor:middle">1990</text>
+          <text class="label-soft" x="187.5" y="261" style="text-anchor:middle">2010</text>
+          <text class="label-soft" x="249.5" y="261" style="text-anchor:middle">2030</text>
+          <text class="label-soft" x="311.5" y="261" style="text-anchor:middle">2050</text>
+          <text class="label-soft" x="39" y="213" style="text-anchor:end">120</text>
+          <text class="label-soft" x="39" y="169" style="text-anchor:end">140</text>
+          <text class="label-soft" x="39" y="125" style="text-anchor:end">160</text>
+          <text class="label-soft" x="39" y="81" style="text-anchor:end">180</text>
+          <text class="label-soft" x="39" y="37" style="text-anchor:end">200</text>
+        </svg>
+        <figcaption>Year on the horizontal axis, population in thousands on the vertical. The line is dashed where it goes past the data.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Which point to use?</p>
+    <p>It does not matter: any point on the line can be used. With \((1970, 197)\) the equation is \(y - 197 = -0.96(x - 1970)\). It looks different but describes the same line, and at \(x = 2050\) it also gives 120.2.</p>
+  </div>
+</section>
+
+<section id="slopeint">
+  <h2><span class="marker">1.1 &middot; Tool</span>Slope-intercept equation of a line</h2>
+
+  <p>The point-slope equation \(y - y_1 = m(x - x_1)\) can be simplified to the slope-intercept equation.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>Slope-intercept equation: \[y = mx + b\]</li>
+    </ul>
+  </div>
+
+  <p>For example, start with the point-slope equation \(y - 3 = 7(x + 1)\). Distributing gives \(y - 3 = 7x + 7\), and adding 3 gives the slope-intercept equation \(y = 7x + 10\).</p>
+
+  <p>The constant term \(b\) shows where the line intersects the \(y\)-axis, because plugging in \(x = 0\) leaves \(y = b\). So it is called the <strong>\(y\)-intercept</strong> of this line.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 220" role="img" aria-label="The line y equals 7x plus 10, crossing the y axis at 10 and the x axis a little to the left of negative 1">
+      <path class="grid" d="M38 160V168M92 160V168M146 160V168M254 160V168M308 160V168"/>
+      <path class="grid" d="M196 129H204M196 94H204M196 59H204"/>
+      <path class="axis" d="M24 164H362M200 212V14"/>
+      <path class="mark" d="M366 164l-8 -4.5v9zM200 10l-4.5 8h9z"/>
+      <text class="label" x="364" y="182" style="text-anchor:end">x</text>
+      <text class="label" x="209" y="22">y</text>
+      <path class="curve" d="M81.2 201.8L264.8 35.2"/>
+      <circle class="dot" cx="200" cy="94" r="4.2"/>
+      <circle class="dot" cx="122.9" cy="164" r="4.2"/>
+      <text class="label-key" x="212" y="100">y-intercept: 10</text>
+      <text class="label-key" x="112.9" y="155" style="text-anchor:end">x-intercept: ?</text>
+      <text class="label-soft" x="146" y="182" style="text-anchor:middle">−1</text>
+      <text class="label-soft" x="254" y="182" style="text-anchor:middle">1</text>
+    </svg>
+    <figcaption>The line \(y = 7x + 10\). The constant term 10 is where the line crosses the \(y\)-axis.</figcaption>
+  </figure>
+
+  <p>One may say this is really the same equation, which can be written either in the point-slope form or in the slope-intercept form.</p>
+
+  <div class="problem">
+    <p>Find the slope-intercept form of the Syracuse population equation.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Point-slope</span><span class="work">\[y - 149 = -0.96(x - 2020)\]</span></li>
+        <li><span class="step">Distribute</span><span class="work">\[y - 149 = -0.96x + 1939.2\]</span></li>
+        <li><span class="step">Add 149</span><span class="work">\[y = -0.96x + 2088.2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = &minus;0.96x + 2088.2</p>
+    </div>
+  </details>
+
+  <h3>The x-intercept</h3>
+
+  <p>The <strong>\(x\)-intercept</strong> of a line is where it crosses the \(x\)-axis. To find it, equate \(y\) to 0 and solve for \(x\).</p>
+
+  <div class="problem">
+    <p>Find the \(x\)-intercept of the Syracuse population line. What does it predict?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Set y = 0</span><span class="work">\[0 = -0.96x + 2088.2\]</span></li>
+        <li><span class="step">Subtract</span><span class="work">\[-2088.2 = -0.96x\]</span></li>
+        <li><span class="step">Divide</span><span class="work">\[x = \frac{-2088.2}{-0.96} \approx 2175\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x &asymp; 2175</p>
+      <p>The line predicts that the population will be 0 by the year 2175.</p>
+    </div>
+  </details>
+
+  <h3>From intercepts to the equation</h3>
+
+  <div class="problem">
+    <p>Can we find the equation of a line if we only know its intercepts? For example, suppose the \(x\)-intercept is 6 and the \(y\)-intercept is \(-4\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>Yes. The intercepts give us two points: \((6, 0)\) and \((0, -4)\).</p>
+      <ol class="ledger">
+        <li><span class="step">Slope</span><span class="work">\[m = \frac{0 - (-4)}{6 - 0} = \frac{4}{6} = \frac{2}{3}\]</span></li>
+        <li><span class="step">Point-slope</span><span class="work">using \((6, 0)\): \[y - 0 = \frac{2}{3}(x - 6)\]</span></li>
+        <li><span class="step">Distribute</span><span class="work">\[y = \frac{2}{3}x - 4\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = (2/3)x &minus; 4</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 226" role="img" aria-label="A line through 0 comma negative 4 on the y axis and 6 comma 0 on the x axis">
+          <path class="grid" d="M46 74V82M106 74V82M136 74V82M166 74V82M196 74V82M226 74V82M256 74V82M286 74V82M316 74V82M346 74V82"/>
+          <path class="grid" d="M72 208H80M72 182H80M72 156H80M72 130H80M72 104H80M72 52H80M72 26H80"/>
+          <path class="axis" d="M24 78H362M76 218V14"/>
+          <path class="mark" d="M366 78l-8 -4.5v9zM76 10l-4.5 8h9z"/>
+          <text class="label" x="364" y="96" style="text-anchor:end">x</text>
+          <text class="label" x="85" y="22">y</text>
+          <path class="curve" d="M31 208L340 29.5"/>
+          <circle class="dot" cx="256" cy="78" r="4.2"/>
+          <circle class="dot" cx="76" cy="182" r="4.2"/>
+          <text class="label-key" x="260" y="99">(6, 0)</text>
+          <text class="label-key" x="89" y="189">(0, −4)</text>
+        </svg>
+        <figcaption>The two intercepts are two points on the line, and two points are enough.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Special cases</p>
+    <ul class="keys">
+      <li>A <strong>horizontal</strong> line has slope \(m = 0\), so its equation is \(y = b\).</li>
+      <li>The slope of a <strong>vertical</strong> line is undefined, so its equation does not fit either of the two forms above. We can write its equation as \(x =\) (some number).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="parallel">
+  <h2><span class="marker">1.1 &middot; Method</span>Parallel and perpendicular lines</h2>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li><strong>Parallel</strong> lines have the same slope.</li>
+      <li>Two lines are <strong>perpendicular</strong> when the product of their slopes is \(-1\), or when one is vertical and the other is horizontal.</li>
+      <li>So for perpendicular lines \[\text{one slope} = \frac{-1}{\text{the other slope}}\]</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Find the point-slope equation of the line that is <strong>parallel</strong> to the line with the equation \(3x + 2y - 2 = 0\) and passes through the point \((1, 10)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>The slope is the same, but what is it? Solve the given equation for \(y\) to find out.</p>
+      <ol class="ledger">
+        <li><span class="step">Isolate 2y</span><span class="work">\[2y = -3x + 2\]</span></li>
+        <li><span class="step">Divide by 2</span><span class="work">\[y = -\frac{3}{2}x + 1\]</span></li>
+        <li><span class="step">Slope</span><span class="work">\(m = -\dfrac{3}{2}\) for both lines</span></li>
+        <li><span class="step">Point-slope</span><span class="work">using \((1, 10)\): \[y - 10 = -\frac{3}{2}(x - 1)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y &minus; 10 = &minus;(3/2)(x &minus; 1)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find the point-slope equation of the line that is <strong>perpendicular</strong> to the line with the equation \(3x + 2y - 2 = 0\) and passes through the point \((1, 10)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Given line</span><span class="work">has slope \(-\dfrac{3}{2}\), as we just found</span></li>
+        <li><span class="step">New slope</span><span class="work">\[m = \frac{-1}{-3/2} = \frac{2}{3}\]</span></li>
+        <li><span class="step">Point-slope</span><span class="work">using \((1, 10)\): \[y - 10 = \frac{2}{3}(x - 1)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y &minus; 10 = (2/3)(x &minus; 1)</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 280" role="img" aria-label="Three lines. The given line falls with slope negative three halves. Through the point 1 comma 10 there is a second line parallel to it and a third line perpendicular to it, meeting the given line at a right angle">
+          <path class="axis" d="M14 232H362M178 272V12"/>
+          <path class="mark" d="M366 232l-8 -4.5v9zM178 8l-4.5 8h9z"/>
+          <text class="label" x="364" y="250" style="text-anchor:end">x</text>
+          <text class="label" x="187" y="20">y</text>
+          <path class="curve-2" d="M59 36.5L213.7 268.6"/>
+          <path class="curve" d="M161 11L324.2 255.8"/>
+          <path class="curve" d="M31.8 170.8L252.8 23.5"/>
+          <path class="axis" d="M120.1 111.9L125.1 119.4L117.6 124.4"/>
+          <circle class="dot" cx="195" cy="62" r="4.2"/>
+          <text class="label-key" x="205" y="67">(1, 10)</text>
+          <text class="label-soft" x="68" y="37.5">given, slope −3/2</text>
+          <text class="label-soft" x="273" y="166">parallel, slope −3/2</text>
+          <text class="label-soft" x="18" y="192.5">perpendicular, slope 2/3</text>
+        </svg>
+        <figcaption>The given line \(3x + 2y - 2 = 0\) (dashed), and the parallel and perpendicular lines through \((1, 10)\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+
+<!-- ==================== Section 1.3 ==================== -->
+
+<section id="functions">
+  <h2><span class="marker">1.3 &middot; Definition</span>Properties of functions</h2>
+
+  <p>Generally, a <strong>function</strong> is any kind of procedure that turns an input into an output.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 400 96" role="img" aria-label="A function drawn as a machine: the input x enters a box labeled function, and the output y leaves it">
+      <rect class="box" x="150" y="20" width="100" height="52" rx="3"/>
+      <text class="label" x="200" y="51" style="text-anchor:middle">function</text>
+      <path class="axis" d="M40 46H140"/>
+      <path class="mark" d="M148 46l-9 -5v10z"/>
+      <path class="axis" d="M252 46H352"/>
+      <path class="mark" d="M360 46l-9 -5v10z"/>
+      <text class="label-soft" x="88" y="34" style="text-anchor:middle">input</text>
+      <text class="label-soft" x="306" y="34" style="text-anchor:middle">output</text>
+      <text class="label-key" x="88" y="68" style="text-anchor:middle">x</text>
+      <text class="label-key" x="306" y="68" style="text-anchor:middle">y</text>
+    </svg>
+    <figcaption>A function as a machine that turns the input into the output.</figcaption>
+  </figure>
+
+  <p>In this course we deal with a particular kind of function, where the input is a single number, and so is the output. Such functions are often described by a <strong>formula</strong>.</p>
+
+  <p>For example, &ldquo;add 20% tip&rdquo; is a function that we might write as</p>
+
+  \[y = x + \frac{20}{100}x, \qquad \text{or} \qquad y = 1.2x\]
+
+  <p>where \(x\) is the total cost of dinner (input) and \(y\) is the amount to be paid (output).</p>
+
+  <p>Compare that to the following line. What is different here?</p>
+
+  \[T(x) = x + \frac{20}{100}x\]
+
+  <p>This time we give a name to the function itself: it is called \(T\). And we did not give any name to the output, but it can be referred to as \(T(x)\), meaning &ldquo;the output you get if you plug \(x\) into \(T\).&rdquo;</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 400 96" role="img" aria-label="The same machine, now labeled T: the input x enters the box and the output T of x leaves it">
+      <rect class="box" x="150" y="20" width="100" height="52" rx="3"/>
+      <text class="label" x="200" y="51" style="text-anchor:middle">T</text>
+      <path class="axis" d="M40 46H140"/>
+      <path class="mark" d="M148 46l-9 -5v10z"/>
+      <path class="axis" d="M252 46H352"/>
+      <path class="mark" d="M360 46l-9 -5v10z"/>
+      <text class="label-soft" x="88" y="34" style="text-anchor:middle">input</text>
+      <text class="label-soft" x="306" y="34" style="text-anchor:middle">output</text>
+      <text class="label-key" x="88" y="68" style="text-anchor:middle">x</text>
+      <text class="label-key" x="306" y="68" style="text-anchor:middle">T(x)</text>
+    </svg>
+    <figcaption>Now the machine itself has a name, \(T\), and its output is called \(T(x)\).</figcaption>
+  </figure>
+
+  <div class="note">
+    <p class="card-label">Not multiplication</p>
+    <p>\(T(x)\) does <strong>not</strong> mean \(T\) times \(x\). It means plugging \(x\) into \(T\).</p>
+  </div>
+
+  <p>This notation makes it easier to work with inputs of various forms: the input does not always have to be a single letter.</p>
+
+  <div class="problem">
+    <p>For the function \(T(x) = x + \frac{20}{100}x = 1.2x\), find:</p>
+    <p><strong>a)</strong> \(T(70)\) &nbsp;&nbsp; <strong>b)</strong> \(T(x-2)\) &nbsp;&nbsp; <strong>c)</strong> \(T(a+h) - T(a)\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">a)</span><span class="work">\[T(70) = 1.2\cdot 70 = 84\]</span></li>
+        <li><span class="step">b)</span><span class="work">\[T(x-2) = 1.2(x-2)\]</span></li>
+        <li><span class="step">c) Plug in</span><span class="work">\[T(a+h) - T(a) = 1.2(a+h) - 1.2a\]</span></li>
+        <li><span class="step">c) Simplify</span><span class="work">\[= 1.2a + 1.2h - 1.2a = 1.2h\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>84; &nbsp; 1.2(x &minus; 2); &nbsp; 1.2h</p>
+    </div>
+  </details>
+</section>
+
+<section id="vsequations">
+  <h2><span class="marker">1.3 &middot; Method</span>Functions vs equations</h2>
+
+  <p>To get a function, it is not enough to have an equation with two letters in it.</p>
+
+  <div class="problem">
+    <p>The equation \(x^2 + y^2 = 25\) somehow relates \(x\) and \(y\), but it does <strong>not</strong> define \(y\) as a function of \(x\). Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Isolate</span><span class="work">\[y^2 = 25 - x^2\]</span></li>
+        <li><span class="step">Solve for y</span><span class="work">\(y = \sqrt{25 - x^2}\) or \(y = -\sqrt{25 - x^2}\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>We do not get one solution for y.</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>On the other hand, rewrite the equation \(\dfrac{6}{x} + \dfrac{2}{y} = 5\) in a way that makes it clear that \(y\) is a function of \(x\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Isolate</span><span class="work">\[\frac{2}{y} = 5 - \frac{6}{x}\]</span></li>
+        <li><span class="step">Solve for y</span><span class="work">\[y = \frac{2}{\,5 - \dfrac{6}{x}\,}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = 2 / (5 &minus; 6/x)</p>
+      <p>We can solve this equation for \(y\) and get a unique solution, so \(y\) is a function of \(x\).</p>
+    </div>
+  </details>
+</section>
+
+<section id="domain">
+  <h2><span class="marker">1.3 &middot; Method</span>The domain of a function</h2>
+
+  <p>Not every number is acceptable input for a function. Sometimes the input jams the machine and nothing comes out of it. Typical reasons:</p>
+  <ul>
+    <li>trying to divide by zero;</li>
+    <li>trying to take the square root of a negative number.</li>
+  </ul>
+
+  <p>The <strong>domain</strong> of a function consists of all input values which the function accepts.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <p>To find the domain, examine all square roots and all denominators in the function.</p>
+    <ul class="keys">
+      <li>The content of each <strong>square root</strong> must be \(\ge 0\).</li>
+      <li>Each <strong>denominator</strong> must not be 0.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Find the domain of \(f(x) = \dfrac{3 + \sqrt{4x + 2}}{8 - 4x}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Square root</span><span class="work">\(4x + 2 \ge 0\), so \(4x \ge -2\), so \(x \ge -\dfrac{1}{2}\)</span></li>
+        <li><span class="step">Denominator</span><span class="work">\(8 - 4x \ne 0\), so \(4x \ne 8\), so \(x \ne 2\)</span></li>
+        <li><span class="step">Combine</span><span class="work">both conditions must hold</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x &ge; &minus;1/2, except 2</p>
+      <p>In interval notation, this is \(\left[-\frac12, 2\right) \cup (2, \infty)\).</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 420 82" role="img" aria-label="Number line shaded from negative one half to the right without end, with a filled endpoint at negative one half and an open circle at 2">
+          <path class="axis" d="M14 44H402"/>
+          <path class="mark" d="M410 44l-9 -5v10z"/>
+          <path class="grid" d="M72 40V48M128 40V48M184 40V48M240 40V48M296 40V48M352 40V48"/>
+          <text class="label-soft" x="72" y="64" style="text-anchor:middle">−1</text>
+          <text class="label-soft" x="128" y="64" style="text-anchor:middle">0</text>
+          <text class="label-soft" x="184" y="64" style="text-anchor:middle">1</text>
+          <text class="label-soft" x="296" y="64" style="text-anchor:middle">3</text>
+          <text class="label-soft" x="352" y="64" style="text-anchor:middle">4</text>
+          <path class="band" d="M100 44H240"/>
+          <path class="band" d="M240 44H398"/>
+          <circle class="dot" cx="100" cy="44" r="4.2"/>
+          <circle class="hole" cx="240" cy="44" r="4.2"/>
+          <text class="label-key" x="100" y="28" style="text-anchor:middle">−1/2</text>
+          <text class="label-key" x="240" y="28" style="text-anchor:middle">2</text>
+        </svg>
+        <figcaption>Filled dot at \(-\frac12\), because the square root allows 0. Open dot at 2, because that input is excluded.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="graph">
+  <h2><span class="marker">1.3 &middot; Method</span>The graph of a function</h2>
+
+  <p>The coordinate system allows us to graph any function \(f\): for each number \(x\) in the domain of \(f\), we mark the point \((x, y)\) where \(y = f(x)\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 220" role="img" aria-label="The parabola y equals x squared minus 2x, with the points negative 2 comma 8 and 3 comma 3 marked and dashed lines from each point to the x axis">
+      <path class="grid" d="M48 178V186M94 178V186M186 178V186M232 178V186M278 178V186M324 178V186"/>
+      <path class="axis" d="M18 182H362M140 212V14"/>
+      <path class="mark" d="M366 182l-8 -4.5v9zM140 10l-4.5 8h9z"/>
+      <text class="label" x="364" y="200" style="text-anchor:end">x</text>
+      <text class="label" x="149" y="22">y</text>
+      <path class="curve" d="M42.5 24.8L48.4 38.9L54.2 52.3L60.1 65.2L66 77.5L71.9 89.3L77.8 100.4L83.7 110.9L89.6 120.9L95.4 130.2L101.3 139L107.2 147.2L113.1 154.8L119 161.8L124.9 168.2L130.7 174L136.6 179.3L142.5 183.9L148.4 188L154.3 191.4L160.2 194.3L166 196.6L171.9 198.3L177.8 199.4L183.7 200L189.6 199.9L195.5 199.2L201.4 198L207.2 196.2L213.1 193.7L219 190.7L224.9 187.1L230.8 182.9L236.7 178.2L242.5 172.8L248.4 166.8L254.3 160.3L260.2 153.2L266.1 145.5L272 137.1L277.8 128.2L283.7 118.8L289.6 108.7L295.5 98L301.4 86.7L307.3 74.9L313.2 62.5L319 49.4L324.9 35.8"/>
+      <path class="helper" d="M48 182L48 38"/>
+      <path class="helper" d="M278 182L278 128"/>
+      <circle class="dot" cx="48" cy="38" r="4.2"/>
+      <circle class="dot" cx="278" cy="128" r="4.2"/>
+      <text class="label-key" x="60" y="43">(−2, 8)</text>
+      <text class="label-key" x="288" y="136">(3, 3)</text>
+      <text class="label-soft" x="48" y="200" style="text-anchor:middle">−2</text>
+      <text class="label-soft" x="278" y="200" style="text-anchor:middle">3</text>
+    </svg>
+    <figcaption>The graph of \(y = x^2 - 2x\). Plugging in \(x = 3\) gives \(y = 3\); plugging in \(x = -2\) gives \(y = 8\).</figcaption>
+  </figure>
+
+  <p>Since \(y\) is a function of \(x\), the graph meets every vertical line <strong>at most once</strong>. There can be at most one output for a given input.</p>
+
+  <p>For example, a circle is not the graph of any function. Neither is a curve that turns back.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 196" role="img" aria-label="Left: a circle crossed twice by a vertical line. Right: a curve that rises, then bends back to the left, also crossed twice by a vertical line">
+      <path class="axis" d="M18 98H218M112 186V16"/>
+      <path class="mark" d="M222 98l-8 -4.5v9zM112 12l-4.5 8h9z"/>
+      <text class="label" x="220" y="116" style="text-anchor:end">x</text>
+      <text class="label" x="121" y="24">y</text>
+      <circle class="curve" cx="112" cy="98" r="62"/>
+      <path class="helper" d="M150 178L150 20"/>
+      <circle class="dot" cx="150" cy="49" r="4.2"/>
+      <circle class="dot" cx="150" cy="147" r="4.2"/>
+      <path class="axis" d="M262 166H458M284 182V16"/>
+      <path class="mark" d="M462 166l-8 -4.5v9zM284 12l-4.5 8h9z"/>
+      <text class="label" x="460" y="184" style="text-anchor:end">x</text>
+      <text class="label" x="293" y="24">y</text>
+      <path class="curve" d="M284 158L294 158L303.6 157.8L312.8 157.4L321.6 156.7L329.9 155.8L337.9 154.6L345.5 153.3L352.6 151.7L359.4 150L365.7 148L371.7 145.9L377.2 143.5L382.3 141L387 138.3L391.3 135.5L395.2 132.4L398.7 129.2L401.8 125.9L404.5 122.4L406.8 118.8L408.6 115L410.1 111.1L411.1 107L411.7 102.8L411.9 98.6L411.8 94.2L411.2 89.7L410.2 85.1L408.7 80.4L406.9 75.6L404.7 70.7L402 65.8L399 60.8L395.5 55.7L391.6 50.5L387.3 45.3L382.6 40L377.5 34.7L371.9 29.4L366 24"/>
+      <path class="helper" d="M388 176L388 18"/>
+      <circle class="dot" cx="388" cy="137.7" r="4.2"/>
+      <circle class="dot" cx="388" cy="46.1" r="4.2"/>
+    </svg>
+    <figcaption>Neither of these is the graph of a function \(y = f(x)\): each dashed line is one input, and it gets two outputs.</figcaption>
+  </figure>
+
+  <p>The comic <a href="https://xkcd.com/2289/">xkcd 2289</a> has a curve like the one on the right: its &ldquo;scenario 4&rdquo; fails this test.</p>
+</section>
+
+<section id="linear">
+  <h2><span class="marker">1.3 &middot; Application</span>Linear functions in applications</h2>
+
+  <p>A function of the form \(f(x) = mx + b\) is called a <strong>linear function</strong> because its graph is a line.</p>
+
+  <p>Linear functions are popular in applications because the equation of a line can be found from just two data points, as we did above. Of course, the assumption that some real-world function (like population as a function of year) <strong>is linear</strong> may be true or false in practice.</p>
+
+  <p>The <strong>cost</strong> as a function of quantity produced is often assumed to be linear.</p>
+
+  <div class="problem">
+    <p>Suppose 10 units cost $40 to produce and 20 units cost $70. Find the cost equation, assuming it is linear.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>Use \(x\) for the number of units and \(y\) for the cost. The two points are \((10, 40)\) and \((20, 70)\).</p>
+      <ol class="ledger">
+        <li><span class="step">Slope</span><span class="work">\[m = \frac{70 - 40}{20 - 10} = 3\]</span></li>
+        <li><span class="step">Point-slope</span><span class="work">using \((10, 40)\): \[y - 40 = 3(x - 10)\]</span></li>
+        <li><span class="step">Solve for y</span><span class="work">\[y = 3x - 30 + 40 = 3x + 10\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>C(x) = 3x + 10</p>
+    </div>
+  </details>
+</section>
+
+<section id="range">
+  <h2><span class="marker">1.3 &middot; Definition</span>Domain and range</h2>
+
+  <p>What if the graph never meets some vertical line? That happens when \(x\) is not in the domain of the function. An example is \(y = \sqrt{x - 3}\).</p>
+
+  <!-- ADDED: the 2023 notes leave space here but have no drawing. -->
+  <figure class="fig">
+    <svg viewBox="0 0 380 204" role="img" aria-label="The graph of y equals the square root of x minus 3 starts at 3 comma 0 and rises slowly to the right. A dashed vertical line at x equals 1 does not meet it">
+      <path class="grid" d="M87 156V164M120 156V164M153 156V164M186 156V164M219 156V164M252 156V164M285 156V164M318 156V164M351 156V164"/>
+      <path class="grid" d="M50 114H58M50 68H58"/>
+      <path class="axis" d="M24 160H366M54 190V14"/>
+      <path class="mark" d="M370 160l-8 -4.5v9zM54 10l-4.5 8h9z"/>
+      <text class="label" x="368" y="178" style="text-anchor:end">x</text>
+      <text class="label" x="63" y="22">y</text>
+      <path class="band" d="M153 160H358"/>
+      <path class="band" d="M54 160V24"/>
+      <path class="curve" d="M153 160L153.1 157.1L153.5 154.3L154.1 151.4L155 148.6L156.2 145.7L157.6 142.9L159.2 140L161.1 137.2L163.3 134.3L165.7 131.5L168.3 128.6L171.3 125.8L174.4 122.9L177.9 120.1L181.5 117.2L185.5 114.4L189.7 111.5L194.1 108.7L198.8 105.8L203.7 103L208.9 100.1L214.4 97.3L220.1 94.4L226.1 91.6L232.3 88.7L238.8 85.8L245.5 83L252.5 80.1L259.7 77.3L267.2 74.4L274.9 71.6L282.9 68.7L291.1 65.9L299.6 63L308.4 60.2L317.4 57.3L326.7 54.5L336.2 51.6L345.9 48.8L356 45.9"/>
+      <path class="helper" d="M87 190L87 22"/>
+      <circle class="dot" cx="153" cy="160" r="4.2"/>
+      <circle class="dot" cx="54" cy="160" r="4.2"/>
+      <text class="label-soft" x="95" y="34">x = 1 misses the graph</text>
+      <text class="label-soft" x="153" y="180" style="text-anchor:middle">3</text>
+      <text class="label-soft" x="95" y="180">1</text>
+      <text class="label-key" x="186" y="180">domain: x ≥ 3</text>
+    </svg>
+    <figcaption>The graph of \(y = \sqrt{x-3}\). Flattened onto the horizontal axis it covers \(x \ge 3\), which is the domain. Flattened onto the vertical axis it covers \(y \ge 0\).</figcaption>
+  </figure>
+
+  <p>If the graph of a function intersects some horizontal line \(y = b\), this means that the value \(b\) is attained by the function: it is a possible output. A graph can intersect a horizontal line more than once, or not at all.</p>
+
+  <!-- ADDED: the 2023 notes leave space here but have no drawing. -->
+  <figure class="fig">
+    <svg viewBox="0 0 380 222" role="img" aria-label="The parabola y equals x squared minus 2x with three horizontal lines. The line y equals 3 meets it twice, the line y equals negative 1 touches it once at the bottom, and the line y equals negative 2 does not meet it">
+      <path class="axis" d="M18 142H362M130 214V14"/>
+      <path class="mark" d="M366 142l-8 -4.5v9zM130 10l-4.5 8h9z"/>
+      <text class="label" x="364" y="160" style="text-anchor:end">x</text>
+      <text class="label" x="139" y="22">y</text>
+      <path class="curve" d="M67.5 20.6L72 32.5L76.4 44L80.8 54.9L85.3 65.3L89.7 75.2L94.1 84.6L98.6 93.5L103 101.9L107.5 109.8L111.9 117.2L116.3 124L120.8 130.4L125.2 136.2L129.6 141.6L134.1 146.4L138.5 150.7L142.9 154.5L147.4 157.8L151.8 160.6L156.3 162.9L160.7 164.7L165.1 166L169.6 166.7L174 167L178.4 166.7L182.9 166L187.3 164.7L191.7 162.9L196.2 160.6L200.6 157.8L205.1 154.5L209.5 150.7L213.9 146.4L218.4 141.6L222.8 136.2L227.2 130.4L231.7 124L236.1 117.2L240.5 109.8L245 101.9L249.4 93.5L253.9 84.6L258.3 75.2L262.7 65.3L267.2 54.9L271.6 44L276 32.5L280.5 20.6"/>
+      <path class="helper" d="M30 67L290 67"/>
+      <text class="label-soft" x="294" y="71">y = 3: twice</text>
+      <path class="helper" d="M30 167L290 167"/>
+      <text class="label-soft" x="294" y="171">y = −1: once</text>
+      <path class="helper" d="M30 192L290 192"/>
+      <text class="label-soft" x="294" y="196">y = −2: never</text>
+      <circle class="dot" cx="86" cy="67" r="4.2"/>
+      <circle class="dot" cx="262" cy="67" r="4.2"/>
+      <circle class="dot" cx="174" cy="167" r="4.2"/>
+    </svg>
+    <figcaption>The graph of \(y = x^2 - 2x\) again. The values 3 and \(-1\) are attained; the value \(-2\) is not.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Compare</p>
+    <ul class="keys">
+      <li>The <strong>domain</strong> of a function consists of all possible inputs. It is what we get if we flatten the graph onto the horizontal axis.</li>
+      <li>The <strong>range</strong> of a function consists of all its output values. It is what we get if we flatten the graph onto the vertical axis.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="intercepts">
+  <h2><span class="marker">1.3 &middot; Method</span>Intercepts</h2>
+
+  <p>The intersections of a graph with the coordinate axes are called <strong>intercepts</strong>. They are important because they indicate special situations, when one of the two variables \(x, y\) turns to zero.</p>
+
+  <div class="card">
+    <p class="card-label">Finding the intercepts</p>
+    <ul class="keys">
+      <li>The \(y\)-<strong>intercept</strong> is where the graph crosses the \(y\)-axis. Plug \(x = 0\) into the function. There is at most one such intercept.</li>
+      <li>The \(x\)-<strong>intercepts</strong> are where the graph crosses the \(x\)-axis. Set \(y = 0\) and solve for \(x\). There may be several.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>For the function \(y = 2x + 3 - x^2\), find <strong>a)</strong> its \(y\)-intercept, &nbsp; <strong>b)</strong> its \(x\)-intercepts.</p>
+  </div>
+
+  <!-- ADDED: the 2023 notes state this example but do not solve it. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">a) Set x = 0</span><span class="work">\[y = 2(0) + 3 - 0^2 = 3\]</span></li>
+        <li><span class="step">b) Set y = 0</span><span class="work">\[2x + 3 - x^2 = 0\]</span></li>
+        <li><span class="step">Rearrange</span><span class="work">\[x^2 - 2x - 3 = 0\]</span></li>
+        <li><span class="step">Factor</span><span class="work">\[(x - 3)(x + 1) = 0\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[x = 3 \quad\text{or}\quad x = -1\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y-intercept 3; &nbsp; x-intercepts &minus;1 and 3</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 216" role="img" aria-label="The parabola y equals 2x plus 3 minus x squared, opening downward, crossing the x axis at negative 1 and 3 and the y axis at 3">
+          <path class="grid" d="M62 136V144M106 136V144M194 136V144M238 136V144M282 136V144M326 136V144"/>
+          <path class="grid" d="M146 192H154M146 166H154M146 114H154M146 88H154M146 62H154M146 36H154"/>
+          <path class="axis" d="M24 140H362M150 208V14"/>
+          <path class="mark" d="M366 140l-8 -4.5v9zM150 10l-4.5 8h9z"/>
+          <text class="label" x="364" y="158" style="text-anchor:end">x</text>
+          <text class="label" x="159" y="22">y</text>
+          <path class="curve" d="M81.8 205.1L86.5 191.3L91.1 178.1L95.8 165.4L100.5 153.4L105.2 142L109.8 131.1L114.5 120.8L119.2 111.1L123.9 102L128.6 93.5L133.2 85.6L137.9 78.3L142.6 71.5L147.2 65.4L151.9 59.8L156.6 54.8L161.3 50.4L165.9 46.6L170.6 43.3L175.3 40.7L180 38.6L184.6 37.2L189.3 36.3L194 36L198.7 36.3L203.3 37.2L208 38.6L212.7 40.7L217.4 43.3L222.1 46.6L226.7 50.4L231.4 54.8L236.1 59.8L240.7 65.4L245.4 71.5L250.1 78.3L254.8 85.6L259.4 93.5L264.1 102L268.8 111.1L273.5 120.8L278.1 131.1L282.8 142L287.5 153.4L292.2 165.4L296.9 178.1L301.5 191.3L306.2 205.1"/>
+          <circle class="dot" cx="106" cy="140" r="4.2"/>
+          <circle class="dot" cx="282" cy="140" r="4.2"/>
+          <circle class="dot" cx="150" cy="62" r="4.2"/>
+          <text class="label-key" x="97" y="131" style="text-anchor:end">(−1, 0)</text>
+          <text class="label-key" x="291" y="131">(3, 0)</text>
+          <text class="label-key" x="141" y="56" style="text-anchor:end">(0, 3)</text>
+        </svg>
+        <figcaption>One \(y\)-intercept, two \(x\)-intercepts.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+  <ul class="checklist">
+    <li>Memorize the slope formula, the point-slope equation, and the slope-intercept equation.</li>
+    <li>Redo the parallel and perpendicular examples with the solutions hidden.</li>
+    <li>For the domain example, list the square roots and denominators before solving anything.</li>
+    <li>Be able to say why a circle is not the graph of a function.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Sections 1.1 and 1.3</p>
+</footer>
+
+</div>
+</body>
+</html>

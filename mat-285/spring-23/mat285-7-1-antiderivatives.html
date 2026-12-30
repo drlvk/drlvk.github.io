@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 7.1 &mdash; Antiderivatives</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Antiderivatives</h1>
+  <p class="standfirst">Section 7.1. How to recover a function from its derivative. Integral notation, rules for integration, and how to find the constant.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">Antiderivatives</a>
+  <a href="#notation">Integral notation</a>
+  <a href="#rules">Rules</a>
+  <a href="#more">More functions</a>
+  <a href="#examples">Examples</a>
+  <a href="#constant">The constant</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">7.1 &middot; Definition</span>Antiderivatives</h2>
+
+  <p>The word &ldquo;antiderivative&rdquo; refers to recovering a function from its derivative.</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <ul class="keys">
+      <li>If \(F' = f\), then \(F\) is an <strong>antiderivative</strong> of \(f\).</li>
+    </ul>
+  </div>
+
+  <p>For example: the speed of an object is the derivative of its position. If we know the position \(F(t)\), we know how to find the speed: it is \(F'(t)\). But if we know the speed \(F'(t)\), how do we find the position?</p>
+
+  <p>We know that \((x^3)' = 3x^2\), so \(x^3\) is an antiderivative of \(3x^2\). But we quickly encounter a complication: every function has <strong>many</strong> antiderivatives. The function \(x^3 + 17\) is also an antiderivative of \(3x^2\).</p>
+
+  <div class="problem">
+    <p>Check that both functions \(F(x) = x^2 + 4\) and \(G(x) = x^2 - 49\) are antiderivatives of the function \(f(x) = 2x\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Check</span><span class="work">\((x^2 + 4)' = 2x + 0 = 2x\) and \((x^2 - 49)' = 2x - 0 = 2x\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>both derivatives are 2x</p>
+    </div>
+  </details>
+
+  <p>To describe all possible antiderivatives of the function \(f(x) = 2x\), we can use the notation with an &ldquo;integration constant&rdquo;:</p>
+
+  \[F(x) = x^2 + C\]
+
+  <p>Without additional information we cannot find what \(C\) is, so we leave it in the answer. In the same way, the antiderivatives of \(3x^2\) are \(x^3 + C\).</p>
+</section>
+
+<section id="notation">
+  <h2><span class="marker">7.1 &middot; Notation</span>The indefinite integral</h2>
+
+  <p>Another name for an antiderivative is an <strong>indefinite integral</strong> (the word indefinite refers to having this constant \(C\) that we cannot determine). It comes with the notation</p>
+
+  \[\int f(x)\,dx\]
+
+  <p>Using the integral notation, the example above is written as</p>
+
+  \[\int 2x\,dx = x^2 + C\]
+
+  <p>There are three parts in the notation for integrals:</p>
+
+  <ul>
+    <li>The symbol of integration \(\int\) (originally, a stretched-out letter S)</li>
+    <li>The function being integrated (here, \(2x\))</li>
+    <li>The notation for the variable of integration: \(dx\) means we integrate with respect to the variable \(x\)</li>
+  </ul>
+
+  <div class="note">
+    <p class="card-label">The last part matters</p>
+    <p>\(\int 2x\) may be clear, but \(\int(x + b)\) or \(\int 2\) are ambiguous without \(dx\).</p>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Big picture</p>
+    <ul class="keys">
+      <li>The <strong>derivative</strong> is the rate of change of some quantity.</li>
+      <li>The <strong>integral</strong> recovers a quantity from its rate of change.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="rules">
+  <h2><span class="marker">7.1 &middot; Rule</span>Rules for integration</h2>
+
+  <h3>Constant factors</h3>
+
+  <p>Since constant factors can be pulled out of derivatives, they can be pulled out of integrals as well.</p>
+
+  \[\int 10\cdot 2x\,dx = 10\int 2x\,dx = 10x^2 + C\]
+
+  <div class="note">
+    <p class="card-label">Only one constant</p>
+    <p>Why don&rsquo;t we write \(10(x^2 + C) = 10x^2 + 10C\)? Because \(10C\) is just an undetermined constant, so it&rsquo;s easier to call it \(C\). We add \(+\,C\) at the end. Only one is needed.</p>
+  </div>
+
+  <h3>Sums and differences</h3>
+
+  <p>Since derivatives distribute over sums and differences, so do integrals.</p>
+
+  \[\int (2x + 3x^2)\,dx = \int 2x\,dx + \int 3x^2\,dx\]
+
+  \[= x^2 + x^3 + C\]
+
+  <p>There is no need for \(x^2 + C + x^3 + C\), one \(C\) is enough.</p>
+
+  <h3>Powers</h3>
+
+  <p>We can integrate \(x^a\) by reversing the formula for its derivative. If taking the derivative, we would <strong>multiply</strong> the expression by its exponent and <strong>then reduce</strong> the exponent by 1. To reverse the process, we should <strong>increase</strong> the exponent by 1 and <strong>then divide</strong> by it. For example, \((x^7)' = 7x^6\), and to undo this,</p>
+
+  \[\frac{7x^{6+1}}{7} = x^7\]
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[\int x^a\,dx = \frac{x^{a+1}}{a+1} + C\]</li>
+    </ul>
+    <p>This works for every number \(a\) except \(-1\).</p>
+  </div>
+
+  <p>Try a few examples to make sure this works.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int x^3\,dx\) &nbsp;&nbsp; <strong>2.</strong> \(\displaystyle\int 12\sqrt{x}\,dx\) &nbsp;&nbsp; <strong>3.</strong> \(\displaystyle\int\left(\frac{3}{x^2} + 7\right)dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">1</span><span class="work">\[\int x^3\,dx = \frac{x^4}{4} + C\]Check: \(\left(\dfrac{x^4}{4}\right)' = \dfrac14\cdot 4x^3 = x^3\).</span></li>
+        <li><span class="step">2</span><span class="work">\[12\int x^{1/2}\,dx = 12\left(\frac{x^{3/2}}{3/2}\right) + C\]\[= 12\cdot\frac23x^{3/2} + C = 8x^{3/2} + C\]</span></li>
+        <li><span class="step">3</span><span class="work">\[\int 3x^{-2}\,dx + \int 7\,dx\]\[= 3\,\frac{x^{-1}}{-1} + 7x + C = \frac{-3}{x} + 7x + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1) x&#8308;/4 + C &nbsp; (2) 8x<sup>3/2</sup> + C &nbsp; (3) &minus;3/x + 7x + C</p>
+      <p>In the last example, note that \(7 = 7x^0\), so \(\displaystyle\int 7x^0\,dx = 7\cdot\frac{x^1}{1} + C = 7x + C\).</p>
+    </div>
+  </details>
+</section>
+
+<section id="more">
+  <h2><span class="marker">7.1 &middot; Rule</span>More functions we can integrate</h2>
+
+  <p>The formula \(\int x^a\,dx = \dfrac{x^{a+1}}{a+1} + C\) breaks down when \(a = -1\), because \(\dfrac{x^0}{0}\) does not make sense. So we cannot use it to integrate \(1/x\). But fortunately, we already know a function whose derivative is \(1/x\).</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[\int \frac1x\,dx = \ln|x| + C\]</li>
+      <li>\[\int e^x\,dx = e^x + C\]</li>
+      <li>\[\int e^{kx}\,dx = \frac1ke^{kx} + C\]</li>
+    </ul>
+  </div>
+
+  <p>In the first formula, we use the absolute value so that the formula works for both \(x &gt; 0\) and \(x &lt; 0\). The second one comes from recalling that \((e^x)' = e^x\).</p>
+
+  <p>More generally, for any constant \(k\) we have \((e^{kx})' = ke^{kx}\) by the chain rule, and this gives the third formula. For example, \((e^{3x})' = 3e^{3x}\), and therefore</p>
+
+  \[\int e^{3x}\,dx = \frac13e^{3x} + C\]
+
+  <p>What we really do here is recall some derivative rules and &ldquo;read them backwards&rdquo;. This works for trigonometric functions too.</p>
+
+  <table>
+    <caption>Trigonometric integrals</caption>
+    <thead><tr><th scope="col">Since</th><th scope="col">We have</th></tr></thead>
+    <tbody>
+      <tr><td>\((\sin x)' = \cos x\)</td><td>\(\int\cos x\,dx = \sin x + C\)</td></tr>
+      <tr><td>\((\cos x)' = -\sin x\)</td><td>\(\int\sin x\,dx = -\cos x + C\)</td></tr>
+      <tr><td>\((\tan x)' = \sec^2 x\)</td><td>\(\int\sec^2 x\,dx = \tan x + C\)</td></tr>
+    </tbody>
+  </table>
+
+  <p>The minus sign in the second row comes from \(\int\sin x\,dx = -\int(-\sin x)\,dx\).</p>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">7.1 &middot; Practice</span>Additional examples</h2>
+
+  <p>Remember: we do not have a &ldquo;product rule&rdquo; or &ldquo;quotient rule&rdquo; for integrals. We should rewrite the formula so it&rsquo;s not a product or quotient anymore.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int\frac{6 - 8x^4}{x^2}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">divide each term by \(x^2\): \[\int (6x^{-2} - 8x^2)\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[6\,\frac{x^{-1}}{-1} - 8\,\frac{x^3}{3} + C\]\[= -\frac6x - \frac83x^3 + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;6/x &minus; (8/3)x&sup3; + C</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Not a quotient of integrals</p>
+    <p>It is wrong to write \(\dfrac{\int(6 - 8x^4)\,dx}{\int x^2\,dx}\). An integral can be distributed over \(+\) and \(-\), but not over multiplication or division.</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\displaystyle\int\left(e^{5x} + 6\sqrt{x}\right)dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integrate</span><span class="work">with \(\sqrt{x} = x^{1/2}\): \[\frac15e^{5x} + 6\,\frac{x^{3/2}}{3/2} + C\]\[= \frac15e^{5x} + 4x^{3/2} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/5)e<sup>5x</sup> + 4x<sup>3/2</sup> + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> \(\displaystyle\int\left(5 + 4\sin x + \frac{6}{e^{3x}}\right)dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">\[\int (5 + 4\sin x + 6e^{-3x})\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">for the last term, \(k = -3\): \[5x - 4\cos x + 6\cdot\left(\frac{1}{-3}\right)e^{-3x} + C\]\[= 5x - 4\cos x - 2e^{-3x} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>5x &minus; 4 cos x &minus; 2e<sup>&minus;3x</sup> + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>4.</strong> (WeBWorK) \(\displaystyle\int t^3(t^6 + 6t^{-3} - 12)\,dt\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Expand</span><span class="work">there is no integration rule for products: \[\int (t^9 + 6 - 12t^3)\,dt\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\frac{t^{10}}{10} + 6t - 12\,\frac{t^4}{4} + C\]\[= \frac{t^{10}}{10} + 6t - 3t^4 + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>t&sup1;&#8304;/10 + 6t &minus; 3t&#8308; + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> (WeBWorK) \(\displaystyle\int\frac{\sqrt{x} + 6}{\sqrt[3]{x}}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">as powers. When dividing, subtract the exponents: \(\frac12 - \frac13 = \frac16\). \[\int \frac{x^{1/2} + 6}{x^{1/3}}\,dx = \int (x^{1/6} + 6x^{-1/3})\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\frac{x^{7/6}}{7/6} + 6\,\frac{x^{2/3}}{2/3} + C\]\[= \frac67x^{7/6} + 9x^{2/3} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(6/7)x<sup>7/6</sup> + 9x<sup>2/3</sup> + C</p>
+    </div>
+  </details>
+</section>
+
+<section id="constant">
+  <h2><span class="marker">7.1 &middot; Method</span>Finding the constant of integration</h2>
+
+  <p>If we are given additional information, we can find the value of the constant \(C\) in the integral.</p>
+
+  <div class="card">
+    <p class="card-label">Three steps</p>
+    <ol>
+      <li>Integrate, getting a formula with \(C\).</li>
+      <li>Plug in the additional information and solve for \(C\).</li>
+      <li>State the final answer with a specific value of \(C\).</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p>Given that \(f'(x) = 12x^3 - 5e^x\) and \(f(1) = 10\), determine \(f(x)\) completely.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integrate</span><span class="work">\[f(x) = \int (12x^3 - 5e^x)\,dx\]\[= 12\,\frac{x^4}{4} - 5e^x + C\]\[= 3x^4 - 5e^x + C\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\(x = 1\), and equate to 10: \[3\cdot 1^4 - 5e^1 + C = 10\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\(3 - 5e + C = 10\), so \(C = 7 + 5e\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f(x) = 3x&#8308; &minus; 5e<sup>x</sup> + 7 + 5e</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize the integrals of \(x^a\), \(\dfrac1x\), \(e^{kx}\), \(\cos x\), and \(\sin x\).</li>
+    <li>Check the answers to the additional examples by taking their derivatives.</li>
+    <li>Find \(f(x)\) if \(f'(x) = 6x^2 + 2\) and \(f(0) = 3\). The answer is \(f(x) = 2x^3 + 2x + 3\).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 7.1</p>
+</footer>
+
+</div>
+</body>
+</html>

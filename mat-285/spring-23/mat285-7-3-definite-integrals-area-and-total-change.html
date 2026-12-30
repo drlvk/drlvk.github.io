@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 7.3 &mdash; Definite integrals, area, and total change</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Definite integrals, area, and total change</h1>
+  <p class="standfirst">Section 7.3. A definite integral is an area, and it is also a total change. The Fundamental Theorem of Calculus says how to find it with an antiderivative.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#warmup">Warm-up</a>
+  <a href="#definite">Definite integrals</a>
+  <a href="#areas">Areas from geometry</a>
+  <a href="#ftc">Fundamental Theorem</a>
+  <a href="#change">Total change</a>
+  <a href="#properties">Properties</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="warmup">
+  <h2><span class="marker">7.2 &middot; Warm-up</span>Substitution problems from WeBWorK</h2>
+
+  <div class="note">
+    <p class="card-label">What to choose</p>
+    <p>Try \(u =\) the expression inside a function, or raised to a power, or in the denominator. Then look for \(du\) in the integral.</p>
+  </div>
+
+  <!-- ADDED: complete solutions of problems 2, 3, 4, and 6. The 2023 notes have only the choice of u for 2 and 3, nothing for 4, and only the first step of 6. -->
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int y^3\sqrt{3y^4+2}\,dy\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = 3y^4 + 2\), so \(\dfrac{du}{dy} = 12y^3\), and \(y^3\,dy = \dfrac{1}{12}\,du\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int\frac{1}{12}\sqrt{u}\,du = \frac{1}{12}\cdot\frac{u^{3/2}}{3/2} + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[= \frac{1}{12}\cdot\frac23(3y^4+2)^{3/2} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/18)(3y&#8308; + 2)<sup>3/2</sup> + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\displaystyle\int 5x^4e^{9x^5}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(9x^5\) is inside of a function, so \(u = 9x^5\). Then \(du = 45x^4\,dx\), and \(5x^4\,dx = \dfrac19\,du\).</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int\frac19e^u\,du = \frac19e^u + C = \frac19e^{9x^5} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/9)e<sup>9x&#8309;</sup> + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> \(\displaystyle\int\frac{2x}{(x+9)^8}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = x + 9\), since \(x + 9\) is raised to a power. Then \(du = dx\) and \(x = u - 9\).</span></li>
+        <li><span class="step">Rewrite</span><span class="work">\[\int\frac{2(u-9)}{u^8}\,du\]\[= \int(2u^{-7} - 18u^{-8})\,du\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[= -\frac13u^{-6} + \frac{18}{7}u^{-7} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;(1/3)(x + 9)&#8315;&#8310; + (18/7)(x + 9)&#8315;&#8311; + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>4.</strong> \(\displaystyle\int\frac{1}{x(\ln x)^4}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = \ln x\), since \(\ln x\) is raised to a power. Then \(du = \dfrac1x\,dx\).</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int u^{-4}\,du = \frac{u^{-3}}{-3} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;1/(3(ln x)&sup3;) + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> \(\displaystyle\int\frac{\sec^2x}{4+\tan x}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Choose</span><span class="work">with \(u = \sec x\) we would need \(du = \sec x\tan x\,dx\), and we don&rsquo;t have this. With \(u = 4 + \tan x\) we get \(du = \sec^2x\,dx\), which we have.</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int\frac1u\,du = \ln|u| + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>ln|4 + tan x| + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>6.</strong> \(\displaystyle\int(\cos 4x + \sin 6x)\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Split</span><span class="work">\[\int\cos(4x)\,dx + \int\sin(6x)\,dx\]</span></li>
+        <li><span class="step">Substitute</span><span class="work">\(u = 4x\) in the first integral, and \(u = 6x\) in the second: \[= \frac14\sin(4x) - \frac16\cos(6x) + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/4) sin(4x) &minus; (1/6) cos(6x) + C</p>
+    </div>
+  </details>
+</section>
+
+<section id="definite">
+  <h2><span class="marker">7.3 &middot; Definition</span>The definite integral</h2>
+
+  <p>Most concepts of calculus have both a geometric interpretation and a physical interpretation. For example, the derivative is:</p>
+
+  <ul>
+    <li>the slope of a tangent line (geometry)</li>
+    <li>the speed of an object (physics)</li>
+  </ul>
+
+  <p>The same is true for the concept we study today: the <strong>definite integral</strong>. Its notation is similar to the indefinite integral but there are two extra things:</p>
+
+  \[\int_{a}^{b} f(x)\,dx\]
+
+  <p>The extra things are the <strong>limits of integration</strong>: this integral is from \(a\) to \(b\). For example, \(\int_1^4\sqrt{x}\,dx\) is the integral of \(\sqrt{x}\) from 1 to 4.</p>
+
+  <div class="card">
+    <p class="card-label">Geometric interpretation</p>
+    <ul class="keys">
+      <li>The definite integral \(\int_a^b f(x)\,dx\) is the <strong>area under the curve</strong> \(y = f(x)\).</li>
+    </ul>
+    <p>This interpretation applies when the graph of \(f\) stays above the horizontal axis on the interval \([a, b]\), that is, when \(f(x) \ge 0\).</p>
+  </div>
+
+  <p>For example, \(\int_1^4\sqrt{x}\,dx\) is equal to the shaded area below.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 420 200" role="img" aria-label="The graph of the square root of x from 0 to 5. The region under the graph between x equals 1 and x equals 4 is shaded, and a few thin rectangles are drawn inside of it">
+      <path class="box" d="M112 160L112 98L117.1 95.7L122.2 93.5L127.3 91.4L132.4 89.3L137.5 87.3L142.6 85.3L147.7 83.4L152.8 81.6L157.9 79.8L163 78L168.1 76.2L173.2 74.5L178.3 72.9L183.4 71.2L188.5 69.6L193.6 68L198.7 66.5L203.8 65L208.9 63.5L214 62L219.1 60.5L224.2 59.1L229.3 57.7L234.4 56.3L239.5 54.9L244.6 53.5L249.7 52.2L254.8 50.8L259.9 49.5L265 48.2L270.1 46.9L275.2 45.7L280.3 44.4L285.4 43.2L290.5 42L295.6 40.7L300.7 39.5L305.8 38.3L310.9 37.2L316 36L316 160z"/>
+      <path class="helper" d="M112 98L129 98"/>
+      <path class="helper" d="M129 160L129 90.7"/>
+      <path class="helper" d="M129 160L129 90.7"/>
+      <path class="helper" d="M129 90.7L146 90.7"/>
+      <path class="helper" d="M146 160L146 84.1"/>
+      <path class="helper" d="M146 160L146 84.1"/>
+      <path class="helper" d="M146 84.1L163 84.1"/>
+      <path class="helper" d="M163 160L163 78"/>
+      <path class="helper" d="M163 160L163 78"/>
+      <path class="helper" d="M163 78L180 78"/>
+      <path class="helper" d="M180 160L180 72.3"/>
+      <path class="helper" d="M180 160L180 72.3"/>
+      <path class="helper" d="M180 72.3L197 72.3"/>
+      <path class="helper" d="M197 160L197 67"/>
+      <path class="axis" d="M14 160H406M44 186V16"/>
+      <path class="mark" d="M410 160l-8 -4.5v9zM44 12l-4.5 8h9z"/>
+      <text class="label" x="408" y="178" style="text-anchor:end">x</text>
+      <text class="label" x="53" y="24">y</text>
+      <path class="curve" d="M44 160L44.1 157.2L44.6 154.4L45.2 151.6L46.2 148.8L47.5 146L49 143.2L50.8 140.4L52.9 137.6L55.2 134.8L57.9 132L60.8 129.2L64 126.4L67.4 123.6L71.2 120.8L75.2 118L79.5 115.2L84.1 112.4L88.9 109.6L94.1 106.8L99.5 104L105.2 101.2L111.1 98.4L117.4 95.6L123.9 92.8L130.7 90L137.8 87.2L145.1 84.4L152.8 81.6L160.7 78.8L168.8 76L177.3 73.2L186 70.4L195.1 67.6L204.4 64.8L213.9 62L223.8 59.2L233.9 56.4L244.3 53.6L255 50.8L266 48L277.2 45.2L288.7 42.4L300.5 39.6L312.6 36.8L324.9 34L337.5 31.2L350.4 28.4L363.6 25.6L377.1 22.8L390.8 20"/>
+      <text class="label" x="112" y="178" style="text-anchor:middle">1</text>
+      <text class="label" x="316" y="178" style="text-anchor:middle">4</text>
+      <text class="label" x="248" y="40.6" style="text-anchor:end">y = √x</text>
+    </svg>
+    <figcaption>The integral of \(\sqrt{x}\) from 1 to 4 is the shaded area. We can imagine filling the region with thin rectangles.</figcaption>
+  </figure>
+
+  <p>It is not very easy to find this area, but one can imagine inscribing many thin rectangles into this shape and summing their areas. Archimedes of Syracuse used a version of this method about 2200 years ago to solve such problems. It turns out,</p>
+
+  \[\int_{1}^{4} \sqrt{x}\,dx = \frac{14}{3} \approx 4.66667\]
+
+  <p>The modern approach to such calculations is based on the Fundamental Theorem of Calculus, which we will encounter soon. For now, the main points are:</p>
+
+  <ol>
+    <li>When we compute a definite integral, we get a <strong>number</strong>, not a function. Compare it to the indefinite integral \(\int\sqrt{x}\,dx = \frac23x^{3/2} + C\).</li>
+    <li>The definite integral of a nonnegative function is the <strong>area under its graph</strong>.</li>
+  </ol>
+</section>
+
+<section id="areas">
+  <h2><span class="marker">7.3 &middot; Practice</span>Using area formulas from geometry</h2>
+
+  <p>The second fact allows us to find the values of certain integrals using the area formulas from geometry. What area formulas do we know?</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 112" role="img" aria-label="Area formulas: a rectangle with base b and height h, a triangle with base b and height h, and a circle with radius r">
+      <rect class="box" x="40" y="18" width="96" height="62"/>
+      <text class="label" x="88" y="54" style="text-anchor:middle">bh</text>
+      <text class="label-soft" x="88" y="98" style="text-anchor:middle">b</text>
+      <text class="label-soft" x="30" y="54" style="text-anchor:end">h</text>
+      <path class="box" d="M196 80L270 18L306 80z"/>
+      <path class="helper" d="M270 18L270 80"/>
+      <text class="label" x="247" y="71" style="text-anchor:middle">½ bh</text>
+      <text class="label-soft" x="251" y="98" style="text-anchor:middle">b</text>
+      <text class="label-soft" x="276" y="50">h</text>
+      <circle class="box" cx="406" cy="56" r="42"/>
+      <path class="axis" d="M406 56L436 26"/>
+      <circle class="dot" cx="406" cy="56" r="4.2"/>
+      <text class="label-soft" x="416" y="34" style="text-anchor:end">r</text>
+      <text class="label" x="410" y="80" style="text-anchor:end">πr</text>
+      <text class="label sup" x="411" y="74">2</text>
+    </svg>
+    <figcaption>Three area formulas: rectangle, triangle, circle.</figcaption>
+  </figure>
+
+  <p>Let&rsquo;s evaluate the following integrals by interpreting them as areas.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int_0^2 3x\,dx\) &nbsp;&nbsp; <strong>2.</strong> \(\displaystyle\int_4^{10} 5\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">1</span><span class="work">triangle with vertices \((0, 0)\), \((2, 0)\), and \((2, 6)\): \[\frac12\cdot 2\cdot 6 = 6\]</span></li>
+        <li><span class="step">2</span><span class="work">rectangle: \(6\cdot 5 = 30\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1) 6 &nbsp; (2) 30</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 474 196" role="img" aria-label="Left: the triangle under the line y equals 3x from 0 to 2, with base 2 and height 6. Right: the rectangle under the horizontal line y equals 5 from 4 to 10, with base 6 and height 5">
+          <path class="box" d="M60 156L60 156L148 36L148 156z"/>
+          <path class="axis" d="M20 156H196M60 182V18"/>
+          <path class="mark" d="M200 156l-8 -4.5v9zM60 14l-4.5 8h9z"/>
+          <text class="label" x="198" y="174" style="text-anchor:end">x</text>
+          <text class="label" x="69" y="26">y</text>
+          <path class="curve" d="M42.4 180L159 21"/>
+          <text class="label-soft" x="148" y="174" style="text-anchor:middle">2</text>
+          <text class="label-soft" x="155" y="100">6</text>
+          <text class="label" x="119.4" y="134" style="text-anchor:middle">area 6</text>
+          <text class="label" x="112.8" y="52" style="text-anchor:end">y = 3x</text>
+          <path class="box" d="M340 156L340 56L445 56L445 156z"/>
+          <path class="axis" d="M250 156H462M270 182V18"/>
+          <path class="mark" d="M466 156l-8 -4.5v9zM270 14l-4.5 8h9z"/>
+          <text class="label" x="464" y="174" style="text-anchor:end">x</text>
+          <text class="label" x="279" y="26">y</text>
+          <path class="curve" d="M296.2 56L455.5 56"/>
+          <text class="label-soft" x="340" y="174" style="text-anchor:middle">4</text>
+          <text class="label-soft" x="445" y="174" style="text-anchor:middle">10</text>
+          <text class="label" x="392.5" y="110" style="text-anchor:middle">area 30</text>
+          <text class="label" x="375" y="46" style="text-anchor:middle">y = 5</text>
+          <text class="label-soft" x="452" y="110">5</text>
+        </svg>
+        <figcaption>Left: a triangle with base 2 and height 6. Right: a rectangle with base \(10 - 4 = 6\) and height 5.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> \(\displaystyle\int_{-1}^2(4x+5)\,dx\) &nbsp;&nbsp; <strong>4.</strong> \(\displaystyle\int_{-3}^3\sqrt{9-x^2}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">3</span><span class="work">the line \(y = 4x + 5\) goes from \((-1, 1)\) to \((2, 13)\). The width is \(2 - (-1) = 3\). A rectangle with a triangle on top: \[3\cdot 1 + \frac12\cdot 3\cdot 12 = 3 + 18 = 21\]</span></li>
+        <li><span class="step">4</span><span class="work">\(y = \sqrt{9-x^2}\) means \(x^2 + y^2 = 9\) with \(y \ge 0\). This is the top half of the circle of radius 3: \[\frac12\pi\cdot 3^2 = \frac{9\pi}{2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(3) 21 &nbsp; (4) 9&pi;/2</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 474 220" role="img" aria-label="Left: the region under the line y equals 4x plus 5 from negative 1 to 2, divided into a rectangle with area 3 and a triangle with area 18. Right: the top half of a circle with radius 3">
+          <path class="box" d="M42 184L42 172.5L168 34.5L168 184z"/>
+          <path class="axis" d="M16 184H208M84 208V16"/>
+          <path class="mark" d="M212 184l-8 -4.5v9zM84 12l-4.5 8h9z"/>
+          <text class="label" x="210" y="202" style="text-anchor:end">x</text>
+          <text class="label" x="93" y="24">y</text>
+          <path class="helper" d="M42 172.5L168 172.5"/>
+          <path class="curve" d="M33.6 181.7L174.3 27.6"/>
+          <text class="label-soft" x="42" y="202" style="text-anchor:middle">−1</text>
+          <text class="label-soft" x="168" y="202" style="text-anchor:middle">2</text>
+          <text class="label" x="138.6" y="142.6" style="text-anchor:middle">area 18</text>
+          <text class="label" x="175" y="178">area 3</text>
+          <text class="label-soft" x="38" y="166.5" style="text-anchor:end">(−1, 1)</text>
+          <text class="label-soft" x="160" y="32.5" style="text-anchor:end">(2, 13)</text>
+          <path class="box" d="M262 150L262 150L265 127L268 117.7L271 110.8L274 105.1L277 100.3L280 96L283 92.2L286 88.8L289 85.7L292 82.9L295 80.4L298 78L301 75.8L304 73.9L307 72.1L310 70.4L313 68.9L316 67.5L319 66.3L322 65.1L325 64.1L328 63.3L331 62.5L334 61.8L337 61.3L340 60.8L343 60.5L346 60.2L349 60.1L352 60L355 60.1L358 60.2L361 60.5L364 60.8L367 61.3L370 61.8L373 62.5L376 63.3L379 64.1L382 65.1L385 66.3L388 67.5L391 68.9L394 70.4L397 72.1L400 73.9L403 75.8L406 78L409 80.4L412 82.9L415 85.7L418 88.8L421 92.2L424 96L427 100.3L430 105.1L433 110.8L436 117.7L439 127L442 150L442 150z"/>
+          <path class="curve" d="M442 150L441.7 142.9L440.9 135.9L439.5 129L437.6 122.2L435.1 115.6L432.2 109.1L428.7 103L424.8 97.1L420.4 91.5L415.6 86.4L410.5 81.6L404.9 77.2L399 73.3L392.9 69.8L386.4 66.9L379.8 64.4L373 62.5L366.1 61.1L359.1 60.3L352 60L344.9 60.3L337.9 61.1L331 62.5L324.2 64.4L317.6 66.9L311.1 69.8L305 73.3L299.1 77.2L293.5 81.6L288.4 86.4L283.6 91.5L279.2 97.1L275.3 103L271.8 109.1L268.9 115.6L266.4 122.2L264.5 129L263.1 135.9L262.3 142.9L262 150"/>
+          <path class="axis" d="M248 150H464M352 186V34"/>
+          <path class="mark" d="M468 150l-8 -4.5v9zM352 30l-4.5 8h9z"/>
+          <text class="label" x="466" y="168" style="text-anchor:end">x</text>
+          <text class="label" x="361" y="42">y</text>
+          <text class="label-soft" x="262" y="168" style="text-anchor:middle">−3</text>
+          <text class="label-soft" x="442" y="168" style="text-anchor:middle">3</text>
+          <path class="axis" d="M352 150L417.9 88.7"/>
+          <text class="label" x="390" y="106" style="text-anchor:end">3</text>
+        </svg>
+        <figcaption>Left: a rectangle and a triangle above it. Right: a half of the circle with radius 3.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> \(\displaystyle\int_0^3\sqrt{9-x^2}\,dx\). Think how this is different.</p>
+  </div>
+
+  <!-- ADDED: the answer. The 2023 notes leave it as a question. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Quarter</span><span class="work">now \(x\) goes only from 0 to 3, so we get a quarter of the circle: \[\frac14\pi\cdot 3^2 = \frac{9\pi}{4}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>9&pi;/4</p>
+    </div>
+  </details>
+</section>
+
+<section id="ftc">
+  <h2><span class="marker">7.4 &middot; Theorem</span>The Fundamental Theorem of Calculus</h2>
+
+  <p>This theorem (from section 7.4) gives us a different way to find definite integrals, using antiderivatives.</p>
+
+  <div class="card">
+    <p class="card-label">Fundamental Theorem of Calculus</p>
+    <p>Suppose that \(f\) is a continuous function on \([a, b]\) and \(F\) is its antiderivative (meaning \(F' = f\)). Then</p>
+    <ul class="keys">
+      <li>\[\int_{a}^{b} f(x)\,dx = F(b) - F(a)\]</li>
+    </ul>
+  </div>
+
+  <p>Let&rsquo;s use this theorem to find some of the integrals from above.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int_0^2 3x\,dx\). What is \(f(x)\) here? What is \(F(x)\), its antiderivative?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Functions</span><span class="work">\(f(x) = 3x\) and \(F(x) = 3\cdot\dfrac{x^2}{2}\)</span></li>
+        <li><span class="step">Values</span><span class="work">\(F(2) = 3\cdot\dfrac{4}{2} = 6\) and \(F(0) = 0\)</span></li>
+        <li><span class="step">Subtract</span><span class="work">\(F(2) - F(0) = 6 - 0 = 6\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>6, the same as the area of the triangle</p>
+      <p>The constant \(C\) cancels out of \(F(b) - F(a)\), so we don&rsquo;t need it at all.</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\displaystyle\int_1^4\sqrt{x}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Functions</span><span class="work">\(f(x) = x^{1/2}\) and \(F(x) = \dfrac{x^{3/2}}{3/2} = \dfrac23x^{3/2}\)</span></li>
+        <li><span class="step">Values</span><span class="work">\[F(4) = \frac23\cdot 4^{3/2} = \frac23\cdot 8 = \frac{16}{3}\]\[F(1) = \frac23\cdot 1^{3/2} = \frac23\]</span></li>
+        <li><span class="step">Subtract</span><span class="work">\[\frac{16}{3} - \frac23 = \frac{14}{3}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>14/3</p>
+    </div>
+  </details>
+
+  <h3>Vertical bar notation</h3>
+
+  <p>Since \(F\) can be a complicated function, the vertical bar notation is often used for the difference \(F(b) - F(a)\).</p>
+
+  \[\left.F(x)\right|_{a}^{b} = F(b) - F(a)\]
+
+  <p>The last example can be written like this:</p>
+
+  \[\int_{1}^{4} \sqrt{x}\,dx = \left.\frac23x^{3/2}\right|_{1}^{4} = \frac{16}{3} - \frac23 = \frac{14}{3}\]
+
+  <p>Another example of this notation:</p>
+
+  \[\left.\left(x^5 + \sin x - \ln x\right)\right|_{3}^{7}\]
+
+  \[= (7^5 + \sin 7 - \ln 7)\]
+
+  \[{} - (3^5 + \sin 3 - \ln 3)\]
+</section>
+
+<section id="change">
+  <h2><span class="marker">7.3 &middot; Application</span>Definite integrals as total change</h2>
+
+  <p>Let&rsquo;s give a physical interpretation to the Fundamental Theorem of Calculus. Recall it says that if \(F' = f\), then \(\int_a^b f(x)\,dx = F(b) - F(a)\).</p>
+
+  <ul>
+    <li>The derivative is the rate of change. So, in this formula \(F\) is some quantity, and \(f\) is the rate of change of \(F\).</li>
+    <li>The difference \(F(b) - F(a)\) is the <strong>total change</strong> of the quantity \(F\) from time \(a\) to time \(b\).</li>
+  </ul>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>The integral of the rate of change is the total change.</li>
+    </ul>
+    <p>This interpretation makes sense for both positive and negative \(f\) since the rate of change can have either sign.</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>1.</strong> A population of bees increases at a rate of \(200 + 10t + 0.1t^2\) per day. If there are 1000 bees initially (at time \(t = 0\)), how many will be there after 4 days?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Total change</span><span class="work">\[\int_{0}^{4} (200 + 10t + 0.1t^2)\,dt\]\[= \left.\left(200t + 5t^2 + 0.1\,\frac{t^3}{3}\right)\right|_{0}^{4}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[\left(200\cdot 4 + 5\cdot 4^2 + 0.1\cdot\frac{4^3}{3}\right) - 0\]\[= 800 + 80 + \frac{64}{30} \approx 882\]</span></li>
+        <li><span class="step">Population</span><span class="work">it will increase by 882. It was 1000 initially, so it becomes 1882.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>about 1882 bees</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> (WeBWorK) Oil is leaking out of a ruptured tanker at the rate of \(r(t) = 50e^{-0.03t}\) thousand liters per minute. (a) At what rate is the oil leaking out at \(t = 0\) and at \(t = 60\)? (b) How many thousands of liters leak out during the first hour?</p>
+  </div>
+
+  <!-- ADDED: the numeric value of r(60). The 2023 notes leave it for the calculator. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rates</span><span class="work">\[r(0) = 50e^0 = 50\]\[r(60) = 50e^{-0.03\cdot 60} \approx 8.26\]</span></li>
+        <li><span class="step">Total change</span><span class="work">over the interval from 0 to 60. Recall \(\int e^{kt}\,dt = \dfrac1ke^{kt} + C\): \[\int_{0}^{60} 50e^{-0.03t}\,dt = \left.50\,\frac{e^{-0.03t}}{-0.03}\right|_{0}^{60}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= \frac{50}{-0.03}\left(e^{-1.8} - e^0\right) \approx 1391\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 50 and about 8.26 thousand liters per minute &nbsp; (b) about 1391 thousand liters</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 150" role="img" aria-label="The graph of the leak rate, a decreasing curve that starts at 50 when t is 0. The area under it from 0 to 60 is shaded">
+          <path class="box" d="M50 112L50 27L56.6 30.7L63.2 34.3L69.8 37.7L76.4 41L83 44.1L89.6 47.1L96.2 50L102.8 52.7L109.4 55.3L116 57.8L122.6 60.2L129.2 62.5L135.8 64.6L142.4 66.7L149 68.7L155.6 70.6L162.2 72.4L168.8 74.2L175.4 75.9L182 77.4L188.6 79L195.2 80.4L201.8 81.8L208.4 83.1L215 84.4L221.6 85.6L228.2 86.8L234.8 87.9L241.4 89L248 90L254.6 90.9L261.2 91.9L267.8 92.7L274.4 93.6L281 94.4L287.6 95.2L294.2 95.9L300.8 96.6L307.4 97.3L314 97.9L314 112z"/>
+          <path class="axis" d="M28 112H368M50 138V16"/>
+          <path class="mark" d="M372 112l-8 -4.5v9zM50 12l-4.5 8h9z"/>
+          <text class="label" x="370" y="130" style="text-anchor:end">t</text>
+          <text class="label" x="59" y="24">rate</text>
+          <path class="curve" d="M50 27L55.1 29.9L60.3 32.7L65.4 35.5L70.5 38.1L75.7 40.6L80.8 43.1L85.9 45.5L91.1 47.8L96.2 50L101.3 52.1L106.5 54.2L111.6 56.2L116.7 58.1L121.9 59.9L127 61.7L132.1 63.4L137.3 65.1L142.4 66.7L147.5 68.3L152.7 69.8L157.8 71.2L162.9 72.6L168.1 74L173.2 75.3L178.3 76.6L183.5 77.8L188.6 79L193.7 80.1L198.9 81.2L204 82.3L209.1 83.3L214.3 84.3L219.4 85.2L224.5 86.1L229.7 87L234.8 87.9L239.9 88.7L245.1 89.5L250.2 90.3L255.3 91L260.5 91.8L265.6 92.5L270.7 93.1L275.9 93.8L281 94.4L286.1 95L291.3 95.6L296.4 96.2L301.5 96.7L306.7 97.2L311.8 97.7L316.9 98.2L322.1 98.7L327.2 99.2L332.3 99.6L337.5 100L342.6 100.4L347.7 100.8L352.9 101.2L358 101.6"/>
+          <text class="label-soft" x="314" y="130" style="text-anchor:middle">60</text>
+          <text class="label-soft" x="42" y="32" style="text-anchor:end">50</text>
+        </svg>
+        <figcaption>The shaded area is the total amount of oil, in thousands of liters.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="properties">
+  <h2><span class="marker">7.3 &middot; Rule</span>Properties of definite integrals</h2>
+
+  <p>The first two properties are the same as for derivatives and for indefinite integrals.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li><strong>Constant factor rule</strong>: the factor can be pulled out of the integral. \[\int_{a}^{b} cf(x)\,dx = c\int_{a}^{b} f(x)\,dx\]</li>
+      <li><strong>Distributive property</strong>: integrals distribute over sums or differences. \[\int_{a}^{b} (f(x) \pm g(x))\,dx\]\[= \int_{a}^{b} f(x)\,dx \pm \int_{a}^{b} g(x)\,dx\]</li>
+      <li><strong>Adjacent intervals</strong> can be joined. \[\int_{a}^{c} f(x)\,dx + \int_{c}^{b} f(x)\,dx\]\[= \int_{a}^{b} f(x)\,dx\]</li>
+      <li>An integral is <strong>zero</strong> when its top and bottom limits are the same. \[\int_{a}^{a} f(x)\,dx = 0\]</li>
+      <li><strong>Swapping the limits</strong> of integration changes the sign of the integral. \[\int_{b}^{a} f(x)\,dx = -\int_{a}^{b} f(x)\,dx\]</li>
+    </ul>
+  </div>
+
+  <p>To understand the third and fourth properties, recall the &ldquo;area under the curve&rdquo; meaning of the integrals.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 160" role="img" aria-label="Left: the region under a graph from a to b is divided by a vertical line at c into two parts. Right: a single vertical segment from the axis to the graph, which has zero area">
+      <path class="box" d="M53.6 126L53.6 71.9L57 70.3L60.3 68.7L63.7 67L67 65.4L70.4 63.7L73.8 62.1L77.1 60.4L80.5 58.8L83.8 57.2L87.2 55.7L90.6 54.1L93.9 52.7L97.3 51.2L100.6 49.8L104 48.5L107.4 47.3L110.7 46.1L114.1 45L117.4 43.9L120.8 43L124.2 42.1L127.5 41.3L130.9 40.6L134.2 39.9L137.6 39.4L141 38.9L144.3 38.6L147.7 38.3L151 38.1L154.4 38L157.8 38L161.1 38L164.5 38.2L167.8 38.4L171.2 38.7L174.6 39L177.9 39.5L181.3 39.9L184.6 40.5L188 41.1L188 126z"/>
+      <path class="axis" d="M8 126L226 126"/>
+      <path class="axis" d="M108.2 126L108.2 47"/>
+      <path class="curve" d="M24.2 84.5L27.4 83.3L30.6 82.1L33.9 80.8L37.1 79.5L40.3 78.1L43.5 76.6L46.7 75.2L50 73.7L53.2 72.1L56.4 70.6L59.6 69L62.8 67.4L66.1 65.9L69.3 64.3L72.5 62.7L75.7 61.1L78.9 59.5L82.2 58L85.4 56.5L88.6 55L91.8 53.6L95 52.2L98.3 50.8L101.5 49.5L104.7 48.3L107.9 47.1L111.1 45.9L114.4 44.9L117.6 43.9L120.8 43L124 42.1L127.2 41.3L130.5 40.6L133.7 40L136.9 39.5L140.1 39L143.3 38.7L146.6 38.4L149.8 38.2L153 38L156.2 38L159.4 38L162.7 38.1L165.9 38.3L169.1 38.5L172.3 38.8L175.5 39.2L178.8 39.6L182 40.1L185.2 40.6L188.4 41.2L191.6 41.8L194.9 42.4L198.1 43.1L201.3 43.8L204.5 44.5L207.7 45.3L211 46L214.2 46.8L217.4 47.5"/>
+      <text class="label" x="53.6" y="145" style="text-anchor:middle">a</text>
+      <text class="label" x="108.2" y="145" style="text-anchor:middle">c</text>
+      <text class="label" x="188" y="145" style="text-anchor:middle">b</text>
+      <path class="axis" d="M250 126L466 126"/>
+      <path class="curve" d="M266.2 84.5L269.4 83.3L272.6 82.1L275.9 80.8L279.1 79.5L282.3 78.1L285.5 76.6L288.7 75.2L292 73.7L295.2 72.1L298.4 70.6L301.6 69L304.8 67.4L308.1 65.9L311.3 64.3L314.5 62.7L317.7 61.1L320.9 59.5L324.2 58L327.4 56.5L330.6 55L333.8 53.6L337 52.2L340.3 50.8L343.5 49.5L346.7 48.3L349.9 47.1L353.1 45.9L356.4 44.9L359.6 43.9L362.8 43L366 42.1L369.2 41.3L372.5 40.6L375.7 40L378.9 39.5L382.1 39L385.3 38.7L388.6 38.4L391.8 38.2L395 38L398.2 38L401.4 38L404.7 38.1L407.9 38.3L411.1 38.5L414.3 38.8L417.5 39.2L420.8 39.6L424 40.1L427.2 40.6L430.4 41.2L433.6 41.8L436.9 42.4L440.1 43.1L443.3 43.8L446.5 44.5L449.7 45.3L453 46L456.2 46.8L459.4 47.5"/>
+      <path class="band" d="M362.8 126L362.8 43"/>
+      <text class="label" x="362.8" y="145" style="text-anchor:middle">5</text>
+      <text class="label-soft" x="372.8" y="92">area is 0</text>
+    </svg>
+    <figcaption>Left: the areas from \(a\) to \(c\) and from \(c\) to \(b\) add up to the area from \(a\) to \(b\). Right: from 5 to 5 there is no area.</figcaption>
+  </figure>
+
+  <p>For example, \(\int_2^4 f(x)\,dx + \int_4^7 f(x)\,dx = \int_2^7 f(x)\,dx\), and \(\int_5^5 e^{\sqrt{x}}\,dx = 0\).</p>
+
+  <p>Why is the last property true? This rule is not intuitive but it follows from the two previous ones:</p>
+
+  \[\int_{a}^{b} f(x)\,dx + \int_{b}^{a} f(x)\,dx\]
+
+  \[= \int_{a}^{a} f(x)\,dx = 0\]
+
+  <p>For example, \(\int_5^2\sqrt{x}\,dx = -\int_2^5\sqrt{x}\,dx\).</p>
+
+  <h3>Using these properties</h3>
+
+  <div class="problem">
+    <p><strong>1.</strong> If \(\int_0^1 f(x)\,dx = 4\) and \(\int_0^1 g(x)\,dx = 7\), what is \(\int_0^1(3f(x) - 2g(x))\,dx\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Split</span><span class="work">\[3\int_{0}^{1} f(x)\,dx - 2\int_{0}^{1} g(x)\,dx\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= 3\cdot 4 - 2\cdot 7 = -2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;2</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> If \(\int_0^3 f(x)\,dx = 9\) and \(\int_3^5 f(x)\,dx = -4\), what is (a) \(\int_0^5 f(x)\,dx\)? (b) \(\int_0^5(2f(x) + 1)\,dx\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">join the adjacent intervals: \(9 + (-4) = 5\)</span></li>
+        <li><span class="step">Part (b)</span><span class="work">\[2\int_{0}^{5} f(x)\,dx + \int_{0}^{5} 1\,dx\]\[= 2\cdot 5 + 5 = 15\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 5 &nbsp; (b) 15</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> (WeBWorK) What is the value of the sum \[\int_{2}^{5} \sin(\sqrt{x})\ln(x)\,dx\]\[{} + \int_{5}^{2} \sin(\sqrt{x})\ln(x)\,dx\;?\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Join</span><span class="work">the first integral goes from 2 to 5, and the second goes back from 5 to 2: \[\int_{2}^{2} \sin(\sqrt{x})\ln(x)\,dx = 0\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>0</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize the Fundamental Theorem of Calculus.</li>
+    <li>Find \(\int_{-1}^2(4x+5)\,dx\) with the Fundamental Theorem, and compare the answer to the area we found from geometry.</li>
+    <li>In the bee problem, how many bees will be there after 10 days? You should get about 3533.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 7.3</p>
+</footer>
+
+</div>
+</body>
+</html>

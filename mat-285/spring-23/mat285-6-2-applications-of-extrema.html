@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 6.2 &mdash; Applications of extrema</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Applications of extrema</h1>
+  <p class="standfirst">Section 6.2. Word problems that ask for the largest or the smallest value of something: revenue, length, cost, and area.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#goal">Goal</a>
+  <a href="#revenue">Maximizing revenue</a>
+  <a href="#strategy">Strategy</a>
+  <a href="#length">Minimizing length</a>
+  <a href="#truck">Truck operation</a>
+  <a href="#area">Maximizing area</a>
+  <a href="#cost">Minimizing cost</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="goal">
+  <h2><span class="marker">6.2 &middot; Idea</span>Word problems about maximum and minimum</h2>
+
+  <p>Goal for today: learn to solve word problems involving maximization or minimization. The mathematical tools are familiar by now: the derivative \(f'\) and its sign chart. What is new:</p>
+
+  <ol type="a">
+    <li>We may have to <strong>construct the function</strong> \(f\) first.</li>
+    <li>The variable of the function \(f\) may be <strong>constrained</strong> because of what it represents. For example, if the variable \(x\) is the quantity of something then \(x &gt; 0\).</li>
+    <li>Often we do <strong>not have a closed interval</strong> \([a, b]\) for the variable. Fortunately, applied problems often have just one critical number so the Critical Point Theorem (relative extremum is absolute) helps.</li>
+  </ol>
+
+  <p>Even if there is just one critical number, we still have to check that it is of the kind we want (maximum or minimum).</p>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 300 170" role="img" aria-label="A valley-shaped graph with one critical number, which is a minimum and not a maximum">
+      <path class="axis" d="M12 140H284M34 158V16"/>
+      <path class="mark" d="M288 140l-8 -4.5v9zM34 12l-4.5 8h9z"/>
+      <text class="label" x="286" y="158" style="text-anchor:end">x</text>
+      <text class="label" x="43" y="24">y</text>
+      <path class="curve" d="M63.9 91.5L67.2 96.6L70.4 100.5L73.6 103.6L76.9 106L80.1 107.9L83.4 109.3L86.6 110.5L89.9 111.3L93.1 111.9L96.3 112.3L99.6 112.6L102.8 112.7L106.1 112.7L109.3 112.5L112.5 112.3L115.8 112L119 111.6L122.3 111.1L125.5 110.6L128.7 110L132 109.4L135.2 108.7L138.5 108L141.7 107.3L145 106.5L148.2 105.7L151.4 104.9L154.7 104L157.9 103.2L161.2 102.3L164.4 101.3L167.6 100.4L170.9 99.5L174.1 98.5L177.4 97.5L180.6 96.5L183.8 95.5L187.1 94.5L190.3 93.4L193.6 92.4L196.8 91.3L200.1 90.3L203.3 89.2L206.5 88.1L209.8 87L213 85.9L216.3 84.8L219.5 83.7L222.7 82.6L226 81.4L229.2 80.3L232.5 79.2L235.7 78L239 76.9L242.2 75.7L245.4 74.6L248.7 73.4L251.9 72.2L255.2 71.1L258.4 69.9"/>
+      <circle class="dot" cx="103.7" cy="112.7" r="4.2"/>
+      <path class="helper" d="M103.7 140L103.7 112.7"/>
+      <text class="label-soft" x="103.7" y="158" style="text-anchor:middle">critical number</text>
+      <text class="label" x="183.6" y="65.2" style="text-anchor:middle">y = f(x)</text>
+    </svg>
+    <figcaption>Here the only critical number is a minimum. If we are looking for a maximum, this is not the answer.</figcaption>
+  </figure>
+
+  <p>The following example illustrates the points (a), (b), (c) above.</p>
+</section>
+
+<section id="revenue">
+  <h2><span class="marker">6.2 &middot; Example</span>Maximizing revenue</h2>
+
+  <div class="problem">
+    <p>If the price of a product is \(x\) per unit, the consumers will buy \(100e^{-x/5}\) units. At what price will the total revenue be maximized?</p>
+  </div>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 300 170" role="img" aria-label="The quantity sold as a function of the price x. It is 100 when the price is 0, and it decreases toward 0 as the price grows">
+      <path class="axis" d="M18 140H286M44 158V16"/>
+      <path class="mark" d="M290 140l-8 -4.5v9zM44 12l-4.5 8h9z"/>
+      <text class="label" x="288" y="158" style="text-anchor:end">x</text>
+      <text class="label" x="53" y="24">quantity</text>
+      <path class="curve" d="M44 35L47.9 40.7L51.8 46.1L55.8 51.2L59.7 56.1L63.6 60.6L67.5 65L71.4 69.1L75.4 72.9L79.3 76.6L83.2 80L87.1 83.3L91 86.4L95 89.3L98.9 92.1L102.8 94.7L106.7 97.1L110.6 99.5L114.6 101.7L118.5 103.8L122.4 105.7L126.3 107.6L130.2 109.4L134.2 111L138.1 112.6L142 114.1L145.9 115.5L149.8 116.9L153.8 118.1L157.7 119.3L161.6 120.4L165.5 121.5L169.4 122.5L173.4 123.5L177.3 124.4L181.2 125.2L185.1 126L189 126.8L193 127.5L196.9 128.2L200.8 128.8L204.7 129.4L208.6 130L212.6 130.6L216.5 131.1L220.4 131.6L224.3 132L228.2 132.4L232.2 132.9L236.1 133.2L240 133.6L243.9 134L247.8 134.3L251.8 134.6L255.7 134.9L259.6 135.2L263.5 135.4L267.4 135.7L271.4 135.9L275.3 136.1L279.2 136.4"/>
+      <text class="label-soft" x="38" y="40" style="text-anchor:end">100</text>
+      <text class="label-soft" x="150" y="158" style="text-anchor:middle">price</text>
+    </svg>
+    <figcaption>The quantity \(100e^{-x/5}\) decreases when the price \(x\) grows.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Plan of solution</p>
+    <ul class="keys">
+      <li>Find the function to maximize (or minimize).</li>
+      <li>Determine the constraints on its variable, if any.</li>
+      <li>Find the critical numbers.</li>
+      <li>Even if there is just one critical number, we must check that it is a maximum of the function, rather than a minimum. The sign chart of \(f'\) will help.</li>
+      <li>At the end, check the problem statement again to make sure you answered the question(s) asked.</li>
+    </ul>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Function</span><span class="work">revenue is price times quantity: \[f(x) = x\cdot 100e^{-x/5} = 100xe^{-x/5}\]</span></li>
+        <li><span class="step">Constraint</span><span class="work">\(x &gt; 0\) because the price is a positive number. The interval is \((0, \infty)\).</span></li>
+        <li><span class="step">Derivative</span><span class="work">100 is a constant coefficient, and \(x\cdot e^{-x/5}\) is a product. Use \((e^u)' = e^u\cdot u'\): \[f'(x) = 100\left((x)'e^{-x/5} + x(e^{-x/5})'\right)\]\[= 100\left(e^{-x/5} + xe^{-x/5}\left(-\tfrac15\right)\right)\]\[= 100e^{-x/5}\left(1 - \frac{x}{5}\right)\]</span></li>
+        <li><span class="step">Solve</span><span class="work">100 is not 0, and the exponential function is always positive. So \(1 - \dfrac{x}{5} = 0\), which means \(x = 5\).</span></li>
+        <li><span class="step">Check</span><span class="work">test points 1 and 6 give the signs \((+\ -)\), a relative maximum. It is the absolute maximum, since there is one critical number.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>revenue is maximized when the price is 5 per unit</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart on the interval from 0 to infinity. f prime is positive before 5 and negative after 5, so there is a relative maximum at 5">
+          <path class="axis" d="M44 30L446 30"/>
+          <path class="axis" d="M44 66L446 66"/>
+          <path class="axis" d="M44 106L446 106"/>
+          <text class="label" x="14" y="53">f′</text>
+          <text class="label" x="14" y="91">f</text>
+          <text class="label-soft" x="44" y="20" style="text-anchor:middle">0</text>
+          <text class="label-soft" x="446" y="20" style="text-anchor:middle">∞</text>
+          <path class="axis" d="M245 26L245 106"/>
+          <text class="label" x="245" y="20" style="text-anchor:middle">5</text>
+          <text class="label-key" x="245" y="122" style="text-anchor:middle">rel max</text>
+          <text class="label-key" x="144.5" y="53" style="text-anchor:middle">+</text>
+          <path class="axis" d="M124.5 96L160 78.2"/>
+          <path class="mark" d="M164.5 76L159.2 83.3L155.5 75.8z"/>
+          <text class="label-key" x="345.5" y="53" style="text-anchor:middle">−</text>
+          <path class="axis" d="M325.5 76L361 93.8"/>
+          <path class="mark" d="M365.5 96L356.5 96.2L360.2 88.7z"/>
+        </svg>
+        <figcaption>Sign chart for \(f'(x) = 100e^{-x/5}(1 - x/5)\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="strategy">
+  <h2><span class="marker">6.2 &middot; Method</span>Strategy for applied extrema problems</h2>
+
+  <p>You can also find a strategy like this in the textbook.</p>
+
+  <div class="card">
+    <p class="card-label">Six steps</p>
+    <ol>
+      <li>Read the problem carefully. What is given, and what is unknown?</li>
+      <li>Sketch a diagram if possible, and label its parts.</li>
+      <li>Decide which quantity should be as large or as small as possible. Write it as a function of <strong>one</strong> variable.</li>
+      <li>Find the domain of this function. It depends on what the variable means.</li>
+      <li>Find the critical numbers of the function.</li>
+      <li>On a closed interval, compare the values at the endpoints and at the critical numbers. On an open interval with one critical number, use the critical point theorem. With several critical numbers, compare the values there with the limits at the endpoints of the interval.</li>
+    </ol>
+  </div>
+
+  <p>The new steps are 1&ndash;4. The steps 5&ndash;6 are exactly what we did last time in 6.1.</p>
+</section>
+
+<section id="length">
+  <h2><span class="marker">6.2 &middot; Example</span>Minimizing length</h2>
+
+  <div class="problem">
+    <p>Design a rectangular yard adjacent to a building so that it has the area of 800 square ft and the smallest possible length of the fence. (Area of rectangle = product of two sides)</p>
+  </div>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 300 172" role="img" aria-label="A rectangular yard attached to a building. The side along the building has no fence. The opposite side has length x and the two other sides have length y">
+      <rect class="box" x="30" y="12" width="240" height="44"/>
+      <text class="label" x="150" y="39" style="text-anchor:middle">building</text>
+      <path class="curve" d="M80 57V140H220V57"/>
+      <text class="label-soft" x="150" y="102" style="text-anchor:middle">yard</text>
+      <text class="label" x="150" y="160" style="text-anchor:middle">x</text>
+      <text class="label" x="68" y="102" style="text-anchor:end">y</text>
+      <text class="label" x="232" y="102">y</text>
+    </svg>
+    <figcaption>The fence is drawn as a thick line. There is no fence along the building.</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Goal</span><span class="work">the length of the fence is \(y + x + y = x + 2y\)</span></li>
+        <li><span class="step">One variable</span><span class="work">we need to eliminate one of the variables. Use the area: \(xy = 800\), so \(y = \dfrac{800}{x}\).</span></li>
+        <li><span class="step">Function</span><span class="work">\[f(x) = x + 2\cdot\frac{800}{x} = x + \frac{1600}{x}\]Here \(x &gt; 0\), since a length is positive.</span></li>
+        <li><span class="step">Derivative</span><span class="work">\[f'(x) = 1 - \frac{1600}{x^2}\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[\frac{1600}{x^2} = 1, \qquad x^2 = 1600\]so \(x = 40\). The other solution, \(-40\), is not in the interval \(x &gt; 0\).</span></li>
+        <li><span class="step">Check</span><span class="work">test points 10 and 100 give the signs \((-\ +)\), a relative minimum. It is also the absolute minimum, since there is one critical number.</span></li>
+        <li><span class="step">Dimensions</span><span class="work">the answer includes both dimensions: \(x = 40\) and \(y = \dfrac{800}{40} = 20\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>40 ft by 20 ft, with the 40 ft side parallel to the building</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart on the interval from 0 to infinity. f prime is negative before 40 and positive after 40, so there is a relative minimum at 40">
+          <path class="axis" d="M44 30L446 30"/>
+          <path class="axis" d="M44 66L446 66"/>
+          <path class="axis" d="M44 106L446 106"/>
+          <text class="label" x="14" y="53">f′</text>
+          <text class="label" x="14" y="91">f</text>
+          <text class="label-soft" x="44" y="20" style="text-anchor:middle">0</text>
+          <text class="label-soft" x="446" y="20" style="text-anchor:middle">∞</text>
+          <path class="axis" d="M245 26L245 106"/>
+          <text class="label" x="245" y="20" style="text-anchor:middle">40</text>
+          <text class="label-key" x="245" y="122" style="text-anchor:middle">rel min</text>
+          <text class="label-key" x="144.5" y="53" style="text-anchor:middle">−</text>
+          <path class="axis" d="M124.5 76L160 93.8"/>
+          <path class="mark" d="M164.5 96L155.5 96.2L159.2 88.7z"/>
+          <text class="label-key" x="345.5" y="53" style="text-anchor:middle">+</text>
+          <path class="axis" d="M325.5 96L361 78.2"/>
+          <path class="mark" d="M365.5 76L360.2 83.3L356.5 75.8z"/>
+        </svg>
+        <figcaption>Sign chart for \(f'(x) = 1 - 1600/x^2\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="truck">
+  <h2><span class="marker">6.2 &middot; Example</span>Truck operation</h2>
+
+  <div class="problem">
+    <p>Operating a truck costs \(0.2 + 0.01s\) dollars per mile driven, where \(s\) is the speed (mi/hr). The driver is paid $25 per hour. Find the most economical speed for a 400 mile trip.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Variable</span><span class="work">our variable is \(s\), and \(s &gt; 0\)</span></li>
+        <li><span class="step">Operating</span><span class="work">\[400\cdot(0.2 + 0.01s) = 80 + 4s\]</span></li>
+        <li><span class="step">Driver</span><span class="work">the duration of the trip is \(\dfrac{400}{s}\) hours, so the driver is paid \[25\cdot\frac{400}{s} = \frac{10000}{s}\]</span></li>
+        <li><span class="step">Total cost</span><span class="work">this is the function to minimize: \[f(s) = 80 + 4s + \frac{10000}{s}\]</span></li>
+        <li><span class="step">Derivative</span><span class="work">\[f'(s) = 0 + 4 - \frac{10000}{s^2}\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\(4 = \dfrac{10000}{s^2}\), so \(s^2 = 2500\), and \(s = 50\)</span></li>
+        <li><span class="step">Check</span><span class="work">test points 10 and 100 give the signs \((-\ +)\), a relative minimum. It is also the absolute minimum.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>50 mi/hr</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart on the interval from 0 to infinity. f prime is negative before 50 and positive after 50, so there is a relative minimum at 50">
+          <path class="axis" d="M44 30L446 30"/>
+          <path class="axis" d="M44 66L446 66"/>
+          <path class="axis" d="M44 106L446 106"/>
+          <text class="label" x="14" y="53">f′</text>
+          <text class="label" x="14" y="91">f</text>
+          <text class="label-soft" x="44" y="20" style="text-anchor:middle">0</text>
+          <text class="label-soft" x="446" y="20" style="text-anchor:middle">∞</text>
+          <path class="axis" d="M245 26L245 106"/>
+          <text class="label" x="245" y="20" style="text-anchor:middle">50</text>
+          <text class="label-key" x="245" y="122" style="text-anchor:middle">rel min</text>
+          <text class="label-key" x="144.5" y="53" style="text-anchor:middle">−</text>
+          <path class="axis" d="M124.5 76L160 93.8"/>
+          <path class="mark" d="M164.5 96L155.5 96.2L159.2 88.7z"/>
+          <text class="label-key" x="345.5" y="53" style="text-anchor:middle">+</text>
+          <path class="axis" d="M325.5 96L361 78.2"/>
+          <path class="mark" d="M365.5 76L360.2 83.3L356.5 75.8z"/>
+        </svg>
+        <figcaption>Sign chart for \(f'(s) = 4 - 10000/s^2\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Objective function</p>
+    <p>The function we want to maximize or minimize is called the <strong>objective function</strong>. Here it is the total cost.</p>
+  </div>
+</section>
+
+<section id="area">
+  <h2><span class="marker">6.2 &middot; Example</span>Maximizing area</h2>
+
+  <div class="problem">
+    <p>A farmer is constructing a rectangular pen with two additional fences across it, separating it in three equal parts as shown below. Find the maximum area that can be enclosed in this way with 1800 m of fencing.</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 340 180" role="img" aria-label="A rectangle divided into three equal parts by two inner fences. The height is x and the width is 900 minus 2x">
+      <rect class="box" x="24" y="16" width="240" height="108"/>
+      <path class="axis" d="M104 16L104 124"/>
+      <path class="axis" d="M184 16L184 124"/>
+      <path class="axis" d="M284 16L284 124"/>
+      <path class="axis" d="M280 16L288 16"/>
+      <path class="axis" d="M280 124L288 124"/>
+      <text class="label" x="296" y="75">x</text>
+      <path class="axis" d="M24 142L264 142"/>
+      <path class="axis" d="M24 138L24 146"/>
+      <path class="axis" d="M264 138L264 146"/>
+      <text class="label" x="144" y="164" style="text-anchor:middle">900 − 2x</text>
+    </svg>
+    <figcaption>There are four vertical parts of length \(x\) and two horizontal parts of length \(900 - 2x\).</figcaption>
+  </figure>
+
+  <!-- ADDED: the upper bound x &lt; 450. The 2023 notes only have x &gt; 0. The answer is the same. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Label</span><span class="work">let \(x\) be the width of the rectangle. There are four north-south parts of size \(x\), so they have total length \(4x\).</span></li>
+        <li><span class="step">Other sides</span><span class="work">this leaves \(1800 - 4x\) for the other two sides (west-east). Therefore, their length is \[\frac{1800 - 4x}{2} = 900 - 2x\]</span></li>
+        <li><span class="step">Function</span><span class="work">the area is the product of two sides: \[f(x) = (900 - 2x)x = 900x - 2x^2\]</span></li>
+        <li><span class="step">Constraint</span><span class="work">\(x &gt; 0\) since it is a length. The other side must be positive too, \(900 - 2x &gt; 0\), so \(x &lt; 450\).</span></li>
+        <li><span class="step">Derivative</span><span class="work">\(f'(x) = 900 - 4x\)</span></li>
+        <li><span class="step">Solve</span><span class="work">\(900 - 4x = 0\), so \(x = \dfrac{900}{4} = 225\)</span></li>
+        <li><span class="step">Check</span><span class="work">test \(f'\) at 100 and 300 to get the signs \((+\ -)\). Since 225 is the only critical number and it is a relative maximum, it is an absolute maximum.</span></li>
+        <li><span class="step">Area</span><span class="work">\[f(225) = (900 - 2\cdot 225)\cdot 225\]\[= 450\cdot 225 = 101250\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>the maximum area is 101250 m&sup2;</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart. f prime is positive before 225 and negative after 225, so there is a relative maximum at 225">
+          <path class="axis" d="M44 30L446 30"/>
+          <path class="axis" d="M44 66L446 66"/>
+          <path class="axis" d="M44 106L446 106"/>
+          <text class="label" x="14" y="53">f′</text>
+          <text class="label" x="14" y="91">f</text>
+          <text class="label-soft" x="44" y="20" style="text-anchor:middle">0</text>
+          <text class="label-soft" x="446" y="20" style="text-anchor:middle">450</text>
+          <path class="axis" d="M245 26L245 106"/>
+          <text class="label" x="245" y="20" style="text-anchor:middle">225</text>
+          <text class="label-key" x="245" y="122" style="text-anchor:middle">rel max</text>
+          <text class="label-key" x="144.5" y="53" style="text-anchor:middle">+</text>
+          <path class="axis" d="M124.5 96L160 78.2"/>
+          <path class="mark" d="M164.5 76L159.2 83.3L155.5 75.8z"/>
+          <text class="label-key" x="345.5" y="53" style="text-anchor:middle">−</text>
+          <path class="axis" d="M325.5 76L361 93.8"/>
+          <path class="mark" d="M365.5 96L356.5 96.2L360.2 88.7z"/>
+        </svg>
+        <figcaption>Sign chart for \(f'(x) = 900 - 4x\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="cost">
+  <h2><span class="marker">6.2 &middot; Example</span>Minimizing cost</h2>
+
+  <div class="problem">
+    <p>A fence must be built to enclose a rectangular area of 20000 sq. ft. Fencing material costs $2.50 per foot for the two sides facing north and south and $3.20 per foot for the other two sides. Find the dimensions and the cost of the least expensive fence.</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 340 170" role="img" aria-label="A rectangle with area 20000. The top and bottom sides have length x and cost 2 dollars 50 cents per foot. The left and right sides have length y and cost 3 dollars 20 cents per foot">
+      <rect class="box" x="90" y="34" width="160" height="96"/>
+      <text class="label-soft" x="170" y="87" style="text-anchor:middle">area 20000</text>
+      <text class="label" x="170" y="26" style="text-anchor:middle">x, $2.50 per ft</text>
+      <text class="label" x="170" y="150" style="text-anchor:middle">x, $2.50 per ft</text>
+      <text class="label" x="80" y="78" style="text-anchor:end">y</text>
+      <text class="label" x="80" y="94" style="text-anchor:end">$3.20</text>
+      <text class="label" x="260" y="78">y</text>
+      <text class="label" x="260" y="94">$3.20</text>
+    </svg>
+    <figcaption>The rectangle with its dimensions and the prices per foot.</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Goal</span><span class="work">minimal cost, which is \[2.50\cdot x\cdot 2 + 3.20\cdot y\cdot 2 = 5x + 6.4y\]</span></li>
+        <li><span class="step">One variable</span><span class="work">since the area is \(xy = 20000\), we have \(y = \dfrac{20000}{x}\)</span></li>
+        <li><span class="step">Function</span><span class="work">\[f(x) = 5x + 6.4\cdot\frac{20000}{x}\]\[= 5x + \frac{128000}{x}\]Here \(x &gt; 0\).</span></li>
+        <li><span class="step">Derivative</span><span class="work">\[f'(x) = 5 - \frac{128000}{x^2}\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[x^2 = \frac{128000}{5} = 25600\]so \(x = 160\) (not \(-160\), since \(x &gt; 0\))</span></li>
+        <li><span class="step">Check</span><span class="work">test points 1 and 200 give the signs \((-\ +)\), a relative minimum. It is also the absolute minimum.</span></li>
+        <li><span class="step">Other side</span><span class="work">\[y = \frac{20000}{160} = 125\]</span></li>
+        <li><span class="step">Cost</span><span class="work">\[5\cdot 160 + 6.4\cdot 125\]\[= 800 + 800 = 1600\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>160 ft (north and south sides) by 125 ft, cost $1600</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart on the interval from 0 to infinity. f prime is negative before 160 and positive after 160, so there is a relative minimum at 160">
+          <path class="axis" d="M44 30L446 30"/>
+          <path class="axis" d="M44 66L446 66"/>
+          <path class="axis" d="M44 106L446 106"/>
+          <text class="label" x="14" y="53">f′</text>
+          <text class="label" x="14" y="91">f</text>
+          <text class="label-soft" x="44" y="20" style="text-anchor:middle">0</text>
+          <text class="label-soft" x="446" y="20" style="text-anchor:middle">∞</text>
+          <path class="axis" d="M245 26L245 106"/>
+          <text class="label" x="245" y="20" style="text-anchor:middle">160</text>
+          <text class="label-key" x="245" y="122" style="text-anchor:middle">rel min</text>
+          <text class="label-key" x="144.5" y="53" style="text-anchor:middle">−</text>
+          <path class="axis" d="M124.5 76L160 93.8"/>
+          <path class="mark" d="M164.5 96L155.5 96.2L159.2 88.7z"/>
+          <text class="label-key" x="345.5" y="53" style="text-anchor:middle">+</text>
+          <path class="axis" d="M325.5 96L361 78.2"/>
+          <path class="mark" d="M365.5 76L360.2 83.3L356.5 75.8z"/>
+        </svg>
+        <figcaption>Sign chart for \(f'(x) = 5 - 128000/x^2\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Redo the examples with the solutions hidden. For each one, write down the function and the constraint on its variable before taking any derivative.</li>
+    <li>For the yard problem, find the length of the fence. Then try some other yard with the area of 800 square ft, and see that it needs a longer fence.</li>
+    <li>For each example, reread the question. Does the answer include everything that was asked?</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 6.2</p>
+</footer>
+
+</div>
+</body>
+</html>

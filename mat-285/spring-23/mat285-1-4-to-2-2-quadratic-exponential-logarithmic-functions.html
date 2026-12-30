@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 1.4, 2.1, and 2.2 part 1 &mdash; Quadratic, exponential, and logarithmic functions</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Quadratic, exponential, and logarithmic functions</h1>
+  <p class="standfirst">Sections 1.4, 2.1, and the first part of 2.2. Quadratic equations and parabolas, how to move and flip a graph, then exponential functions and their inverses, the logarithms.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#quadratic">Quadratic functions</a>
+  <a href="#quadeq">Quadratic equations</a>
+  <a href="#parabolas">Parabolas</a>
+  <a href="#translation">Translation</a>
+  <a href="#reflection">Reflection</a>
+  <a href="#exponential">Exponential functions</a>
+  <a href="#exprules">Rules for exponents</a>
+  <a href="#constant">Constant factor</a>
+  <a href="#bases">Special bases</a>
+  <a href="#logs">Logarithms</a>
+  <a href="#logbases">log and ln</a>
+  <a href="#logeq">Equations with logarithms</a>
+  <a href="#expeq">Equations with exponentials</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="quadratic">
+  <h2><span class="marker">1.4 &middot; Definition</span>Quadratic functions</h2>
+
+  <p><strong>Quadratic functions</strong> have the form \(f(x) = ax^2 + bx + c\), where \(a, b, c\) are some numbers, called <strong>coefficients</strong>. For example:</p>
+
+  <ul>
+    <li>\(2x^2 + 7x - 5\) has \(a = 2\), \(b = 7\), \(c = -5\);</li>
+    <li>\(17 - \dfrac{x^2}{5}\) has \(a = -\dfrac15\), \(b = 0\), \(c = 17\).</li>
+  </ul>
+
+  <div class="problem">
+    <p>If the price of a product is \(p\), the consumers will buy \(700 - 20p\) units. Find the revenue as a function of price.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Set up</span><span class="work">revenue \(=\) quantity \(\cdot\) price</span></li>
+        <li><span class="step">Substitute</span><span class="work">\[R = (700 - 20p)\cdot p\]</span></li>
+        <li><span class="step">Expand</span><span class="work">\[R = -20p^2 + 700p\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>R = &minus;20p&sup2; + 700p</p>
+    </div>
+  </details>
+
+  <p>A quadratic function is also called a polynomial of <strong>degree</strong> 2, because the highest power of the variable is 2. The coefficient of the highest power is the <strong>leading coefficient</strong>. In the example above, the leading coefficient is \(-20\).</p>
+
+  <p>Generally, a <strong>polynomial</strong> consists of various powers of \(x\) with some coefficients, all added together.</p>
+
+  <div class="problem">
+    <p>What are the degree and the leading coefficient of \(7x^{14} - 4.25x^9 + 18x - 2\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>The highest power is \(x^{14}\), and its coefficient is 7.</p>
+      <p class="answer"><span class="tag">Answer</span>degree 14, leading coefficient 7</p>
+    </div>
+  </details>
+</section>
+
+<section id="quadeq">
+  <h2><span class="marker">1.4 &middot; Method</span>Quadratic equations</h2>
+
+  <p>Other problems in this section lead to <strong>quadratic equations</strong> \(ax^2 + bx + c = 0\). They can be solved by several methods: factoring, completing the square, using the quadratic formula, or using a calculator.</p>
+
+  <h3>Factoring</h3>
+
+  <p>Factoring works when the solutions are simple.</p>
+
+  <div class="problem">
+    <p>Solve \(x^2 - x - 6 = 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Look for</span><span class="work">two numbers whose sum is \(-1\) and whose product is \(-6\): these are \(-3\) and \(2\)</span></li>
+        <li><span class="step">Factor</span><span class="work">\[(x - 3)(x + 2) = 0\]</span></li>
+        <li><span class="step">Split</span><span class="work">a product is 0 when one of the factors is 0, so \(x - 3 = 0\) or \(x + 2 = 0\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x = 3 or x = &minus;2</p>
+    </div>
+  </details>
+
+  <h3>Completing the square</h3>
+
+  <p>Completing the square works best when the coefficient of \(x^2\) is 1. If it is not, factor it out first.</p>
+
+  <div class="problem">
+    <p>Solve \(2x^2 + 6x - 14 = 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Factor out 2</span><span class="work">\[2(x^2 + 3x - 7) = 0\]</span></li>
+        <li><span class="step">Drop the 2</span><span class="work">\[x^2 + 3x - 7 = 0\]</span></li>
+        <li><span class="step">Make a square</span><span class="work">half of 3 is 1.5, and \(1.5^2 = 2.25\): \[x^2 + 3x = (x + 1.5)^2 - 2.25\]</span></li>
+        <li><span class="step">Substitute</span><span class="work">\[(x + 1.5)^2 - 2.25 - 7 = 0\]</span></li>
+        <li><span class="step">Isolate</span><span class="work">\[(x + 1.5)^2 = 9.25\]</span></li>
+        <li><span class="step">Take roots</span><span class="work">\(x + 1.5 = \sqrt{9.25}\) or \(x + 1.5 = -\sqrt{9.25}\)</span></li>
+        <li><span class="step">Solve</span><span class="work">\(x = \sqrt{9.25} - 1.5\) or \(x = -\sqrt{9.25} - 1.5\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x &asymp; 1.54138 or x &asymp; &minus;4.54138</p>
+    </div>
+  </details>
+
+  <p>In general, the square that we get in this process is \(\left(x + \dfrac{b}{2a}\right)^2\). This suggests that something important happens when \(x = -\dfrac{b}{2a}\). We will see what it is in the section on parabolas.</p>
+
+  <h3>The quadratic formula</h3>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>The equation \(ax^2 + bx + c = 0\) has two solutions \[x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\] if we can take that square root.</li>
+    </ul>
+  </div>
+
+  <p>Sometimes only one of the two solutions makes sense. For example, if \(x\) represents the quantity of something and one of the solutions is negative, that solution is ignored.</p>
+
+  <div class="problem">
+    <p>Consumers will purchase \(q\) units of a product if the unit price is \((70 - q)/2\). How many units must be sold for the revenue to be $500?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Set up</span><span class="work">\[\frac{70 - q}{2}\cdot q = 500\]</span></li>
+        <li><span class="step">Times 2</span><span class="work">\[70q - q^2 = 1000\]</span></li>
+        <li><span class="step">One side</span><span class="work">\[q^2 - 70q + 1000 = 0\]</span></li>
+        <li><span class="step">Coefficients</span><span class="work">\(a = 1\), \(b = -70\), \(c = 1000\)</span></li>
+        <li><span class="step">Formula</span><span class="work">\[q = \frac{70 \pm \sqrt{4900 - 4000}}{2} = \frac{70 \pm 30}{2}\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\(q = \dfrac{100}{2} = 50\) or \(q = \dfrac{40}{2} = 20\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>50 units or 20 units</p>
+      <p>Both solutions are positive, so both make sense.</p>
+    </div>
+  </details>
+</section>
+
+<section id="parabolas">
+  <h2><span class="marker">1.4 &middot; Graphs</span>Parabolas</h2>
+
+  <p>The graph of a quadratic function \(f(x) = ax^2 + bx + c\) is a <strong>parabola</strong>. When \(a &gt; 0\) it opens upward; when \(a &lt; 0\) it opens downward.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 410 140" role="img" aria-label="Two parabolas. The left one opens upward and its vertex is the lowest point. The right one opens downward and its vertex is the highest point">
+      <path class="curve" d="M249 96.6L253 86.8L257 77.8L261 69.6L265 62L269 55.2L273 49L277 43.6L281 39L285 35L289 31.8L293 29.2L297 27.4L301 26.4L305 26L309 26.4L313 27.4L317 29.2L321 31.8L325 35L329 39L333 43.6L337 49L341 55.2L345 62L349 69.6L353 77.8L357 86.8L361 96.6"/>
+      <path class="curve" d="M49 25.4L53 35.2L57 44.2L61 52.4L65 60L69 66.8L73 73L77 78.4L81 83L85 87L89 90.2L93 92.8L97 94.6L101 95.6L105 96L109 95.6L113 94.6L117 92.8L121 90.2L125 87L129 83L133 78.4L137 73L141 66.8L145 60L149 52.4L153 44.2L157 35.2L161 25.4"/>
+      <circle class="dot" cx="105" cy="96" r="4.2"/>
+      <circle class="dot" cx="305" cy="26" r="4.2"/>
+      <text class="label-key" x="105" y="116" style="text-anchor:middle">vertex</text>
+      <text class="label-key" x="305" y="16" style="text-anchor:middle">vertex</text>
+      <text class="label" x="105" y="134" style="text-anchor:middle">a &gt; 0: opens upward</text>
+      <text class="label" x="305" y="134" style="text-anchor:middle">a &lt; 0: opens downward</text>
+    </svg>
+    <figcaption>The sign of the leading coefficient \(a\) decides which way the parabola opens.</figcaption>
+  </figure>
+
+  <p>By completing the square we can bring the function \(ax^2 + bx + c\) to the form \(a(x - h)^2 + k\). The point with coordinates \((h, k)\) is the <strong>vertex</strong> of the parabola. A quadratic function attains its minimum or maximum value there.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>The \(x\)-coordinate of the vertex is \[h = -\frac{b}{2a}\]</li>
+      <li>The \(y\)-coordinate of the vertex is \(k = f(h)\).</li>
+    </ul>
+  </div>
+
+  <!-- CORRECTED: the 2023 notes have 70q - q^2 + 1000 here. With -1000 the function matches the revenue equation above, and the graph crosses the axis at its solutions 20 and 50. -->
+
+  <div class="problem">
+    <p>Recall the equation \(70q - q^2 = 1000\) from the revenue example. Where is the vertex of the parabola \(y = 70q - q^2 - 1000\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Coefficients</span><span class="work">\(a = -1\) and \(b = 70\)</span></li>
+        <li><span class="step">Horizontal</span><span class="work">\[q = -\frac{b}{2a} = -\frac{70}{-2} = 35\]</span></li>
+        <li><span class="step">Vertical</span><span class="work">\[y = 70\cdot 35 - 35^2 - 1000 = 225\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(35, 225)</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 240" role="img" aria-label="The parabola y equals 70q minus q squared minus 1000, opening downward, crossing the q axis at 20 and 50, with its vertex at 35 comma 225">
+          <path class="grid" d="M98 174V182M152 174V182M206 174V182M260 174V182M314 174V182"/>
+          <path class="axis" d="M24 178H366M44 232V14"/>
+          <path class="mark" d="M370 178l-8 -4.5v9zM44 10l-4.5 8h9z"/>
+          <text class="label" x="368" y="196" style="text-anchor:end">q</text>
+          <text class="label" x="53" y="22">y</text>
+          <path class="curve" d="M138 228.9L141.1 216.7L144.3 204.9L147.5 193.5L150.6 182.6L153.8 172.1L157 161.9L160.1 152.2L163.3 142.9L166.5 134.1L169.6 125.6L172.8 117.5L176 109.9L179.1 102.7L182.3 95.9L185.5 89.5L188.6 83.5L191.8 77.9L195 72.7L198.2 68L201.3 63.7L204.5 59.7L207.7 56.2L210.8 53.1L214 50.4L217.2 48.2L220.3 46.3L223.5 44.9L226.7 43.8L229.8 43.2L233 43L236.2 43.2L239.3 43.8L242.5 44.9L245.7 46.3L248.8 48.2L252 50.4L255.2 53.1L258.3 56.2L261.5 59.7L264.7 63.7L267.8 68L271 72.7L274.2 77.9L277.4 83.5L280.5 89.5L283.7 95.9L286.9 102.7L290 109.9L293.2 117.5L296.4 125.6L299.5 134.1L302.7 142.9L305.9 152.2L309 161.9L312.2 172.1L315.4 182.6L318.5 193.5L321.7 204.9L324.9 216.7L328 228.9"/>
+          <path class="helper" d="M233 178L233 43"/>
+          <circle class="dot" cx="152" cy="178" r="4.2"/>
+          <circle class="dot" cx="314" cy="178" r="4.2"/>
+          <circle class="dot" cx="233" cy="43" r="4.2"/>
+          <text class="label-key" x="242" y="37">(35, 225)</text>
+          <text class="label-soft" x="140" y="196" style="text-anchor:middle">20</text>
+          <text class="label-soft" x="233" y="196" style="text-anchor:middle">35</text>
+          <text class="label-soft" x="326" y="196" style="text-anchor:middle">50</text>
+        </svg>
+        <figcaption>The vertex is at \(q = 35\), halfway between the two solutions 20 and 50.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <p>When sketching a parabola, consider first the parabola \(y = ax^2\), which has its vertex at \((0, 0)\). Then move it so that the vertex goes to \((h, k)\).</p>
+
+  <div class="problem">
+    <p>The accident rate as a function of the age of the driver in years (\(x\)) can be approximated by the quadratic function \(f(x) = 60 - 2x + 0.02x^2\). Sketch this parabola. What does its vertex tell us?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Coefficients</span><span class="work">\(a = 0.02\), \(b = -2\), \(c = 60\); since \(a &gt; 0\), the parabola opens upward</span></li>
+        <li><span class="step">Vertex</span><span class="work">\[x = -\frac{b}{2a} = \frac{2}{2(0.02)} = 50\]</span></li>
+        <li><span class="step">Height</span><span class="work">\[f(50) = 60 - 100 + 50 = 10\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>The accident rate is lowest at age 50.</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 380 214" role="img" aria-label="The parabola 60 minus 2x plus 0.02 x squared, opening upward, with its lowest point at x equals 50 and height 10">
+          <path class="grid" d="M81 178V186M116 178V186M151 178V186M186 178V186M221 178V186M256 178V186M291 178V186M326 178V186"/>
+          <path class="axis" d="M24 182H366M46 206V14"/>
+          <path class="mark" d="M370 182l-8 -4.5v9zM46 10l-4.5 8h9z"/>
+          <text class="label" x="368" y="200" style="text-anchor:end">x (age)</text>
+          <text class="label" x="55" y="22">y</text>
+          <path class="curve" d="M56.5 35.7L61.5 42.8L66.4 49.7L71.4 56.3L76.3 62.7L81.3 69L86.2 75L91.2 80.7L96.2 86.3L101.1 91.7L106.1 96.8L111 101.7L116 106.4L121 110.9L125.9 115.1L130.9 119.2L135.8 123L140.8 126.6L145.8 130L150.7 133.2L155.7 136.2L160.6 138.9L165.6 141.5L170.5 143.8L175.5 145.9L180.5 147.8L185.4 149.4L190.4 150.9L195.3 152.1L200.3 153.1L205.2 153.9L210.2 154.5L215.2 154.8L220.1 155L225.1 154.9L230 154.6L235 154.1L240 153.4L244.9 152.5L249.9 151.3L254.8 150L259.8 148.4L264.8 146.6L269.7 144.5L274.7 142.3L279.6 139.8L284.6 137.2L289.5 134.3L294.5 131.2L299.5 127.9L304.4 124.3L309.4 120.6L314.3 116.6L319.3 112.4L324.2 108L329.2 103.4L334.2 98.5L339.1 93.5L344.1 88.2L349 82.7L354 77"/>
+          <path class="helper" d="M221 182L221 155"/>
+          <circle class="dot" cx="221" cy="155" r="4.2"/>
+          <text class="label-key" x="221" y="143" style="text-anchor:middle">(50, 10)</text>
+          <text class="label-soft" x="221" y="200" style="text-anchor:middle">50</text>
+        </svg>
+        <figcaption>Accident rate as a function of the driver&rsquo;s age. The vertex is the lowest point.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="translation">
+  <h2><span class="marker">1.4 &middot; Graphs</span>Translation of functions</h2>
+
+  <p>We already used <strong>translation</strong> when sketching a parabola, but it works for all kinds of graphs. Starting with some graph \(y = f(x)\), we can move it in four directions.</p>
+
+  <div class="card">
+    <p class="card-label">Moving a graph</p>
+    <ul class="keys">
+      <li><strong>Up</strong> by \(k\) units: add \(k\) to \(y\), \(\quad y = f(x) + k\)</li>
+      <li><strong>Down</strong> by \(k\) units: subtract \(k\) from \(y\), \(\quad y = f(x) - k\)</li>
+      <li><strong>Left</strong> by \(h\) units: add \(h\) to \(x\), \(\quad y = f(x + h)\)</li>
+      <li><strong>Right</strong> by \(h\) units: subtract \(h\) from \(x\), \(\quad y = f(x - h)\)</li>
+    </ul>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 320" role="img" aria-label="Four small graphs. Each shows the graph of the square root of x dashed, and a moved copy: up by 3, down by 3, left by 3, and right by 3">
+      <path class="axis" d="M18 96H220M88 148V16"/>
+      <path class="mark" d="M224 96l-8 -4.5v9zM88 12l-4.5 8h9z"/>
+      <path class="curve-2" d="M88 96L88.1 95.2L88.3 94.3L88.6 93.5L89.1 92.7L89.8 91.8L90.5 91L91.4 90.2L92.5 89.3L93.7 88.5L95 87.7L96.5 86.8L98.1 86L99.9 85.1L101.7 84.3L103.8 83.5L106 82.6L108.3 81.8L110.7 81L113.3 80.1L116 79.3L118.9 78.5L121.9 77.6L125.1 76.8L128.4 76L131.8 75.1L135.4 74.3L139.1 73.5L143 72.6L147 71.8L151.1 71L155.4 70.1L159.8 69.3L164.4 68.4L169.1 67.6L173.9 66.8L178.9 65.9L184 65.1L189.3 64.3L194.7 63.4L200.2 62.6"/>
+      <path class="curve" d="M88 57L88.1 56.2L88.3 55.3L88.6 54.5L89.1 53.7L89.8 52.8L90.5 52L91.4 51.2L92.5 50.3L93.7 49.5L95 48.7L96.5 47.8L98.1 47L99.9 46.1L101.7 45.3L103.8 44.5L106 43.6L108.3 42.8L110.7 42L113.3 41.1L116 40.3L118.9 39.5L121.9 38.6L125.1 37.8L128.4 37L131.8 36.1L135.4 35.3L139.1 34.5L143 33.6L147 32.8L151.1 32L155.4 31.1L159.8 30.3L164.4 29.4L169.1 28.6L173.9 27.8L178.9 26.9L184 26.1L189.3 25.3L194.7 24.4L200.2 23.6"/>
+      <circle class="dot" cx="88" cy="57" r="4.2"/>
+      <text class="label" x="122" y="140">y = √x + 3</text>
+      <text class="label-soft" x="79" y="61" style="text-anchor:end">3</text>
+      <path class="axis" d="M258 96H460M328 148V16"/>
+      <path class="mark" d="M464 96l-8 -4.5v9zM328 12l-4.5 8h9z"/>
+      <path class="curve-2" d="M328 96L328.1 95.2L328.3 94.3L328.6 93.5L329.1 92.7L329.8 91.8L330.5 91L331.4 90.2L332.5 89.3L333.7 88.5L335 87.7L336.5 86.8L338.1 86L339.9 85.1L341.7 84.3L343.8 83.5L346 82.6L348.3 81.8L350.7 81L353.3 80.1L356.1 79.3L358.9 78.5L361.9 77.6L365.1 76.8L368.4 76L371.8 75.1L375.4 74.3L379.1 73.5L383 72.6L387 71.8L391.1 71L395.4 70.1L399.8 69.3L404.4 68.4L409.1 67.6L413.9 66.8L418.9 65.9L424 65.1L429.3 64.3L434.7 63.4L440.2 62.6"/>
+      <path class="curve" d="M328 135L328.1 134.2L328.3 133.3L328.6 132.5L329.1 131.7L329.8 130.8L330.5 130L331.4 129.2L332.5 128.3L333.7 127.5L335 126.7L336.5 125.8L338.1 125L339.9 124.1L341.7 123.3L343.8 122.5L346 121.6L348.3 120.8L350.7 120L353.3 119.1L356.1 118.3L358.9 117.5L361.9 116.6L365.1 115.8L368.4 115L371.8 114.1L375.4 113.3L379.1 112.5L383 111.6L387 110.8L391.1 110L395.4 109.1L399.8 108.3L404.4 107.4L409.1 106.6L413.9 105.8L418.9 104.9L424 104.1L429.3 103.3L434.7 102.4L440.2 101.6"/>
+      <circle class="dot" cx="328" cy="135" r="4.2"/>
+      <text class="label" x="362" y="148">y = √x − 3</text>
+      <text class="label-soft" x="319" y="139" style="text-anchor:end">−3</text>
+      <path class="axis" d="M18 256H220M88 308V176"/>
+      <path class="mark" d="M224 256l-8 -4.5v9zM88 172l-4.5 8h9z"/>
+      <path class="curve-2" d="M88 256L88.1 255.2L88.3 254.3L88.6 253.5L89.1 252.7L89.8 251.8L90.5 251L91.4 250.2L92.5 249.3L93.7 248.5L95 247.7L96.5 246.8L98.1 246L99.9 245.1L101.7 244.3L103.8 243.5L106 242.6L108.3 241.8L110.7 241L113.3 240.1L116 239.3L118.9 238.5L121.9 237.6L125.1 236.8L128.4 236L131.8 235.1L135.4 234.3L139.1 233.5L143 232.6L147 231.8L151.1 231L155.4 230.1L159.8 229.3L164.4 228.4L169.1 227.6L173.9 226.8L178.9 225.9L184 225.1L189.3 224.3L194.7 223.4L200.2 222.6"/>
+      <path class="curve" d="M37 256L37.1 255.2L37.3 254.3L37.6 253.5L38.1 252.7L38.8 251.8L39.5 251L40.4 250.2L41.5 249.3L42.7 248.5L44 247.7L45.5 246.8L47.1 246L48.9 245.1L50.7 244.3L52.8 243.5L55 242.6L57.3 241.8L59.7 241L62.3 240.1L65 239.3L67.9 238.5L70.9 237.6L74.1 236.8L77.4 236L80.8 235.1L84.4 234.3L88.1 233.5L92 232.6L96 231.8L100.1 231L104.4 230.1L108.8 229.3L113.4 228.4L118.1 227.6L122.9 226.8L127.9 225.9L133 225.1L138.3 224.3L143.7 223.4L149.2 222.6"/>
+      <circle class="dot" cx="37" cy="256" r="4.2"/>
+      <text class="label" x="122" y="300">y = √(x + 3)</text>
+      <text class="label-soft" x="37" y="274" style="text-anchor:middle">−3</text>
+      <path class="axis" d="M258 256H460M328 308V176"/>
+      <path class="mark" d="M464 256l-8 -4.5v9zM328 172l-4.5 8h9z"/>
+      <path class="curve-2" d="M328 256L328.1 255.2L328.3 254.3L328.6 253.5L329.1 252.7L329.8 251.8L330.5 251L331.4 250.2L332.5 249.3L333.7 248.5L335 247.7L336.5 246.8L338.1 246L339.9 245.1L341.7 244.3L343.8 243.5L346 242.6L348.3 241.8L350.7 241L353.3 240.1L356.1 239.3L358.9 238.5L361.9 237.6L365.1 236.8L368.4 236L371.8 235.1L375.4 234.3L379.1 233.5L383 232.6L387 231.8L391.1 231L395.4 230.1L399.8 229.3L404.4 228.4L409.1 227.6L413.9 226.8L418.9 225.9L424 225.1L429.3 224.3L434.7 223.4L440.2 222.6"/>
+      <path class="curve" d="M379 256L379 255.3L379.2 254.6L379.4 254L379.7 253.3L380.2 252.6L380.7 251.9L381.3 251.2L382 250.5L382.8 249.9L383.7 249.2L384.7 248.5L385.7 247.8L386.9 247.1L388.2 246.5L389.5 245.8L391 245.1L392.5 244.4L394.1 243.7L395.9 243L397.7 242.4L399.6 241.7L401.6 241L403.7 240.3L405.9 239.6L408.2 239L410.6 238.3L413.1 237.6L415.7 236.9L418.3 236.2L421.1 235.5L423.9 234.9L426.9 234.2L429.9 233.5L433 232.8L436.3 232.1L439.6 231.5L443 230.8L446.5 230.1L450.1 229.4L453.8 228.7"/>
+      <circle class="dot" cx="379" cy="256" r="4.2"/>
+      <text class="label" x="362" y="300">y = √(x − 3)</text>
+      <text class="label-soft" x="379" y="274" style="text-anchor:middle">3</text>
+    </svg>
+    <figcaption>Dashed: the graph of \(y = \sqrt{x}\). Solid: the same graph moved up, down, left, and right by 3.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>How can the graph of \(y = 7 + \sqrt{x + 2}\) be obtained from the graph of \(y = \sqrt{x}\)?</p>
+  </div>
+
+  <!-- ADDED: the 2023 notes leave these blanks unfilled. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Inside</span><span class="work">2 is added to \(x\), so the graph moves left by 2</span></li>
+        <li><span class="step">Outside</span><span class="work">7 is added to \(y\), so the graph moves up by 7</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>Move it left by 2 and up by 7.</p>
+    </div>
+  </details>
+</section>
+
+<section id="reflection">
+  <h2><span class="marker">1.4 &middot; Graphs</span>Reflection of functions</h2>
+
+  <p>There are also two kinds of <strong>reflection</strong>.</p>
+
+  <div class="card">
+    <p class="card-label">Flipping a graph</p>
+    <ul class="keys">
+      <li>If we change the sign of \(y\), the graph is reflected vertically (upside down): \(y = -f(x)\)</li>
+      <li>If we change the sign of \(x\), the graph is reflected horizontally (as in a mirror): \(y = f(-x)\)</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Compare \(y = -\sqrt{x + 2}\) and \(y = \sqrt{-x + 2}\).</p>
+  </div>
+
+  <!-- ADDED: the 2023 notes state this comparison but do not work it out. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First</span><span class="work">the sign of \(y\) is changed: the graph of \(y = \sqrt{x+2}\) is flipped upside down</span></li>
+        <li><span class="step">Second</span><span class="work">the sign of \(x\) is changed: the graph of \(y = \sqrt{x+2}\) is flipped left to right</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>The first is a vertical reflection, the second a horizontal one.</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 474 176" role="img" aria-label="Left: the graph of the square root of x plus 2, dashed, and its upside-down copy. Right: the same dashed graph and its left-to-right mirror image">
+          <path class="axis" d="M12 84H218M112 150V14"/>
+          <path class="mark" d="M222 84l-8 -4.5v9zM112 10l-4.5 8h9z"/>
+          <path class="curve-2" d="M78 84L78.1 82.7L78.3 81.5L78.7 80.2L79.2 79L79.9 77.7L80.7 76.5L81.6 75.2L82.8 73.9L84 72.7L85.4 71.4L87 70.2L88.7 68.9L90.6 67.7L92.6 66.4L94.7 65.1L97 63.9L99.5 62.6L102.1 61.4L104.8 60.1L107.8 58.9L110.8 57.6L114 56.4L117.3 55.1L120.8 53.8L124.5 52.6L128.3 51.3L132.2 50.1L136.3 48.8L140.5 47.6L144.9 46.3L149.5 45L154.2 43.8L159 42.5L164 41.3L169.1 40L174.4 38.8L179.8 37.5L185.4 36.2L191.1 35L197 33.7"/>
+          <path class="curve" d="M78 84L78.1 85.3L78.3 86.5L78.7 87.8L79.2 89L79.9 90.3L80.7 91.5L81.6 92.8L82.8 94.1L84 95.3L85.4 96.6L87 97.8L88.7 99.1L90.6 100.3L92.6 101.6L94.7 102.9L97 104.1L99.5 105.4L102.1 106.6L104.8 107.9L107.8 109.1L110.8 110.4L114 111.6L117.3 112.9L120.8 114.2L124.5 115.4L128.3 116.7L132.2 117.9L136.3 119.2L140.5 120.4L144.9 121.7L149.5 123L154.2 124.2L159 125.5L164 126.7L169.1 128L174.4 129.2L179.8 130.5L185.4 131.8L191.1 133L197 134.3"/>
+          <circle class="dot" cx="78" cy="84" r="4.2"/>
+          <text class="label" x="112" y="170" style="text-anchor:middle">y = −√(x + 2)</text>
+          <path class="axis" d="M252 84H458M352 150V14"/>
+          <path class="mark" d="M462 84l-8 -4.5v9zM352 10l-4.5 8h9z"/>
+          <path class="curve-2" d="M318 84L318.1 82.7L318.3 81.5L318.7 80.2L319.2 79L319.9 77.7L320.7 76.5L321.6 75.2L322.8 73.9L324 72.7L325.4 71.4L327 70.2L328.7 68.9L330.6 67.7L332.6 66.4L334.7 65.1L337 63.9L339.5 62.6L342.1 61.4L344.8 60.1L347.8 58.9L350.8 57.6L354 56.4L357.3 55.1L360.8 53.8L364.5 52.6L368.3 51.3L372.2 50.1L376.3 48.8L380.5 47.6L384.9 46.3L389.5 45L394.2 43.8L399 42.5L404 41.3L409.1 40L414.4 38.8L419.8 37.5L425.4 36.2L431.1 35L437 33.7"/>
+          <path class="curve" d="M386 84L385.9 82.7L385.7 81.5L385.3 80.2L384.8 79L384.1 77.7L383.3 76.5L382.4 75.2L381.2 73.9L380 72.7L378.6 71.4L377 70.2L375.3 68.9L373.4 67.7L371.4 66.4L369.3 65.1L367 63.9L364.5 62.6L361.9 61.4L359.2 60.1L356.2 58.9L353.2 57.6L350 56.4L346.7 55.1L343.2 53.8L339.5 52.6L335.7 51.3L331.8 50.1L327.7 48.8L323.5 47.6L319.1 46.3L314.5 45L309.8 43.8L305 42.5L300 41.3L294.9 40L289.6 38.8L284.2 37.5L278.6 36.2L272.9 35L267 33.7"/>
+          <circle class="dot" cx="318" cy="84" r="4.2"/>
+          <circle class="dot" cx="386" cy="84" r="4.2"/>
+          <text class="label" x="352" y="170" style="text-anchor:middle">y = √(−x + 2)</text>
+        </svg>
+        <figcaption>Dashed: the graph of \(y = \sqrt{x+2}\). Left: \(y\) changes sign, and the graph is flipped upside down. Right: \(x\) changes sign, and the graph is flipped left to right.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="exponential">
+  <h2><span class="marker">2.1 &middot; Definition</span>Exponential functions</h2>
+
+  <p>Exponential functions have many applications:</p>
+
+  <ul>
+    <li>compound interest;</li>
+    <li>population growth models (a better fit for bacteria than for humans);</li>
+    <li>epidemics;</li>
+    <li>radioactive decay.</li>
+  </ul>
+
+  <p>To handle them correctly, we need to know the algebraic properties of exponential functions and the shape of their graphs.</p>
+
+  <p>Exponential functions have the form \(f(x) = a^x\), where \(a\) is a fixed number, called the <strong>base</strong> of this exponential function.</p>
+
+  <div class="note">
+    <p class="card-label">Where is the variable?</p>
+    <p>In an exponential function, such as \(y = 2^x\), the variable is in the exponent. The function \(y = x^2\) is quadratic, not exponential.</p>
+  </div>
+
+  <!-- ADDED: the 2023 notes ask why, but do not answer. -->
+
+  <p>The base is always positive, but not equal to 1. Why? A negative base does not work with exponents like \(\frac12\), since \(a^{1/2} = \sqrt{a}\). And \(1^x\) is always equal to 1, which is just a constant function.</p>
+
+  <p>There is a big difference between</p>
+
+  <ul>
+    <li>\(a &gt; 1\): <strong>exponential growth</strong>. For example, \(2^{10} = 1024\).</li>
+    <li>\(0 &lt; a &lt; 1\): <strong>exponential decay</strong>. For example, \(\left(\frac14\right)^5 \approx 0.001\).</li>
+  </ul>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 190" role="img" aria-label="Left: the graph of 2 to the x, rising faster and faster to the right. Right: the graph of one quarter to the x, falling toward the x axis. Both cross the y axis at 1">
+      <path class="axis" d="M12 152H218M112 182V16"/>
+      <path class="mark" d="M222 152l-8 -4.5v9zM112 12l-4.5 8h9z"/>
+      <text class="label" x="220" y="170" style="text-anchor:end">x</text>
+      <text class="label" x="121" y="24">y</text>
+      <path class="curve" d="M16 149L18.7 148.8L21.4 148.5L24.2 148.3L26.9 148.1L29.6 147.8L32.3 147.6L35.1 147.3L37.8 147L40.5 146.6L43.2 146.3L46 145.9L48.7 145.5L51.4 145.1L54.1 144.6L56.9 144.2L59.6 143.7L62.3 143.1L65.1 142.5L67.8 141.9L70.5 141.3L73.2 140.6L76 139.8L78.7 139L81.4 138.2L84.1 137.3L86.8 136.3L89.6 135.3L92.3 134.2L95 133.1L97.8 131.9L100.5 130.5L103.2 129.2L105.9 127.7L108.6 126.1L111.4 124.4L114.1 122.6L116.8 120.7L119.5 118.7L122.3 116.5L125 114.2L127.7 111.7L130.4 109.1L133.2 106.3L135.9 103.4L138.6 100.2L141.3 96.8L144.1 93.2L146.8 89.4L149.5 85.4L152.2 81L155 76.4L157.7 71.5L160.4 66.3L163.2 60.7L165.9 54.8L168.6 48.5L171.3 41.7L174.1 34.6L176.8 26.9L179.5 18.8"/>
+      <circle class="dot" cx="112" cy="124" r="4.2"/>
+      <text class="label-key" x="102" y="118" style="text-anchor:end">1</text>
+      <text class="label-key" x="204" y="46" style="text-anchor:end">y = 2</text>
+      <text class="label-key sup" x="204.8" y="40">x</text>
+      <text class="label-soft" x="174" y="70">growth</text>
+      <path class="axis" d="M252 152H458M352 182V16"/>
+      <path class="mark" d="M462 152l-8 -4.5v9zM352 12l-4.5 8h9z"/>
+      <text class="label" x="460" y="170" style="text-anchor:end">x</text>
+      <text class="label" x="361" y="24">y</text>
+      <path class="curve" d="M318.4 19.7L320.6 32.3L322.7 43.7L324.9 54L327 63.3L329.2 71.7L331.4 79.3L333.5 86.2L335.7 92.5L337.8 98.1L340 103.2L342.2 107.9L344.3 112.1L346.5 115.9L348.6 119.3L350.8 122.4L353 125.2L355.1 127.8L357.3 130.1L359.4 132.1L361.6 134L363.8 135.7L365.9 137.3L368.1 138.7L370.2 139.9L372.4 141.1L374.6 142.1L376.7 143.1L378.9 143.9L381 144.7L383.2 145.4L385.4 146L387.5 146.6L389.7 147.1L391.8 147.6L394 148L396.2 148.4L398.3 148.7L400.5 149L402.6 149.3L404.8 149.6L407 149.8L409.1 150L411.3 150.2L413.4 150.4L415.6 150.5L417.8 150.7L419.9 150.8L422.1 150.9L424.2 151L426.4 151.1L428.6 151.2L430.7 151.3L432.9 151.3L435 151.4L437.2 151.5L439.4 151.5L441.5 151.6L443.7 151.6L445.8 151.6L448 151.7"/>
+      <circle class="dot" cx="352" cy="124" r="4.2"/>
+      <text class="label-key" x="362" y="120">1</text>
+      <text class="label-key" x="414" y="46" style="text-anchor:end">y = (1/4)</text>
+      <text class="label-key sup" x="414.8" y="40">x</text>
+      <text class="label-soft" x="396" y="70">decay</text>
+    </svg>
+    <figcaption>Exponential growth (base 2) and exponential decay (base \(\frac14\)). Both graphs pass through \((0, 1)\).</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Important values</p>
+    <ul class="keys">
+      <li>\(a^0 = 1\), no matter what the base is</li>
+      <li>\(a^1 = a\)</li>
+      <li>\(a^{-1} = \dfrac1a\): raising a number to power \(-1\) means finding its reciprocal, for example \(4^{-1} = 0.25\)</li>
+    </ul>
+  </div>
+</section>
+
+<section id="exprules">
+  <h2><span class="marker">2.1 &middot; Tool</span>Properties of exponential functions</h2>
+
+  <p>In an exponential function, the variable is in the exponent (hence the name). To work with such functions, we need the rules for combining exponents.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[a^x a^y = a^{x+y}\]</li>
+      <li>\[\frac{a^x}{a^y} = a^{x-y}\]</li>
+      <li>\[(a^x)^y = a^{xy}\]</li>
+    </ul>
+  </div>
+
+  <p>Think &ldquo;how many copies of \(a\) are being multiplied here?&rdquo;</p>
+
+  <ul>
+    <li>\(a^3\cdot a^2 = (aaa)(aa) = a^5\)</li>
+    <li>\(\dfrac{a^3}{a^2} = \dfrac{aaa}{aa} = a^1\)</li>
+    <li>\((a^3)^2 = a^3\cdot a^3 = a^{3+3} = a^6\)</li>
+  </ul>
+
+  <p>Also,</p>
+
+  \[a^{-x} = \left(a^{-1}\right)^x = \left(\frac1a\right)^x\]
+
+  <p>which shows that the graph of the exponential function with base \(1/a\) is the mirror image of the graph of the exponential function with base \(a\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 196" role="img" aria-label="The graphs of 2 to the x and one half to the x on the same axes. They are mirror images of each other, and the y axis is the mirror">
+      <path class="axis" d="M20 166H362M190 188V12"/>
+      <path class="mark" d="M366 166l-8 -4.5v9zM190 8l-4.5 8h9z"/>
+      <text class="label" x="364" y="184" style="text-anchor:end">x</text>
+      <text class="label" x="199" y="20">y</text>
+      <path class="curve" d="M31.6 163.5L35.9 163.4L40.3 163.2L44.6 163L48.9 162.8L53.2 162.5L57.6 162.3L61.9 162L66.2 161.7L70.5 161.4L74.9 161.1L79.2 160.8L83.5 160.4L87.8 160L92.2 159.6L96.5 159.1L100.8 158.6L105.2 158.1L109.5 157.6L113.8 157L118.1 156.3L122.5 155.6L126.8 154.9L131.1 154.1L135.4 153.3L139.8 152.4L144.1 151.4L148.4 150.4L152.7 149.3L157.1 148.1L161.4 146.9L165.7 145.5L170.1 144.1L174.4 142.5L178.7 140.9L183 139.1L187.4 137.2L191.7 135.2L196 133L200.3 130.7L204.7 128.2L209 125.5L213.3 122.7L217.6 119.6L222 116.4L226.3 112.9L230.6 109.1L235 105.1L239.3 100.8L243.6 96.2L247.9 91.3L252.3 86L256.6 80.4L260.9 74.3L265.2 67.9L269.6 60.9L273.9 53.5L278.2 45.6L282.5 37.1L286.9 28L291.2 18.3"/>
+      <path class="curve-2" d="M88.8 18.3L93.1 28L97.5 37.1L101.8 45.6L106.1 53.5L110.4 60.9L114.8 67.9L119.1 74.3L123.4 80.4L127.7 86L132.1 91.3L136.4 96.2L140.7 100.8L145 105.1L149.4 109.1L153.7 112.9L158 116.4L162.4 119.6L166.7 122.7L171 125.5L175.3 128.2L179.7 130.7L184 133L188.3 135.2L192.6 137.2L197 139.1L201.3 140.9L205.6 142.5L209.9 144.1L214.3 145.5L218.6 146.9L222.9 148.1L227.3 149.3L231.6 150.4L235.9 151.4L240.2 152.4L244.6 153.3L248.9 154.1L253.2 154.9L257.5 155.6L261.9 156.3L266.2 157L270.5 157.6L274.8 158.1L279.2 158.6L283.5 159.1L287.8 159.6L292.2 160L296.5 160.4L300.8 160.8L305.1 161.1L309.5 161.4L313.8 161.7L318.1 162L322.4 162.3L326.8 162.5L331.1 162.8L335.4 163L339.7 163.2L344.1 163.4L348.4 163.5"/>
+      <circle class="dot" cx="190" cy="136" r="4.2"/>
+      <text class="label-key" x="331.2" y="34" style="text-anchor:end">y = 2</text>
+      <text class="label-key sup" x="332" y="28">x</text>
+      <text class="label-soft" x="78.8" y="34" style="text-anchor:end">y = (1/2)</text>
+      <text class="label-soft sup" x="79.6" y="28">x</text>
+      <text class="label-soft" x="199" y="48">mirror</text>
+    </svg>
+    <figcaption>The graph of \(\left(\frac12\right)^x\) (dashed) is the mirror image of the graph of \(2^x\).</figcaption>
+  </figure>
+</section>
+
+<section id="constant">
+  <h2><span class="marker">2.1 &middot; Application</span>Constant factor and compound interest</h2>
+
+  <p>In applications we often see exponential functions multiplied by a fixed number, for example \(5\cdot 2^x\).</p>
+
+  <div class="problem">
+    <p>Is \(5\cdot 2^x\) the same as \(10^x\), or different?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Split 10</span><span class="work">\[10^x = (5\cdot 2)^x = 5^x\cdot 2^x\]</span></li>
+        <li><span class="step">Compare</span><span class="work">\(5^x\cdot 2^x\) is not \(5\cdot 2^x\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>Different.</p>
+    </div>
+  </details>
+
+  <p>In general, the function \(f(x) = P\,b^x\) can be recognized from its graph by considering that \(f(0) = P\) and \(f(1) = Pb\). It describes exponential growth or decay with initial amount \(P\).</p>
+
+  <h3>Compound interest</h3>
+
+  <p>To understand the different roles of \(P\) and \(b\), consider the <strong>compound interest</strong> model: a person deposits \(P\) dollars into an account that earns, for example, 4% annually. (\(P\) is for Principal.)</p>
+
+  <p>Adding 4% to an amount \(x\) means \(x + \dfrac{4}{100}x = 1.04x\). So each year the balance is multiplied by 1.04, and after \(t\) years it will be \(P\cdot(1.04)^t\).</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>Interest rate \(r\), compounded \(m\) times a year, for \(t\) years: \[A = P\left(1 + \frac{r}{m}\right)^{tm}\]</li>
+      <li><strong>Continuous compounding</strong> takes this to the extreme (&ldquo;\(m \to \infty\)&rdquo;, as we will write later): \[A = Pe^{rt}\] where \(e \approx 2.71828\) is a fundamental mathematical constant.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>For a 4% annual rate, write the balance after \(t\) years with monthly compounding and with continuous compounding. By what factor does each one grow in 10 years?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Monthly</span><span class="work">\(m = 12\), the number of months in a year: \[A = P\left(1 + \frac{0.04}{12}\right)^{12t}\]</span></li>
+        <li><span class="step">Continuous</span><span class="work">\[A = Pe^{0.04t}\]</span></li>
+        <li><span class="step">10 years, monthly</span><span class="work">\[\left(1 + \frac{0.04}{12}\right)^{120} \approx 1.4908\]</span></li>
+        <li><span class="step">10 years, cont.</span><span class="work">\[e^{0.04\cdot 10} \approx 1.4918\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>1.4908 with monthly, 1.4918 with continuous compounding</p>
+      <p>More frequent compounding earns more.</p>
+    </div>
+  </details>
+</section>
+
+<section id="bases">
+  <h2><span class="marker">2.1 &middot; Calculator</span>Special values of the base</h2>
+
+  <p>While we can compute any kind of exponential function with a TI 83/84, you may notice that two of them are featured on its keypad. Press <strong>2ND</strong> and then</p>
+
+  <ul>
+    <li><strong>LOG</strong> for \(10^x\). Base 10 is convenient in engineering and lab sciences.</li>
+    <li><strong>LN</strong> for \(e^x\). We already encountered the number \(e\). It will become more important later, in calculus.</li>
+  </ul>
+</section>
+
+<section id="logs">
+  <h2><span class="marker">2.2 &middot; Definition</span>Logarithmic functions</h2>
+
+  <p>The input to an exponential function is the exponent; the output is what we get by raising the base \(a\) to that power. The <strong>logarithmic functions</strong> are the exact opposite: the input is some power of \(a\), and the output is the exponent in that power. This is an example of an <strong>inverse</strong> function.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\(y = \log_a x \quad\) if \(\quad a^y = x\)</li>
+      <li>For example, \(\log_2 8 = 3\) because \(2^3 = 8\).</li>
+    </ul>
+  </div>
+
+  <p>Taking the logarithm of a number \(x\) answers the question: to what power should we raise \(a\) to get \(x\)?</p>
+
+  <div class="problem">
+    <p>Find each logarithm.</p>
+    <p><strong>a)</strong> \(\log_{10} 1000\) &nbsp;&nbsp; <strong>b)</strong> \(\log_2 32\) &nbsp;&nbsp; <strong>c)</strong> \(\log_{10} 0.1\) &nbsp;&nbsp; <strong>d)</strong> \(\log_3 9\) &nbsp;&nbsp; <strong>e)</strong> \(\log_7 7\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">a)</span><span class="work">\(10^3 = 1000\), so \(\log_{10} 1000 = 3\)</span></li>
+        <li><span class="step">b)</span><span class="work">\(2^5 = 32\), so \(\log_2 32 = 5\)</span></li>
+        <li><span class="step">c)</span><span class="work">\(10^{-1} = 0.1\), so \(\log_{10} 0.1 = -1\)</span></li>
+        <li><span class="step">d)</span><span class="work">\(3^2 = 9\), so \(\log_3 9 = 2\)</span></li>
+        <li><span class="step">e)</span><span class="work">\(7^1 = 7\), so \(\log_7 7 = 1\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>3, &nbsp; 5, &nbsp; &minus;1, &nbsp; 2, &nbsp; 1</p>
+    </div>
+  </details>
+
+  <!-- CORRECTED: the 2023 notes have a^1 = 1 here; it should be a^1 = a. -->
+
+  <div class="card">
+    <p class="card-label">Two values for every base</p>
+    <ul class="keys">
+      <li>Since \(a^0 = 1\), it follows that \(\log_a 1 = 0\), no matter what \(a\) is.</li>
+      <li>Since \(a^1 = a\), we have \(\log_a a = 1\).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="logbases">
+  <h2><span class="marker">2.2 &middot; Definition</span>Popular choices of base</h2>
+
+  <p>Like most calculators, the TI 83/84 has two buttons for logarithms:</p>
+
+  <ul>
+    <li><strong>log</strong>: base 10, called the <strong>decimal logarithm</strong>;</li>
+    <li><strong>ln</strong>: base \(e = 2.71828\ldots\), called the <strong>natural logarithm</strong>. The significance of the number \(e\) will become clear later in calculus.</li>
+  </ul>
+
+  <p>Try plotting both \(y = \log x\) and \(y = \ln x\) for comparison. They look similar, but \(\ln x\) grows faster.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 220" role="img" aria-label="The graphs of the natural logarithm and the decimal logarithm. Both cross the x axis at 1. To the right of 1 the natural logarithm is higher">
+      <path class="grid" d="M81 108V116M112 108V116M143 108V116M174 108V116M205 108V116M236 108V116M267 108V116M298 108V116M329 108V116"/>
+      <path class="axis" d="M24 112H362M50 212V14"/>
+      <path class="mark" d="M366 112l-8 -4.5v9zM50 10l-4.5 8h9z"/>
+      <text class="label" x="364" y="130" style="text-anchor:end">x</text>
+      <text class="label" x="59" y="22">y</text>
+      <path class="curve" d="M52.4 203.8L54.8 179.3L57.1 164.9L59.5 154.6L61.8 146.6L64.2 140.1L66.6 134.6L68.9 129.8L71.3 125.6L73.6 121.8L76 118.4L78.3 115.2L80.7 112.4L83.1 109.7L85.4 107.2L87.8 104.9L90.1 102.7L92.5 100.7L94.8 98.7L97.2 96.9L99.5 95.1L101.9 93.4L104.3 91.8L106.6 90.3L109 88.8L111.3 87.4L113.7 86.1L116 84.8L118.4 83.5L120.8 82.3L123.1 81.1L125.5 80L127.8 78.9L130.2 77.8L132.5 76.7L134.9 75.7L137.3 74.7L139.6 73.8L142 72.9L144.3 71.9L146.7 71.1L149 70.2L151.4 69.3L153.7 68.5L156.1 67.7L158.5 66.9L160.8 66.1L163.2 65.4L165.5 64.6L167.9 63.9L170.2 63.2L172.6 62.5L175 61.8L177.3 61.1L179.7 60.5L182 59.8L184.4 59.2L186.7 58.6L189.1 58L191.5 57.4L193.8 56.8L196.2 56.2L198.5 55.6L200.9 55L203.2 54.5L205.6 53.9L207.9 53.4L210.3 52.8L212.7 52.3L215 51.8L217.4 51.3L219.7 50.8L222.1 50.3L224.4 49.8L226.8 49.3L229.2 48.8L231.5 48.4L233.9 47.9L236.2 47.5L238.6 47L240.9 46.6L243.3 46.1L245.7 45.7L248 45.2L250.4 44.8L252.7 44.4L255.1 44L257.4 43.6L259.8 43.2L262.1 42.8L264.5 42.4L266.9 42L269.2 41.6L271.6 41.2L273.9 40.8L276.3 40.4L278.6 40.1L281 39.7L283.4 39.3L285.7 39L288.1 38.6L290.4 38.3L292.8 37.9L295.1 37.6L297.5 37.2L299.9 36.9L302.2 36.5L304.6 36.2L306.9 35.9L309.3 35.5L311.6 35.2L314 34.9L316.3 34.6L318.7 34.3L321.1 33.9L323.4 33.6L325.8 33.3L328.1 33L330.5 32.7L332.8 32.4L335.2 32.1"/>
+      <path class="curve-2" d="M50.2 192L51.1 163.7L52.1 154.2L53 148.3L54 144.1L54.9 140.7L55.9 138L56.8 135.6L57.8 133.6L58.7 131.8L59.7 130.2L60.6 128.7L61.6 127.4L62.5 126.2L63.5 125L64.4 123.9L65.4 123L66.3 122L67.3 121.1L68.2 120.3L69.2 119.5L70.1 118.7L71.1 118L72 117.3L73 116.7L73.9 116L74.9 115.4L75.8 114.8L76.8 114.3L77.7 113.7L78.7 113.2L79.6 112.7L80.6 112.2L81.5 111.7L82.5 111.3L83.4 110.8L84.4 110.4L85.3 110L86.3 109.5L87.2 109.1L88.2 108.7L89.1 108.4L90.1 108L91 107.6L92 107.3L92.9 106.9L93.9 106.6L94.8 106.2L95.8 105.9L96.7 105.6L97.7 105.3L98.6 105L99.6 104.7L100.5 104.4L101.5 104.1L102.4 103.8L103.4 103.5L104.3 103.2L105.3 103L106.2 102.7L107.2 102.4L108.1 102.2L109.1 101.9L110 101.7L111 101.4L111.9 101.2L112.9 100.9L113.8 100.7L114.8 100.5L115.7 100.2L116.7 100L117.6 99.8L118.6 99.6L119.5 99.4L120.5 99.2L121.4 98.9L122.4 98.7L123.3 98.5L124.3 98.3L125.2 98.1L126.2 97.9L127.1 97.7L128.1 97.6L129 97.4L130 97.2L130.9 97L131.9 96.8L132.8 96.6L133.8 96.5L134.7 96.3L135.7 96.1L136.6 95.9L137.6 95.8L138.5 95.6L139.5 95.4L140.4 95.3L141.4 95.1L142.3 94.9L143.3 94.8L144.2 94.6L145.2 94.5L146.1 94.3L147.1 94.2L148 94L149 93.8L149.9 93.7L150.9 93.6L151.8 93.4L152.8 93.3L153.7 93.1L154.7 93L155.6 92.8L156.6 92.7L157.5 92.6L158.5 92.4L159.4 92.3L160.4 92.1L161.3 92L162.3 91.9L163.2 91.7L164.2 91.6L165.1 91.5L166.1 91.4L167 91.2L168 91.1L168.9 91L169.9 90.9L170.8 90.7L171.8 90.6L172.7 90.5L173.7 90.4L174.6 90.2L175.6 90.1L176.5 90L177.5 89.9L178.4 89.8L179.4 89.7L180.3 89.5L181.3 89.4L182.2 89.3L183.2 89.2L184.1 89.1L185.1 89L186 88.9L187 88.8L187.9 88.7L188.9 88.6L189.8 88.4L190.8 88.3L191.7 88.2L192.7 88.1L193.6 88L194.6 87.9L195.5 87.8L196.5 87.7L197.4 87.6L198.4 87.5L199.3 87.4L200.3 87.3L201.2 87.2L202.2 87.1L203.1 87L204.1 86.9L205 86.8L206 86.7L206.9 86.6L207.9 86.5L208.8 86.5L209.8 86.4L210.7 86.3L211.7 86.2L212.6 86.1L213.6 86L214.5 85.9L215.5 85.8L216.4 85.7L217.4 85.6L218.3 85.5L219.3 85.5L220.2 85.4L221.2 85.3L222.1 85.2L223.1 85.1L224 85L225 84.9L225.9 84.9L226.9 84.8L227.8 84.7L228.8 84.6L229.7 84.5L230.7 84.4L231.6 84.4L232.6 84.3L233.5 84.2L234.5 84.1L235.4 84L236.4 84L237.3 83.9L238.3 83.8L239.2 83.7L240.2 83.6L241.1 83.6L242.1 83.5L243 83.4L244 83.3L244.9 83.3L245.9 83.2L246.8 83.1L247.8 83L248.7 83L249.7 82.9L250.6 82.8L251.6 82.7L252.5 82.7L253.5 82.6L254.4 82.5L255.4 82.4L256.3 82.4L257.3 82.3L258.2 82.2L259.2 82.1L260.1 82.1L261.1 82L262 81.9L263 81.9L263.9 81.8L264.9 81.7L265.8 81.7L266.8 81.6L267.7 81.5L268.7 81.5L269.6 81.4L270.6 81.3L271.5 81.3L272.5 81.2L273.4 81.1L274.4 81.1L275.3 81L276.3 80.9L277.2 80.9L278.2 80.8L279.1 80.7L280.1 80.7L281 80.6L282 80.5L282.9 80.5L283.9 80.4L284.8 80.3L285.8 80.3L286.7 80.2L287.7 80.2L288.6 80.1L289.6 80L290.5 80L291.5 79.9L292.4 79.8L293.4 79.8L294.3 79.7L295.3 79.7L296.2 79.6L297.2 79.5L298.1 79.5L299.1 79.4L300 79.4L301 79.3L301.9 79.2L302.9 79.2L303.8 79.1L304.8 79.1L305.7 79L306.7 78.9L307.6 78.9L308.6 78.8L309.5 78.8L310.5 78.7L311.4 78.7L312.4 78.6L313.3 78.5L314.3 78.5L315.2 78.4L316.2 78.4L317.1 78.3L318.1 78.3L319 78.2L320 78.2L320.9 78.1L321.9 78.1L322.8 78L323.8 77.9L324.7 77.9L325.7 77.8L326.6 77.8L327.6 77.7L328.5 77.7L329.5 77.6L330.4 77.6L331.4 77.5L332.3 77.5L333.3 77.4L334.2 77.4L335.2 77.3"/>
+      <circle class="dot" cx="81" cy="112" r="4.2"/>
+      <text class="label-key" x="304.2" y="26.3" style="text-anchor:end">y = ln x</text>
+      <text class="label-soft" x="316.6" y="98.4" style="text-anchor:end">y = log x</text>
+      <text class="label-soft" x="85" y="130">1</text>
+    </svg>
+    <figcaption>Both graphs cross the \(x\)-axis at \(x = 1\), and both exist only for \(x &gt; 0\).</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>What is the domain of logarithmic functions? Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <p>The function \(e^x\) is always positive, so \(\ln x = \log_e x\) exists only when \(x &gt; 0\). The same is true for any other base.</p>
+      <p class="answer"><span class="tag">Answer</span>(0, &infin;)</p>
+    </div>
+  </details>
+
+  <p>We should practice finding simple logarithms without a calculator, because this exercise makes them less mysterious, and helps in dealing with logarithms of symbolic expressions.</p>
+
+  <div class="problem">
+    <p>Find <strong>a)</strong> \(\log 0.001\) &nbsp;&nbsp; <strong>b)</strong> \(\log_4 2\)</p>
+  </div>
+
+  <!-- ADDED: the 2023 notes state these two but do not solve them. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">a)</span><span class="work">the base is 10, and \(10^{-3} = 0.001\), so \(\log 0.001 = -3\)</span></li>
+        <li><span class="step">b)</span><span class="work">\(4^{1/2} = \sqrt4 = 2\), so \(\log_4 2 = \dfrac12\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;3 &nbsp; and &nbsp; 1/2</p>
+    </div>
+  </details>
+</section>
+
+<section id="logeq">
+  <h2><span class="marker">2.2 &middot; Method</span>Solving equations with logarithms</h2>
+
+  <p>To solve an equation with logarithms, try rewriting it in exponential form.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\(\log_{\text{base}}(\text{input}) = \text{output} \quad\) means \[\text{base}^{\text{output}} = \text{input}\]</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Solve \(\log_2 x = 7\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">\[2^7 = x\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x = 128</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Solve \(\log_3(x + 50) = 4\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">\[3^4 = x + 50\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[x = 81 - 50 = 31\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x = 31</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What if \(x\) is in the base? Solve \(\log_x 4 = 2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">\[x^2 = 4\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\(x = 2\), but not \(-2\): the base must be positive</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x = 2</p>
+    </div>
+  </details>
+</section>
+
+<section id="expeq">
+  <h2><span class="marker">2.2 &middot; Method</span>Solving equations with exponentials</h2>
+
+  <p>Recall that \(\log_b x = y\) means that \(b^y = x\). We used this to solve the first equation for \(x\). But we can also use this relation to solve the second equation for \(y\).</p>
+
+  <div class="problem">
+    <p>Solve \(10^y = 42\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">\[y = \log_{10} 42\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = log 42 &asymp; 1.6232</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Solve \(15e^{1 - x} = 8\).</p>
+  </div>
+
+  <!-- ADDED: the 2023 notes state this equation but do not solve it. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Divide by 15</span><span class="work">\[e^{1-x} = \frac{8}{15}\]</span></li>
+        <li><span class="step">Rewrite</span><span class="work">\[1 - x = \ln\frac{8}{15}\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[x = 1 - \ln\frac{8}{15}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x = 1 &minus; ln(8/15) &asymp; 1.6286</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize the quadratic formula and the vertex formula \(-\frac{b}{2a}\).</li>
+    <li>Sketch \(y = \sqrt{x} + 3\) and \(y = \sqrt{x + 3}\) from memory, and say which way each one moves.</li>
+    <li>Redo the five logarithms without a calculator.</li>
+    <li>Memorize the three rules for exponents. The properties of logarithms will follow from them.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Sections 1.4, 2.1, and 2.2 part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

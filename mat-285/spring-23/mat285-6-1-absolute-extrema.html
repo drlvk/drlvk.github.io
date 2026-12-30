@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 285 &mdash; 6.1 &mdash; Absolute extrema</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 285 &middot; Life Sciences Calculus I</p>
+  <h1>Absolute extrema</h1>
+  <p class="standfirst">Section 6.1. The greatest and the smallest values of a function on an interval. How to find them, and why sometimes they do not exist.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#definition">Absolute extrema</a>
+  <a href="#closed">Closed interval</a>
+  <a href="#theory">Theory</a>
+  <a href="#onecritical">One critical number</a>
+  <a href="#summary">Summary</a>
+  <a href="#more">More examples</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="definition">
+  <h2><span class="marker">6.1 &middot; Definition</span>Relative and absolute extrema</h2>
+
+  <p>In the previous class we studied the process of finding <strong>relative</strong> maxima (where \(f\) is greater than at nearby points) and <strong>relative</strong> minima (where \(f\) is smaller than at nearby points).</p>
+
+  <p>But it may be of more interest to find the greatest (or smallest) values of a function <strong>overall</strong>: on the entire domain of the function, or on some interval. Here is an illustration.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 470 232" role="img" aria-label="A wavy graph, solid on the interval from 1 to 10 and dashed outside of it. On this interval there are two relative maxima and three relative minima. The lowest of these minima is the absolute minimum. The absolute maximum is at the right endpoint 10. Outside of the interval there is a higher hill, which does not count">
+      <path class="axis" d="M10 176H460M54 214V16"/>
+      <path class="mark" d="M464 176l-8 -4.5v9zM54 12l-4.5 8h9z"/>
+      <text class="label" x="462" y="194" style="text-anchor:end">x</text>
+      <text class="label" x="63" y="24">y</text>
+      <path class="curve-2" d="M22.5 112.2L24.7 107.8L26.9 102.7L29.1 97.1L31.4 91L33.6 84.6L35.8 78.1L38 71.6L40.2 65.1L42.4 58.8L44.7 52.8L46.9 47.4L49.1 42.5L51.3 38.3L53.5 34.9L55.8 32.5L58 31.2L60.2 31.1L62.4 32L64.6 33.8L66.8 36.4L69 39.7L71.3 43.7L73.5 48.3L75.7 53.3L77.9 58.8L80.1 64.5L82.3 70.5L84.6 76.7L86.8 82.9L89 89.1"/>
+      <path class="curve-2" d="M404 51.3L407.8 48.3L411.7 45.3L415.6 42.3L419.4 39.3L423.2 36.4L427.1 33.5L430.9 30.6L434.8 27.8L438.7 25L442.5 22.3"/>
+      <path class="curve" d="M89 89.1L91.9 96.9L94.7 104.4L97.6 111.4L100.5 117.7L103.3 123.1L106.2 127.5L109 130.6L111.9 132.2L114.8 132.4L117.6 131.5L120.5 129.8L123.4 127.3L126.2 124.1L129.1 120.4L132 116.3L134.8 111.8L137.7 107.1L140.5 102.2L143.4 97.3L146.3 92.5L149.1 87.9L152 83.5L154.9 79.5L157.7 76L160.6 73L163.5 70.8L166.3 69.3L169.2 68.7L172 69.7L174.9 73L177.8 78.1L180.6 84.5L183.5 91.7L186.4 99.2L189.2 106.5L192.1 113.1L195 118.5L197.8 122.2L200.7 123.8L203.5 123.4L206.4 122.1L209.3 120L212.1 117.3L215 114L217.9 110.3L220.7 106.4L223.6 102.3L226.5 98.2L229.3 94.2L232.2 90.5L235 87.2L237.9 84.4L240.8 82.2L243.6 80.8L246.5 80.3L249.4 80.9L252.2 82.7L255.1 85.5L258 89.1L260.8 93.5L263.7 98.5L266.5 103.9L269.4 109.7L272.3 115.6L275.1 121.5L278 127.3L280.9 132.8L283.7 138L286.6 142.6L289.5 146.5L292.3 149.6L295.2 151.7L298 152.7L300.9 152.7L303.8 152.4L306.6 151.7L309.5 150.7L312.4 149.5L315.2 147.9L318.1 146.2L321 144.2L323.8 142L326.7 139.6L329.5 137L332.4 134.2L335.3 131.3L338.1 128.2L341 125L343.9 121.7L346.7 118.3L349.6 114.8L352.5 111.2L355.3 107.5L358.2 103.9L361 100.2L363.9 96.5L366.8 92.7L369.6 89L372.5 85.4L375.4 81.8L378.2 78.2L381.1 74.7L384 71.3L386.8 68L389.7 64.9L392.5 61.8L395.4 58.9L398.3 56.2L401.1 53.7L404 51.3"/>
+      <path class="helper" d="M89 89.1L89 176"/>
+      <text class="label" x="89" y="200" style="text-anchor:middle">1</text>
+      <path class="helper" d="M404 51.3L404 176"/>
+      <text class="label" x="404" y="200" style="text-anchor:middle">10</text>
+      <path class="axis" d="M94 168H89V184H94"/>
+      <path class="axis" d="M399 168H404V184H399"/>
+      <circle class="dot" cx="113.5" cy="132.5" r="4.2"/>
+      <text class="label-soft" x="115.5" y="150.5" style="text-anchor:middle">rel min</text>
+      <circle class="dot" cx="201" cy="123.8" r="4.2"/>
+      <text class="label-soft" x="201" y="141.8" style="text-anchor:middle">rel min</text>
+      <circle class="dot" cx="169.5" cy="68.7" r="4.2"/>
+      <text class="label-soft" x="169.5" y="58.7" style="text-anchor:middle">rel max</text>
+      <circle class="dot" cx="246.5" cy="80.3" r="4.2"/>
+      <text class="label-soft" x="246.5" y="70.3" style="text-anchor:middle">rel max</text>
+      <circle class="dot" cx="299" cy="152.8" r="4.2"/>
+      <text class="label-key" x="299" y="170.8" style="text-anchor:middle">absolute min</text>
+      <circle class="dot" cx="404" cy="51.3" r="4.2"/>
+      <text class="label-key" x="392" y="45.3" style="text-anchor:end">absolute max</text>
+    </svg>
+    <figcaption>The interval here is \([1, 10]\). What the function does outside of the interval (dashed) does not matter. The absolute maximum is at an endpoint.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>Given a function \(f\) and some interval \([a, b]\):</p>
+    <ul class="keys">
+      <li>\(f\) has an <strong>absolute maximum</strong> at \(c\) if \(f(c) \ge f(x)\) for all \(x\) in the interval.</li>
+      <li>\(f\) has an <strong>absolute minimum</strong> at \(c\) if \(f(c) \le f(x)\) for all \(x\) in the interval.</li>
+    </ul>
+    <p>An <strong>absolute extremum</strong> is either an absolute maximum or an absolute minimum.</p>
+  </div>
+</section>
+
+<section id="closed">
+  <h2><span class="marker">6.1 &middot; Method</span>How to find absolute extrema on a closed interval</h2>
+
+  <div class="card">
+    <p class="card-label">Three steps</p>
+    <ol>
+      <li>Find the critical numbers of \(f\) that lie between \(a\) and \(b\).</li>
+      <li>Plug the endpoints \(a\), \(b\) and the critical numbers into \(f\).</li>
+      <li>Pick the greatest and smallest of the values found in step 2.</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p>Find the absolute extrema of the function \(f(x) = \dfrac{x}{x^2+1}\) on the interval \([0, 2]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">quotient rule: \[f'(x) = \frac{(x)'(x^2+1) - (x)(x^2+1)'}{(x^2+1)^2}\]\[= \frac{x^2 + 1 - x(2x)}{(x^2+1)^2} = \frac{1 - x^2}{(x^2+1)^2}\]</span></li>
+        <li><span class="step">Solve</span><span class="work">a quotient is 0 when its numerator is 0, so \(x^2 = 1\), and \(x = -1\) or 1. But \(-1\) is not in the given interval, so we only use the critical number 1.</span></li>
+        <li><span class="step">Step 2</span><span class="work">the critical number 1, and the endpoints 0 and 2: \[f(1) = \frac{1}{1+1} = \frac12 = 0.5\]\[f(0) = \frac{0}{0+1} = 0\]\[f(2) = \frac{2}{4+1} = \frac25 = 0.4\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>absolute maximum 0.5 at x = 1; absolute minimum 0 at x = 0</p>
+    </div>
+  </details>
+</section>
+
+<section id="theory">
+  <h2><span class="marker">6.1 &middot; Theory</span>Theoretical foundation</h2>
+
+  <div class="card">
+    <p class="card-label">Extreme Value Theorem</p>
+    <ul class="keys">
+      <li>A function that is continuous on a <strong>closed interval</strong> \([a, b]\) will have both an absolute maximum and an absolute minimum on that interval.</li>
+    </ul>
+  </div>
+
+  <p>This theorem does not tell us where to look for absolute extrema, but at least we know they exist somewhere.</p>
+
+  <p>What if the interval is <strong>not closed</strong>? Consider these examples.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 196" role="img" aria-label="Left: the line 5 minus x starting from a filled dot at x equals 2, y equals 3, going down forever. Right: the curve 1 over x between 0 and 2. It goes up without bound near 0, and comes down to an open dot at x equals 2, y equals one half">
+      <path class="axis" d="M12 96H218M34 188V16"/>
+      <path class="mark" d="M222 96l-8 -4.5v9zM34 12l-4.5 8h9z"/>
+      <text class="label" x="220" y="114" style="text-anchor:end">x</text>
+      <text class="label" x="43" y="24">y</text>
+      <path class="curve" d="M76 39L206.2 156.8"/>
+      <path class="mark" d="M212.5 162.5l-10 -3.6l5.2 -6.6z"/>
+      <circle class="dot" cx="76" cy="39" r="4.2"/>
+      <path class="helper" d="M76 96L76 39"/>
+      <path class="helper" d="M34 39L76 39"/>
+      <text class="label-soft" x="76" y="113" style="text-anchor:middle">2</text>
+      <text class="label-soft" x="28" y="44" style="text-anchor:end">3</text>
+      <text class="label" x="124.3" y="63.7">y = 5 − x</text>
+      <path class="axis" d="M266 160H466M290 188V16"/>
+      <path class="mark" d="M470 160l-8 -4.5v9zM290 12l-4.5 8h9z"/>
+      <text class="label" x="468" y="178" style="text-anchor:end">x</text>
+      <text class="label" x="281" y="24" style="text-anchor:end">y</text>
+      <path class="curve" d="M304.9 17.8L307.1 36.6L309.4 51L311.6 62.4L313.9 71.7L316.2 79.3L318.4 85.7L320.7 91.2L323 95.9L325.2 100L327.5 103.7L329.8 106.9L332 109.7L334.3 112.3L336.5 114.6L338.8 116.7L341.1 118.6L343.3 120.4L345.6 122L347.9 123.5L350.1 124.9L352.4 126.1L354.7 127.3L356.9 128.4L359.2 129.5L361.4 130.4L363.7 131.3L366 132.2L368.2 133L370.5 133.8L372.8 134.5L375 135.2L377.3 135.8L379.6 136.4L381.8 137L384.1 137.6L386.3 138.1L388.6 138.6L390.9 139.1L393.1 139.5L395.4 140L397.7 140.4L399.9 140.8L402.2 141.2L404.5 141.5L406.7 141.9L409 142.2L411.2 142.6L413.5 142.9L415.8 143.2L418 143.5"/>
+      <circle class="hole" cx="422" cy="144" r="4.2"/>
+      <path class="helper" d="M422 160L422 149"/>
+      <path class="helper" d="M290 144L417 144"/>
+      <text class="label-soft" x="422" y="177" style="text-anchor:middle">2</text>
+      <text class="label-soft" x="284" y="149" style="text-anchor:end">1/2</text>
+      <text class="label" x="339.5" y="104">y = 1/x</text>
+    </svg>
+    <figcaption>Left: \(5 - x\) on the interval \([2, \infty)\). Right: \(\frac1x\) on the interval \((0, 2)\). The open dot is not a part of the graph.</figcaption>
+  </figure>
+
+  <ul>
+    <li>\(f(x) = 5 - x\) on the half-open interval \([2, \infty)\). The absolute maximum is 3, at \(x = 2\). The absolute minimum does not exist, because the function takes arbitrarily small values, like \(-100\) and \(-1000\).</li>
+    <li>\(f(x) = 1/x\) on the open interval \((0, 2)\). The absolute maximum does not exist, because we keep getting bigger values near 0. The absolute minimum does not exist either: as \(x\) approaches 2, we get smaller values without ever reaching 1/2.</li>
+  </ul>
+</section>
+
+<section id="onecritical">
+  <h2><span class="marker">6.1 &middot; Theory</span>The critical point theorem</h2>
+
+  <p>For functions with <strong>exactly one</strong> critical number the following theorem can help.</p>
+
+  <!-- ADDED: the assumption that the function is continuous on the interval. The 2023 notes do not mention it. -->
+
+  <div class="card">
+    <p class="card-label">Critical Point Theorem</p>
+    <p>Suppose that \(f\) is continuous on some interval.</p>
+    <ul class="keys">
+      <li>If there is one critical number and it is a relative maximum, then it is also the absolute maximum.</li>
+      <li>If there is one critical number and it is a relative minimum, then it is also the absolute minimum.</li>
+    </ul>
+  </div>
+
+  <p>Recall we can use the sign chart of \(f'\) to determine a relative minimum or maximum. For a function with one critical number, this is especially simple.</p>
+
+  <div class="problem">
+    <p>(WeBWorK) For the function \(f(x) = 2x + \dfrac{27}{x^2} - 5\), find the absolute extrema on the domain \(x &gt; 0\), as well as all values of \(x\) where they occur.</p>
+  </div>
+
+  <!-- ADDED: the values of the two limits. The 2023 notes say that we need them. -->
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivative</span><span class="work">\[f'(x) = 2 + 27(-2)x^{-3} - 0 = 2 - \frac{54}{x^3}\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\(2x^3 = 54\), so \(x^3 = 27\), and \(x = 3\)</span></li>
+        <li><span class="step">Signs</span><span class="work">test points 1 and 4: \(f'(1) = -52 &lt; 0\) and \(f'(4) = 2 - \dfrac{54}{64} &gt; 0\). This is a relative minimum.</span></li>
+        <li><span class="step">Minimum</span><span class="work">since 3 is the only critical number, the function has not just a relative minimum there, but also the <strong>absolute minimum</strong>, \[f(3) = 6 + \frac{27}{9} - 5 = 4\]</span></li>
+        <li><span class="step">Maximum</span><span class="work">there is no absolute maximum. It is not at 3, and it cannot be at 0 (not included) or at infinity (which is not a number). In fact, \(f(x) \to \infty\) both when \(x \to 0^+\) and when \(x \to \infty\).</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>absolute minimum 4 at x = 3; no absolute maximum</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart on the interval from 0 to infinity. f prime is negative before 3 and positive after 3, so there is a relative minimum at 3">
+          <path class="axis" d="M44 30L446 30"/>
+          <path class="axis" d="M44 66L446 66"/>
+          <path class="axis" d="M44 106L446 106"/>
+          <text class="label" x="14" y="53">f′</text>
+          <text class="label" x="14" y="91">f</text>
+          <text class="label-soft" x="44" y="20" style="text-anchor:middle">0</text>
+          <text class="label-soft" x="446" y="20" style="text-anchor:middle">∞</text>
+          <path class="axis" d="M245 26L245 106"/>
+          <text class="label" x="245" y="20" style="text-anchor:middle">3</text>
+          <text class="label-key" x="245" y="122" style="text-anchor:middle">rel min</text>
+          <text class="label-key" x="144.5" y="53" style="text-anchor:middle">−</text>
+          <path class="axis" d="M124.5 76L160 93.8"/>
+          <path class="mark" d="M164.5 96L155.5 96.2L159.2 88.7z"/>
+          <text class="label-key" x="345.5" y="53" style="text-anchor:middle">+</text>
+          <path class="axis" d="M325.5 96L361 78.2"/>
+          <path class="mark" d="M365.5 76L360.2 83.3L356.5 75.8z"/>
+        </svg>
+        <figcaption>Sign chart for \(f'(x) = 2 - 54/x^3\) on the interval \((0, \infty)\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Endpoints that are not included</p>
+    <p>To answer the question about the absolute maximum, we had to consider the limits of this function as \(x \to 0^+\) and \(x \to \infty\), because these are the endpoints of the interval \((0, \infty)\).</p>
+  </div>
+</section>
+
+<section id="summary">
+  <h2><span class="marker">6.1 &middot; Summary</span>Summary of possible scenarios</h2>
+
+  <table>
+    <caption>How to find absolute extrema</caption>
+    <thead><tr><th scope="col">Domain</th><th scope="col">What to do</th></tr></thead>
+    <tbody>
+      <tr><td>a closed interval</td><td>evaluate the function at the endpoints and at each critical number to see which yields the absolute maximum or minimum</td></tr>
+      <tr><td>not a closed interval, one critical number</td><td>use the critical point theorem</td></tr>
+      <tr><td>not a closed interval, more than one critical number</td><td>evaluate the function at the critical numbers and find the limits at the endpoints of the interval</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="more">
+  <h2><span class="marker">6.1 &middot; Practice</span>Additional examples</h2>
+
+  <div class="problem">
+    <p><strong>1.</strong> (WeBWorK) For the function \(f(x) = (x^2-9)^{2/3}\) on the interval \([-4, 6]\), find the absolute extrema, as well as all values of \(x\) where they occur.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivative</span><span class="work">\[f'(x) = \frac23(x^2-9)^{-1/3}(2x)\]\[= \frac{4x}{3(x^2-9)^{1/3}}\]</span></li>
+        <li><span class="step">Critical</span><span class="work">three critical numbers: 0, where \(f' = 0\), and also 3 and \(-3\), where \(f'\) is undefined but \(f\) is defined</span></li>
+        <li><span class="step">Plug in</span><span class="work">all of them, and also the endpoints \(-4\) and 6: \[f(0) = (-9)^{2/3} = 81^{1/3} \approx 4.3267\]\[f(3) = f(-3) = 0\]\[f(-4) = 7^{2/3} \approx 3.6593\]\[f(6) = 27^{2/3} = 9\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>absolute maximum 9 at x = 6; absolute minimum 0 at x = 3 and x = &minus;3</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> (Also WeBWorK) For the function \(f(x) = \dfrac{x+1}{x^2+6x+14}\) on the entire number line \((-\infty, \infty)\), find the absolute extrema, as well as all values of \(x\) where they occur.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivative</span><span class="work">quotient rule, with \(v = x^2+6x+14\): \[f'(x) = \frac{1\cdot v - (x+1)(2x+6)}{v^2}\]\[= \frac{(x^2+6x+14) - (2x^2+8x+6)}{(x^2+6x+14)^2}\]\[= \frac{-x^2-2x+8}{(x^2+6x+14)^2}\]\[= -\frac{x^2+2x-8}{(x^2+6x+14)^2}\]</span></li>
+        <li><span class="step">Solve</span><span class="work">quadratic formula for \(x^2 + 2x - 8 = 0\): \[x = \frac{-2 \pm \sqrt{4+32}}{2} = \frac{-2 \pm 6}{2}\]Two roots: 2 and \(-4\). The quadratic function in the denominator has no roots, so the derivative is always defined.</span></li>
+        <li><span class="step">Values</span><span class="work">\[f(-4) = \frac{-3}{16-24+14} = -\frac36 = -0.5\]\[f(2) = \frac{3}{4+12+14} = \frac{3}{30} = 0.1\]</span></li>
+        <li><span class="step">Limits</span><span class="work">\(f\) approaches 0 as \(x\) approaches either infinity, and 0 is between the two values above</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>absolute maximum 0.1 at x = 2; absolute minimum &minus;0.5 at x = &minus;4</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 460 128" role="img" aria-label="Sign chart. f prime is negative before negative 4, positive between negative 4 and 2, and negative after 2. There is a relative minimum at negative 4 and a relative maximum at 2">
+          <path class="axis" d="M44 30L446 30"/>
+          <path class="axis" d="M44 66L446 66"/>
+          <path class="axis" d="M44 106L446 106"/>
+          <text class="label" x="14" y="53">f′</text>
+          <text class="label" x="14" y="91">f</text>
+          <text class="label-soft" x="44" y="20" style="text-anchor:middle">−∞</text>
+          <text class="label-soft" x="446" y="20" style="text-anchor:middle">∞</text>
+          <path class="axis" d="M178 26L178 106"/>
+          <text class="label" x="178" y="20" style="text-anchor:middle">−4</text>
+          <text class="label-key" x="178" y="122" style="text-anchor:middle">rel min</text>
+          <path class="axis" d="M312 26L312 106"/>
+          <text class="label" x="312" y="20" style="text-anchor:middle">2</text>
+          <text class="label-key" x="312" y="122" style="text-anchor:middle">rel max</text>
+          <text class="label-key" x="111" y="53" style="text-anchor:middle">−</text>
+          <path class="axis" d="M91 76L126.5 93.8"/>
+          <path class="mark" d="M131 96L122 96.2L125.7 88.7z"/>
+          <text class="label-key" x="245" y="53" style="text-anchor:middle">+</text>
+          <path class="axis" d="M225 96L260.5 78.2"/>
+          <path class="mark" d="M265 76L259.7 83.3L256 75.8z"/>
+          <text class="label-key" x="379" y="53" style="text-anchor:middle">−</text>
+          <path class="axis" d="M359 76L394.5 93.8"/>
+          <path class="mark" d="M399 96L390 96.2L393.7 88.7z"/>
+        </svg>
+        <figcaption>Sign chart for \(f'(x) = -(x-2)(x+4)/(x^2+6x+14)^2\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 pages. Not in the 2023 notes. -->
+
+  <ul class="checklist">
+    <li>Memorize the three steps for a closed interval.</li>
+    <li>Explain why \(1/x\) has an absolute minimum on the interval \((0, 2]\) but not on \((0, 2)\).</li>
+    <li>Redo both additional examples starting from a blank page.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 285 &middot; Section 6.1</p>
+</footer>
+
+</div>
+</body>
+</html>
