@@ -41,6 +41,21 @@ to `/favicon.svg` — on a project site that resolves to the wrong place.
 | `mat284-oct16-section-10-2.html` | Oct 16 — Derivatives of exponential and logarithmic functions |
 | `mat284-oct19-section-10-3-part-1.html` | Oct 19 — The product rule |
 | `mat284-oct21-section-10-3-part-2.html` | Oct 21 — The quotient rule |
+| `mat284-oct23-exam-3-review.html` | Oct 23 — Review for Exam 3 |
+| `mat284-oct28-section-10-4.html` | Oct 28 — The chain rule |
+| `mat284-oct30-section-10-4-part-2.html` | Oct 30 — The chain rule, continued |
+| `mat284-nov02-section-10-7.html` | Nov 2 — Elasticity of demand |
+| `mat284-nov04-section-11-1.html` | Nov 4 — First derivative and graphs |
+| `mat284-nov06-section-11-1-part-2.html` | Nov 6 — First derivative and graphs, continued |
+| `mat284-nov09-section-11-2.html` | Nov 9 — Second derivative and graphs |
+| `mat284-nov11-section-11-2-part-2.html` | Nov 11 — Second derivative and graphs, continued |
+| `mat284-nov13-exam-4-review.html` | Nov 13 — Review for Exam 4 |
+| `mat284-nov18-section-11-5.html` | Nov 18 — Second derivative test and absolute extrema |
+| `mat284-nov20-section-11-6.html` | Nov 20 — Optimization |
+| `mat284-nov30-section-11-6-part-2.html` | Nov 30 — Optimization, part 2 |
+| `mat284-dec02-section-12-1-part-1.html` | Dec 2 — Indefinite integrals |
+| `mat284-dec04-section-12-1-part-2.html` | Dec 4 — Finding the constant of integration |
+| `mat284-dec07-final-exam-review.html` | Dec 7 — Review for the final exam |
 
 ## Adding a lecture
 
