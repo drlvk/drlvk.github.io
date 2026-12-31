@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 11.3 &mdash; Euler&rsquo;s method</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: one class for section 11.3, 80 minutes. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. The numbers in the word problems are invented. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Euler&rsquo;s method</h1>
+  <p class="standfirst">Section 11.3. How to find approximate values of the solution of a differential equation when there is no formula for it: small steps along tangent lines.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">Idea</a>
+  <a href="#formula">Formula</a>
+  <a href="#error">Error</a>
+  <a href="#noformula">No formula</a>
+  <a href="#technology">Technology</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">11.3 &middot; Idea</span>Following the tangent line</h2>
+
+  <p>At the end of the last class we saw the equation \(\dfrac{dy}{dx} = x^2 + y^2\). It is not separable, and it is not linear. There are many such equations in applications. When there is no formula for the solution, we can still find its values approximately.</p>
+
+  <p>Suppose that we know the starting point, \(y(x_0) = y_0\). The differential equation tells us the <strong>slope</strong> of the solution at this point. So we can draw the tangent line. If we make a small step along the tangent line, we will not be far from the curve.</p>
+
+  <p>At the new point, we use the equation again to find a new slope, and make another step. It is like walking in the fog with a compass: you cannot see the entire road, but at every point you know the direction. This is <strong>Euler&rsquo;s method</strong>. (Euler is pronounced &ldquo;oiler&rdquo;.)</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> Suppose that \(\dfrac{dy}{dx} = x + y\) and \(y(0) = 1\). Find approximately \(y(0.1)\), and then \(y(0.2)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First step</span><span class="work">at \(x = 0\) and \(y = 1\), the slope is \(0 + 1 = 1\). When \(x\) increases by 0.1, \(y\) increases by slope times 0.1: \[y(0.1) \approx 1 + 1\cdot 0.1 = 1.1\]</span></li>
+        <li><span class="step">Second step</span><span class="work">at \(x = 0.1\) and \(y = 1.1\), the slope is \(0.1 + 1.1 = 1.2\): \[y(0.2) \approx 1.1 + 1.2\cdot 0.1 = 1.22\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y(0.1) &asymp; 1.1; &nbsp; y(0.2) &asymp; 1.22</p>
+    </div>
+  </details>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 236 212" role="img" aria-label="The solution curve starting from (0, 1), and a broken line with three segments that begins at the same point and stays below the curve. The steps have width 0.5">
+      <path class="axis" d="M28 182H222M44 196V10"/>
+      <path class="mark" d="M226 182l-8 -4.5v9zM44 6l-4.5 8h9z"/>
+      <text class="label" x="224" y="200" style="text-anchor:end">x</text>
+      <text class="label" x="53" y="18">y</text>
+      <path class="curve" d="M44 157.5L46.7 156.9L49.3 156.2L52 155.5L54.6 154.7L57.3 153.9L60 153.1L62.6 152.2L65.3 151.3L67.9 150.4L70.6 149.4L73.3 148.4L75.9 147.3L78.6 146.2L81.3 145L83.9 143.8L86.6 142.5L89.2 141.2L91.9 139.9L94.6 138.5L97.2 137L99.9 135.5L102.5 133.9L105.2 132.3L107.9 130.6L110.5 128.9L113.2 127L115.8 125.2L118.5 123.2L121.2 121.2L123.8 119.1L126.5 117L129.1 114.8L131.8 112.5L134.5 110.1L137.1 107.6L139.8 105.1L142.5 102.5L145.1 99.8L147.8 97L150.4 94.1L153.1 91.1L155.8 88.1L158.4 84.9L161.1 81.6L163.7 78.3L166.4 74.8L169.1 71.2L171.7 67.6L174.4 63.8L177 59.8L179.7 55.8L182.4 51.7L185 47.4L187.7 43L190.3 38.4L193 33.7L195.7 28.9L198.3 24L201 18.9L203.7 13.6"/>
+      <path class="axis" d="M44 157.5L95.5 145.2L147 120.8L198.5 77.9"/>
+      <path class="helper" d="M95.5 145.2L95.5 182"/>
+      <path class="helper" d="M147 120.8L147 182"/>
+      <path class="helper" d="M198.5 77.9L198.5 182"/>
+      <circle class="dot" cx="44" cy="157.5" r="4.2"/>
+      <circle class="dot" cx="95.5" cy="145.2" r="4.2"/>
+      <circle class="dot" cx="147" cy="120.8" r="4.2"/>
+      <circle class="dot" cx="198.5" cy="77.9" r="4.2"/>
+      <text class="label" x="95.5" y="199" style="text-anchor:middle">0.5</text>
+      <text class="label" x="147" y="199" style="text-anchor:middle">1</text>
+      <text class="label" x="198.5" y="199" style="text-anchor:middle">1.5</text>
+      <text class="label" x="38" y="162.5" style="text-anchor:end">1</text>
+      <text class="label-key" x="153.2" y="64.4" style="text-anchor:end">solution</text>
+      <text class="label" x="159.4" y="126">Euler</text>
+    </svg>
+    <figcaption>Three steps of Euler&rsquo;s method with \(h = 0.5\), for the equation in problem 1. Such large steps are used here only to make the error visible.</figcaption>
+  </figure>
+</section>
+
+<section id="formula">
+  <h2><span class="marker">11.3 &middot; Method</span>Euler&rsquo;s method</h2>
+
+  <p>In general, let the equation be \(\dfrac{dy}{dx} = g(x, y)\), with the initial condition \(y(x_0) = y_0\). Choose the size of the step, \(h\).</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[x_{i+1} = x_i + h\]\[y_{i+1} = y_i + h\cdot g(x_i, y_i)\]</li>
+    </ul>
+    <p>In words: new y = old y + step &times; slope.</p>
+  </div>
+
+  <div class="note">
+    <p class="card-label">Caution</p>
+    <p>The slope is computed at the <strong>old</strong> point. Use the old \(x\) together with the old \(y\). Move to the new \(x\) only after you find the new \(y\).</p>
+  </div>
+
+  <p>It is convenient to write the computations in a table.</p>
+
+  <div class="problem">
+    <p><strong>2.</strong> Use Euler&rsquo;s method with \(h = 0.1\) to approximate \(y(0.5)\), where \(\dfrac{dy}{dx} = x + y\) and \(y(0) = 1\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">How many?</span><span class="work">we need to go from 0 to 0.5 with steps of 0.1. This is \(\dfrac{0.5 - 0}{0.1} = 5\) steps. We have already made two of them.</span></li>
+        <li><span class="step">Third step</span><span class="work">the slope is \(0.2 + 1.22 = 1.42\): \[1.22 + 0.1\cdot 1.42 = 1.362\]</span></li>
+        <li><span class="step">Fourth step</span><span class="work">the slope is \(0.3 + 1.362 = 1.662\): \[1.362 + 0.1\cdot 1.662 = 1.5282\]</span></li>
+        <li><span class="step">Fifth step</span><span class="work">the slope is \(0.4 + 1.5282 = 1.9282\): \[1.5282 + 0.1\cdot 1.9282 = 1.72102\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y(0.5) &asymp; 1.721</p>
+    </div>
+  </details>
+
+  <table>
+    <caption>Euler&rsquo;s method with step 0.1</caption>
+    <thead><tr><th scope="col">x</th><th scope="col">y</th><th scope="col">slope</th><th scope="col">exact y</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>0.1</td><td>1.1</td><td>1.2</td><td>1.1103</td></tr>
+      <tr><td>0.2</td><td>1.22</td><td>1.42</td><td>1.2428</td></tr>
+      <tr><td>0.3</td><td>1.362</td><td>1.662</td><td>1.3997</td></tr>
+      <tr><td>0.4</td><td>1.5282</td><td>1.9282</td><td>1.5836</td></tr>
+      <tr><td>0.5</td><td>1.7210</td><td></td><td>1.7974</td></tr>
+    </tbody>
+  </table>
+
+  <p>Where does the last column come from? In section 11.2 we solved this equation: \(y = -x - 1 + Ce^x\). The condition \(y(0) = 1\) gives \(C = 2\), so the exact solution is \(y = 2e^x - x - 1\). As we move away from the starting point, the error becomes larger.</p>
+</section>
+
+<section id="error">
+  <h2><span class="marker">11.3 &middot; Theory</span>How large is the error?</h2>
+
+  <p>To get a better approximation, make the steps smaller. Of course, then we need more of them. For the same equation, this is what we get for \(y(0.5)\), where the exact value is about 1.7974:</p>
+
+  <table>
+    <caption>Smaller steps, smaller error</caption>
+    <thead><tr><th scope="col">Step</th><th scope="col">Number of steps</th><th scope="col">Result</th><th scope="col">Error</th></tr></thead>
+    <tbody>
+      <tr><td>0.25</td><td>2</td><td>1.6250</td><td>0.1724</td></tr>
+      <tr><td>0.1</td><td>5</td><td>1.7210</td><td>0.0764</td></tr>
+      <tr><td>0.05</td><td>10</td><td>1.7578</td><td>0.0397</td></tr>
+      <tr><td>0.01</td><td>50</td><td>1.7893</td><td>0.0082</td></tr>
+      <tr><td>0.001</td><td>500</td><td>1.7966</td><td>0.0008</td></tr>
+    </tbody>
+  </table>
+
+  <p>When the step is 10 times smaller, the error is about 10 times smaller, but there is 10 times more work. Nobody does this by hand, but for a computer 500 steps is nothing.</p>
+
+  <h3>Too large or too small?</h3>
+
+  <p>In our example, all approximations were smaller than the exact values. Can we predict this? Recall concavity from section 5.3. If the graph is concave up, then it bends upward, away from its tangent lines. So the tangent lines are below the graph.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>If the solutions are <strong>concave up</strong>, Euler&rsquo;s method gives values that are too <strong>small</strong>.</li>
+      <li>If the solutions are <strong>concave down</strong>, Euler&rsquo;s method gives values that are too <strong>large</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p><strong>3.</strong> Consider the limited growth equation \(\dfrac{dy}{dt} = 0.5(10 - y)\), \(\;y(0) = 2\).</p>
+    <p>(a) Use Euler&rsquo;s method with \(h = 1\) to approximate \(y(3)\).</p>
+    <p>(b) Is this too large or too small? Compare it to the exact solution.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First step</span><span class="work">the slope is \(0.5(10 - 2) = 4\), so \(y(1) \approx 2 + 1\cdot 4 = 6\)</span></li>
+        <li><span class="step">Second step</span><span class="work">the slope is \(0.5(10 - 6) = 2\), so \(y(2) \approx 6 + 1\cdot 2 = 8\)</span></li>
+        <li><span class="step">Third step</span><span class="work">the slope is \(0.5(10 - 8) = 1\), so \(y(3) \approx 8 + 1\cdot 1 = 9\)</span></li>
+        <li><span class="step">Concavity</span><span class="work">the slopes 4, 2, 1 are decreasing, so the graph is concave down. The approximation is too large.</span></li>
+        <li><span class="step">Exact</span><span class="work">in section 11.1 we learned that \(y = N - (N - y_0)e^{-kt}\). Here \[y = 10 - 8e^{-0.5t}\]\[y(3) = 10 - 8e^{-1.5} \approx 8.215\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 9 &nbsp; (b) too large; the exact value is about 8.215</p>
+      <p>What if we were lazy and made only one step, with \(h = 4\)? We would get \(y(4) \approx 2 + 4\cdot 4 = 18\). But this quantity can never be more than 10. If the step is too large, the result makes no sense.</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 206" role="img" aria-label="The solution curve goes from (0, 2) up toward the line y equals 10. The broken line of Euler's method goes through the points (1, 6), (2, 8), and (3, 9), and stays above the curve">
+          <path class="axis" d="M28 176H222M44 192V10"/>
+          <path class="mark" d="M226 176l-8 -4.5v9zM44 6l-4.5 8h9z"/>
+          <text class="label" x="224" y="194" style="text-anchor:end">t</text>
+          <text class="label" x="53" y="18">y</text>
+          <path class="helper" d="M44 31L218 31"/>
+          <path class="curve" d="M44 147L46.8 143.9L49.6 140.9L52.5 137.9L55.3 135.1L58.1 132.3L60.9 129.6L63.7 127L66.5 124.4L69.3 121.9L72.2 119.5L75 117.1L77.8 114.8L80.6 112.6L83.4 110.4L86.2 108.3L89.1 106.2L91.9 104.2L94.7 102.2L97.5 100.3L100.3 98.5L103.2 96.7L106 94.9L108.8 93.2L111.6 91.6L114.4 89.9L117.2 88.4L120 86.8L122.9 85.3L125.7 83.9L128.5 82.5L131.3 81.1L134.1 79.8L136.9 78.5L139.8 77.2L142.6 76L145.4 74.8L148.2 73.6L151 72.4L153.8 71.3L156.7 70.3L159.5 69.2L162.3 68.2L165.1 67.2L167.9 66.2L170.8 65.3L173.6 64.4L176.4 63.5L179.2 62.6L182 61.8L184.8 60.9L187.7 60.1L190.5 59.4L193.3 58.6L196.1 57.9L198.9 57.2L201.7 56.5L204.5 55.8L207.4 55.1L210.2 54.5L213 53.8"/>
+          <path class="axis" d="M44 147L96 89L148 60L200 45.5"/>
+          <circle class="dot" cx="44" cy="147" r="4.2"/>
+          <circle class="dot" cx="96" cy="89" r="4.2"/>
+          <circle class="dot" cx="148" cy="60" r="4.2"/>
+          <circle class="dot" cx="200" cy="45.5" r="4.2"/>
+          <text class="label" x="96" y="193" style="text-anchor:middle">1</text>
+          <text class="label" x="148" y="193" style="text-anchor:middle">2</text>
+          <text class="label" x="200" y="193" style="text-anchor:middle">3</text>
+          <path class="grid" d="M96 172V180M148 172V180M200 172V180"/>
+          <text class="label" x="38" y="36" style="text-anchor:end">10</text>
+          <text class="label" x="36" y="152" style="text-anchor:end">2</text>
+          <text class="label-key" x="142.8" y="100.6">solution</text>
+          <text class="label" x="91.8" y="75.9" style="text-anchor:end">Euler</text>
+        </svg>
+        <figcaption>Here the solution is concave down, and the broken line is above it.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="noformula">
+  <h2><span class="marker">11.3 &middot; Practice</span>When there is no formula</h2>
+
+  <p>In problems 2 and 3 we did not really need Euler&rsquo;s method, because we knew the exact solutions. Now let&rsquo;s take two equations for which an exact solution is very difficult to find.</p>
+
+  <div class="problem">
+    <p><strong>4.</strong> Suppose that \(\dfrac{dy}{dx} = x^2 + y^2\) and \(y(0) = 1\). Use Euler&rsquo;s method with \(h = 0.1\) to approximate \(y(0.3)\). Round to four decimal places at each step.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First step</span><span class="work">\[\text{slope: } 0^2 + 1^2 = 1\]\[1 + 0.1\cdot 1 = 1.1\]</span></li>
+        <li><span class="step">Second step</span><span class="work">\[\text{slope: } 0.1^2 + 1.1^2 = 1.22\]\[1.1 + 0.1\cdot 1.22 = 1.222\]</span></li>
+        <li><span class="step">Third step</span><span class="work">\[\text{slope: } 0.2^2 + 1.222^2 \approx 1.5333\]\[1.222 + 0.1\cdot 1.5333 \approx 1.3753\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y(0.3) &asymp; 1.3753</p>
+      <p>The slopes are increasing, so the solution is concave up. The exact value must be larger than 1.3753. (With a computer and very small steps, we would get 1.4397.)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> The fish population in a lake grows according to the logistic equation with \(k = 0.5\) and \(N = 100\) (in thousands). Every year, 8 thousand fish are caught. Now there are 40 thousand fish.</p>
+    <p>(a) Write a differential equation, and use Euler&rsquo;s method with \(h = 1\) to predict the population after 3 years.</p>
+    <p>(b) What will happen in the long run?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Equation</span><span class="work">logistic growth minus fishing: \[\frac{dy}{dt} = 0.5y\left(1 - \frac{y}{100}\right) - 8\]</span></li>
+        <li><span class="step">First step</span><span class="work">\[\text{slope: } 0.5\cdot 40\cdot 0.6 - 8 = 4\]\[40 + 4 = 44\]</span></li>
+        <li><span class="step">Second step</span><span class="work">\[\text{slope: } 0.5\cdot 44\cdot 0.56 - 8 = 4.32\]\[44 + 4.32 = 48.32\]</span></li>
+        <li><span class="step">Third step</span><span class="work">\[0.5\cdot 48.32\cdot 0.5168 - 8 \approx 4.49\]\[48.32 + 4.49 = 52.81\]</span></li>
+        <li><span class="step">Long run</span><span class="work">find the equilibrium points, as in section 11.1: \[0.5y - 0.005y^2 - 8 = 0\]\[y^2 - 100y + 1600 = 0\]\[(y - 20)(y - 80) = 0\]The right side is positive when \(20 &lt; y &lt; 80\), and negative outside of this interval. So 80 is stable, and 20 is unstable.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) about 52.8 thousand &nbsp; (b) the population will approach 80 thousand</p>
+      <p>If there were fewer than 20 thousand fish now, then with this amount of fishing they would all disappear.</p>
+    </div>
+  </details>
+</section>
+
+<section id="technology">
+  <h2><span class="marker">11.3 &middot; Tool</span>Using a calculator or a spreadsheet</h2>
+
+  <p>All steps are the same, so this is a perfect job for a machine. Here is how to do problem 2.</p>
+
+  <h3>TI-84</h3>
+
+  <ol>
+    <li>Store the initial values: <strong>0&rarr;X</strong> ENTER, <strong>1&rarr;Y</strong> ENTER.</li>
+    <li>Enter one step: <strong>Y+.1(X+Y)&rarr;Y:X+.1&rarr;X:Y</strong> ENTER. The arrow is the STO key, and the colon is ALPHA and the decimal point.</li>
+    <li>Press ENTER again for each new step. The calculator shows the new y every time. Count the steps!</li>
+  </ol>
+
+  <p>The order is important: first we change Y, and then X. Otherwise the slope would be computed with the new x and the old y.</p>
+
+  <h3>Spreadsheet</h3>
+
+  <ol>
+    <li>Put 0 in A1 and 1 in B1.</li>
+    <li>Enter <strong>=A1+0.1</strong> in A2, and <strong>=B1+0.1*(A1+B1)</strong> in B2.</li>
+    <li>Copy A2 and B2 down, as many rows as you need.</li>
+  </ol>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Use Euler&rsquo;s method with \(h = 0.1\) to approximate \(y(0.3)\), where \(\dfrac{dy}{dx} = 2x - y\) and \(y(0) = 1\). You should get 0.9, 0.83, and 0.787.</li>
+    <li>Repeat problem 2 on your calculator or in a spreadsheet. Then try it with steps of 0.05. You should get 1.7578 after 10 steps.</li>
+    <li>Review &ldquo;rate in minus rate out&rdquo; (section 11.2). We will use it a lot in section 11.6.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 11.3</p>
+</footer>
+
+</div>
+</body>
+</html>

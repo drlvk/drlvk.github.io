@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 8.2 part 2 &mdash; Integration by parts, continued</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: class 2 of 2 for section 8.2, 80 minutes. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Integration by parts, continued</h1>
+  <p class="standfirst">Section 8.2, part 2. How to use integration by parts more than once, how to organize it in columns, and how to decide between substitution and integration by parts.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#recall">Recall</a>
+  <a href="#twice">Parts twice</a>
+  <a href="#columns">Column method</a>
+  <a href="#choose">Which method</a>
+  <a href="#medicine">Application</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="recall">
+  <h2><span class="marker">8.2 &middot; Warm-up</span>Recall the formula</h2>
+
+  \[\int u\,dv = uv - \int v\,du\]
+
+  <ul>
+    <li>\(u\) should become simpler when we take its derivative, and \(dv\) should be something we can integrate.</li>
+    <li>A polynomial times an exponential function, sine, or cosine: \(u\) is the polynomial.</li>
+    <li>When there is a logarithm, \(u\) is the logarithm.</li>
+  </ul>
+
+  <div class="problem">
+    <p>\(\displaystyle\int(5-x)\cos x\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Parts</span><span class="work">\(u = 5 - x\) and \(dv = \cos x\,dx\)</span></li>
+        <li><span class="step">Then</span><span class="work">\(du = -dx\) and \(v = \sin x\)</span></li>
+        <li><span class="step">Formula</span><span class="work">\[(5-x)\sin x - \int(\sin x)(-1)\,dx\]</span></li>
+        <li><span class="step">Signs</span><span class="work">\[= (5-x)\sin x + \int\sin x\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[= (5-x)\sin x - \cos x + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(5 &minus; x) sin x &minus; cos x + C</p>
+    </div>
+  </details>
+</section>
+
+<section id="twice">
+  <h2><span class="marker">8.2 &middot; Method</span>Integration by parts, more than once</h2>
+
+  <p>What if the new integral is simpler, but we still cannot find it right away? Then we use integration by parts again.</p>
+
+  <div class="problem">
+    <p>\(\displaystyle\int x^2e^x\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Parts</span><span class="work">\(u = x^2\) and \(dv = e^x\,dx\). Then \(du = 2x\,dx\) and \(v = e^x\)</span></li>
+        <li><span class="step">Formula</span><span class="work">\[\int x^2e^x\,dx = x^2e^x - \int e^x\cdot 2x\,dx\]</span></li>
+        <li><span class="step">Again</span><span class="work">the new integral has \(2x\) instead of \(x^2\). Now \(u = 2x\) and \(dv = e^x\,dx\). Then \(du = 2\,dx\) and \(v = e^x\): \[\int 2xe^x\,dx = 2xe^x - \int 2e^x\,dx\]\[= 2xe^x - 2e^x + C\]</span></li>
+        <li><span class="step">Combine</span><span class="work">keep the parentheses, because we subtract all of it: \[x^2e^x - \left(2xe^x - 2e^x\right) + C\]\[= x^2e^x - 2xe^x + 2e^x + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x&sup2;e<sup>x</sup> &minus; 2xe<sup>x</sup> + 2e<sup>x</sup> + C</p>
+    </div>
+  </details>
+
+  <p>Each time, the power of \(x\) goes down by 1. So, \(x^2\) requires using the formula twice, \(x^3\) requires using it three times, and so on.</p>
+</section>
+
+<section id="columns">
+  <h2><span class="marker">8.2 &middot; Method</span>The column method</h2>
+
+  <p>When \(u\) is a polynomial, there is a way to do all these steps at once, by organizing them in two columns.</p>
+
+  <div class="card">
+    <p class="card-label">The column method</p>
+    <ol>
+      <li>In the left column, write \(u\) and keep taking derivatives until you get 0.</li>
+      <li>In the right column, write the other function and keep integrating, the same number of times.</li>
+      <li>Draw arrows from each row on the left to the <strong>next</strong> row on the right. Multiply along the arrows.</li>
+      <li>Attach the signs +, &minus;, +, &minus;, &hellip; and add up.</li>
+    </ol>
+  </div>
+
+  <p>Here is the same integral \(\int x^2e^x\,dx\).</p>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 236 168" role="img" aria-label="Two columns. The left column has x squared, 2x, 2, 0. The right column has e to the x four times. Arrows go from each row on the left to the next row on the right, with signs plus, minus, plus">
+      <text class="label-soft" x="42" y="20" style="text-anchor:middle">derivatives</text>
+      <text class="label-soft" x="174" y="20" style="text-anchor:middle">integrals</text>
+      <path class="axis" d="M10 29L226 29"/>
+      <text class="label" x="56" y="52" style="text-anchor:end">x</text>
+      <text class="label sup" x="57" y="46">2</text>
+      <text class="label" x="170" y="52" style="text-anchor:end">e</text>
+      <text class="label sup" x="171" y="46">x</text>
+      <path class="axis" d="M70 49L139.3 74.3"/>
+      <path class="mark" d="M144 76L135 77.2L137.9 69.3z"/>
+      <text class="label-key" x="113" y="52" style="text-anchor:middle">+</text>
+      <text class="label" x="56" y="82" style="text-anchor:end">2x</text>
+      <text class="label" x="170" y="82" style="text-anchor:end">e</text>
+      <text class="label sup" x="171" y="76">x</text>
+      <path class="axis" d="M70 79L139.3 104.3"/>
+      <path class="mark" d="M144 106L135 107.2L137.9 99.3z"/>
+      <text class="label-key" x="113" y="82" style="text-anchor:middle">−</text>
+      <text class="label" x="56" y="112" style="text-anchor:end">2</text>
+      <text class="label" x="170" y="112" style="text-anchor:end">e</text>
+      <text class="label sup" x="171" y="106">x</text>
+      <path class="axis" d="M70 109L139.3 134.3"/>
+      <path class="mark" d="M144 136L135 137.2L137.9 129.3z"/>
+      <text class="label-key" x="113" y="112" style="text-anchor:middle">+</text>
+      <text class="label" x="56" y="142" style="text-anchor:end">0</text>
+      <text class="label" x="170" y="142" style="text-anchor:end">e</text>
+      <text class="label sup" x="171" y="136">x</text>
+    </svg>
+    <figcaption>Multiply along the arrows, with the signs +, &minus;, +.</figcaption>
+  </figure>
+
+  \[\int x^2e^x\,dx = x^2e^x - 2xe^x + 2e^x + C\]
+
+  <p>The answer is the same as before. The signs alternate because the formula has a minus sign, and we use it again and again.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int x^3e^{-x}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Left</span><span class="work">derivatives of \(x^3\): \(\;3x^2\), \(\;6x\), \(\;6\), \(\;0\)</span></li>
+        <li><span class="step">Right</span><span class="work">integrals of \(e^{-x}\): \(\;-e^{-x}\), \(\;e^{-x}\), \(\;-e^{-x}\), \(\;e^{-x}\)</span></li>
+        <li><span class="step">Multiply</span><span class="work">\[x^3(-e^{-x}) - 3x^2(e^{-x})\]\[{} + 6x(-e^{-x}) - 6(e^{-x}) + C\]</span></li>
+        <li><span class="step">Factor</span><span class="work">\[= -(x^3 + 3x^2 + 6x + 6)e^{-x} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;(x&sup3; + 3x&sup2; + 6x + 6)e<sup>&minus;x</sup> + C</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 198" role="img" aria-label="Two columns. The left column has x cubed, 3 x squared, 6x, 6, 0. The right column has e to the negative x with alternating signs. Arrows have the signs plus, minus, plus, minus">
+          <text class="label-soft" x="42" y="20" style="text-anchor:middle">derivatives</text>
+          <text class="label-soft" x="174" y="20" style="text-anchor:middle">integrals</text>
+          <path class="axis" d="M10 29L226 29"/>
+          <text class="label" x="56" y="52" style="text-anchor:end">x</text>
+          <text class="label sup" x="57" y="46">3</text>
+          <text class="label" x="170" y="52" style="text-anchor:end">e</text>
+          <text class="label sup" x="171" y="46">−x</text>
+          <path class="axis" d="M70 49L139.3 74.3"/>
+          <path class="mark" d="M144 76L135 77.2L137.9 69.3z"/>
+          <text class="label-key" x="113" y="52" style="text-anchor:middle">+</text>
+          <text class="label" x="56" y="82" style="text-anchor:end">3x</text>
+          <text class="label sup" x="57" y="76">2</text>
+          <text class="label" x="170" y="82" style="text-anchor:end">−e</text>
+          <text class="label sup" x="171" y="76">−x</text>
+          <path class="axis" d="M70 79L139.3 104.3"/>
+          <path class="mark" d="M144 106L135 107.2L137.9 99.3z"/>
+          <text class="label-key" x="113" y="82" style="text-anchor:middle">−</text>
+          <text class="label" x="56" y="112" style="text-anchor:end">6x</text>
+          <text class="label" x="170" y="112" style="text-anchor:end">e</text>
+          <text class="label sup" x="171" y="106">−x</text>
+          <path class="axis" d="M70 109L139.3 134.3"/>
+          <path class="mark" d="M144 136L135 137.2L137.9 129.3z"/>
+          <text class="label-key" x="113" y="112" style="text-anchor:middle">+</text>
+          <text class="label" x="56" y="142" style="text-anchor:end">6</text>
+          <text class="label" x="170" y="142" style="text-anchor:end">−e</text>
+          <text class="label sup" x="171" y="136">−x</text>
+          <path class="axis" d="M70 139L139.3 164.3"/>
+          <path class="mark" d="M144 166L135 167.2L137.9 159.3z"/>
+          <text class="label-key" x="113" y="142" style="text-anchor:middle">−</text>
+          <text class="label" x="56" y="172" style="text-anchor:end">0</text>
+          <text class="label" x="170" y="172" style="text-anchor:end">e</text>
+          <text class="label sup" x="171" y="166">−x</text>
+        </svg>
+        <figcaption>The columns for \(\int x^3e^{-x}\,dx\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\displaystyle\int x^2\cos(x/2)\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Right</span><span class="work">when we integrate \(\cos(x/2)\), we divide by \(1/2\), which means multiplying by 2: \[\int\cos(x/2)\,dx = 2\sin(x/2) + C\]</span></li>
+        <li><span class="step">Multiply</span><span class="work">\[x^2\cdot 2\sin(x/2) - 2x\cdot(-4\cos(x/2))\]\[{} + 2\cdot(-8\sin(x/2)) + C\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[= 2x^2\sin(x/2) + 8x\cos(x/2)\]\[{} - 16\sin(x/2) + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>2x&sup2; sin(x/2) + 8x cos(x/2) &minus; 16 sin(x/2) + C</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 168" role="img" aria-label="Two columns. The left column has x squared, 2x, 2, 0. The right column has cosine of x over 2, 2 sine of x over 2, negative 4 cosine of x over 2, negative 8 sine of x over 2">
+          <text class="label-soft" x="42" y="20" style="text-anchor:middle">derivatives</text>
+          <text class="label-soft" x="174" y="20" style="text-anchor:middle">integrals</text>
+          <path class="axis" d="M10 29L226 29"/>
+          <text class="label" x="56" y="52" style="text-anchor:end">x</text>
+          <text class="label sup" x="57" y="46">2</text>
+          <text class="label" x="150" y="52">cos(x/2)</text>
+          <path class="axis" d="M70 49L139.3 74.3"/>
+          <path class="mark" d="M144 76L135 77.2L137.9 69.3z"/>
+          <text class="label-key" x="113" y="52" style="text-anchor:middle">+</text>
+          <text class="label" x="56" y="82" style="text-anchor:end">2x</text>
+          <text class="label" x="150" y="82">2 sin(x/2)</text>
+          <path class="axis" d="M70 79L139.3 104.3"/>
+          <path class="mark" d="M144 106L135 107.2L137.9 99.3z"/>
+          <text class="label-key" x="113" y="82" style="text-anchor:middle">−</text>
+          <text class="label" x="56" y="112" style="text-anchor:end">2</text>
+          <text class="label" x="150" y="112">−4 cos(x/2)</text>
+          <path class="axis" d="M70 109L139.3 134.3"/>
+          <path class="mark" d="M144 136L135 137.2L137.9 129.3z"/>
+          <text class="label-key" x="113" y="112" style="text-anchor:middle">+</text>
+          <text class="label" x="56" y="142" style="text-anchor:end">0</text>
+          <text class="label" x="150" y="142">−8 sin(x/2)</text>
+        </svg>
+        <figcaption>The columns for \(\int x^2\cos(x/2)\,dx\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">When not to use columns</p>
+    <p>This method needs a polynomial in the left column, so that we get to 0. The derivatives of \(\ln x\) never become 0. For logarithms, use the formula.</p>
+  </div>
+</section>
+
+<section id="choose">
+  <h2><span class="marker">8.2 &middot; Strategy</span>Substitution or integration by parts?</h2>
+
+  <p>Now we have two methods. How to decide which one to use?</p>
+
+  <div class="card">
+    <p class="card-label">Strategy for integrals</p>
+    <ol>
+      <li>Simplify first. Write roots and fractions as powers.</li>
+      <li>Try <strong>substitution</strong>: is there an expression inside of a function, or in a denominator, or raised to a power, whose derivative is also there (up to a constant factor)?</li>
+      <li>If not, and there is a product of two different kinds of functions, try <strong>integration by parts</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <p class="card-label">Same letter, different meaning</p>
+    <p>In substitution, \(u\) is a new variable, which replaces \(x\). In integration by parts, \(u\) is just a name for one of the two parts, and the variable is still \(x\).</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>1.</strong> For each integral, decide which method to use. Do not compute the integrals.</p>
+    <p>(a) \(\int xe^{x^2}\,dx\) &nbsp;&nbsp; (b) \(\int xe^{2x}\,dx\) &nbsp;&nbsp; (c) \(\int\dfrac{\ln x}{x}\,dx\)</p>
+    <p>(d) \(\int\dfrac{\ln x}{x^3}\,dx\) &nbsp;&nbsp; (e) \(\int\sin x\,e^{\cos x}\,dx\) &nbsp;&nbsp; (f) \(\int e^{x^2}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">substitution: \(u = x^2\), and \(x\,dx\) is there</span></li>
+        <li><span class="step">Part (b)</span><span class="work">by parts: \(u = x\) and \(dv = e^{2x}\,dx\)</span></li>
+        <li><span class="step">Part (c)</span><span class="work">substitution: \(u = \ln x\), and \(\dfrac1x\,dx\) is there</span></li>
+        <li><span class="step">Part (d)</span><span class="work">by parts: \(u = \ln x\) and \(dv = x^{-3}\,dx\)</span></li>
+        <li><span class="step">Part (e)</span><span class="work">substitution: \(u = \cos x\), and \(\sin x\,dx\) is there</span></li>
+        <li><span class="step">Part (f)</span><span class="work">neither one works. For substitution, the factor \(x\) is missing, and we cannot create it. By parts, the new integral is more complicated.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a), (c), (e) substitution; (b), (d) by parts; (f) neither</p>
+      <p>Integrals that look almost the same may require different methods.</p>
+    </div>
+  </details>
+
+  <p>Let&rsquo;s find two of these, (c) and (d).</p>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\displaystyle\int\frac{\ln x}{x}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = \ln x\), so \(du = \dfrac1x\,dx\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int u\,du = \frac{u^2}{2} + C = \frac{(\ln x)^2}{2} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/2)(ln x)&sup2; + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> \(\displaystyle\int\frac{\ln x}{x^3}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">\(\dfrac{\ln x}{x^3} = x^{-3}\ln x\)</span></li>
+        <li><span class="step">Parts</span><span class="work">\(u = \ln x\) and \(dv = x^{-3}\,dx\)</span></li>
+        <li><span class="step">Then</span><span class="work">\(du = \dfrac1x\,dx\) and \(v = \dfrac{x^{-2}}{-2} = -\dfrac12x^{-2}\)</span></li>
+        <li><span class="step">Formula</span><span class="work">\[-\frac12x^{-2}\ln x - \int\left(-\frac12x^{-2}\right)\frac1x\,dx\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[= -\frac12x^{-2}\ln x + \frac12\int x^{-3}\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[= -\frac12x^{-2}\ln x - \frac14x^{-2} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;(ln x)/(2x&sup2;) &minus; 1/(4x&sup2;) + C</p>
+    </div>
+  </details>
+
+  <h3>Sometimes both methods work</h3>
+
+  <p>In section 7.2 we found \(\int x\sqrt{x-5}\,dx\) with the substitution \(u = x - 5\). The answer was</p>
+
+  \[\frac25(x-5)^{5/2} + \frac{10}{3}(x-5)^{3/2} + C\]
+
+  <div class="problem">
+    <p><strong>4.</strong> \(\displaystyle\int x\sqrt{x-5}\,dx\), this time by parts</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Parts</span><span class="work">\(u = x\) and \(dv = (x-5)^{1/2}\,dx\)</span></li>
+        <li><span class="step">Then</span><span class="work">\(du = dx\) and \(v = \dfrac23(x-5)^{3/2}\)</span></li>
+        <li><span class="step">Formula</span><span class="work">\[\frac23x(x-5)^{3/2} - \int\frac23(x-5)^{3/2}\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[= \frac23x(x-5)^{3/2}\]\[{} - \frac23\cdot\frac25(x-5)^{5/2} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(2/3)x(x &minus; 5)<sup>3/2</sup> &minus; (4/15)(x &minus; 5)<sup>5/2</sup> + C</p>
+      <p>The two answers look different, but they are equal. To see this, write \(x\) in front as \((x-5) + 5\): \[\frac23x(x-5)^{3/2}\]\[= \frac23(x-5)^{5/2} + \frac{10}{3}(x-5)^{3/2}\]and note that \(\dfrac23 - \dfrac{4}{15} = \dfrac25\).</p>
+    </div>
+  </details>
+</section>
+
+<section id="medicine">
+  <h2><span class="marker">8.2 &middot; Application</span>How much medicine is absorbed?</h2>
+
+  <p>Recall that the integral of the rate of change is the total change.</p>
+
+  <div class="problem">
+    <p>After a person takes a pill, the medicine is absorbed at the rate \(r(t) = 25te^{-t/2}\) milligrams per hour, where \(t\) is the time in hours.</p>
+    <p>(a) How much medicine is absorbed during the first 4 hours?</p>
+    <p>(b) How much medicine is absorbed during the first \(T\) hours? What happens to this amount when \(T\) is large?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Columns</span><span class="work">left: \(25t\), \(\;25\), \(\;0\). Right: \(e^{-t/2}\), \(\;-2e^{-t/2}\), \(\;4e^{-t/2}\). (Dividing by \(-1/2\) means multiplying by \(-2\).) \[\int 25te^{-t/2}\,dt\]\[= -50te^{-t/2} - 100e^{-t/2} + C\]</span></li>
+        <li><span class="step">Part (a)</span><span class="work">\[\left.\left(-50te^{-t/2} - 100e^{-t/2}\right)\right|_{0}^{4}\]\[= (-200e^{-2} - 100e^{-2}) - (0 - 100)\]\[= 100 - 300e^{-2} \approx 59.4\]</span></li>
+        <li><span class="step">Part (b)</span><span class="work">use \(T\) instead of 4: \[100 - (50T + 100)e^{-T/2}\]For \(T = 10\) this is about 96. For \(T = 20\) it is about 99.95. The amount gets closer and closer to 100.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) about 59.4 mg &nbsp; (b) the amount approaches 100 mg</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 450 176" role="img" aria-label="The rate at which the medicine is absorbed. It starts at 0, is the largest at 2 hours, and then goes down. The area under the graph from 0 to 4 is shaded">
+          <path class="box" d="M46 142L46 142L49.6 128L53.2 115.3L56.8 103.9L60.4 93.7L64 84.6L67.6 76.4L71.2 69.2L74.8 62.9L78.4 57.4L82 52.5L85.6 48.4L89.2 44.9L92.8 41.9L96.4 39.5L100 37.5L103.6 36L107.2 34.8L110.8 34.1L114.4 33.6L118 33.5L121.6 33.6L125.2 34L128.8 34.6L132.4 35.4L136 36.4L139.6 37.5L143.2 38.8L146.8 40.2L150.4 41.7L154 43.3L157.6 44.9L161.2 46.7L164.8 48.5L168.4 50.4L172 52.3L175.6 54.2L179.2 56.2L182.8 58.2L186.4 60.2L190 62.2L190 142z"/>
+          <path class="axis" d="M16 142H438M46 168V16"/>
+          <path class="mark" d="M442 142l-8 -4.5v9zM46 12l-4.5 8h9z"/>
+          <text class="label" x="440" y="160" style="text-anchor:end">t</text>
+          <text class="label" x="55" y="24">mg per hour</text>
+          <path class="curve" d="M46 142L52.4 118.1L58.7 98.3L65.1 82L71.4 68.8L77.8 58.2L84.2 50L90.5 43.7L96.9 39.2L103.2 36.1L109.6 34.3L116 33.5L122.3 33.7L128.7 34.6L135 36.1L141.4 38.1L147.8 40.5L154.1 43.3L160.5 46.3L166.8 49.6L173.2 52.9L179.6 56.4L185.9 59.9L192.3 63.4L198.6 66.9L205 70.4L211.4 73.8L217.7 77.2L224.1 80.5L230.4 83.7L236.8 86.8L243.2 89.8L249.5 92.6L255.9 95.4L262.2 98L268.6 100.6L275 103L281.3 105.3L287.7 107.5L294 109.6L300.4 111.6L306.8 113.4L313.1 115.2L319.5 116.9L325.8 118.5L332.2 120L338.6 121.4L344.9 122.7L351.3 124L357.6 125.2L364 126.3L370.4 127.3L376.7 128.3L383.1 129.2L389.4 130.1L395.8 130.9L402.2 131.6L408.5 132.3L414.9 133L421.2 133.6L427.6 134.2"/>
+          <text class="label" x="190" y="160" style="text-anchor:middle">4</text>
+          <text class="label" x="118" y="160" style="text-anchor:middle">2</text>
+          <path class="grid" d="M118 138V146"/>
+          <text class="label" x="208.8" y="57">r(t)</text>
+        </svg>
+        <figcaption>The shaded area is the amount of medicine absorbed during the first 4 hours.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <p>So, the pill contains 100 milligrams of medicine, although it takes forever to absorb all of it. In section 8.4 we will study integrals like this one, where the upper limit is infinite.</p>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Find \(\int x^2e^{-x}\,dx\) by using columns. You should get \(-(x^2 + 2x + 2)e^{-x} + C\).</li>
+    <li>Compute the integrals (a), (b), and (e) from the list in the section on choosing the method.</li>
+    <li>Make your own summary: when to use substitution, and when to use integration by parts.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 8.2, part 2</p>
+</footer>
+
+</div>
+</body>
+</html>

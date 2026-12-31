@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 9.3 &mdash; Maxima and minima, part 1</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: first of two classes for section 9.3, 80 minutes. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Maxima and minima, part 1</h1>
+  <p class="standfirst">Section 9.3, first class. Where a function of two variables can have a relative maximum or minimum, what a saddle point is, and how to tell them apart with second-order derivatives.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">Recall</a>
+  <a href="#critical">Critical points</a>
+  <a href="#test">Test</a>
+  <a href="#practice">Practice</a>
+  <a href="#zero">When D is 0</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">9.3 &middot; Idea</span>From one variable to two</h2>
+
+  <p>How did we find relative extrema of a function \(f(x)\)? First we solved \(f'(x) = 0\) to find the critical numbers. Then we looked at the second derivative (section 5.3):</p>
+
+  <ul>
+    <li>if \(f''(x) &gt; 0\), then it is a relative minimum</li>
+    <li>if \(f''(x) &lt; 0\), then it is a relative maximum</li>
+  </ul>
+
+  <p>Now the function has two variables, and its graph is a surface. The words mean the same as before. There is a <strong>relative maximum</strong> at a point if the value of \(f\) there is the greatest among all <em>nearby</em> points, and a <strong>relative minimum</strong> if it is the smallest. We can think of the top of a hill, and the bottom of a bowl.</p>
+
+  <p>But something new can happen with two variables.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 176" role="img" aria-label="Three surfaces with a marked point. Left: a hill with a relative maximum at the top. Center: a bowl with a relative minimum at the bottom. Right: a saddle, where one curve through the point goes up in both directions, and the other goes down in both directions">
+      <path class="box" d="M15.2 95L15.1 98L15.6 100.8L16.9 103.8L18.7 106.3L21.5 109.1L24.7 111.5L28.3 113.8L32.9 116L37.9 118L43.2 119.8L49.2 121.2L55.1 122.5L61.5 123.4L68 124L80.2 124.5L87.9 124.3L95 123.8L102.5 122.8L108.2 121.8L114.3 120.4L119.6 118.8L124.9 117L129.1 115.1L133.6 112.7L137.2 110.2L139.9 107.8L142.4 104.8L144 102L144.8 99.3L144.9 96.9L144.4 93.5L137.3 78L130.6 65.1L127.5 59.6L121 49.6L116.7 43.5L113.8 40L110.8 36.5L106.2 31.9L102.3 28.6L96.5 24.6L92.9 22.7L89.1 21.2L85 20.1L81.3 19.8L76.8 19.9L73.3 20.5L68.8 21.9L64.8 23.9L61.1 26.1L56.9 29.2L53.1 32.5L47.5 38.5L42.9 44.2L39.5 48.8L35.6 54.6L29.4 65.2L25.6 72.2L19.2 85.2L16.1 92.2z"/>
+      <path class="grid" d="M67.2 39.3L68.2 39.5L69.2 39.8L70.2 40L71.3 40.2L72.5 40.4L73.6 40.6L74.7 40.7L75.9 40.8L77.1 40.9L78.3 40.9L79.5 40.9L80.6 40.9L81.8 40.9L83 40.9L84.2 40.8L85.4 40.7L86.5 40.5L87.6 40.4L88.8 40.2L89.8 40L90.9 39.8L91.9 39.5L92.9 39.3L93.9 39L94.8 38.6L95.7 38.3L96.5 37.9L97.3 37.6L98.1 37.2L98.8 36.8L99.4 36.4L100 35.9L100.6 35.5L101 35L101.5 34.6L101.8 34.1L102.1 33.6L102.4 33.1L102.6 32.6L102.7 32.1L102.7 31.6L102.7 31.1L102.7 30.6L102.5 30.1L102.4 29.6L102.1 29.1L101.8 28.7L101.4 28.2L101 27.7L100.5 27.3L100 26.8L99.4 26.4L98.7 26L98 25.6L97.3 25.2L96.5 24.8L95.6 24.4L94.7 24.1"/>
+      <path class="grid" d="M65.2 24.1L64.3 24.5L63.5 24.8L62.7 25.2L61.9 25.6L61.2 26L60.6 26.4L60 26.8L59.4 27.3L59 27.7L58.5 28.2L58.2 28.7L57.9 29.2L57.6 29.7L57.4 30.2L57.3 30.7L57.3 31.2L57.3 31.7L57.3 32.2L57.5 32.7L57.6 33.1L57.9 33.6L58.2 34.1L58.6 34.6L59 35.1L59.5 35.5L60 36L60.6 36.4L61.3 36.8L62 37.2L62.7 37.6L63.5 38L64.4 38.3L65.3 38.7L66.2 39L67.2 39.3"/>
+      <path class="grid" d="M54.3 74.7L56.3 75.3L58.4 75.8L60.5 76.2L62.7 76.6L64.9 77L67.2 77.3L69.5 77.5L71.8 77.7L74.2 77.9L76.5 78L78.9 78.1L81.3 78.1L83.7 78L86 77.9L88.4 77.7L90.7 77.5L93 77.3L95.3 77L97.5 76.6L99.7 76.2L101.8 75.7L103.9 75.2L105.9 74.7L107.8 74.1L109.6 73.5L111.4 72.8L113.1 72.1L114.7 71.3L116.2 70.6L117.6 69.7L118.8 68.9L120 68L121.1 67.1L122.1 66.2L122.9 65.3L123.7 64.3L124.3 63.4L124.8 62.4L125.1 61.4L125.4 60.4L125.5 59.4L125.5 58.4L125.4 57.4L125.1 56.4L124.7 55.4L124.2 54.4L123.6 53.5L122.9 52.5L122 51.6"/>
+      <path class="grid" d="M37.9 51.7L37.1 52.6L36.3 53.6L35.7 54.5L35.2 55.5L34.9 56.5L34.6 57.5L34.5 58.5L34.5 59.5L34.6 60.5L34.9 61.5L35.3 62.5L35.8 63.5L36.4 64.4L37.1 65.4L38 66.3L39 67.2L40.1 68.1L41.3 69L42.6 69.8L44 70.6L45.5 71.4L47.1 72.1L48.8 72.8L50.5 73.5L52.4 74.1L54.3 74.7"/>
+      <path class="grid" d="M80 22.2L80.1 22.4L80.2 22.7L80.3 22.9L80.4 23.2L80.5 23.4L80.6 23.7L80.7 24L80.8 24.3L80.9 24.6L81 25L81.1 25.3L81.2 25.6L81.3 26L81.4 26.4L81.5 26.7L81.6 27.1L81.7 27.5L81.8 27.9L81.9 28.3L82 28.8L82.1 29.2L82.2 29.6L82.3 30.1L82.4 30.6L82.5 31L82.6 31.5L82.7 32L82.8 32.5L82.9 33.1L83 33.6L83.1 34.1L83.2 34.7L83.3 35.3L83.4 35.8L83.5 36.4L83.6 37L83.7 37.6L83.8 38.2L83.9 38.8L84 39.5L84.1 40.1L84.2 40.8L84.3 41.4L84.4 42.1L84.5 42.8L84.6 43.5L84.7 44.2L84.8 44.9L84.9 45.7L85 46.4L85.1 47.2L85.2 47.9L85.3 48.7L85.4 49.5L85.5 50.3L85.6 51.1L85.7 51.9L85.8 52.7L85.9 53.5L86 54.4L86.1 55.2L86.2 56.1L86.3 57L86.4 57.8L86.5 58.7L86.6 59.6L86.7 60.6L86.8 61.5L86.9 62.4L87 63.4L87.1 64.3L87.2 65.3L87.3 66.3L87.4 67.3L87.5 68.3L87.6 69.3L87.7 70.3L87.8 71.3L87.9 72.4L88 73.4L88.1 74.5L88.2 75.6L88.3 76.6L88.4 77.7L88.5 78.8L88.6 80L88.7 81.1L88.8 82.2L88.9 83.4L89 84.5L89.1 85.7L89.2 86.9L89.3 88L89.4 89.2L89.5 90.4L89.6 91.7L89.7 92.9L89.8 94.1L89.9 95.4L90 96.6L90.1 97.9L90.2 99.2L90.3 100.5L90.4 101.8L90.5 103.1L90.6 104.4L90.7 105.8L90.8 107.1L90.9 108.5L91 109.8L91.1 111.2L91.2 112.6L91.3 114L91.4 115.4L91.5 116.8L91.6 118.2L91.7 119.7L91.8 121.1L91.9 122.6L92 124"/>
+      <path class="grid" d="M80 22.2L80.5 22.2L81.1 22.1L81.6 22.1L82.1 22.1L82.7 22.1L83.2 22.1L83.7 22.2L84.3 22.2L84.8 22.2L85.3 22.3L85.9 22.4L86.4 22.4L86.9 22.5L87.5 22.6L88 22.7L88.5 22.9L89.1 23L89.6 23.1L90.1 23.3L90.6 23.4L91.2 23.6L91.7 23.8L92.2 24L92.8 24.2L93.3 24.4L93.8 24.6L94.4 24.9L94.9 25.1L95.4 25.4L96 25.6L96.5 25.9L97 26.2L97.6 26.5L98.1 26.8L98.6 27.1L99.2 27.4L99.7 27.8L100.2 28.1L100.8 28.5L101.3 28.9L101.8 29.2L102.4 29.6L102.9 30L103.4 30.4L104 30.9L104.5 31.3L105 31.7L105.6 32.2L106.1 32.7L106.6 33.1L107.2 33.6L107.7 34.1L108.2 34.6L108.7 35.1L109.3 35.6L109.8 36.2L110.3 36.7L110.9 37.3L111.4 37.9L111.9 38.4L112.5 39L113 39.6L113.5 40.2L114.1 40.8L114.6 41.5L115.1 42.1L115.7 42.8L116.2 43.4L116.7 44.1L117.3 44.8L117.8 45.5L118.3 46.2L118.9 46.9L119.4 47.6L119.9 48.4L120.5 49.1L121 49.9L121.5 50.6L122.1 51.4L122.6 52.2L123.1 53L123.7 53.8L124.2 54.6L124.7 55.4L125.3 56.3L125.8 57.1L126.3 58L126.8 58.8L127.4 59.7L127.9 60.6L128.4 61.5L129 62.4L129.5 63.3L130 64.3L130.6 65.2L131.1 66.2L131.6 67.1L132.2 68.1L132.7 69.1L133.2 70.1L133.8 71.1L134.3 72.1L134.8 73.1L135.4 74.2L135.9 75.2L136.4 76.3L137 77.3L137.5 78.4L138 79.5L138.6 80.6L139.1 81.7L139.6 82.8L140.2 84L140.7 85.1L141.2 86.3L141.8 87.4L142.3 88.6L142.8 89.8L143.4 91L143.9 92.2"/>
+      <path class="grid" d="M80 22.2L79.9 22L79.8 21.8L79.7 21.6L79.6 21.4L79.5 21.2L79.4 21L79.3 20.9L79.2 20.7L79.1 20.6L79 20.5L78.9 20.4L78.8 20.3L78.7 20.2L78.6 20.1L78.5 20L78.4 20L78.3 19.9L78.2 19.9L78.1 19.8L78 19.8L77.9 19.8L77.8 19.8L77.7 19.8L77.6 19.8L77.5 19.9L77.4 19.9L77.3 20L77.2 20L77.1 20.1L77 20.2L76.9 20.3L76.8 20.4L76.7 20.5"/>
+      <path class="grid" d="M80 22.2L79.5 22.2L78.9 22.3L78.4 22.4L77.9 22.5L77.3 22.5L76.8 22.6L76.3 22.7L75.7 22.9L75.2 23L74.7 23.1L74.1 23.3L73.6 23.5L73.1 23.6L72.5 23.8L72 24L71.5 24.2L70.9 24.4L70.4 24.6L69.9 24.9L69.4 25.1L68.8 25.4L68.3 25.6L67.8 25.9L67.2 26.2L66.7 26.5L66.2 26.8L65.6 27.1L65.1 27.5L64.6 27.8L64 28.1L63.5 28.5L63 28.9L62.4 29.3L61.9 29.6L61.4 30L60.8 30.5L60.3 30.9L59.8 31.3L59.2 31.8L58.7 32.2L58.2 32.7L57.6 33.1L57.1 33.6L56.6 34.1L56 34.6L55.5 35.1L55 35.7L54.4 36.2L53.9 36.8L53.4 37.3L52.8 37.9L52.3 38.5L51.8 39.1L51.3 39.7L50.7 40.3L50.2 40.9L49.7 41.5L49.1 42.2L48.6 42.8L48.1 43.5L47.5 44.1L47 44.8L46.5 45.5L45.9 46.2L45.4 46.9L44.9 47.7L44.3 48.4L43.8 49.1L43.3 49.9L42.7 50.7L42.2 51.4L41.7 52.2L41.1 53L40.6 53.8L40.1 54.6L39.5 55.5L39 56.3L38.5 57.2L37.9 58L37.4 58.9L36.9 59.8L36.3 60.7L35.8 61.6L35.3 62.5L34.7 63.4L34.2 64.3L33.7 65.3L33.2 66.2L32.6 67.2L32.1 68.2L31.6 69.1L31 70.1L30.5 71.1L30 72.2L29.4 73.2L28.9 74.2L28.4 75.3L27.8 76.3L27.3 77.4L26.8 78.5L26.2 79.6L25.7 80.7L25.2 81.8L24.6 82.9L24.1 84L23.6 85.2L23 86.3L22.5 87.5L22 88.7L21.4 89.8L20.9 91L20.4 92.2L19.8 93.4L19.3 94.7L18.8 95.9L18.2 97.1L17.7 98.4L17.2 99.7L16.6 100.9L16.1 102.2"/>
+      <path class="axis" d="M43.3 119.7L46.2 120.5L49.1 121.2L52.1 121.9L55.3 122.4L58.4 123L61.7 123.4L65 123.8L68.3 124.1L71.7 124.3L75 124.4L78.4 124.5L81.8 124.5L85.2 124.4L88.6 124.3L92 124L95.3 123.7L98.6 123.4L101.8 122.9L105 122.4L108.1 121.8L111.1 121.2L114.1 120.4L116.9 119.7L119.7 118.8L122.3 117.9L124.8 117L127.2 115.9L129.5 114.9L131.7 113.8L133.6 112.6L135.5 111.4L137.2 110.2L138.7 108.9L140.1 107.6L141.3 106.3L142.4 104.9L143.2 103.5L143.9 102.1L144.5 100.7L144.8 99.3L145 97.9L145 96.4L144.8 95L144.4 93.6L143.9 92.2L143.2 90.8"/>
+      <path class="axis" d="M16.8 90.9L16.1 92.3L15.5 93.7L15.2 95.1L15 96.5L15 98L15.2 99.4L15.6 100.8L16.1 102.2L16.8 103.6L17.7 105L18.8 106.4L20 107.7L21.4 109L22.9 110.3L24.7 111.5L26.5 112.7L28.5 113.9L30.7 115L32.9 116L35.4 117L37.9 118L40.5 118.9L43.3 119.7"/>
+      <path class="curve-2" d="M26.4 81.8L30.8 71.1L35.3 61.4L39.8 52.8L44.2 45.3L48.7 38.7L53.2 33.2L57.6 28.8L62.1 25.4L66.6 23L71.1 21.7L75.5 21.4L80 22.2L84.5 24L88.9 26.9L93.4 30.7L97.9 35.7L102.4 41.6L106.8 48.7L111.3 56.7L115.8 65.8L120.2 75.9L124.7 87.1L129.2 99.4L133.6 112.6"/>
+      <path class="curve" d="M116.7 74.7L113.6 64.6L110.6 55.5L107.5 47.5L104.5 40.5L101.4 34.6L98.4 29.7L95.3 25.8L92.2 23L89.2 21.3L86.1 20.5L83.1 20.8L80 22.2L76.9 24.6L73.9 28L70.8 32.5L67.8 38L64.7 44.6L61.6 52.2L58.6 60.9L55.5 70.6L52.5 81.3L49.4 93.1L46.4 105.9L43.3 119.7"/>
+      <path class="axis" d="M15.2 95L15.1 98L15.6 100.8L16.9 103.8L18.7 106.3L21.5 109.1L24.7 111.5L28.3 113.8L32.9 116L37.9 118L43.2 119.8L49.2 121.2L55.1 122.5L61.5 123.4L68 124L80.2 124.5L87.9 124.3L95 123.8L102.5 122.8L108.2 121.8L114.3 120.4L119.6 118.8L124.9 117L129.1 115.1L133.6 112.7L137.2 110.2L139.9 107.8L142.4 104.8L144 102L144.8 99.3L144.9 96.9L144.4 93.5L137.3 78L130.6 65.1L127.5 59.6L121 49.6L116.7 43.5L113.8 40L110.8 36.5L106.2 31.9L102.3 28.6L96.5 24.6L92.9 22.7L89.1 21.2L85 20.1L81.3 19.8L76.8 19.9L73.3 20.5L68.8 21.9L64.8 23.9L61.1 26.1L56.9 29.2L53.1 32.5L47.5 38.5L42.9 44.2L39.5 48.8L35.6 54.6L29.4 65.2L25.6 72.2L19.2 85.2L16.1 92.2z"/>
+      <circle class="dot" cx="80" cy="22.2" r="4.2"/>
+      <text class="label" x="80" y="152" style="text-anchor:middle">hill</text>
+      <text class="label-soft" x="80" y="169" style="text-anchor:middle">relative maximum</text>
+      <path class="box" d="M183.4 26.6L179.6 29.2L176.8 31.8L174.6 34.4L172.9 37.4L172.2 39.9L172.1 42.3L172.6 45.6L177 55.5L183.2 68.2L189.6 79.6L196 89.6L200.9 96.4L203.5 99.5L207.9 104.4L210.8 107.3L214.7 110.7L217.6 112.8L221.3 115.2L226.4 117.5L229.8 118.5L233.2 119.2L238 119.5L241.4 119.2L244.2 118.5L249.4 116.8L252.2 115.3L255.3 113.5L259.9 110.2L263.9 106.7L267.2 103.2L271.4 98.5L277.5 90.4L283.8 80.5L288.2 72.9L295.1 59.6L300.9 47L301.8 44.1L301.9 41.1L301.5 38.5L300.1 35.5L298.3 32.9L295.5 30.1L292.3 27.6L288.7 25.4L284.1 23.1L279.1 21.2L273.6 19.4L268 18L258.6 16.2L248.9 15.2L236.8 14.7L227.4 15L221.6 15.4L215.3 16.2L209.1 17.4L203.2 18.6L197.4 20.4L192.1 22.2L187.9 24.1z"/>
+      <path class="grid" d="M269.9 67.1L268.2 66.4L266.5 65.7L264.6 65.1L262.7 64.5L260.7 63.9L258.6 63.4L256.5 63L254.3 62.6L252.1 62.2L249.8 61.9L247.5 61.7L245.2 61.5L242.8 61.3L240.5 61.2L238.1 61.1L235.7 61.1L233.3 61.2L231 61.3L228.6 61.5L226.3 61.7L224 61.9L221.7 62.2L219.5 62.6L217.3 63L215.2 63.5L213.1 64L211.1 64.5L209.2 65.1L207.4 65.7L205.6 66.4L203.9 67.1L202.3 67.9"/>
+      <path class="grid" d="M248.8 70.9L248.9 69.9L249 68.8"/>
+      <path class="grid" d="M291.8 57.4L292.4 56.3L292.9 55.2L293.4 54L294 52.9L294.5 51.7L295 50.5L295.6 49.4L296.1 48.2L296.6 47L297.2 45.8L297.7 44.5L298.2 43.3L298.8 42.1L299.3 40.8L299.8 39.5L300.4 38.3L300.9 37"/>
+      <path class="grid" d="M229.4 69.9L229.3 68.9L229.2 67.9L229.1 66.8L229 65.8L228.9 64.7L228.8 63.6L228.7 62.6L228.6 61.5L228.5 60.4L228.4 59.2L228.3 58.1L228.2 57L228.1 55.8L228 54.7L227.9 53.5L227.8 52.3L227.7 51.2L227.6 50L227.5 48.8L227.4 47.5L227.3 46.3L227.2 45.1L227.1 43.8L227 42.6L226.9 41.3L226.8 40L226.7 38.7L226.6 37.4L226.5 36.1L226.4 34.8L226.3 33.4L226.2 32.1L226.1 30.7L226 29.4L225.9 28L225.8 26.6L225.7 25.2L225.6 23.8L225.5 22.4L225.4 21L225.3 19.5L225.2 18.1L225.1 16.6L225 15.2"/>
+      <path class="grid" d="M174.2 49.4L173.6 48.2L173.1 47"/>
+      <path class="axis" d="M200.3 64.5L203.2 65.3L206.1 66L209.1 66.7L212.3 67.2L215.4 67.8L218.7 68.2L222 68.6L225.3 68.9L228.7 69.1L232 69.2L235.4 69.3L238.8 69.3L242.2 69.2L245.6 69.1L249 68.8L252.3 68.5L255.6 68.2L258.8 67.7L262 67.2L265.1 66.6L268.1 66L271.1 65.2L273.9 64.5L276.7 63.6L279.3 62.7L281.8 61.8L284.2 60.7L286.5 59.7L288.7 58.6L290.6 57.4L292.5 56.2L294.2 55L295.7 53.7L297.1 52.4L298.3 51.1L299.4 49.7L300.2 48.3L300.9 46.9L301.5 45.5L301.8 44.1L302 42.7L302 41.2L301.8 39.8L301.4 38.4L300.9 37L300.2 35.6L299.3 34.2L298.2 32.8L297 31.5L295.6 30.2L294.1 28.9L292.3 27.7L290.5 26.5L288.5 25.3L286.3 24.2L284.1 23.2L281.6 22.2L279.1 21.2L276.5 20.3L273.7 19.5L270.8 18.7L267.9 18L264.9 17.3L261.7 16.8L258.6 16.2L255.3 15.8L252 15.4L248.7 15.1L245.3 14.9L242 14.8L238.6 14.7L235.2 14.7L231.8 14.8L228.4 14.9L225 15.2L221.7 15.5L218.4 15.8L215.2 16.3L212 16.8L208.9 17.4L205.9 18L202.9 18.8L200.1 19.5L197.3 20.4L194.7 21.3L192.2 22.2L189.8 23.3L187.5 24.3L185.3 25.4L183.4 26.6L181.5 27.8L179.8 29L178.3 30.3L176.9 31.6L175.7 32.9L174.6 34.3L173.8 35.7L173.1 37.1L172.5 38.5L172.2 39.9L172 41.3L172 42.8L172.2 44.2L172.6 45.6L173.1 47L173.8 48.4L174.7 49.8L175.8 51.2L177 52.5L178.4 53.8L179.9 55.1L181.7 56.3L183.5 57.5L185.5 58.7L187.7 59.8L189.9 60.8L192.4 61.8L194.9 62.8L197.5 63.7L200.3 64.5"/>
+      <path class="curve-2" d="M183.4 26.6L187.8 39.8L192.3 52.1L196.8 63.3L201.2 73.4L205.7 82.5L210.2 90.5L214.6 97.6L219.1 103.5L223.6 108.5L228.1 112.3L232.5 115.2L237 117L241.5 117.8L245.9 117.5L250.4 116.2L254.9 113.8L259.4 110.4L263.8 106L268.3 100.5L272.8 93.9L277.2 86.4L281.7 77.8L286.2 68.1L290.6 57.4"/>
+      <path class="curve" d="M273.7 19.5L270.6 33.3L267.6 46.1L264.5 57.9L261.5 68.6L258.4 78.3L255.4 87L252.3 94.6L249.2 101.2L246.2 106.7L243.1 111.2L240.1 114.6L237 117L233.9 118.4L230.9 118.7L227.8 117.9L224.8 116.2L221.7 113.4L218.6 109.5L215.6 104.6L212.5 98.7L209.5 91.7L206.4 83.7L203.4 74.6L200.3 64.5"/>
+      <path class="axis" d="M183.4 26.6L179.6 29.2L176.8 31.8L174.6 34.4L172.9 37.4L172.2 39.9L172.1 42.3L172.6 45.6L177 55.5L183.2 68.2L189.6 79.6L196 89.6L200.9 96.4L203.5 99.5L207.9 104.4L210.8 107.3L214.7 110.7L217.6 112.8L221.3 115.2L226.4 117.5L229.8 118.5L233.2 119.2L238 119.5L241.4 119.2L244.2 118.5L249.4 116.8L252.2 115.3L255.3 113.5L259.9 110.2L263.9 106.7L267.2 103.2L271.4 98.5L277.5 90.4L283.8 80.5L288.2 72.9L295.1 59.6L300.9 47L301.8 44.1L301.9 41.1L301.5 38.5L300.1 35.5L298.3 32.9L295.5 30.1L292.3 27.6L288.7 25.4L284.1 23.1L279.1 21.2L273.6 19.4L268 18L258.6 16.2L248.9 15.2L236.8 14.7L227.4 15L221.6 15.4L215.3 16.2L209.1 17.4L203.2 18.6L197.4 20.4L192.1 22.2L187.9 24.1z"/>
+      <circle class="dot" cx="237" cy="117" r="4.2"/>
+      <text class="label" x="237" y="152" style="text-anchor:middle">bowl</text>
+      <text class="label-soft" x="237" y="169" style="text-anchor:middle">relative minimum</text>
+      <path class="box" d="M439.1 16.8L434.1 11.8L428.4 9.1L423.1 8.7L416.9 10.2L410.4 13.9L403.3 19.9L396.9 26.8L390.2 34.9L383 44.9L370.4 63.5L367.2 60.8L361.2 56.8L355.4 54.2L349.5 53.5L344.9 54.4L340.6 56.8L336.6 60.7L333.4 65.5L330.8 71.5L328.8 78L327.5 84.6L327.1 90.2L327.1 95.1L328.1 100.8L329.6 104.2L331.9 106L334.6 106.3L338.4 104.9L342.9 101.2L347.2 96.6L352.7 89.8L355.8 86.5L358.1 84.2L361.6 81.5L365.9 79.1L369.2 78L372.7 77.5L375.6 77.7L377.5 78L380.9 79.2L384.9 81.4L388.4 84.1L392.6 88.3L394.4 90.3L413.8 115.3L419.9 122.6L426.2 129L431.8 133.5L436.9 136.2L441.6 137L445.6 135.7L449.2 132.2L452.1 126.8L454.4 119.4L455.9 110.7L456.8 100.5L456.9 88.3L456.5 77.6L455.1 64.8L453.5 54.5L450.6 42L447.4 32L443.8 24z"/>
+      <path class="grid" d="M386.7 81.3L387.9 81.8L389.1 82.3L390.3 82.8L391.5 83.3L392.6 83.9L393.8 84.4L395 84.9L396.2 85.4L397.4 85.9L398.5 86.3L399.6 86.7L400.8 87L401.8 87.3L402.9 87.6L403.9 87.8L404.9 87.9L405.9 88L406.8 88L407.7 87.9L408.5 87.7L409.3 87.5L410.1 87.2L410.8 86.8L411.4 86.4L412 85.8L412.6 85.3L413 84.6L413.5 83.9L413.8 83.1L414.1 82.2L414.4 81.4L414.6 80.4L414.7 79.4L414.7 78.4L414.7 77.4L414.7 76.4L414.5 75.3L414.4 74.2L414.1 73.2L413.8 72.1L413.4 71.1L413 70.1L412.5 69.2L412 68.2L411.4 67.4L410.7 66.5L410 65.8L409.3 65.1L408.5 64.5L407.6 63.9L406.7 63.4L405.8 63L404.8 62.7L403.8 62.4L402.8 62.3L401.8 62.2L400.7 62.2L399.5 62.3L398.4 62.4L397.3 62.7L396.1 63L394.9 63.3L393.7 63.8L392.5 64.2L391.4 64.8L390.2 65.3L389 66L387.8 66.6L386.6 67.3L385.5 68L384.4 68.7L383.2 69.4L382.2 70.1L381.1 70.8L380.1 71.5L379.1 72.2"/>
+      <path class="grid" d="M390.9 86.3L393.3 88.4L395.7 90.5L398 92.7L400.4 94.8L402.7 96.8L405 98.8L407.3 100.7L409.5 102.5L411.7 104.1L413.8 105.5L415.9 106.8L417.9 107.9L419.8 108.7L421.6 109.3L423.4 109.7L425.1 109.8L426.7 109.6L428.2 109.2L429.6 108.5L430.8 107.5L432 106.3L433.1 104.8L434.1 103.1L434.9 101.1L435.7 98.9L436.3 96.6L436.8 94L437.1 91.2L437.4 88.3L437.5 85.3L437.5 82.2L437.4 79L437.1 75.7L436.7 72.5L436.2 69.2L435.6 66L434.9 62.9L434 59.8L433 56.9L431.9 54.1L430.7 51.5L429.4 49L428 46.8L426.5 44.8L424.9 43L423.2 41.5L421.5 40.2L419.6 39.2L417.7 38.5L415.7 38.1L413.6 38L411.5 38.1L409.3 38.5L407.1 39.2L404.8 40.1L402.5 41.3L400.2 42.7L397.8 44.3L395.5 46.1L393.1 48.1L390.7 50.2L388.3 52.4L386 54.8L383.6 57.2L381.3 59.7L379 62.2L376.7 64.7L374.5 67.2"/>
+      <path class="grid" d="M392 76L392.1 76.2L392.2 76.4L392.3 76.7L392.4 76.9L392.5 77.1L392.6 77.3L392.7 77.6L392.8 77.8L392.9 78L393 78.2L393.1 78.5L393.2 78.7L393.3 78.9L393.4 79.1L393.5 79.4L393.6 79.6L393.7 79.8L393.8 80L393.9 80.2L394 80.5L394.1 80.7L394.2 80.9L394.3 81.1L394.4 81.4L394.5 81.6L394.6 81.8L394.7 82L394.8 82.3L394.9 82.5L395 82.7L395.1 82.9L395.2 83.2L395.3 83.4L395.4 83.6L395.5 83.8L395.6 84L395.7 84.3L395.8 84.5L395.9 84.7L396 84.9L396.1 85.2L396.2 85.4L396.3 85.6L396.4 85.8L396.5 86.1L396.6 86.3L396.7 86.5L396.8 86.7L396.9 87L397 87.2L397.1 87.4L397.2 87.6L397.3 87.9L397.4 88.1L397.5 88.3L397.6 88.5L397.7 88.7L397.8 89L397.9 89.2L398 89.4L398.1 89.6L398.2 89.9L398.3 90.1L398.4 90.3L398.5 90.5L398.6 90.8L398.7 91L398.8 91.2L398.9 91.4L399 91.7L399.1 91.9L399.2 92.1L399.3 92.3L399.4 92.5L399.5 92.8L399.6 93L399.7 93.2L399.8 93.4L399.9 93.7L400 93.9L400.1 94.1L400.2 94.3L400.3 94.6L400.4 94.8L400.5 95L400.6 95.2L400.7 95.5L400.8 95.7L400.9 95.9L401 96.1L401.1 96.3L401.2 96.6L401.3 96.8L401.4 97L401.5 97.2L401.6 97.5L401.7 97.7L401.8 97.9L401.9 98.1L402 98.4L402.1 98.6L402.2 98.8L402.3 99L402.4 99.3L402.5 99.5L402.6 99.7L402.7 99.9L402.8 100.1L402.9 100.4L403 100.6L403.1 100.8L403.2 101L403.3 101.3L403.4 101.5L403.5 101.7L403.6 101.9L403.7 102.2L403.8 102.4L403.9 102.6L404 102.8"/>
+      <path class="grid" d="M392 76L392.5 76L393.1 75.9L393.6 75.9L394.1 75.8L394.7 75.8L395.2 75.7L395.7 75.7L396.3 75.7L396.8 75.6L397.3 75.6L397.9 75.5L398.4 75.5L398.9 75.5L399.5 75.4L400 75.4L400.5 75.3L401.1 75.3L401.6 75.2L402.1 75.2L402.6 75.2L403.2 75.1L403.7 75.1L404.2 75L404.8 75L405.3 75L405.8 74.9L406.4 74.9L406.9 74.8L407.4 74.8L408 74.7L408.5 74.7L409 74.7L409.6 74.6L410.1 74.6L410.6 74.5L411.2 74.5L411.7 74.4L412.2 74.4L412.8 74.4L413.3 74.3L413.8 74.3L414.4 74.2L414.9 74.2L415.4 74.2L416 74.1L416.5 74.1L417 74L417.6 74L418.1 73.9L418.6 73.9L419.2 73.9L419.7 73.8L420.2 73.8L420.7 73.7L421.3 73.7L421.8 73.7L422.3 73.6L422.9 73.6L423.4 73.5L423.9 73.5L424.5 73.4L425 73.4L425.5 73.4L426.1 73.3L426.6 73.3L427.1 73.2L427.7 73.2L428.2 73.1L428.7 73.1L429.3 73.1L429.8 73L430.3 73L430.9 72.9L431.4 72.9L431.9 72.9L432.5 72.8L433 72.8L433.5 72.7L434.1 72.7L434.6 72.6L435.1 72.6L435.7 72.6L436.2 72.5L436.7 72.5L437.3 72.4L437.8 72.4L438.3 72.4L438.8 72.3L439.4 72.3L439.9 72.2L440.4 72.2L441 72.1L441.5 72.1L442 72.1L442.6 72L443.1 72L443.6 71.9L444.2 71.9L444.7 71.8L445.2 71.8L445.8 71.8L446.3 71.7L446.8 71.7L447.4 71.6L447.9 71.6L448.4 71.6L449 71.5L449.5 71.5L450 71.4L450.6 71.4L451.1 71.3L451.6 71.3L452.2 71.3L452.7 71.2L453.2 71.2L453.8 71.1L454.3 71.1L454.8 71.1L455.4 71L455.9 71"/>
+      <path class="grid" d="M392 76L391.9 75.8L391.8 75.6L391.7 75.3L391.6 75.1L391.5 74.9L391.4 74.7L391.3 74.4L391.2 74.2L391.1 74L391 73.8L390.9 73.5L390.8 73.3L390.7 73.1L390.6 72.9L390.5 72.6L390.4 72.4L390.3 72.2L390.2 72L390.1 71.8L390 71.5L389.9 71.3L389.8 71.1L389.7 70.9L389.6 70.6L389.5 70.4L389.4 70.2L389.3 70L389.2 69.7L389.1 69.5L389 69.3L388.9 69.1L388.8 68.8L388.7 68.6L388.6 68.4L388.5 68.2L388.4 68L388.3 67.7L388.2 67.5L388.1 67.3L388 67.1L387.9 66.8L387.8 66.6L387.7 66.4L387.6 66.2L387.5 65.9L387.4 65.7L387.3 65.5L387.2 65.3L387.1 65L387 64.8L386.9 64.6L386.8 64.4L386.7 64.1L386.6 63.9L386.5 63.7L386.4 63.5L386.3 63.3L386.2 63L386.1 62.8L386 62.6L385.9 62.4L385.8 62.1L385.7 61.9L385.6 61.7L385.5 61.5L385.4 61.2L385.3 61L385.2 60.8L385.1 60.6L385 60.3L384.9 60.1L384.8 59.9L384.7 59.7L384.6 59.5L384.5 59.2L384.4 59L384.3 58.8L384.2 58.6L384.1 58.3L384 58.1L383.9 57.9L383.8 57.7L383.7 57.4L383.6 57.2L383.5 57L383.4 56.8L383.3 56.5L383.2 56.3L383.1 56.1L383 55.9L382.9 55.7L382.8 55.4L382.7 55.2L382.6 55L382.5 54.8L382.4 54.5L382.3 54.3L382.2 54.1L382.1 53.9L382 53.6L381.9 53.4L381.8 53.2L381.7 53L381.6 52.7L381.5 52.5L381.4 52.3L381.3 52.1L381.2 51.9L381.1 51.6L381 51.4L380.9 51.2L380.8 51L380.7 50.7L380.6 50.5L380.5 50.3L380.4 50.1L380.3 49.8L380.2 49.6L380.1 49.4L380 49.2"/>
+      <path class="grid" d="M392 76L391.5 76L390.9 76.1L390.4 76.1L389.9 76.2L389.3 76.2L388.8 76.3L388.3 76.3L387.7 76.3L387.2 76.4L386.7 76.4L386.1 76.5L385.6 76.5L385.1 76.5L384.5 76.6L384 76.6L383.5 76.7L382.9 76.7"/>
+      <path class="axis" d="M355.3 54.2L358.2 55.3L361.1 56.7L364.1 58.5L367.3 60.8L370.4 63.4L373.7 66.4L377 69.6L380.3 73.2L383.7 77L387 81.1L390.4 85.3L393.8 89.6L397.2 94L400.6 98.4L404 102.8L407.3 107.2L410.6 111.4L413.8 115.4L417 119.2L420.1 122.8L423.1 126L426.1 128.9L428.9 131.4L431.7 133.5L434.3 135.1L436.8 136.2L439.2 136.9L441.5 137L443.7 136.6L445.6 135.7L447.5 134.3L449.2 132.3L450.7 129.8L452.1 126.9L453.3 123.4L454.4 119.5L455.2 115.2L455.9 110.6L456.5 105.5L456.8 100.2L457 94.7L457 88.9L456.8 83L456.4 77L455.9 71L455.2 64.9L454.3 59L453.2 53.1L452 47.5L450.6 42L449.1 36.9L447.3 32L445.5 27.6L443.5 23.5L441.3 19.9L439.1 16.7L436.6 14L434.1 11.9L431.5 10.3L428.7 9.2L425.8 8.6L422.9 8.7L419.9 9.2L416.7 10.3L413.6 11.9L410.3 14L407 16.5L403.7 19.5L400.3 22.9L397 26.6L393.6 30.7L390.2 35L386.8 39.6L383.4 44.3L380 49.2L376.7 54.1L373.4 59.1L370.2 64"/>
+      <path class="axis" d="M327 90.5L327.2 87.4L327.6 84.3L328.1 81L328.8 77.8L329.7 74.6L330.8 71.5L332 68.5L333.4 65.7L334.9 63L336.7 60.7L338.5 58.6L340.5 56.8L342.7 55.4L344.9 54.4L347.4 53.7L349.9 53.5L352.5 53.6L355.3 54.2"/>
+      <path class="curve-2" d="M338.4 104.9L342.8 99.1L347.3 93.9L351.8 89.4L356.2 85.4L360.7 82.1L365.2 79.4L369.6 77.3L374.1 75.8L378.6 74.9L383.1 74.7L387.5 75L392 76L396.5 77.6L400.9 79.8L405.4 82.6L409.9 86.1L414.4 90.1L418.8 94.8L423.3 100.1L427.8 106L432.2 112.5L436.7 119.6L441.2 127.4L445.6 135.7"/>
+      <path class="curve" d="M428.7 9.2L425.6 18.1L422.6 26.5L419.5 34.2L416.5 41.3L413.4 47.8L410.4 53.7L407.3 58.9L404.2 63.6L401.2 67.6L398.1 71L395.1 73.8L392 76L388.9 77.6L385.9 78.5L382.8 78.9L379.8 78.6L376.7 77.7L373.6 76.2L370.6 74.1L367.5 71.3L364.5 68L361.4 64L358.4 59.4L355.3 54.2"/>
+      <path class="axis" d="M439.1 16.8L434.1 11.8L428.4 9.1L423.1 8.7L416.9 10.2L410.4 13.9L403.3 19.9L396.9 26.8L390.2 34.9L383 44.9L370.4 63.5L367.2 60.8L361.2 56.8L355.4 54.2L349.5 53.5L344.9 54.4L340.6 56.8L336.6 60.7L333.4 65.5L330.8 71.5L328.8 78L327.5 84.6L327.1 90.2L327.1 95.1L328.1 100.8L329.6 104.2L331.9 106L334.6 106.3L338.4 104.9L342.9 101.2L347.2 96.6L352.7 89.8L355.8 86.5L358.1 84.2L361.6 81.5L365.9 79.1L369.2 78L372.7 77.5L375.6 77.7L377.5 78L380.9 79.2L384.9 81.4L388.4 84.1L392.6 88.3L394.4 90.3L413.8 115.3L419.9 122.6L426.2 129L431.8 133.5L436.9 136.2L441.6 137L445.6 135.7L449.2 132.2L452.1 126.8L454.4 119.4L455.9 110.7L456.8 100.5L456.9 88.3L456.5 77.6L455.1 64.8L453.5 54.5L450.6 42L447.4 32L443.8 24z"/>
+      <circle class="dot" cx="392" cy="76" r="4.2"/>
+      <text class="label" x="392" y="152" style="text-anchor:middle">saddle</text>
+      <text class="label-soft" x="392" y="169" style="text-anchor:middle">neither</text>
+    </svg>
+    <figcaption>The solid curve goes in the \(x\)-direction, and the dashed curve goes in the \(y\)-direction. At all three points, both curves are horizontal.</figcaption>
+  </figure>
+
+  <p>The third surface looks like a horse saddle, or like a mountain pass. If you walk along the solid curve, the point in the middle is the lowest one. If you walk along the dashed curve, the same point is the highest one. So it is neither a maximum nor a minimum. It is called a <strong>saddle point</strong>.</p>
+</section>
+
+<section id="critical">
+  <h2><span class="marker">9.3 &middot; Definition</span>Critical points</h2>
+
+  <p>At the top of a hill, the slope in the \(x\)-direction is 0, and the slope in the \(y\)-direction is also 0. In section 9.2 we saw that these slopes are \(f_x\) and \(f_y\). The same is true for the bottom of a bowl.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>If \(f\) has a relative maximum or a relative minimum at a point \((a, b)\), and the partial derivatives exist there, then \(f_x(a, b) = 0\) <strong>and</strong> \(f_y(a, b) = 0\).</li>
+    </ul>
+    <p>The points where both \(f_x = 0\) and \(f_y = 0\) are called the <strong>critical points</strong> of \(f\).</p>
+  </div>
+
+  <p>Before, we had critical numbers. Now we have critical points, because each of them has two coordinates.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find the critical points of \(f(x, y) = x^2 + xy + y^2 - 5x - 4y\), and the value of \(f\) there.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivatives</span><span class="work">\[f_x = 2x + y - 5 = 0\]\[f_y = x + 2y - 4 = 0\]</span></li>
+        <li><span class="step">Solve</span><span class="work">we did this at the end of the last class: \(y = 5 - 2x\) from the first equation, then \(x = 2\) and \(y = 1\) from the second one</span></li>
+        <li><span class="step">Value</span><span class="work">\[f(2, 1) = 4 + 2 + 1 - 10 - 4 = -7\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>one critical point, (2, 1); f(2, 1) = &minus;7</p>
+    </div>
+  </details>
+
+  <p>What do we have at this point: a relative maximum, a relative minimum, or a saddle point? The first derivatives cannot tell us, because they are 0 in all three cases. We need the second derivatives.</p>
+</section>
+
+<section id="test">
+  <h2><span class="marker">9.3 &middot; Method</span>Second-derivative test for two variables</h2>
+
+  <p>There are three second derivatives: \(f_{xx}\), \(f_{yy}\), and \(f_{xy}\) (which is the same as \(f_{yx}\)). They are combined into one number, the <strong>discriminant</strong>:</p>
+
+  \[D = f_{xx}\,f_{yy} - (f_{xy})^2\]
+
+  <div class="card">
+    <p class="card-label">Second-derivative test</p>
+    <p>Plug a critical point into \(D\) and \(f_{xx}\).</p>
+    <ul class="keys">
+      <li>If \(D &gt; 0\) and \(f_{xx} &gt; 0\), it is a relative <strong>minimum</strong>.</li>
+      <li>If \(D &gt; 0\) and \(f_{xx} &lt; 0\), it is a relative <strong>maximum</strong>.</li>
+      <li>If \(D &lt; 0\), it is a <strong>saddle point</strong>.</li>
+      <li>If \(D = 0\), the test gives <strong>no information</strong>.</li>
+    </ul>
+    <p>So \(D\) tells us whether there is an extremum, and \(f_{xx}\) tells us which kind. For \(f_{xx}\), the rule is the same as for functions of one variable.</p>
+  </div>
+
+  <p>Why is there no condition for \(f_{yy}\)? When \(D &gt; 0\), the product \(f_{xx}f_{yy}\) is positive. So \(f_{xx}\) and \(f_{yy}\) have the same sign, and it is enough to look at one of them.</p>
+
+  <div class="card">
+    <p class="card-label">Four steps</p>
+    <ol>
+      <li>Find \(f_x\) and \(f_y\).</li>
+      <li>Solve the system of equations \(f_x = 0\), \(f_y = 0\) to find the critical points.</li>
+      <li>Find \(f_{xx}\), \(f_{yy}\), \(f_{xy}\), and \(D\).</li>
+      <li>Plug each critical point into \(D\), and also into \(f_{xx}\) if \(D &gt; 0\). Make a conclusion.</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p><strong>2.</strong> Finish problem 1: use the test for the critical point \((2, 1)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 3</span><span class="work">\(f_x = 2x + y - 5\) and \(f_y = x + 2y - 4\), so \[f_{xx} = 2, \quad f_{yy} = 2, \quad f_{xy} = 1\]\[D = 2\cdot 2 - 1^2 = 3\]</span></li>
+        <li><span class="step">Step 4</span><span class="work">\(D &gt; 0\), so there is an extremum. \(f_{xx} &gt; 0\), so it is a minimum.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>relative minimum at (2, 1), with the value &minus;7</p>
+    </div>
+  </details>
+
+  <h3>Do we really need the mixed derivative?</h3>
+
+  <p>Suppose that \(f_{xx}\) and \(f_{yy}\) are both positive. Then the surface bends up in the \(x\)-direction, and it bends up in the \(y\)-direction. Isn&rsquo;t it enough for a minimum? No, because there are other directions.</p>
+
+  <div class="problem">
+    <p><strong>3.</strong> The point \((0, 0)\) is critical for the function \(f(x, y) = x^2 + 4xy + y^2\). Is it a relative minimum?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Test</span><span class="work">\[f_{xx} = 2, \quad f_{yy} = 2, \quad f_{xy} = 4\]\[D = 2\cdot 2 - 4^2 = -12 &lt; 0\]This is a saddle point.</span></li>
+        <li><span class="step">Check</span><span class="work">when \(y = 0\), the function is \(x^2\), which is positive. When \(x = 0\), it is \(y^2\), also positive. But when \(y = -x\), we get \[x^2 - 4x^2 + x^2 = -2x^2\]which is negative. So 0 is not the smallest value.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>no, it is a saddle point</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 172" role="img" aria-label="Two parabolas through the origin. One opens up and the other opens down">
+          <path class="axis" d="M14 88H218M118 164V12"/>
+          <path class="mark" d="M222 88l-8 -4.5v9zM118 8l-4.5 8h9z"/>
+          <text class="label" x="127" y="20">z</text>
+          <path class="curve" d="M29.6 12.9L32.5 17.8L35.5 22.5L38.4 27.1L41.4 31.6L44.3 35.8L47.3 39.9L50.2 43.8L53.2 47.6L56.1 51.2L59.1 54.6L62 57.9L65 60.9L67.9 63.9L70.9 66.6L73.8 69.2L76.7 71.6L79.7 73.9L82.6 76L85.6 77.9L88.5 79.7L91.5 81.2L94.4 82.7L97.4 83.9L100.3 85L103.3 85.9L106.2 86.7L109.2 87.2L112.1 87.7L115.1 87.9L118 88L120.9 87.9L123.9 87.7L126.8 87.2L129.8 86.7L132.7 85.9L135.7 85L138.6 83.9L141.6 82.7L144.5 81.2L147.5 79.7L150.4 77.9L153.4 76L156.3 73.9L159.3 71.6L162.2 69.2L165.1 66.6L168.1 63.9L171 60.9L174 57.9L176.9 54.6L179.9 51.2L182.8 47.6L185.8 43.8L188.7 39.9L191.7 35.8L194.6 31.6L197.6 27.1L200.5 22.5L203.5 17.8L206.4 12.9"/>
+          <path class="curve-2" d="M56.6 160.4L58.7 155.7L60.7 151.1L62.8 146.6L64.8 142.4L66.9 138.3L68.9 134.3L71 130.6L73 126.9L75 123.5L77.1 120.2L79.1 117L81.2 114.1L83.2 111.2L85.3 108.6L87.3 106.1L89.4 103.8L91.4 101.6L93.5 99.6L95.5 97.7L97.5 96L99.6 94.5L101.6 93.1L103.7 91.9L105.7 90.9L107.8 90L109.8 89.3L111.9 88.7L113.9 88.3L116 88.1L118 88L120 88.1L122.1 88.3L124.1 88.7L126.2 89.3L128.2 90L130.3 90.9L132.3 91.9L134.4 93.1L136.4 94.5L138.5 96L140.5 97.7L142.5 99.6L144.6 101.6L146.6 103.8L148.7 106.1L150.7 108.6L152.8 111.2L154.8 114.1L156.9 117L158.9 120.2L161 123.5L163 126.9L165 130.6L167.1 134.3L169.1 138.3L171.2 142.4L173.2 146.6L175.3 151.1L177.3 155.7L179.4 160.4"/>
+          <circle class="dot" cx="118" cy="88" r="4.2"/>
+          <text class="label" x="214.2" y="49.8" style="text-anchor:middle">y = 0</text>
+          <text class="label" x="185.4" y="151.7">y = −x</text>
+        </svg>
+        <figcaption>Two slices of the same surface through the origin: \(z = x^2\) and \(z = -2x^2\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="practice">
+  <h2><span class="marker">9.3 &middot; Practice</span>Using the test</h2>
+
+  <div class="problem">
+    <p><strong>4.</strong> Find and classify the critical points of \(f(x, y) = 4x + 2xy - x^2 - 2y^2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">\[f_x = 4 + 2y - 2x\]\[f_y = 2x - 4y\]</span></li>
+        <li><span class="step">Step 2</span><span class="work">the second equation is simpler: \(2x = 4y\), so \(x = 2y\). Plug this into the first equation: \[4 + 2y - 4y = 0\]So \(y = 2\), and \(x = 2\cdot 2 = 4\).</span></li>
+        <li><span class="step">Step 3</span><span class="work">\[f_{xx} = -2, \quad f_{yy} = -4, \quad f_{xy} = 2\]\[D = (-2)(-4) - 2^2 = 4\]</span></li>
+        <li><span class="step">Step 4</span><span class="work">\(D &gt; 0\) and \(f_{xx} &lt; 0\), a relative maximum. Its value is \[f(4, 2) = 16 + 16 - 16 - 8 = 8\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>relative maximum at (4, 2), with the value 8</p>
+      <p>We can begin with either equation. Choose the one from which it is easier to express a variable.</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> Find and classify the critical points of \(f(x, y) = xy + 3x - 2y\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">\[f_x = y + 3\]\[f_y = x - 2\]</span></li>
+        <li><span class="step">Step 2</span><span class="work">\(y = -3\) and \(x = 2\)</span></li>
+        <li><span class="step">Step 3</span><span class="work">\[f_{xx} = 0, \quad f_{yy} = 0, \quad f_{xy} = 1\]\[D = 0\cdot 0 - 1^2 = -1\]</span></li>
+        <li><span class="step">Step 4</span><span class="work">\(D &lt; 0\), a saddle point. We don&rsquo;t need the sign of \(f_{xx}\).</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>saddle point at (2, &minus;3); there are no relative extrema</p>
+    </div>
+  </details>
+
+  <p>In these examples, \(D\) was just a number. When the function has higher powers, \(D\) may depend on \(x\) and \(y\). Then it can have different signs at different critical points.</p>
+
+  <div class="problem">
+    <p><strong>6.</strong> Find and classify the critical points of \(f(x, y) = x^3 - 6xy + 3y^2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">\[f_x = 3x^2 - 6y\]\[f_y = -6x + 6y\]</span></li>
+        <li><span class="step">Step 2</span><span class="work">from the second equation, \(y = x\). Plug this into the first one: \[3x^2 - 6x = 0\]\[3x(x - 2) = 0\]So \(x = 0\) or \(x = 2\). Since \(y = x\), the critical points are \((0, 0)\) and \((2, 2)\).</span></li>
+        <li><span class="step">Step 3</span><span class="work">\[f_{xx} = 6x, \quad f_{yy} = 6, \quad f_{xy} = -6\]\[D = 6x\cdot 6 - (-6)^2 = 36x - 36\]</span></li>
+        <li><span class="step">First point</span><span class="work">at \((0, 0)\): \(\;D = -36 &lt; 0\), a saddle point</span></li>
+        <li><span class="step">Second point</span><span class="work">at \((2, 2)\): \(\;D = 72 - 36 = 36 &gt; 0\) and \(f_{xx} = 12 &gt; 0\), a relative minimum. Its value is \[f(2, 2) = 8 - 24 + 12 = -4\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>saddle point at (0, 0); relative minimum &minus;4 at (2, 2)</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Caution</p>
+    <p>In the equation \(3x^2 - 6x = 0\), don&rsquo;t divide by \(x\). This would leave only \(x = 2\), and we would lose the critical point \((0, 0)\). Factor instead.</p>
+    <p>Also, \((-6)^2 = 36\). The square of \(f_{xy}\) is never negative, and it is always subtracted.</p>
+  </div>
+</section>
+
+<section id="zero">
+  <h2><span class="marker">9.3 &middot; Theory</span>When the discriminant is 0</h2>
+
+  <p>For one variable, the second-derivative test did not help when \(f'' = 0\). For example, \(x^4\) has a minimum at 0, and \(x^3\) has neither a minimum nor a maximum there. The same can happen for two variables.</p>
+
+  <div class="problem">
+    <p><strong>7.</strong> The point \((0, 0)\) is critical for both of these functions. What does each of them have there?</p>
+    <p>(a) \(f(x, y) = x^2 + y^4\) &nbsp;&nbsp; (b) \(g(x, y) = x^2 - y^4\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Test</span><span class="work">\(f_{yy} = 12y^2\) and \(g_{yy} = -12y^2\), both are 0 at the origin. The mixed derivatives are also 0. So \(D = 0\) for both functions, and the test does not help.</span></li>
+        <li><span class="step">Part (a)</span><span class="work">\(x^2 + y^4 \ge 0\) everywhere, and it is 0 at the origin. This is a minimum.</span></li>
+        <li><span class="step">Part (b)</span><span class="work">when \(y = 0\), we get \(x^2\), which is positive. When \(x = 0\), we get \(-y^4\), which is negative. This is neither a maximum nor a minimum.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) relative minimum &nbsp; (b) neither</p>
+      <p>&ldquo;No information&rdquo; does not mean that there is no extremum. It means that we need some other way to find out.</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Memorize the formula for the discriminant and the four cases of the test.</li>
+    <li>Find and classify the critical points of \(f(x, y) = x^2 - 2xy + 3y^2 - 8y\). You should get one critical point, \((2, 2)\), with \(D = 8\).</li>
+    <li>Redo problem 6, starting from a blank page.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 9.3, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

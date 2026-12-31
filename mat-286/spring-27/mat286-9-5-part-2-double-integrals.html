@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 9.5 &mdash; Double integrals, part 2</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: second of two classes for section 9.5, about 60 minutes because of the quiz. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Double integrals, part 2</h1>
+  <p class="standfirst">Section 9.5, second class. Regions that are not rectangles: how to find the limits of integration from a picture, and how to change the order of integration.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#variable">Variable limits</a>
+  <a href="#setup">Setting up</a>
+  <a href="#order">Order</a>
+  <a href="#density">Density</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="variable">
+  <h2><span class="marker">9.5 &middot; Idea</span>When the region is not a rectangle</h2>
+
+  <p>In the last class, all limits were numbers, and the region was a rectangle. In other regions, the values that \(y\) can take depend on \(x\). Then \(x\) appears in the limits of the inner integral. We compute such integrals in the same way: plug the limits in, even though they are not numbers.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> Compute \(\displaystyle \int_{0}^{1}\!\int_{0}^{2x} (6x + 3y^2)\,dy\,dx\). What is the region of integration?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Inner</span><span class="work">\(y\) is the variable: \[\left.(6xy + y^3)\right|_{0}^{2x} = 6x\cdot 2x + (2x)^3\]\[= 12x^2 + 8x^3\]</span></li>
+        <li><span class="step">Outer</span><span class="work">\[\int_0^1 (12x^2 + 8x^3)\,dx\]\[= \left.(4x^3 + 2x^4)\right|_{0}^{1} = 6\]</span></li>
+        <li><span class="step">Region</span><span class="work">the limits tell us that \(0 \le x \le 1\) and \(0 \le y \le 2x\). This is a triangle. On top it is bounded by the line \(y = 2x\).</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>6; the triangle with vertices (0, 0), (1, 0), and (1, 2)</p>
+      <p>Be careful with \((2x)^3 = 8x^3\). Both 2 and \(x\) are cubed.</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 196" role="img" aria-label="A triangle with vertices (0, 0), (1, 0), and (1, 2). For a fixed x, a vertical segment goes from the horizontal axis up to the line y equals 2x">
+          <path class="box" d="M58 164L180 164L180 28z"/>
+          <path class="axis" d="M22 164H222M58 188V12"/>
+          <path class="mark" d="M226 164l-8 -4.5v9zM58 8l-4.5 8h9z"/>
+          <text class="label" x="224" y="182" style="text-anchor:end">x</text>
+          <text class="label" x="67" y="20">y</text>
+          <path class="curve" d="M58 164L180 28"/>
+          <text class="label" x="180" y="182" style="text-anchor:middle">1</text>
+          <path class="band" d="M133.6 164L133.6 79.7"/>
+          <text class="label" x="133.6" y="182" style="text-anchor:middle">x</text>
+          <text class="label" x="124.6" y="74.7" style="text-anchor:end">y = 2x</text>
+        </svg>
+        <figcaption>For each \(x\) between 0 and 1, \(y\) goes from 0 to \(2x\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Not correct</p>
+    <ul class="keys">
+      <li>\(\displaystyle\int_0^{2x}\!\int_0^1 (6x + 3y^2)\,dy\,dx\)</li>
+    </ul>
+    <p>The limits of the <strong>outer</strong> integral must be numbers. Otherwise there would be a variable left in the answer. A double integral is a number.</p>
+  </div>
+</section>
+
+<section id="setup">
+  <h2><span class="marker">9.5 &middot; Method</span>From the region to the limits</h2>
+
+  <p>Usually we are given a region, and we have to find the limits. This is similar to section 7.5, where we were finding the area between two curves.</p>
+
+  <div class="card">
+    <p class="card-label">Three steps</p>
+    <ol>
+      <li>Draw the region.</li>
+      <li>Draw a vertical segment through it. Where does it begin, and where does it end? The bottom curve \(y = g(x)\) and the top curve \(y = h(x)\) are the limits of the inner integral.</li>
+      <li>Find the smallest and the largest \(x\) in the region. They are the limits of the outer integral.</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p><strong>2.</strong> Compute \(\displaystyle\iint_R 4x\,dy\,dx\) where \(R\) is the region enclosed by \(y = x^2\) and \(y = x + 2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Draw</span><span class="work">where do the curves meet? \[x^2 = x + 2\]\[x^2 - x - 2 = (x - 2)(x + 1) = 0\]So \(x\) is between \(-1\) and 2. The line is on top, and the parabola is on the bottom.</span></li>
+        <li><span class="step">Set up</span><span class="work">\[\int_{-1}^{2}\!\int_{x^2}^{x+2} 4x\,dy\,dx\]</span></li>
+        <li><span class="step">Inner</span><span class="work">\[\left.4xy\right|_{x^2}^{x+2} = 4x(x+2) - 4x\cdot x^2\]\[= 4x^2 + 8x - 4x^3\]</span></li>
+        <li><span class="step">Outer</span><span class="work">\[\left.\left(\frac{4x^3}{3} + 4x^2 - x^4\right)\right|_{-1}^{2}\]\[= \frac{32}{3} - \frac{5}{3} = \frac{27}{3} = 9\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>9</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 206" role="img" aria-label="The region between the parabola y equals x squared and the line y equals x plus 2. They meet at x equals negative 1 and x equals 2. A vertical segment goes from the parabola up to the line">
+          <path class="box" d="M50 142L53.8 139L57.7 136L61.5 133L65.3 130L69.2 127L73 124L76.8 121L80.7 118L84.5 115L88.3 112L92.2 109L96 106L99.8 103L103.7 100L107.5 97L111.3 94L115.2 91L119 88L122.8 85L126.7 82L130.5 79L134.3 76L138.2 73L142 70L145.8 67L149.7 64L153.5 61L157.3 58L161.2 55L165 52L168.8 49L172.7 46L176.5 43L180.3 40L184.2 37L188 34L188 34L184.2 45.8L180.3 57L176.5 67.8L172.7 78L168.8 87.7L165 97L161.2 105.8L157.3 114L153.5 121.8L149.7 129L145.8 135.8L142 142L138.2 147.8L134.3 153L130.5 157.8L126.7 162L122.8 165.8L119 169L115.2 171.8L111.3 174L107.5 175.8L103.7 177L99.8 177.8L96 178L92.2 177.8L88.3 177L84.5 175.8L80.7 174L76.8 171.8L73 169L69.2 165.8L65.3 162L61.5 157.8L57.7 153L53.8 147.8L50 142z"/>
+          <path class="axis" d="M14 178H222M96 200V10"/>
+          <path class="mark" d="M226 178l-8 -4.5v9zM96 6l-4.5 8h9z"/>
+          <text class="label" x="224" y="196" style="text-anchor:end">x</text>
+          <text class="label" x="105" y="18">y</text>
+          <path class="curve" d="M29.3 102.3L32 108.4L34.8 114.2L37.5 119.8L40.2 125.1L43 130.2L45.7 135L48.5 139.5L51.2 143.8L53.9 147.9L56.7 151.7L59.4 155.2L62.1 158.5L64.9 161.5L67.6 164.3L70.4 166.8L73.1 169.1L75.8 171.1L78.6 172.8L81.3 174.3L84 175.6L86.8 176.6L89.5 177.3L92.3 177.8L95 178L97.7 177.9L100.5 177.7L103.2 177.1L105.9 176.3L108.7 175.3L111.4 174L114.1 172.4L116.9 170.6L119.6 168.5L122.4 166.2L125.1 163.6L127.8 160.8L130.6 157.7L133.3 154.3L136 150.7L138.8 146.9L141.5 142.8L144.3 138.4L147 133.8L149.7 128.9L152.5 123.8L155.2 118.4L157.9 112.7L160.7 106.8L163.4 100.7L166.2 94.3L168.9 87.6L171.6 80.7L174.4 73.5L177.1 66.1L179.8 58.4L182.6 50.5L185.3 42.3L188 33.9L190.8 25.2L193.5 16.2"/>
+          <path class="curve" d="M22.4 163.6L204.1 21.4"/>
+          <path class="band" d="M137.4 148.8L137.4 73.6"/>
+          <circle class="dot" cx="50" cy="142" r="4.2"/>
+          <circle class="dot" cx="188" cy="34" r="4.2"/>
+          <path class="helper" d="M50 142L50 178"/>
+          <path class="helper" d="M188 34L188 178"/>
+          <text class="label" x="50" y="195" style="text-anchor:middle">−1</text>
+          <text class="label" x="188" y="195" style="text-anchor:middle">2</text>
+          <text class="label" x="89" y="66.4" style="text-anchor:end">y = x + 2</text>
+          <text class="label" x="222" y="116.8" style="text-anchor:end">y = x</text>
+          <text class="label sup" x="222.8" y="110.8">2</text>
+        </svg>
+        <figcaption>For each \(x\) between \(-1\) and 2, \(y\) goes from the parabola up to the line.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Area as a double integral</p>
+    <p>What if the function is just 1? Then the inner integral is \[\int_{x^2}^{x+2} 1\,dy = (x+2) - x^2\]This is &ldquo;top minus bottom&rdquo;, the formula from section 7.5. So \(\iint_R 1\,dy\,dx\) is the <strong>area</strong> of \(R\). For this region we found the area 4.5.</p>
+  </div>
+</section>
+
+<section id="order">
+  <h2><span class="marker">9.5 &middot; Method</span>Changing the order of integration</h2>
+
+  <p>We can also draw a <strong>horizontal</strong> segment through the region. It begins on the left curve \(x = g(y)\) and ends on the right curve \(x = h(y)\). Then the inner integral is with respect to \(x\), and the outer one is with respect to \(y\).</p>
+
+  <div class="problem">
+    <p><strong>3.</strong> Change the order of integration in problem 1, and compute the integral again.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Region</span><span class="work">it is the triangle with vertices \((0, 0)\), \((1, 0)\), and \((1, 2)\). Now we fix \(y\) and draw a horizontal segment. It begins on the line \(y = 2x\), which is \(x = \dfrac{y}{2}\). It ends on the line \(x = 1\). The smallest \(y\) is 0, and the largest is 2.</span></li>
+        <li><span class="step">Set up</span><span class="work">\[\int_{0}^{2}\!\int_{y/2}^{1} (6x + 3y^2)\,dx\,dy\]</span></li>
+        <li><span class="step">Inner</span><span class="work">\(x\) is the variable: \[\left.(3x^2 + 3xy^2)\right|_{y/2}^{1}\]\[= 3 + 3y^2 - \frac{3y^2}{4} - \frac{3y^3}{2}\]\[= 3 + \frac{9y^2}{4} - \frac{3y^3}{2}\]</span></li>
+        <li><span class="step">Outer</span><span class="work">\[\left.\left(3y + \frac{3y^3}{4} - \frac{3y^4}{8}\right)\right|_{0}^{2}\]\[= 6 + 6 - 6 = 6\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>6, the same as before</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 196" role="img" aria-label="The same triangle. For a fixed y, a horizontal segment goes from the line x equals y over 2 to the line x equals 1">
+          <path class="box" d="M58 164L180 164L180 28z"/>
+          <path class="axis" d="M22 164H222M58 188V12"/>
+          <path class="mark" d="M226 164l-8 -4.5v9zM58 8l-4.5 8h9z"/>
+          <text class="label" x="224" y="182" style="text-anchor:end">x</text>
+          <text class="label" x="67" y="20">y</text>
+          <path class="curve" d="M58 164L180 28"/>
+          <text class="label" x="180" y="182" style="text-anchor:middle">1</text>
+          <path class="band" d="M112.9 102.8L180 102.8"/>
+          <path class="helper" d="M58 28L180 28"/>
+          <path class="helper" d="M58 102.8L112.9 102.8"/>
+          <text class="label" x="50" y="106.8" style="text-anchor:end">y</text>
+          <text class="label" x="50" y="33" style="text-anchor:end">2</text>
+          <text class="label" x="121.2" y="71.2" style="text-anchor:end">x = y/2</text>
+          <text class="label" x="188" y="68.8">x = 1</text>
+        </svg>
+        <figcaption>For each \(y\) between 0 and 2, \(x\) goes from \(y/2\) to 1.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Caution</p>
+    <p>We cannot just switch the two integral signs, as we did for rectangles. The new limits are completely different: 0, 1, 0, \(2x\) became 0, 2, \(y/2\), 1. The only way to find them is to look at the picture.</p>
+  </div>
+
+  <p>Problem 3 was more work than problem 1. Why would we want to change the order? Because sometimes it is the only way.</p>
+
+  <div class="problem">
+    <p><strong>4.</strong> Compute \(\displaystyle \int_{0}^{\pi}\!\int_{x}^{\pi} \frac{\sin y}{y}\,dy\,dx\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Problem</span><span class="work">there is no formula for the antiderivative of \(\dfrac{\sin y}{y}\). None of our methods work. Let&rsquo;s change the order.</span></li>
+        <li><span class="step">Region</span><span class="work">\(0 \le x \le \pi\) and \(x \le y \le \pi\). This is the triangle above the line \(y = x\). A horizontal segment begins at \(x = 0\) and ends on the line \(x = y\).</span></li>
+        <li><span class="step">Set up</span><span class="work">\[\int_{0}^{\pi}\!\int_{0}^{y} \frac{\sin y}{y}\,dx\,dy\]</span></li>
+        <li><span class="step">Inner</span><span class="work">there is no \(x\) in the function, so it is a constant: \[\left.\frac{\sin y}{y}\cdot x\right|_{0}^{y} = \frac{\sin y}{y}\cdot y = \sin y\]</span></li>
+        <li><span class="step">Outer</span><span class="work">\[\int_0^\pi \sin y\,dy = \left.-\cos y\right|_{0}^{\pi}\]\[= 1 + 1 = 2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>2</p>
+      <p>The difficult denominator canceled out.</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 206" role="img" aria-label="A triangle with vertices (0, 0), (0, pi), and (pi, pi). It is above the line y equals x. For a fixed y, a horizontal segment goes from the vertical axis to the line">
+          <path class="box" d="M50 176L188.2 37.8L50 37.8z"/>
+          <path class="axis" d="M20 176H222M50 198V12"/>
+          <path class="mark" d="M226 176l-8 -4.5v9zM50 8l-4.5 8h9z"/>
+          <text class="label" x="224" y="194" style="text-anchor:end">x</text>
+          <text class="label" x="59" y="20">y</text>
+          <path class="curve" d="M50 176L200.2 25.8"/>
+          <path class="helper" d="M188.2 37.8L188.2 176"/>
+          <path class="band" d="M50 96.8L129.2 96.8"/>
+          <text class="label" x="42" y="42.8" style="text-anchor:end">π</text>
+          <text class="label" x="42" y="100.8" style="text-anchor:end">y</text>
+          <text class="label" x="188.2" y="194" style="text-anchor:middle">π</text>
+          <text class="label" x="143.2" y="118.8">y = x</text>
+        </svg>
+        <figcaption>For each \(y\) between 0 and \(\pi\), \(x\) goes from 0 to \(y\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="density">
+  <h2><span class="marker">9.5 &middot; Application</span>From density to the total amount</h2>
+
+  <p>In the last class, a double integral was a volume. Here is another meaning. Suppose that \(f(x, y)\) is a <strong>density</strong>: the number of animals, plants, or people per unit of area. It can be different at different places. Then the double integral of the density is the <strong>total number</strong>.</p>
+
+  <div class="problem">
+    <p><strong>5.</strong> A marsh is bounded by the lines \(y = 0\), \(y = x\), and \(x = 3\) (in kilometers). The density of birds&rsquo; nests at the point \((x, y)\) is \(20 + 8xy\) nests per square kilometer. How many nests are there?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Region</span><span class="work">this is a triangle. A vertical segment begins at \(y = 0\) and ends at \(y = x\). The values of \(x\) are from 0 to 3.</span></li>
+        <li><span class="step">Set up</span><span class="work">\[\int_{0}^{3}\!\int_{0}^{x} (20 + 8xy)\,dy\,dx\]</span></li>
+        <li><span class="step">Inner</span><span class="work">\[\left.(20y + 4xy^2)\right|_{0}^{x} = 20x + 4x^3\]</span></li>
+        <li><span class="step">Outer</span><span class="work">\[\left.(10x^2 + x^4)\right|_{0}^{3} = 90 + 81 = 171\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>171 nests</p>
+      <p>The area of the marsh is \(\dfrac{3\cdot 3}{2} = 4.5\) square kilometers. So the average density is \(\dfrac{171}{4.5} = 38\) nests per square kilometer.</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Compute \(\displaystyle\iint_R 2y\,dy\,dx\) where \(R\) is the region enclosed by \(y = x^2\) and \(y = 3x\). You should get \(162/5\).</li>
+    <li>Change the order of integration in \(\displaystyle\int_0^2\!\int_y^2 8xy\,dx\,dy\). Compute it in both orders. You should get 16.</li>
+    <li>Look through your notes for Chapter 9: partial derivatives, maxima and minima, double integrals. Write down your questions.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 9.5, part 2</p>
+</footer>
+
+</div>
+</body>
+</html>

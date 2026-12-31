@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 7.3, 7.4 &mdash; Definite integrals</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: review class for sections 7.3 and 7.4, 80 minutes. Condensed from the MAT 285 lectures on these sections, with new examples. It is not based on an actual MAT 286 lecture. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Definite integrals</h1>
+  <p class="standfirst">Sections 7.3 and 7.4, a review of MAT&nbsp;285. Areas, the Fundamental Theorem of Calculus, total change, how to change the limits in a substitution, and what to do when the graph is below the axis.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#definite">Definite integral</a>
+  <a href="#ftc">Fundamental Theorem</a>
+  <a href="#properties">Properties</a>
+  <a href="#limits">Substitution</a>
+  <a href="#areas">Areas</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="definite">
+  <h2><span class="marker">7.3 &middot; Review</span>The definite integral as an area</h2>
+
+  <p>In the last class we reviewed indefinite integrals. The <strong>definite</strong> integral \(\int_a^b f(x)\,dx\) has limits of integration, and the result is a <strong>number</strong>, not a function.</p>
+
+  <div class="card">
+    <p class="card-label">Geometric interpretation</p>
+    <ul class="keys">
+      <li>If \(f(x) \ge 0\) on \([a, b]\), then \(\int_a^b f(x)\,dx\) is the <strong>area</strong> under the graph \(y = f(x)\) from \(a\) to \(b\).</li>
+    </ul>
+  </div>
+
+  <p>Sometimes we can find this area by using geometry, without any antiderivatives.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> (a) \(\displaystyle\int_0^4\left(\frac x2 + 1\right)dx\) &nbsp;&nbsp; (b) \(\displaystyle\int_{-2}^2\sqrt{4 - x^2}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">the height is 1 at \(x = 0\), and 3 at \(x = 4\). This is a rectangle with a triangle on top: \[4\cdot 1 + \frac12\cdot 4\cdot 2 = 8\]</span></li>
+        <li><span class="step">Part (b)</span><span class="work">\(y = \sqrt{4 - x^2}\) means \(x^2 + y^2 = 4\) with \(y \ge 0\). This is half of the disk of radius 2: \[\frac12\cdot\pi\cdot 2^2 = 2\pi\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 8 &nbsp; (b) 2&pi;</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 474 168" role="img" aria-label="Left: the region under the line y equals x over 2 plus 1 from 0 to 4. It is a trapezoid with heights 1 and 3. Right: the upper half of the disk of radius 2">
+          <path class="box" d="M40 138L40 108L43.8 106.5L47.6 105L51.4 103.5L55.2 102L59 100.5L62.8 99L66.6 97.5L70.4 96L74.2 94.5L78 93L81.8 91.5L85.6 90L89.4 88.5L93.2 87L97 85.5L100.8 84L104.6 82.5L108.4 81L112.2 79.5L116 78L119.8 76.5L123.6 75L127.4 73.5L131.2 72L135 70.5L138.8 69L142.6 67.5L146.4 66L150.2 64.5L154 63L157.8 61.5L161.6 60L165.4 58.5L169.2 57L173 55.5L176.8 54L180.6 52.5L184.4 51L188.2 49.5L192 48L192 138z"/>
+          <path class="axis" d="M20 138H218M40 156V14"/>
+          <path class="mark" d="M222 138l-8 -4.5v9zM40 10l-4.5 8h9z"/>
+          <text class="label" x="220" y="156" style="text-anchor:end">x</text>
+          <text class="label" x="49" y="22">y</text>
+          <path class="curve" d="M40 108L211 40.5"/>
+          <text class="label" x="192" y="156" style="text-anchor:middle">4</text>
+          <text class="label" x="34" y="113" style="text-anchor:end">1</text>
+          <text class="label" x="199" y="96">3</text>
+          <path class="box" d="M440 132L439.7 125.4L439 118.9L437.7 112.4L435.9 106L433.6 99.9L430.8 93.9L427.6 88.1L424 82.6L419.9 77.4L415.4 72.6L410.6 68.1L405.4 64L399.9 60.4L394.1 57.2L388.1 54.4L382 52.1L375.6 50.3L369.1 49L362.6 48.3L356 48L349.4 48.3L342.9 49L336.4 50.3L330 52.1L323.9 54.4L317.9 57.2L312.1 60.4L306.6 64L301.4 68.1L296.6 72.6L292.1 77.4L288 82.6L284.4 88.1L281.2 93.9L278.4 99.9L276.1 106L274.3 112.4L273 118.9L272.3 125.4L272 132z"/>
+          <path class="axis" d="M254 132H462M356 156V14"/>
+          <path class="mark" d="M466 132l-8 -4.5v9zM356 10l-4.5 8h9z"/>
+          <text class="label" x="464" y="150" style="text-anchor:end">x</text>
+          <text class="label" x="365" y="22">y</text>
+          <path class="curve" d="M440 132L439.7 125.4L439 118.9L437.7 112.4L435.9 106L433.6 99.9L430.8 93.9L427.6 88.1L424 82.6L419.9 77.4L415.4 72.6L410.6 68.1L405.4 64L399.9 60.4L394.1 57.2L388.1 54.4L382 52.1L375.6 50.3L369.1 49L362.6 48.3L356 48L349.4 48.3L342.9 49L336.4 50.3L330 52.1L323.9 54.4L317.9 57.2L312.1 60.4L306.6 64L301.4 68.1L296.6 72.6L292.1 77.4L288 82.6L284.4 88.1L281.2 93.9L278.4 99.9L276.1 106L274.3 112.4L273 118.9L272.3 125.4L272 132"/>
+          <text class="label" x="440" y="150" style="text-anchor:middle">2</text>
+          <text class="label" x="272" y="150" style="text-anchor:middle">−2</text>
+        </svg>
+        <figcaption>Left: \(\int_0^4\left(\frac x2 + 1\right)dx\). Right: \(\int_{-2}^2\sqrt{4 - x^2}\,dx\).</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="ftc">
+  <h2><span class="marker">7.4 &middot; Review</span>The Fundamental Theorem of Calculus</h2>
+
+  <div class="card">
+    <p class="card-label">Fundamental Theorem of Calculus</p>
+    <ul class="keys">
+      <li>If \(F\) is an antiderivative of \(f\), then \[\int_a^b f(x)\,dx = \left.F(x)\right|_{a}^{b} = F(b) - F(a)\]</li>
+    </ul>
+    <p>There is no need for \(C\), because it cancels out.</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>2.</strong> (a) \(\displaystyle\int_0^4\left(\frac x2 + 1\right)dx\) &nbsp;&nbsp; (b) \(\displaystyle\int_1^2\left(6x^2 - \frac{2}{x^2}\right)dx\) &nbsp;&nbsp; (c) \(\displaystyle\int_0^\pi\sin x\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">\[\left.\left(\frac{x^2}{4} + x\right)\right|_{0}^{4} = 4 + 4 = 8\]the same as from geometry</span></li>
+        <li><span class="step">Part (b)</span><span class="work">\(\dfrac{2}{x^2} = 2x^{-2}\), and its antiderivative is \(-2x^{-1}\): \[\left.\left(2x^3 + \frac2x\right)\right|_{1}^{2}\]\[= (16 + 1) - (2 + 2) = 13\]</span></li>
+        <li><span class="step">Part (c)</span><span class="work">\[\left.-\cos x\right|_{0}^{\pi} = -\cos\pi + \cos 0\]\[= 1 + 1 = 2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 8 &nbsp; (b) 13 &nbsp; (c) 2</p>
+      <p>When we plug in 0, the result is not always 0. In part (c), the lower limit contributed 1.</p>
+    </div>
+  </details>
+
+  <h3>Total change</h3>
+
+  <div class="card">
+    <p class="card-label">Physical interpretation</p>
+    <ul class="keys">
+      <li>The integral of the rate of change is the <strong>total change</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p><strong>3.</strong> A patient receives glucose through an IV at the rate of \(6e^{-0.2t}\) grams per hour, where \(t\) is the time in hours. How much glucose does the patient receive during the first 5 hours?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integrate</span><span class="work">\[\int_0^5 6e^{-0.2t}\,dt = \left.6\cdot\frac{e^{-0.2t}}{-0.2}\right|_{0}^{5}\]\[= \left.-30e^{-0.2t}\right|_{0}^{5}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= -30e^{-1} + 30 \approx 19\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>about 19 grams</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 170" role="img" aria-label="The rate 6 e to the minus 0.2 t decreases from 6. The area under its graph from 0 to 5 is shaded">
+          <path class="box" d="M44 138L44 36L46.6 38.5L49.2 41L51.9 43.4L54.5 45.7L57.1 48L59.8 50.2L62.4 52.4L65 54.5L67.6 56.6L70.2 58.6L72.9 60.5L75.5 62.4L78.1 64.3L80.8 66.1L83.4 67.9L86 69.6L88.6 71.3L91.2 73L93.9 74.6L96.5 76.1L99.1 77.7L101.8 79.2L104.4 80.6L107 82L109.6 83.4L112.2 84.8L114.9 86.1L117.5 87.3L120.1 88.6L122.8 89.8L125.4 91L128 92.2L130.6 93.3L133.2 94.4L135.9 95.5L138.5 96.5L141.1 97.6L143.8 98.6L146.4 99.5L149 100.5L149 138z"/>
+          <path class="axis" d="M28 138H222M44 156V12"/>
+          <path class="mark" d="M226 138l-8 -4.5v9zM44 8l-4.5 8h9z"/>
+          <text class="label" x="224" y="156" style="text-anchor:end">t</text>
+          <text class="label" x="53" y="20">y</text>
+          <path class="curve" d="M44 36L46.9 38.8L49.8 41.5L52.7 44.1L55.6 46.7L58.5 49.2L61.4 51.6L64.3 54L67.2 56.3L70.1 58.5L73 60.7L76 62.8L78.9 64.8L81.8 66.8L84.7 68.8L87.6 70.6L90.5 72.5L93.4 74.3L96.3 76L99.2 77.7L102.1 79.3L105 80.9L107.9 82.5L110.8 84L113.7 85.5L116.6 86.9L119.5 88.3L122.4 89.7L125.3 91L128.2 92.3L131.2 93.5L134.1 94.7L137 95.9L139.9 97.1L142.8 98.2L145.7 99.3L148.6 100.3L151.5 101.4L154.4 102.4L157.3 103.3L160.2 104.3L163.1 105.2L166 106.1L168.9 107L171.8 107.8L174.7 108.6L177.6 109.4L180.5 110.2L183.4 111L186.3 111.7L189.3 112.4L192.2 113.1L195.1 113.8L198 114.5L200.9 115.1L203.8 115.7L206.7 116.3L209.6 116.9L212.5 117.5L215.4 118.1L218.3 118.6"/>
+          <text class="label" x="149" y="156" style="text-anchor:middle">5</text>
+          <text class="label" x="38" y="41" style="text-anchor:end">6</text>
+        </svg>
+        <figcaption>The shaded area is the amount of glucose, in grams.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="properties">
+  <h2><span class="marker">7.3 &middot; Review</span>Properties of definite integrals</h2>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>Constant factors, sums, and differences: the same rules as for indefinite integrals.</li>
+      <li>Adjacent intervals can be joined: \[\int_a^c f(x)\,dx + \int_c^b f(x)\,dx\]\[= \int_a^b f(x)\,dx\]</li>
+      <li>Swapping the limits changes the sign: \[\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx\]</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p><strong>4.</strong> Suppose that \(\int_0^2 f(x)\,dx = 5\) and \(\int_0^6 f(x)\,dx = 3\). Find</p>
+    <p>(a) \(\displaystyle\int_2^6 f(x)\,dx\) &nbsp;&nbsp; (b) \(\displaystyle\int_6^2 f(x)\,dx\) &nbsp;&nbsp; (c) \(\displaystyle\int_2^6(3f(x) + 1)\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">the intervals \([0, 2]\) and \([2, 6]\) together make \([0, 6]\). So the integral is \(3 - 5 = -2\).</span></li>
+        <li><span class="step">Part (b)</span><span class="work">the limits are swapped, so it is 2</span></li>
+        <li><span class="step">Part (c)</span><span class="work">\(\int_2^6 1\,dx\) is the area of a rectangle, 4. So we get \[3\cdot(-2) + 4 = -2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) &minus;2 &nbsp; (b) 2 &nbsp; (c) &minus;2</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2><span class="marker">7.4 &middot; Review</span>Substitution in definite integrals</h2>
+
+  <p>When we replace \(x\) by \(u\), the limits must change too. Plug the old limits into the formula for \(u\). After this, there is no need to return to \(x\).</p>
+
+  <div class="problem">
+    <p><strong>5.</strong> \(\displaystyle\int_0^2 x(x^2+1)^3\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = x^2 + 1\), so \(du = 2x\,dx\), and \(x\,dx = \dfrac12\,du\)</span></li>
+        <li><span class="step">Limits</span><span class="work">\(x = 0\) becomes \(u = 1\), and \(x = 2\) becomes \(u = 5\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int_1^5 u^3\cdot\frac12\,du = \left.\frac{u^4}{8}\right|_{1}^{5}\]\[= \frac{625 - 1}{8} = 78\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>78</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>6.</strong> \(\displaystyle\int_0^4\frac{1}{\sqrt{2x+1}}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = 2x + 1\), so \(du = 2\,dx\), and \(dx = \dfrac12\,du\)</span></li>
+        <li><span class="step">Limits</span><span class="work">\(u = 1\) and \(u = 9\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int_1^9 u^{-1/2}\cdot\frac12\,du = \left.\frac12\cdot\frac{u^{1/2}}{1/2}\right|_{1}^{9}\]\[= \left.\sqrt{u}\right|_{1}^{9} = 3 - 1 = 2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>2</p>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Not correct</p>
+    <ul class="keys">
+      <li>\(\displaystyle\int_0^2 x(x^2+1)^3\,dx = \int_0^2 u^3\cdot\frac12\,du\)</li>
+    </ul>
+    <p>The limits 0 and 2 are for \(x\), not for \(u\).</p>
+  </div>
+
+  <div class="note">
+    <p class="card-label">Another way</p>
+    <p>Find the indefinite integral first, return to \(x\), and then use the original limits. In problem 5, this would be \[\left.\frac{(x^2+1)^4}{8}\right|_{0}^{2} = \frac{5^4 - 1^4}{8} = 78\]</p>
+  </div>
+</section>
+
+<section id="areas">
+  <h2><span class="marker">7.4 &middot; Review</span>When the graph is below the axis</h2>
+
+  <p>If \(f(x) \le 0\), then the integral is negative (or 0). But an area is never negative. So the area between the graph and the horizontal axis is \(-\int_a^b f(x)\,dx\).</p>
+
+  <div class="card">
+    <p class="card-label">If the sign changes</p>
+    <ol>
+      <li>Solve \(f(x) = 0\) to find where the function changes sign.</li>
+      <li>Divide the interval into parts at these points.</li>
+      <li>Integrate over each part, and change the sign where the function is negative. Then add.</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p><strong>7.</strong> For the function \(f(x) = x^2 - 4x\) on the interval \([0, 5]\), find</p>
+    <p>(a) the area between its graph and the horizontal axis &nbsp;&nbsp; (b) \(\displaystyle\int_0^5 f(x)\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Sign</span><span class="work">\(x^2 - 4x = x(x - 4)\) is 0 at 0 and 4. It is negative on \((0, 4)\) and positive on \((4, 5]\).</span></li>
+        <li><span class="step">From 0 to 4</span><span class="work">\[\int_0^4(x^2 - 4x)\,dx = \left.\left(\frac{x^3}{3} - 2x^2\right)\right|_{0}^{4}\]\[= \frac{64}{3} - 32 = -\frac{32}{3}\]</span></li>
+        <li><span class="step">From 4 to 5</span><span class="work">\[\left.\left(\frac{x^3}{3} - 2x^2\right)\right|_{4}^{5} = -\frac{25}{3} + \frac{32}{3}\]\[= \frac73\]</span></li>
+        <li><span class="step">Area</span><span class="work">change the sign of the first part: \[\frac{32}{3} + \frac73 = \frac{39}{3} = 13\]</span></li>
+        <li><span class="step">Integral</span><span class="work">do not change the sign: \[-\frac{32}{3} + \frac73 = -\frac{25}{3}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 13 &nbsp; (b) &minus;25/3</p>
+      <p>Read the question carefully: is it about the area or about the integral?</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 300 186" role="img" aria-label="The parabola y equals x squared minus 4 x. It is below the horizontal axis between 0 and 4, and above it between 4 and 5. Both regions are shaded">
+          <path class="box" d="M44 104L44 104L48.5 109.8L53 115.4L57.5 120.7L62 125.6L66.5 130.2L71 134.6L75.5 138.7L80 142.4L84.5 145.8L89 149L93.5 151.9L98 154.4L102.5 156.7L107 158.6L111.5 160.2L116 161.6L120.5 162.7L125 163.4L129.5 163.8L134 164L138.5 163.8L143 163.4L147.5 162.7L152 161.6L156.5 160.2L161 158.6L165.5 156.7L170 154.4L174.5 151.8L179 149L183.5 145.8L188 142.4L192.5 138.7L197 134.6L201.5 130.2L206 125.6L210.5 120.6L215 115.4L219.5 109.9L224 104L224 104z"/>
+          <path class="box" d="M224 104L224 104L225.1 102.5L226.2 101L227.4 99.4L228.5 97.8L229.6 96.3L230.8 94.7L231.9 93L233 91.4L234.1 89.7L235.2 88.1L236.4 86.4L237.5 84.7L238.6 82.9L239.7 81.2L240.9 79.4L242 77.6L243.1 75.8L244.2 74L245.4 72.1L246.5 70.2L247.6 68.4L248.8 66.5L249.9 64.5L251 62.6L252.1 60.6L253.3 58.7L254.4 56.7L255.5 54.6L256.6 52.6L257.8 50.6L258.9 48.5L260 46.4L261.1 44.3L262.2 42.2L263.4 40L264.5 37.8L265.6 35.7L266.8 33.5L267.9 31.2L269 29L269 104z"/>
+          <path class="axis" d="M16 104H288M44 178V12"/>
+          <path class="mark" d="M292 104l-8 -4.5v9zM44 8l-4.5 8h9z"/>
+          <text class="label" x="290" y="122" style="text-anchor:end">x</text>
+          <text class="label" x="53" y="20">y</text>
+          <path class="curve" d="M21.5 70.2L25.8 77.2L30 83.9L34.3 90.3L38.5 96.5L42.8 102.4L47.1 108L51.3 113.4L55.6 118.4L59.8 123.3L64.1 127.8L68.4 132.1L72.6 136.1L76.9 139.8L81.1 143.3L85.4 146.5L89.7 149.4L93.9 152.1L98.2 154.5L102.4 156.6L106.7 158.5L111 160.1L115.2 161.4L119.5 162.4L123.7 163.2L128 163.7L132.3 164L136.5 164L140.8 163.7L145 163.1L149.3 162.3L153.6 161.2L157.8 159.8L162.1 158.2L166.3 156.3L170.6 154.1L174.9 151.6L179.1 148.9L183.4 145.9L187.6 142.7L191.9 139.2L196.2 135.4L200.4 131.3L204.7 127L208.9 122.4L213.2 117.5L217.5 112.4L221.7 107L226 101.3L230.2 95.4L234.5 89.2L238.8 82.7L243 76L247.3 68.9L251.5 61.7L255.8 54.1L260.1 46.3L264.3 38.2L268.6 29.8L272.8 21.2L277.1 12.3"/>
+          <text class="label" x="218" y="98" style="text-anchor:end">4</text>
+          <text class="label" x="269" y="121" style="text-anchor:middle">5</text>
+          <text class="label" x="134" y="131" style="text-anchor:middle">−</text>
+          <text class="label" x="258.2" y="89" style="text-anchor:middle">+</text>
+        </svg>
+        <figcaption>The function is negative from 0 to 4, and positive from 4 to 5.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <p>In the next class we will find the area between two curves. The horizontal axis will be replaced by another graph.</p>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Memorize the Fundamental Theorem of Calculus.</li>
+    <li>Find \(\displaystyle\int_1^e\frac{\ln x}{x}\,dx\) by substitution, with new limits. You should get \(\dfrac12\).</li>
+    <li>Find the area between the line \(y = 4 - 2x\) and the horizontal axis on the interval \([0, 3]\). You should get 5, although the integral is 3.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Sections 7.3 and 7.4</p>
+</footer>
+
+</div>
+</body>
+</html>

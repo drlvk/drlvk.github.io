@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 11.1 &mdash; Differential equations, part 1</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: first of two classes for section 11.1, 80 minutes. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Differential equations, part 1</h1>
+  <p class="standfirst">Section 11.1, first class. What it means to solve a differential equation, and how to do this by separating the variables.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">New equations</a>
+  <a href="#direct">Integrating</a>
+  <a href="#separate">Separation</a>
+  <a href="#which">Which ones?</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">11.1 &middot; Idea</span>What is a differential equation?</h2>
+
+  <p>Usually, an equation is a question about a number. For example, \(x^2 = 9\) asks: which numbers have the square 9? The solutions are 3 and \(-3\).</p>
+
+  <p>In a <strong>differential equation</strong>, the unknown is a <strong>function</strong>, and the equation contains its derivative. For example, \(\dfrac{dy}{dx} = 2x\) asks: which functions have the derivative \(2x\)?</p>
+
+  <p>Such equations appear everywhere in science, because we often know how fast something is changing before we know the quantity itself. We will see this in the next class, for populations, temperature, and medicine.</p>
+
+  <p>First of all, how do we check that a function is a solution? Plug it into the equation, together with its derivative.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> Which of these functions are solutions of the equation \(x\dfrac{dy}{dx} = 3y\)?</p>
+    <p>(a) \(y = x^3\) &nbsp;&nbsp; (b) \(y = x^3 + 1\) &nbsp;&nbsp; (c) \(y = 5x^3\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">the derivative is \(3x^2\). The left side is \(x\cdot 3x^2 = 3x^3\). The right side is \(3x^3\). Yes.</span></li>
+        <li><span class="step">Part (b)</span><span class="work">the derivative is again \(3x^2\), and the left side is \(3x^3\). But the right side is \(3(x^3 + 1) = 3x^3 + 3\). No.</span></li>
+        <li><span class="step">Part (c)</span><span class="work">the derivative is \(15x^2\). The left side is \(x\cdot 15x^2 = 15x^3\), and the right side is \(3\cdot 5x^3 = 15x^3\). Yes.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) and (c)</p>
+      <p>We can always check the answer in this way, even if we don&rsquo;t remember how it was found.</p>
+    </div>
+  </details>
+</section>
+
+<section id="direct">
+  <h2><span class="marker">11.1 &middot; Method</span>When the right side contains only x</h2>
+
+  <p>The simplest differential equations look like \(\dfrac{dy}{dx} = g(x)\). We know how to solve them: \(y\) is an antiderivative of \(g\), so</p>
+
+  \[y = \int g(x)\,dx\]
+
+  <div class="problem">
+    <p><strong>2.</strong> Solve the equation \(\dfrac{dy}{dx} = 4x - 3\). Then find the solution for which \(y(2) = 5\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integrate</span><span class="work">\[y = \int (4x - 3)\,dx = 2x^2 - 3x + C\]</span></li>
+        <li><span class="step">Condition</span><span class="work">\(y(2) = 5\) means that \(y = 5\) when \(x = 2\): \[5 = 2\cdot 2^2 - 3\cdot 2 + C = 2 + C\]So \(C = 3\).</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = 2x&sup2; &minus; 3x + C; &nbsp; y = 2x&sup2; &minus; 3x + 3</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 206" role="img" aria-label="Several parabolas y equals 2 x squared minus 3 x plus C, which differ by a vertical shift. The one with C equal to 3 passes through the point (2, 5)">
+          <path class="axis" d="M22.4 120.1L27.4 128.4L32.4 136.3L37.4 143.6L42.4 150.5L47.4 156.9L52.4 162.9L57.4 168.3L62.4 173.3L67.4 177.8L72.4 181.9L77.4 185.4L82.4 188.5L87.4 191.1L92.4 193.2L97.4 194.8L102.4 196L107.4 196.7L112.4 196.9L117.4 196.6L122.4 195.8L127.4 194.6L132.4 192.9L137.4 190.7L142.4 188.1L147.4 184.9L152.3 181.3L157.3 177.2L162.3 172.6L167.3 167.6L172.3 162L177.3 156L182.3 149.5L187.3 142.6L192.3 135.1L197.3 127.2L202.3 118.8L207.3 109.9L212.3 100.6L217.3 90.8L222.3 80.4"/>
+          <path class="curve" d="M22.4 45.1L27.4 53.3L32.3 61.1L37.3 68.5L42.2 75.3L47.2 81.7L52.2 87.6L57.1 93.1L62.1 98L67 102.5L72 106.6L77 110.1L81.9 113.2L86.9 115.8L91.8 118L96.8 119.7L101.8 120.9L106.7 121.6L111.7 121.9L116.6 121.7L121.6 121L126.6 119.8L131.5 118.2L136.5 116.1L141.4 113.6L146.4 110.6L151.4 107.1L156.3 103.1L161.3 98.6L166.2 93.7L171.2 88.3L176.2 82.5L181.1 76.2L186.1 69.4L191 62.1L196 54.4L201 46.2L205.9 37.5L210.9 28.3L215.8 18.7L220.8 8.6"/>
+          <path class="axis" d="M48.8 8.6L51.9 12.4L55.1 15.9L58.3 19.2L61.4 22.4L64.6 25.4L67.7 28.1L70.9 30.7L74.1 33.1L77.2 35.3L80.4 37.3L83.5 39.1L86.7 40.8L89.9 42.2L93 43.4L96.2 44.5L99.4 45.3L102.5 46L105.7 46.5L108.8 46.8L112 46.9L115.2 46.8L118.3 46.5L121.5 46L124.6 45.3L127.8 44.5L131 43.4L134.1 42.2L137.3 40.8L140.5 39.1L143.6 37.3L146.8 35.3L149.9 33.1L153.1 30.7L156.3 28.1L159.4 25.4L162.6 22.4L165.7 19.2L168.9 15.9L172.1 12.4L175.2 8.6"/>
+          <path class="axis" d="M12 150H222M70 200V12"/>
+          <path class="mark" d="M226 150l-8 -4.5v9zM70 8l-4.5 8h9z"/>
+          <text class="label" x="224" y="168" style="text-anchor:end">x</text>
+          <text class="label" x="79" y="20">y</text>
+          <circle class="dot" cx="182" cy="75" r="4.2"/>
+          <text class="label" x="172" y="72" style="text-anchor:end">(2, 5)</text>
+        </svg>
+        <figcaption>Some of the solutions \(y = 2x^2 - 3x + C\). The initial condition selects one of them.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Vocabulary</p>
+    <ul class="keys">
+      <li>The <strong>general solution</strong> contains an arbitrary constant \(C\). It describes all solutions at once.</li>
+      <li>An <strong>initial condition</strong> is the value of the function at one point, such as \(y(2) = 5\). It allows us to find \(C\).</li>
+      <li>The solution with a specific number instead of \(C\) is a <strong>particular solution</strong>.</li>
+      <li>A differential equation together with an initial condition is an <strong>initial value problem</strong>.</li>
+    </ul>
+  </div>
+
+  <p>Sometimes we should first solve for \(\dfrac{dy}{dx}\), using algebra.</p>
+
+  <div class="problem">
+    <p><strong>3.</strong> Solve the initial value problem \(x^2\dfrac{dy}{dx} - 3 = x^3\), \(\;y(1) = 2\), where \(x &gt; 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Algebra</span><span class="work">add 3 to both sides, and divide by \(x^2\): \[\frac{dy}{dx} = \frac{x^3 + 3}{x^2} = x + 3x^{-2}\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[y = \frac{x^2}{2} - \frac{3}{x} + C\]</span></li>
+        <li><span class="step">Condition</span><span class="work">\[2 = \frac12 - 3 + C, \quad C = 4.5\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = x&sup2;/2 &minus; 3/x + 4.5</p>
+    </div>
+  </details>
+</section>
+
+<section id="separate">
+  <h2><span class="marker">11.1 &middot; Method</span>Separation of variables</h2>
+
+  <p>What if the right side contains \(y\)? For example, \(\dfrac{dy}{dx} = 3y\). We cannot just integrate both sides.</p>
+
+  <div class="card">
+    <p class="card-label">Not correct</p>
+    <ul class="keys">
+      <li>\(\displaystyle y = \int 3y\,dx = 3yx + C\)</li>
+    </ul>
+    <p>Here \(y\) was treated as a constant. But \(y\) is not a constant, it is an unknown function of \(x\).</p>
+  </div>
+
+  <p>The idea is to move everything that contains \(y\) to one side of the equation, and everything that contains \(x\) to the other side. For this purpose, we treat \(\dfrac{dy}{dx}\) as a fraction. It is not really a fraction, but this works because of the chain rule, just like it did in the method of substitution.</p>
+
+  <div class="card">
+    <p class="card-label">Four steps</p>
+    <ol>
+      <li><strong>Separate</strong>: get all \(y\) on the side of \(dy\), and all \(x\) on the side of \(dx\). Both \(dy\) and \(dx\) must be in the numerator.</li>
+      <li><strong>Integrate</strong> both sides. Write \(+\,C\) on the right side only.</li>
+      <li><strong>Solve</strong> for \(y\), if possible.</li>
+      <li>If there is an initial condition, use it to find \(C\).</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p><strong>4.</strong> Solve the initial value problem \(\dfrac{dy}{dx} = -\dfrac{x}{y}\), \(\;y(3) = 4\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Separate</span><span class="work">multiply both sides by \(y\) and by \(dx\): \[y\,dy = -x\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\frac{y^2}{2} = -\frac{x^2}{2} + C\]It looks better if we multiply by 2 and move \(x^2\) to the left: \[x^2 + y^2 = 2C\]Since \(C\) can be any number, \(2C\) can be any number too. We can write \(C\) again: \[x^2 + y^2 = C\]</span></li>
+        <li><span class="step">Condition</span><span class="work">\(3^2 + 4^2 = 25\), so \(C = 25\)</span></li>
+        <li><span class="step">Solve</span><span class="work">\(y^2 = 25 - x^2\), so \(y = \pm\sqrt{25 - x^2}\). Plus or minus? Since \(y(3) = 4\) is positive, it is plus.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = &radic;(25 &minus; x&sup2;)</p>
+      <p>In section 6.3 we started with the circle \(x^2 + y^2 = 25\), and found that \(\dfrac{dy}{dx} = -\dfrac{x}{y}\). Now we went in the opposite direction.</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 206" role="img" aria-label="Concentric circles centered at the origin. The upper half of the circle of radius 5 is highlighted, and the point (3, 4) is on it">
+          <circle class="axis" cx="112" cy="104" r="32"/>
+          <circle class="axis" cx="112" cy="104" r="56"/>
+          <circle class="axis" cx="112" cy="104" r="80"/>
+          <path class="axis" d="M14 104H222M112 198V12"/>
+          <path class="mark" d="M226 104l-8 -4.5v9zM112 8l-4.5 8h9z"/>
+          <text class="label" x="224" y="122" style="text-anchor:end">x</text>
+          <text class="label" x="121" y="20">y</text>
+          <path class="curve" d="M192 104L191.8 97.7L191 91.5L189.8 85.3L188.1 79.3L185.9 73.4L183.3 67.7L180.2 62.2L176.7 57L172.8 52L168.6 47.4L164 43.2L159 39.3L153.8 35.8L148.3 32.7L142.6 30.1L136.7 27.9L130.7 26.2L124.5 25L118.3 24.2L112 24L105.7 24.2L99.5 25L93.3 26.2L87.3 27.9L81.4 30.1L75.7 32.7L70.2 35.8L65 39.3L60 43.2L55.4 47.4L51.2 52L47.3 57L43.8 62.2L40.7 67.7L38.1 73.4L35.9 79.3L34.2 85.3L33 91.5L32.2 97.7L32 104"/>
+          <circle class="dot" cx="160" cy="40" r="4.2"/>
+          <text class="label" x="168" y="35">(3, 4)</text>
+          <text class="label" x="197" y="121">5</text>
+        </svg>
+        <figcaption>The solutions are halves of circles. The initial condition selects the upper half of the circle of radius 5.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> Find the general solution of \(\dfrac{dy}{dx} = 4x^3y\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Separate</span><span class="work">divide by \(y\), and multiply by \(dx\): \[\frac{dy}{y} = 4x^3\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\ln|y| = x^4 + C\]</span></li>
+        <li><span class="step">Solve</span><span class="work">raise \(e\) to the power of both sides: \[|y| = e^{x^4 + C} = e^C e^{x^4}\]\[y = \pm e^C e^{x^4}\]</span></li>
+        <li><span class="step">Rename</span><span class="work">\(\pm e^C\) is a constant. Call it \(C\) again: \[y = Ce^{x^4}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = Ce<sup>u</sup>, where u = x&#8308;</p>
+      <p>What if \(y = 0\)? We divided by \(y\), so this case was lost. But the function \(y = 0\) is also a solution of the equation. It is included in the formula, with \(C = 0\).</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Caution</p>
+    <p>The constant should be added at the moment when we integrate, and not at the end. In problem 5, \(C\) became a <strong>factor</strong>. The function \(y = e^{x^4} + C\) is not a solution (unless \(C = 0\)).</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>6.</strong> Solve the initial value problem \(\dfrac{dy}{dx} = 2xy^2\), \(\;y(1) = \dfrac13\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Separate</span><span class="work">\[y^{-2}\,dy = 2x\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[-\frac{1}{y} = x^2 + C\]</span></li>
+        <li><span class="step">Condition</span><span class="work">it is easier to find \(C\) now, before solving for \(y\). When \(x = 1\), we have \(y = \dfrac13\), so \(-\dfrac1y = -3\): \[-3 = 1 + C, \quad C = -4\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[-\frac1y = x^2 - 4, \quad \frac1y = 4 - x^2\]Now flip both sides.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = 1/(4 &minus; x&sup2;)</p>
+      <p>Flip each side as a whole. The reciprocal of \(4 - x^2\) is not \(\dfrac14 - \dfrac1{x^2}\).</p>
+    </div>
+  </details>
+</section>
+
+<section id="which">
+  <h2><span class="marker">11.1 &middot; Practice</span>Which equations are separable?</h2>
+
+  <p>Separation works when the right side can be written as a <strong>product</strong> (or a quotient) of two parts, one with \(x\) and the other with \(y\).</p>
+
+  <div class="problem">
+    <p><strong>7.</strong> Which of these equations are separable? Separate the variables if possible. Do not solve.</p>
+    <p>(a) \(\dfrac{dy}{dx} = xy + x\) &nbsp;&nbsp; (b) \(\dfrac{dy}{dx} = x + y\)</p>
+    <p>(c) \(\dfrac{dy}{dx} = e^{x-y}\) &nbsp;&nbsp; (d) \(x\dfrac{dy}{dx} + y^2 = 4\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">factor: \(xy + x = x(y + 1)\). Yes. \[\frac{dy}{y+1} = x\,dx\]</span></li>
+        <li><span class="step">Part (b)</span><span class="work">\(x + y\) cannot be factored. No.</span></li>
+        <li><span class="step">Part (c)</span><span class="work">\(e^{x-y} = \dfrac{e^x}{e^y}\). Yes. \[e^y\,dy = e^x\,dx\]</span></li>
+        <li><span class="step">Part (d)</span><span class="work">\(x\dfrac{dy}{dx} = 4 - y^2\). Yes. \[\frac{dy}{4 - y^2} = \frac{dx}{x}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a), (c), and (d)</p>
+      <p>The equation in part (b) requires a different method, which we will learn in section 11.2.</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Solve the equation from problem 7(a), \(\dfrac{dy}{dx} = xy + x\). You should get \(y = Ce^{x^2/2} - 1\). Check it by plugging it into the equation.</li>
+    <li>Redo problems 5 and 6, starting from a blank page.</li>
+    <li>Review exponential growth and decay (section 2.3). In the next class we will find out where the formula \(y = y_0e^{kt}\) comes from.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 11.1, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

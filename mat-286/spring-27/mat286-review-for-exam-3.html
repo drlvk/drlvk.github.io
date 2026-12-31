@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; Review &mdash; Review for Exam 3</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: catch-up and review class before Exam 3. The list and the problems were written from the lecture pages for sections 11.1 to 11.6. It is not based on an actual lecture or on past exams. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Review for Exam 3</h1>
+  <p class="standfirst">Chapter 11: differential equations. What you should be able to do, what you should memorize, and practice problems with solutions.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#list">The list</a>
+  <a href="#memorize">Formulas</a>
+  <a href="#solving">Solving</a>
+  <a href="#applications">Applications</a>
+  <a href="#next">Before the exam</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="list">
+  <h2><span class="marker">Chapter 11 &middot; Review</span>What you should be able to do</h2>
+
+  <p>This list covers sections 11.1&ndash;11.3 and 11.6. The links go to the lectures.</p>
+
+  <ol type="A">
+    <li>Check whether a function is a solution of a differential equation (<a href="mat286-11-1-part-1-differential-equations.html">11.1, part 1</a>).</li>
+    <li>Solve separable equations, and find the constant from an initial condition (<a href="mat286-11-1-part-1-differential-equations.html">11.1, part 1</a>).</li>
+    <li>Write a differential equation from a description in words (<a href="mat286-11-1-part-2-differential-equations.html">11.1, part 2</a> and <a href="mat286-11-6-part-2-mixing-and-epidemics.html">11.6, part 2</a>).</li>
+    <li>Solve problems about exponential, limited, and logistic growth, including cooling and epidemics (<a href="mat286-11-1-part-2-differential-equations.html">11.1, part 2</a> and <a href="mat286-11-6-part-2-mixing-and-epidemics.html">11.6, part 2</a>).</li>
+    <li>Find equilibrium points, and determine whether they are stable (<a href="mat286-11-1-part-2-differential-equations.html">11.1, part 2</a>).</li>
+    <li>Solve linear equations by using an integrating factor (<a href="mat286-11-2-part-1-linear-equations.html">11.2, part 1</a>).</li>
+    <li>Decide whether an equation is separable, linear, both, or neither (<a href="mat286-11-2-part-2-linear-equations.html">11.2, part 2</a>).</li>
+    <li>Use Euler&rsquo;s method, and tell whether the result is too large or too small (<a href="mat286-11-3-eulers-method.html">11.3</a>).</li>
+    <li>Solve mixing problems, and write the equation when the volume changes (<a href="mat286-11-6-part-1-mixing-problems.html">11.6, part 1</a> and <a href="mat286-11-6-part-2-mixing-and-epidemics.html">11.6, part 2</a>).</li>
+  </ol>
+</section>
+
+<section id="memorize">
+  <h2><span class="marker">Chapter 11 &middot; Review</span>What you should memorize</h2>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li><strong>Exponential</strong>: \(\dfrac{dy}{dt} = ky\), &nbsp; \(y = y_0e^{kt}\)</li>
+      <li><strong>Limited</strong>: \(\dfrac{dy}{dt} = k(N - y)\), &nbsp; \(y = N - (N - y_0)e^{-kt}\)</li>
+      <li><strong>Logistic</strong>: \(\dfrac{dy}{dt} = k\left(1 - \dfrac yN\right)y\), &nbsp; \(y = \dfrac{N}{1 + be^{-kt}}\), &nbsp; \(b = \dfrac{N - y_0}{y_0}\)</li>
+      <li><strong>Linear</strong>: \(\dfrac{dy}{dx} + P(x)y = Q(x)\), &nbsp; \(I(x) = e^{\int P(x)\,dx}\), &nbsp; \((I\,y)' = I\,Q\)</li>
+      <li><strong>Euler</strong>: \(y_{i+1} = y_i + h\cdot g(x_i, y_i)\)</li>
+      <li><strong>Mixing</strong>: rate of change = rate in &minus; rate out</li>
+    </ul>
+  </div>
+</section>
+
+<section id="solving">
+  <h2><span class="marker">11.1&ndash;11.3 &middot; Practice</span>Practice: solving equations</h2>
+
+  <p>Try each problem before you open the solution. The letters refer to the list above.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> (G) Are these equations separable, linear, both, or neither?</p>
+    <p>(a) \(\dfrac{dy}{dx} = y^2\cos x\) &nbsp;&nbsp; (b) \(x\dfrac{dy}{dx} + y = e^x\)</p>
+    <p>(c) \(\dfrac{dy}{dx} = 4y - 8\) &nbsp;&nbsp; (d) \(\dfrac{dy}{dx} = \sqrt{x + y}\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">separable: \(y^{-2}\,dy = \cos x\,dx\). Not linear, because of \(y^2\).</span></li>
+        <li><span class="step">Part (b)</span><span class="work">linear: divide by \(x\). Not separable.</span></li>
+        <li><span class="step">Part (c)</span><span class="work">both: \(4(y - 2)\) can be separated, and \(\dfrac{dy}{dx} - 4y = -8\) is linear</span></li>
+        <li><span class="step">Part (d)</span><span class="work">neither</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) separable &nbsp; (b) linear &nbsp; (c) both &nbsp; (d) neither</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> (B) Solve the initial value problem \(\dfrac{dy}{dx} = y^2\cos x\), \(\;y(0) = \dfrac12\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Separate</span><span class="work">\[y^{-2}\,dy = \cos x\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[-\frac1y = \sin x + C\]</span></li>
+        <li><span class="step">Condition</span><span class="work">\(-2 = 0 + C\), so \(C = -2\)</span></li>
+        <li><span class="step">Solve</span><span class="work">\[\frac1y = 2 - \sin x\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = 1/(2 &minus; sin x)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> (F) Solve the initial value problem \(x\dfrac{dy}{dx} + y = e^x\), \(\;y(1) = 0\), where \(x &gt; 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Standard</span><span class="work">divide by \(x\): \(\;\dfrac{dy}{dx} + \dfrac1x\,y = \dfrac{e^x}{x}\), so \(P(x) = \dfrac1x\)</span></li>
+        <li><span class="step">Factor</span><span class="work">\(I(x) = e^{\ln x} = x\)</span></li>
+        <li><span class="step">Multiply</span><span class="work">\[(xy)' = e^x\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\(xy = e^x + C\). When \(x = 1\), this is \(0 = e + C\), so \(C = -e\).</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = (e<sup>x</sup> &minus; e)/x</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>4.</strong> (F) Find the general solution of \(\dfrac{dy}{dx} - 2xy = 2xe^{x^2}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Factor</span><span class="work">\(P(x) = -2x\), so \(I(x) = e^{-x^2}\)</span></li>
+        <li><span class="step">Multiply</span><span class="work">\[\left(e^{-x^2}y\right)' = 2xe^{x^2}e^{-x^2} = 2x\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[e^{-x^2}y = x^2 + C\]</span></li>
+        <li><span class="step">Solve</span><span class="work">multiply by \(e^{x^2}\): \[y = (x^2 + C)e^{x^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = (x&sup2; + C)e<sup>u</sup>, where u = x&sup2;</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> (H) Suppose that \(\dfrac{dy}{dx} = x - y^2\) and \(y(0) = 1\). Use Euler&rsquo;s method with \(h = 0.2\) to approximate \(y(0.4)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First step</span><span class="work">\[\text{slope: } 0 - 1^2 = -1\]\[1 + 0.2\cdot(-1) = 0.8\]</span></li>
+        <li><span class="step">Second step</span><span class="work">\[\text{slope: } 0.2 - 0.8^2 = -0.44\]\[0.8 + 0.2\cdot(-0.44) = 0.712\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y(0.4) &asymp; 0.712</p>
+      <p>The slopes \(-1\) and \(-0.44\) are increasing, so the solution is concave up, and the result is too small.</p>
+    </div>
+  </details>
+</section>
+
+<section id="applications">
+  <h2><span class="marker">11.1 and 11.6 &middot; Practice</span>Practice: applications</h2>
+
+  <div class="problem">
+    <p><strong>6.</strong> (D) A can of soda is taken out of a refrigerator at 4&deg;C into a room at 24&deg;C. After 5 minutes, its temperature is 9&deg;C. When will it be 14&deg;C?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Function</span><span class="work">limited growth with \(N = 24\) and \(N - y_0 = 20\): \[T = 24 - 20e^{-kt}\]</span></li>
+        <li><span class="step">Constant</span><span class="work">\(9 = 24 - 20e^{-5k}\), so \(e^{-5k} = \dfrac{15}{20} = 0.75\) and \[k = -\frac{\ln 0.75}{5} \approx 0.0575\]</span></li>
+        <li><span class="step">Time</span><span class="work">\(14 = 24 - 20e^{-kt}\), so \(e^{-kt} = 0.5\) and \[t = -\frac{\ln 0.5}{k} \approx 12\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>after about 12 minutes</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>7.</strong> (D) A forest can support 900 deer. There are 100 deer now, and the population grows logistically with \(k = 0.4\) per year. When will there be 450 deer? How fast will the population grow at that time?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Function</span><span class="work">\(b = \dfrac{900 - 100}{100} = 8\), so \[y = \frac{900}{1 + 8e^{-0.4t}}\]</span></li>
+        <li><span class="step">Time</span><span class="work">\(y = 450\) means that \(1 + 8e^{-0.4t} = 2\), so \(e^{-0.4t} = \dfrac18\) and \[t = \frac{\ln 8}{0.4} \approx 5.2\]</span></li>
+        <li><span class="step">Rate</span><span class="work">plug \(y = 450\) into the equation: \[\frac{dy}{dt} = 0.4\left(1 - \frac{450}{900}\right)450 = 90\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>after about 5.2 years; 90 deer per year</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>8.</strong> (E) Find the equilibrium points of \(\dfrac{dy}{dt} = 3y - y^2 - 2\), and determine whether they are stable.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Solve</span><span class="work">\[-(y^2 - 3y + 2) = 0\]\[-(y - 1)(y - 2) = 0\]so \(y = 1\) or \(y = 2\)</span></li>
+        <li><span class="step">Signs</span><span class="work">plug in 0: \(-2\). Plug in 1.5: \(0.25\). Plug in 3: \(-2\). So \(y\) goes down when \(y &lt; 1\), up between 1 and 2, and down when \(y &gt; 2\).</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>1 is unstable; 2 is stable</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>9.</strong> (I) A tank contains 500 liters of water with 2 kg of salt. Water with 0.01 kg of salt per liter flows in at 5 liters per minute, and the mixture flows out at the same rate. How much salt is in the tank after one hour? In the long run?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Equation</span><span class="work">in: \(0.01\cdot 5 = 0.05\). Out: \(\dfrac{y}{500}\cdot 5 = 0.01y\). \[\frac{dy}{dt} = 0.05 - 0.01y, \quad y(0) = 2\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\(0.05 - 0.01y = 0.01(5 - y)\), limited growth with \(k = 0.01\) and \(N = 5\): \[y = 5 - 3e^{-0.01t}\]</span></li>
+        <li><span class="step">One hour</span><span class="work">\[y(60) = 5 - 3e^{-0.6} \approx 3.35\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>about 3.35 kg after one hour; 5 kg in the long run</p>
+      <p>We could also solve it by using an integrating factor, or by separation of variables.</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>10.</strong> (C, I) A tank contains 60 liters of water with 90 grams of salt. Pure water flows in at 1 liter per minute, and the mixture flows out at 3 liters per minute. Write an initial value problem for the amount of salt. Do not solve it. When will the tank be empty?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Volume</span><span class="work">\(V = 60 + (1 - 3)t = 60 - 2t\)</span></li>
+        <li><span class="step">Equation</span><span class="work">\[\frac{dy}{dt} = -\frac{3y}{60 - 2t}, \quad y(0) = 90\]</span></li>
+        <li><span class="step">Empty</span><span class="work">\(60 - 2t = 0\) when \(t = 30\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>dy/dt = &minus;3y/(60 &minus; 2t), y(0) = 90; after 30 minutes</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before the exam</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Redo the homework problems that you had to look up.</li>
+    <li>Write the formulas from memory, and compare them with the list on this page.</li>
+    <li>Solve three of the practice problems again, starting from a blank page.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Review for Exam 3</p>
+</footer>
+
+</div>
+</body>
+</html>

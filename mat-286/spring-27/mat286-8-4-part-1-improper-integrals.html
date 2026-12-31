@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 8.4 part 1 &mdash; Improper integrals</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: class 1 of 2 for section 8.4, 80 minutes. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Improper integrals</h1>
+  <p class="standfirst">Section 8.4, part 1. How to integrate from a number to infinity, or from minus infinity to a number. Sometimes the answer is a finite number, and sometimes it is not.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">Idea</a>
+  <a href="#definition">Definition</a>
+  <a href="#powers">Powers</a>
+  <a href="#minus">Minus infinity</a>
+  <a href="#exponential">Exponential</a>
+  <a href="#volume">A volume</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">8.4 &middot; Idea</span>Can an infinitely long region have a finite area?</h2>
+
+  <p>In section 8.2 we had a pill, and found that the amount of medicine absorbed during the first \(T\) hours gets closer and closer to 100 mg as \(T\) grows. To find the total amount, we would like to integrate from 0 to infinity.</p>
+
+  <p>Let&rsquo;s begin with a simpler function. Consider the region under the graph of \(1/x^2\), starting from \(x = 1\) and continuing to the right without end. Does it have an area?</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 430 176" role="img" aria-label="The graph of y equals 1 over x squared. The region under it from 1 to b is shaded. The graph continues to the right and gets closer and closer to the axis">
+      <path class="box" d="M98 144L98 56L103.2 69.9L108.4 80.8L113.7 89.4L118.9 96.4L124.1 102.1L129.3 106.9L134.5 110.9L139.8 114.3L145 117.1L150.2 119.6L155.4 121.8L160.6 123.7L165.9 125.3L171.1 126.8L176.3 128.1L181.5 129.2L186.7 130.3L192 131.2L197.2 132L202.4 132.8L207.6 133.5L212.8 134.1L218.1 134.7L223.3 135.2L228.5 135.7L233.7 136.1L238.9 136.5L244.2 136.9L249.4 137.2L254.6 137.6L259.8 137.9L265 138.2L270.3 138.4L275.5 138.7L280.7 138.9L285.9 139.1L291.1 139.3L296.4 139.5L301.6 139.7L306.8 139.8L306.8 144z"/>
+      <path class="axis" d="M14 144H420M40 170V16"/>
+      <path class="mark" d="M424 144l-8 -4.5v9zM40 12l-4.5 8h9z"/>
+      <text class="label" x="422" y="162" style="text-anchor:end">x</text>
+      <text class="label" x="49" y="24">y</text>
+      <path class="curve" d="M88.4 17.8L93.7 41.4L99 58.9L104.3 72.4L109.6 82.8L114.8 91.2L120.1 97.9L125.4 103.4L130.7 108L136 111.9L141.3 115.1L146.5 117.9L151.8 120.3L157.1 122.4L162.4 124.2L167.7 125.8L173 127.3L178.2 128.5L183.5 129.6L188.8 130.6L194.1 131.5L199.4 132.3L204.7 133.1L209.9 133.7L215.2 134.4L220.5 134.9L225.8 135.4L231.1 135.9L236.3 136.3L241.6 136.7L246.9 137.1L252.2 137.4L257.5 137.7L262.8 138L268 138.3L273.3 138.6L278.6 138.8L283.9 139L289.2 139.2L294.5 139.4L299.7 139.6L305 139.8L310.3 139.9L315.6 140.1L320.9 140.2L326.2 140.4L331.4 140.5L336.7 140.6L342 140.8L347.3 140.9L352.6 141L357.9 141.1L363.1 141.2L368.4 141.3L373.7 141.3L379 141.4L384.3 141.5L389.6 141.6L394.8 141.6L400.1 141.7L405.4 141.8"/>
+      <text class="label" x="98" y="162" style="text-anchor:middle">1</text>
+      <text class="label" x="306.8" y="162" style="text-anchor:middle">b</text>
+      <path class="axis" d="M314.8 128L347.8 128"/>
+      <path class="mark" d="M352.8 128L344.8 132.2L344.8 123.8z"/>
+      <text class="label" x="176.3" y="68.3" style="text-anchor:end">y = 1/x</text>
+      <text class="label sup" x="177.3" y="62.3">2</text>
+    </svg>
+    <figcaption>We find the area from 1 to \(b\), and then move \(b\) to the right.</figcaption>
+  </figure>
+
+  <p>We know how to find the area up to some number \(b\).</p>
+
+  \[\int_1^b\frac{1}{x^2}\,dx = \left.-\frac1x\right|_{1}^{b} = 1 - \frac1b\]
+
+  <p>When \(b = 10\), the area is \(0.9\). When \(b = 100\), it is \(0.99\). When \(b = 1000\), it is \(0.999\). As \(b\to\infty\), the area approaches 1. So, although the region is infinitely long, its area is 1.</p>
+
+  \[\int_1^\infty\frac{1}{x^2}\,dx = \lim_{b\to\infty}\left(1 - \frac1b\right) = 1\]
+</section>
+
+<section id="definition">
+  <h2><span class="marker">8.4 &middot; Definition</span>Improper integrals</h2>
+
+  <p>An integral with an infinite limit of integration is called an <strong>improper integral</strong>.</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <ul class="keys">
+      <li>\[\int_a^\infty f(x)\,dx = \lim_{b\to\infty}\int_a^b f(x)\,dx\]</li>
+    </ul>
+    <p>If the limit is a finite number, we say that the integral <strong>converges</strong>. Otherwise, we say that it <strong>diverges</strong>.</p>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Three steps</p>
+    <ol>
+      <li>Replace \(\infty\) by \(b\).</li>
+      <li>Find the integral from \(a\) to \(b\) as usual.</li>
+      <li>Find the limit as \(b\to\infty\).</li>
+    </ol>
+  </div>
+
+  <p>For the last step, we should recall limits at infinity from section 3.1.</p>
+
+  <table>
+    <caption>Limits we need</caption>
+    <thead><tr><th scope="col">When \(b\to\infty\)</th><th scope="col">the limit is</th></tr></thead>
+    <tbody>
+      <tr><td>\(\dfrac1b\), \(\;\dfrac{1}{b^2}\), \(\;\dfrac{1}{\sqrt b}\), and other negative powers</td><td>0</td></tr>
+      <tr><td>\(b\), \(\;b^2\), \(\;\sqrt b\), and other positive powers</td><td>\(\infty\)</td></tr>
+      <tr><td>\(\ln b\)</td><td>\(\infty\)</td></tr>
+      <tr><td>\(e^{-b}\)</td><td>0</td></tr>
+      <tr><td>\(e^b\)</td><td>\(\infty\)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="powers">
+  <h2><span class="marker">8.4 &middot; Practice</span>Powers of \(x\)</h2>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int_1^\infty\frac1x\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integral</span><span class="work">\[\int_1^b\frac1x\,dx = \left.\ln x\right|_{1}^{b} = \ln b - \ln 1 = \ln b\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\(\ln b\to\infty\) as \(b\to\infty\), so there is no finite limit</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>the integral diverges</p>
+    </div>
+  </details>
+
+  <p>This may be surprising. The graphs of \(1/x\) and \(1/x^2\) look similar, and both functions approach 0 at infinity. But the area under one of them is infinite, and the area under the other is 1.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 430 190" role="img" aria-label="The graphs of 1 over x and 1 over x squared for x greater than 1. Both approach the axis, but 1 over x squared does this much faster">
+      <path class="axis" d="M14 160H420M36 186V16"/>
+      <path class="mark" d="M424 160l-8 -4.5v9zM36 12l-4.5 8h9z"/>
+      <text class="label" x="422" y="178" style="text-anchor:end">x</text>
+      <text class="label" x="45" y="24">y</text>
+      <path class="curve" d="M74.2 25.1L79.8 42.2L85.3 55.6L90.9 66.2L96.5 74.8L102 82L107.6 88.1L113.2 93.3L118.8 97.8L124.3 101.7L129.9 105.1L135.5 108.2L141.1 111L146.6 113.4L152.2 115.7L157.8 117.7L163.4 119.5L168.9 121.2L174.5 122.8L180.1 124.2L185.7 125.6L191.2 126.8L196.8 128L202.4 129L207.9 130L213.5 131L219.1 131.9L224.7 132.7L230.2 133.5L235.8 134.2L241.4 134.9L247 135.6L252.5 136.2L258.1 136.8L263.7 137.4L269.3 137.9L274.8 138.4L280.4 138.9L286 139.4L291.6 139.8L297.1 140.3L302.7 140.7L308.3 141.1L313.8 141.5L319.4 141.8L325 142.2L330.6 142.5L336.1 142.8L341.7 143.1L347.3 143.4L352.9 143.7L358.4 144L364 144.3L369.6 144.6L375.2 144.8L380.7 145.1L386.3 145.3L391.9 145.5L397.5 145.7L403 146L408.6 146.2"/>
+      <path class="curve-2" d="M77.4 21.7L82.9 52.3L88.4 73.8L94 89.5L99.5 101.2L105 110.2L110.5 117.3L116 123L121.6 127.6L127.1 131.4L132.6 134.6L138.1 137.3L143.6 139.5L149.2 141.5L154.7 143.2L160.2 144.6L165.7 145.9L171.2 147L176.8 148L182.3 148.9L187.8 149.7L193.3 150.4L198.8 151.1L204.4 151.6L209.9 152.2L215.4 152.6L220.9 153.1L226.4 153.5L232 153.8L237.5 154.2L243 154.5L248.5 154.8L254 155L259.6 155.3L265.1 155.5L270.6 155.7L276.1 155.9L281.6 156.1L287.2 156.2L292.7 156.4L298.2 156.6L303.7 156.7L309.2 156.8L314.8 157L320.3 157.1L325.8 157.2L331.3 157.3L336.8 157.4L342.4 157.5L347.9 157.6L353.4 157.6L358.9 157.7L364.4 157.8L370 157.9L375.5 157.9L381 158L386.5 158.1L392 158.1L397.6 158.2L403.1 158.2L408.6 158.3"/>
+      <path class="helper" d="M82 160L82 48"/>
+      <circle class="dot" cx="82" cy="48" r="4.2"/>
+      <text class="label" x="82" y="178" style="text-anchor:middle">1</text>
+      <text class="label" x="178.6" y="113">y = 1/x</text>
+      <text class="label" x="110.5" y="145.4" style="text-anchor:end">1/x</text>
+      <text class="label sup" x="111.5" y="139.4">2</text>
+    </svg>
+    <figcaption>The solid curve is \(1/x\), and the dashed curve is \(1/x^2\).</figcaption>
+  </figure>
+
+  <table>
+    <caption>The area from 1 to b</caption>
+    <thead><tr><th scope="col">\(b\)</th><th scope="col">for \(1/x^2\)</th><th scope="col">for \(1/x\)</th></tr></thead>
+    <tbody>
+      <tr><td>10</td><td>0.9</td><td>2.3</td></tr>
+      <tr><td>100</td><td>0.99</td><td>4.6</td></tr>
+      <tr><td>1000</td><td>0.999</td><td>6.9</td></tr>
+      <tr><td>1,000,000</td><td>0.999999</td><td>13.8</td></tr>
+    </tbody>
+  </table>
+
+  <p>The area for \(1/x\) grows slowly, but it never stops growing. The function \(1/x\) approaches 0, but not fast enough.</p>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\displaystyle\int_4^\infty\frac{1}{\sqrt x}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integral</span><span class="work">\[\int_4^b x^{-1/2}\,dx = \left.2x^{1/2}\right|_{4}^{b} = 2\sqrt b - 4\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\(\sqrt b\to\infty\) as \(b\to\infty\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>the integral diverges</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> \(\displaystyle\int_5^\infty\frac{10}{x^3}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integral</span><span class="work">\[\int_5^b10x^{-3}\,dx = \left.-5x^{-2}\right|_{5}^{b}\]\[= -\frac{5}{b^2} + \frac{5}{25}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\(\dfrac{5}{b^2}\to 0\), so we are left with \(\dfrac{5}{25} = \dfrac15\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>1/5 (converges)</p>
+    </div>
+  </details>
+
+  <h3>The general rule</h3>
+
+  <p>What makes the difference is the power of \(x\). For any power \(p\) except 1,</p>
+
+  \[\int_1^b x^{-p}\,dx = \left.\frac{x^{1-p}}{1-p}\right|_{1}^{b} = \frac{b^{1-p} - 1}{1-p}\]
+
+  <p>When \(p &gt; 1\), the power \(1 - p\) is negative, so \(b^{1-p}\to 0\). When \(p &lt; 1\), it is positive, so \(b^{1-p}\to\infty\). And we already know that for \(p = 1\) the integral diverges.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>If \(p &gt; 1\), the integral converges: \[\int_1^\infty\frac{1}{x^p}\,dx = \frac{1}{p-1}\]</li>
+      <li>If \(p \le 1\), the integral \(\int_1^\infty\dfrac{1}{x^p}\,dx\) diverges.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p><strong>4.</strong> (a) \(\displaystyle\int_1^\infty\frac{1}{x^{1.1}}\,dx\) &nbsp;&nbsp; (b) \(\displaystyle\int_1^\infty\frac{1}{x^{0.9}}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">\(p = 1.1\) is greater than 1, so the integral converges to \(\dfrac{1}{1.1 - 1} = \dfrac{1}{0.1} = 10\)</span></li>
+        <li><span class="step">Part (b)</span><span class="work">\(p = 0.9\) is less than 1, so the integral diverges</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 10 &nbsp; (b) diverges</p>
+      <p>The graphs of these two functions are almost the same. A calculator will not help you decide which area is finite, but the rule does.</p>
+    </div>
+  </details>
+</section>
+
+<section id="minus">
+  <h2><span class="marker">8.4 &middot; Definition</span>Integrals from minus infinity</h2>
+
+  <p>The lower limit can be infinite too. We replace \(-\infty\) by \(a\).</p>
+
+  \[\int_{-\infty}^b f(x)\,dx = \lim_{a\to-\infty}\int_a^b f(x)\,dx\]
+
+  <div class="problem">
+    <p>\(\displaystyle\int_{-\infty}^{-2}\frac{8}{x^3}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integral</span><span class="work">\[\int_a^{-2}8x^{-3}\,dx = \left.-4x^{-2}\right|_{a}^{-2}\]\[= -\frac{4}{(-2)^2} + \frac{4}{a^2} = -1 + \frac{4}{a^2}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\(\dfrac{4}{a^2}\to 0\) as \(a\to-\infty\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;1 (converges)</p>
+      <p>The integral is negative because \(8/x^3\) is negative when \(x\) is negative. The area of this region is 1.</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 330 160" role="img" aria-label="The graph of y equals 8 over x cubed for negative x. It is below the axis. The region between the graph and the axis to the left of negative 2 is shaded">
+          <path class="box" d="M-10.4 40L-10.4 41L-4.6 41L1.1 41.1L6.9 41.2L12.6 41.2L18.4 41.3L24.2 41.4L29.9 41.5L35.7 41.6L41.4 41.7L47.2 41.8L53 42L58.7 42.1L64.5 42.3L70.2 42.5L76 42.7L81.8 42.9L87.5 43.1L93.3 43.4L99 43.7L104.8 44.1L110.6 44.5L116.3 45L122.1 45.5L127.8 46.1L133.6 46.8L139.4 47.6L145.1 48.5L150.9 49.6L156.6 50.8L162.4 52.3L168.2 54.1L173.9 56.3L179.7 59L185.4 62.2L191.2 66.2L197 71.3L202.7 77.8L208.5 86.1L214.2 97.2L220 112L220 40z"/>
+          <path class="axis" d="M12 40H318M292 152V16"/>
+          <path class="mark" d="M322 40l-8 -4.5v9zM292 12l-4.5 8h9z"/>
+          <text class="label" x="320" y="58" style="text-anchor:end">x</text>
+          <text class="label" x="301" y="24">y</text>
+          <path class="curve" d="M-10.4 41L-6.4 41L-2.4 41.1L1.6 41.1L5.6 41.1L9.6 41.2L13.6 41.2L17.6 41.3L21.6 41.4L25.6 41.4L29.6 41.5L33.6 41.6L37.6 41.6L41.5 41.7L45.5 41.8L49.5 41.9L53.5 42L57.5 42.1L61.5 42.2L65.5 42.3L69.5 42.4L73.5 42.6L77.5 42.7L81.5 42.9L85.5 43.1L89.5 43.2L93.5 43.4L97.5 43.7L101.5 43.9L105.5 44.1L109.5 44.4L113.5 44.7L117.5 45.1L121.5 45.4L125.5 45.8L129.5 46.3L133.5 46.7L137.5 47.3L141.4 47.9L145.4 48.5L149.4 49.3L153.4 50.1L157.4 51L161.4 52.1L165.4 53.3L169.4 54.6L173.4 56.1L177.4 57.9L181.4 59.9L185.4 62.2L189.4 64.9L193.4 68L197.4 71.7L201.4 76.1L205.4 81.4L209.4 87.7L213.4 95.3L217.4 104.7L221.4 116.3L225.4 130.8L229.4 149.3"/>
+          <text class="label" x="220" y="32" style="text-anchor:middle">−2</text>
+          <text class="label" x="200.2" y="120.6" style="text-anchor:end">y = 8/x</text>
+          <text class="label sup" x="201.2" y="114.6">3</text>
+        </svg>
+        <figcaption>The region continues to the left without end. It is below the axis.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="exponential">
+  <h2><span class="marker">8.4 &middot; Practice</span>Exponential functions</h2>
+
+  <div class="problem">
+    <p>(a) \(\displaystyle\int_0^\infty 6e^{-3x}\,dx\) &nbsp;&nbsp; (b) \(\displaystyle\int_{-\infty}^0e^{4x}\,dx\) &nbsp;&nbsp; (c) \(\displaystyle\int_{-\infty}^0e^{-x}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">\[\int_0^b6e^{-3x}\,dx = \left.-2e^{-3x}\right|_{0}^{b}\]\[= -2e^{-3b} + 2\]As \(b\to\infty\), \(e^{-3b}\to 0\). The limit is 2.</span></li>
+        <li><span class="step">Part (b)</span><span class="work">\[\int_a^0e^{4x}\,dx = \left.\frac14e^{4x}\right|_{a}^{0} = \frac14 - \frac14e^{4a}\]As \(a\to-\infty\), the exponent \(4a\) goes to \(-\infty\), so \(e^{4a}\to 0\). The limit is \(1/4\).</span></li>
+        <li><span class="step">Part (c)</span><span class="work">\[\int_a^0e^{-x}\,dx = \left.-e^{-x}\right|_{a}^{0} = -1 + e^{-a}\]As \(a\to-\infty\), the exponent \(-a\) goes to \(+\infty\), so \(e^{-a}\to\infty\). The integral diverges.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 2 &nbsp; (b) 1/4 &nbsp; (c) diverges</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Caution</p>
+    <p>With exponential functions, pay attention to the sign of the <strong>exponent</strong>. If the exponent goes to \(-\infty\), the function goes to 0. If the exponent goes to \(+\infty\), the function goes to \(\infty\).</p>
+  </div>
+
+  <div class="note">
+    <p class="card-label">Look before you compute</p>
+    <p>If the function approaches infinity, or a nonzero number, then the integral diverges, and there is nothing to compute. For example, \(\int_0^\infty e^{x/2}\,dx\) diverges. But if the function approaches 0, the integral may converge or diverge, as we saw with \(1/x^2\) and \(1/x\).</p>
+  </div>
+</section>
+
+<section id="volume">
+  <h2><span class="marker">8.3 and 8.4 &middot; Application</span>An infinitely long solid</h2>
+
+  <p>The area under \(1/x\) from 1 to infinity is infinite. What if we rotate this region about the horizontal axis?</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 430 150" role="img" aria-label="An infinitely long solid that gets thinner and thinner. It is obtained by rotating the graph of 1 over x, for x greater than 1, about the horizontal axis">
+      <path class="box" d="M74 15L83.3 23.8L92.6 30.4L101.9 35.5L111.3 39.5L120.6 42.8L129.9 45.5L139.2 47.8L148.5 49.8L157.8 51.5L167.2 53L176.5 54.3L185.8 55.5L195.1 56.5L204.4 57.4L213.7 58.3L223 59L232.4 59.7L241.7 60.4L251 61L260.3 61.5L269.6 62L278.9 62.5L288.2 62.9L297.6 63.3L306.9 63.7L316.2 64.1L325.5 64.4L334.8 64.7L344.1 65L353.4 65.3L362.8 65.5L372.1 65.8L381.4 66L390.7 66.3L400 66.5L409.3 66.7L418.7 66.9L428 67.1L437.3 67.2L446.6 67.4L446.6 82.6L437.3 82.8L428 82.9L418.7 83.1L409.3 83.3L400 83.5L390.7 83.7L381.4 84L372.1 84.2L362.8 84.5L353.4 84.7L344.1 85L334.8 85.3L325.5 85.6L316.2 85.9L306.9 86.3L297.6 86.7L288.2 87.1L278.9 87.5L269.6 88L260.3 88.5L251 89L241.7 89.6L232.4 90.3L223 91L213.7 91.7L204.4 92.6L195.1 93.5L185.8 94.5L176.5 95.7L167.2 97L157.8 98.5L148.5 100.2L139.2 102.2L129.9 104.5L120.6 107.2L111.3 110.5L101.9 114.5L92.6 119.6L83.3 126.2L74 135z"/>
+      <path class="curve" d="M74 15L80.2 21.2L86.4 26.2L92.6 30.4L98.8 33.9L105 36.9L111.3 39.5L117.5 41.8L123.7 43.8L129.9 45.5L136.1 47.1L142.3 48.5L148.5 49.8L154.7 51L160.9 52L167.2 53L173.4 53.9L179.6 54.7L185.8 55.5L192 56.2L198.2 56.8L204.4 57.4L210.6 58L216.8 58.5L223 59L229.2 59.5L235.5 60L241.7 60.4L247.9 60.8L254.1 61.2L260.3 61.5L266.5 61.9L272.7 62.2L278.9 62.5L285.1 62.8L291.4 63.1L297.6 63.3L303.8 63.6L310 63.8L316.2 64.1L322.4 64.3L328.6 64.5L334.8 64.7L341 64.9L347.2 65.1L353.4 65.3L359.7 65.5L365.9 65.6L372.1 65.8L378.3 66L384.5 66.1L390.7 66.3L396.9 66.4L403.1 66.5L409.3 66.7L415.6 66.8L421.8 66.9L428 67.1L434.2 67.2L440.4 67.3L446.6 67.4"/>
+      <path class="curve" d="M74 135L80.2 128.8L86.4 123.8L92.6 119.6L98.8 116.1L105 113.1L111.3 110.5L117.5 108.2L123.7 106.2L129.9 104.5L136.1 102.9L142.3 101.5L148.5 100.2L154.7 99L160.9 98L167.2 97L173.4 96.1L179.6 95.3L185.8 94.5L192 93.8L198.2 93.2L204.4 92.6L210.6 92L216.8 91.5L223 91L229.2 90.5L235.5 90L241.7 89.6L247.9 89.2L254.1 88.8L260.3 88.5L266.5 88.1L272.7 87.8L278.9 87.5L285.1 87.2L291.4 86.9L297.6 86.7L303.8 86.4L310 86.2L316.2 85.9L322.4 85.7L328.6 85.5L334.8 85.3L341 85.1L347.2 84.9L353.4 84.7L359.7 84.5L365.9 84.4L372.1 84.2L378.3 84L384.5 83.9L390.7 83.7L396.9 83.6L403.1 83.5L409.3 83.3L415.6 83.2L421.8 83.1L428 82.9L434.2 82.8L440.4 82.7L446.6 82.6"/>
+      <ellipse class="box" cx="74" cy="75" rx="14" ry="60"/>
+      <path class="axis" d="M10 75L74 75"/>
+      <path class="axis" d="M74 75L440 75"/>
+      <text class="label" x="187.4" y="43.8">y = 1/x</text>
+    </svg>
+    <figcaption>This solid is infinitely long, but its volume is finite.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Find the volume of this solid.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Set up</span><span class="work">by the formula from section 8.3: \[V = \pi\int_1^\infty\left(\frac1x\right)^2dx = \pi\int_1^\infty\frac{1}{x^2}\,dx\]</span></li>
+        <li><span class="step">Integral</span><span class="work">we already know that it is equal to 1</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&pi;</p>
+      <p>So, an infinite area turns into a finite volume. Squaring makes the function approach 0 faster.</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Memorize the definition of an improper integral, and the rule for the powers of \(x\).</li>
+    <li>Decide which of these integrals converge: \(\int_1^\infty\dfrac{1}{x^4}\,dx\), \(\;\int_1^\infty\dfrac{1}{x^{2/3}}\,dx\), \(\;\int_0^\infty e^{5x}\,dx\).</li>
+    <li>Find \(\int_1^\infty e^{-2x}\,dx\). You should get \(\frac12e^{-2}\).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 8.4, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

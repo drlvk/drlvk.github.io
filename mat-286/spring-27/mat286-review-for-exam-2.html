@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; Review &mdash; Review for Exam 2</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: catch-up and review class before Exam 2. The list and the problems were written from the lecture pages for sections 9.1 to 9.5. It is not based on an actual lecture or on past exams. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Review for Exam 2</h1>
+  <p class="standfirst">Chapter 9: functions of several variables. What you should be able to do, what you should memorize, and practice problems with solutions.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#list">The list</a>
+  <a href="#memorize">Formulas</a>
+  <a href="#derivatives">Derivatives</a>
+  <a href="#integrals">Integrals</a>
+  <a href="#next">Before the exam</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="list">
+  <h2><span class="marker">Chapter 9 &middot; Review</span>What you should be able to do</h2>
+
+  <p>This list covers sections 9.1&ndash;9.3 and 9.5. The links go to the lectures.</p>
+
+  <ol type="A">
+    <li>Evaluate a function of several variables, and find its domain (<a href="mat286-9-1-functions-of-several-variables.html">9.1</a>).</li>
+    <li>Describe planes and level curves (<a href="mat286-9-1-functions-of-several-variables.html">9.1</a>).</li>
+    <li>Find partial derivatives of the first and second order (<a href="mat286-9-2-partial-derivatives.html">9.2</a>).</li>
+    <li>Explain what a partial derivative means in a real-life situation (<a href="mat286-9-2-partial-derivatives.html">9.2</a>).</li>
+    <li>Find the critical points of a function of two variables, and classify them (<a href="mat286-9-3-part-1-maxima-and-minima.html">9.3, part 1</a> and <a href="mat286-9-3-part-2-maxima-and-minima.html">9.3, part 2</a>).</li>
+    <li>Solve word problems about maximal and minimal values (<a href="mat286-9-3-part-2-maxima-and-minima.html">9.3, part 2</a>).</li>
+    <li>Find a double integral over a rectangle. Choose the easier order (<a href="mat286-9-5-part-1-double-integrals.html">9.5, part 1</a>).</li>
+    <li>Find the limits of integration for other regions (<a href="mat286-9-5-part-2-double-integrals.html">9.5, part 2</a>).</li>
+    <li>Change the order of integration (<a href="mat286-9-5-part-2-double-integrals.html">9.5, part 2</a>).</li>
+    <li>Use double integrals to find a volume, an average value, or a total amount (<a href="mat286-9-5-part-1-double-integrals.html">9.5, part 1</a> and <a href="mat286-9-5-part-2-double-integrals.html">9.5, part 2</a>).</li>
+  </ol>
+</section>
+
+<section id="memorize">
+  <h2><span class="marker">Chapter 9 &middot; Review</span>What you should memorize</h2>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>The order of partial derivatives does not matter: \(f_{xy} = f_{yx}\)</li>
+      <li>Critical points: \(f_x = 0\) <strong>and</strong> \(f_y = 0\)</li>
+      <li>Discriminant: \(D = f_{xx}f_{yy} - (f_{xy})^2\)</li>
+      <li>If \(D &gt; 0\), there is a minimum when \(f_{xx} &gt; 0\), and a maximum when \(f_{xx} &lt; 0\). If \(D &lt; 0\), there is a saddle point. If \(D = 0\), the test gives no information.</li>
+      <li>The volume under \(z = f(x, y)\) and above \(R\) is \(\displaystyle\iint_R f(x, y)\,dy\,dx\), if \(f \ge 0\)</li>
+      <li>The average value of \(f\) over \(R\) is this integral divided by the area of \(R\)</li>
+    </ul>
+  </div>
+</section>
+
+<section id="derivatives">
+  <h2><span class="marker">9.1&ndash;9.3 &middot; Practice</span>Practice: functions and derivatives</h2>
+
+  <p>Try each problem before you open the solution. The letters refer to the list above.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> (A, B) (a) Find the domain of \(f(x, y) = \ln(x + 2y)\).</p>
+    <p>(b) Find the level curve of \(g(x, y) = x^2 - y\) that passes through the point \((2, 1)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">the logarithm needs a positive number: \(x + 2y &gt; 0\)</span></li>
+        <li><span class="step">Part (b)</span><span class="work">\(g(2, 1) = 4 - 1 = 3\), so the curve is \(x^2 - y = 3\), or \(y = x^2 - 3\). This is a parabola.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) all (x, y) with x + 2y &gt; 0 &nbsp; (b) y = x&sup2; &minus; 3</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> (C) Find \(f_x\), \(f_y\), and \(f_{xy}\) for \(f(x, y) = x^2e^{xy}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First</span><span class="work">with respect to \(x\), we need the product rule: \[f_x = 2xe^{xy} + x^2ye^{xy}\]</span></li>
+        <li><span class="step">Second</span><span class="work">with respect to \(y\), \(x^2\) is a constant factor: \[f_y = x^2\cdot xe^{xy} = x^3e^{xy}\]</span></li>
+        <li><span class="step">Mixed</span><span class="work">it is easier to differentiate \(f_y\) with respect to \(x\): \[f_{xy} = 3x^2e^{xy} + x^3ye^{xy}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f<sub>x</sub> = (2x + x&sup2;y)e<sup>xy</sup>; f<sub>y</sub> = x&sup3;e<sup>xy</sup>; f<sub>xy</sub> = (3x&sup2; + x&sup3;y)e<sup>xy</sup></p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> (D) Let \(P(t, T)\) be the number of bacteria (in thousands) after \(t\) hours at the temperature of \(T\) degrees. Suppose that \(P_t(3, 30) = 12\) and \(P_T(3, 30) = -2\). What do these numbers mean?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First</span><span class="work">after 3 hours at 30 degrees, the number of bacteria is growing by about 12 thousand per hour</span></li>
+        <li><span class="step">Second</span><span class="work">if the temperature was 31 degrees instead of 30, then after 3 hours there would be about 2 thousand fewer bacteria</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>the rates of change with respect to time and temperature</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>4.</strong> (E) Find and classify the critical points of \(f(x, y) = x^2y - x^2 - 2y^2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">\[f_x = 2xy - 2x = 2x(y - 1)\]\[f_y = x^2 - 4y\]</span></li>
+        <li><span class="step">Step 2</span><span class="work">from the first equation, \(x = 0\) or \(y = 1\). If \(x = 0\), then \(-4y = 0\), so \(y = 0\). If \(y = 1\), then \(x^2 = 4\), so \(x = \pm 2\). The points are \((0, 0)\), \((2, 1)\), and \((-2, 1)\).</span></li>
+        <li><span class="step">Step 3</span><span class="work">\(f_{xx} = 2y - 2\), \(\;f_{yy} = -4\), \(\;f_{xy} = 2x\) \[D = -4(2y - 2) - 4x^2\]</span></li>
+        <li><span class="step">Step 4</span><span class="work">at \((0, 0)\): \(\;D = 8 &gt; 0\) and \(f_{xx} = -2 &lt; 0\), a relative maximum. At \((\pm 2, 1)\): \(\;D = 0 - 16 &lt; 0\), saddle points.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>relative maximum 0 at (0, 0); saddle points at (2, 1) and (&minus;2, 1)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> (F) An open box should have a volume of 8 cubic feet. The material for the bottom costs &#36;4 per square foot, and the material for the sides costs &#36;2 per square foot. Find the dimensions of the cheapest box.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Cost</span><span class="work">the bottom has area \(xy\), and the sides have areas \(2xz\) and \(2yz\): \[C = 4xy + 4xz + 4yz\]</span></li>
+        <li><span class="step">Eliminate</span><span class="work">\(xyz = 8\), so \(z = \dfrac{8}{xy}\): \[C = 4xy + \frac{32}{y} + \frac{32}{x}\]</span></li>
+        <li><span class="step">Derivatives</span><span class="work">\[C_x = 4y - \frac{32}{x^2} = 0\]\[C_y = 4x - \frac{32}{y^2} = 0\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\(y = \dfrac{8}{x^2}\). Then \(\dfrac{32}{y^2} = \dfrac{x^4}{2}\), so \(4x = \dfrac{x^4}{2}\), and \(x^3 = 8\). We get \(x = 2\), \(y = 2\), \(z = 2\).</span></li>
+        <li><span class="step">Test</span><span class="work">\(C_{xx} = \dfrac{64}{x^3} = 8\), \(\;C_{yy} = 8\), \(\;C_{xy} = 4\), so \(D = 64 - 16 = 48 &gt; 0\), a minimum</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>2 ft by 2 ft by 2 ft; the cost is &#36;48</p>
+    </div>
+  </details>
+</section>
+
+<section id="integrals">
+  <h2><span class="marker">9.5 &middot; Practice</span>Practice: double integrals</h2>
+
+  <div class="problem">
+    <p><strong>6.</strong> (G) \(\displaystyle\iint_R\frac{x^2}{y}\,dx\,dy\) where \(R\) is the rectangle \(0 \le x \le 3\), \(\;1 \le y \le e^2\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Inner</span><span class="work">integrate with respect to \(x\) first: \[\int_0^3\frac{x^2}{y}\,dx = \left.\frac{x^3}{3y}\right|_{0}^{3} = \frac9y\]</span></li>
+        <li><span class="step">Outer</span><span class="work">\[\int_1^{e^2}\frac9y\,dy = \left.9\ln y\right|_{1}^{e^2} = 9\cdot 2 - 0 = 18\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>18</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>7.</strong> (H) \(\displaystyle\iint_R 12xy\,dy\,dx\) where \(R\) is the region enclosed by \(y = x^2\) and \(y = \sqrt{x}\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Region</span><span class="work">the curves meet at \(x = 0\) and \(x = 1\). Between them, \(\sqrt{x}\) is on top.</span></li>
+        <li><span class="step">Set up</span><span class="work">\[\int_{0}^{1}\!\int_{x^2}^{\sqrt{x}} 12xy\,dy\,dx\]</span></li>
+        <li><span class="step">Inner</span><span class="work">\[\left.6xy^2\right|_{x^2}^{\sqrt{x}} = 6x\cdot x - 6x\cdot x^4\]\[= 6x^2 - 6x^5\]</span></li>
+        <li><span class="step">Outer</span><span class="work">\[\left.(2x^3 - x^6)\right|_{0}^{1} = 2 - 1 = 1\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>1</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 206" role="img" aria-label="The region between the curves y equals x squared and y equals the square root of x, from x equals 0 to x equals 1. A vertical segment goes from the parabola up to the root curve">
+          <path class="box" d="M48 172L50.3 156.2L52.6 149.7L54.9 144.7L57.2 140.5L59.5 136.8L61.8 133.4L64.1 130.3L66.4 127.5L68.7 124.7L71 122.2L73.3 119.8L75.6 117.4L77.9 115.2L80.2 113.1L82.5 111L84.8 109L87.1 107.1L89.4 105.2L91.7 103.3L94 101.6L96.3 99.8L98.6 98.1L100.9 96.5L103.2 94.8L105.5 93.2L107.8 91.7L110.1 90.2L112.4 88.7L114.7 87.2L117 85.7L119.3 84.3L121.6 82.9L123.9 81.5L126.2 80.2L128.5 78.8L130.8 77.5L133.1 76.2L135.4 74.9L137.7 73.6L140 72.4L142.3 71.1L144.6 69.9L146.9 68.7L149.2 67.5L151.5 66.3L153.8 65.2L156.1 64L158.4 62.9L160.7 61.7L163 60.6L165.3 59.5L167.6 58.4L169.9 57.3L172.2 56.3L174.5 55.2L176.8 54.1L179.1 53.1L181.4 52.1L183.7 51L186 50L186 50L183.7 54L181.4 58L179.1 61.9L176.8 65.7L174.5 69.5L172.2 73.2L169.9 76.8L167.6 80.4L165.3 83.9L163 87.3L160.7 90.6L158.4 93.9L156.1 97.1L153.8 100.3L151.5 103.4L149.2 106.4L146.9 109.3L144.6 112.2L142.3 115L140 117.8L137.7 120.5L135.4 123.1L133.1 125.6L130.8 128.1L128.5 130.5L126.2 132.8L123.9 135.1L121.6 137.3L119.3 139.4L117 141.5L114.7 143.5L112.4 145.4L110.1 147.3L107.8 149.1L105.5 150.8L103.2 152.5L100.9 154.1L98.6 155.6L96.3 157.1L94 158.4L91.7 159.8L89.4 161L87.1 162.2L84.8 163.3L82.5 164.4L80.2 165.4L77.9 166.3L75.6 167.1L73.3 167.9L71 168.6L68.7 169.3L66.4 169.8L64.1 170.3L61.8 170.8L59.5 171.2L57.2 171.5L54.9 171.7L52.6 171.9L50.3 172L48 172z"/>
+          <path class="axis" d="M30 172H222M48 192V12"/>
+          <path class="mark" d="M226 172l-8 -4.5v9zM48 8l-4.5 8h9z"/>
+          <text class="label" x="224" y="190" style="text-anchor:end">x</text>
+          <text class="label" x="57" y="20">y</text>
+          <path class="curve" d="M48 172L48.1 168.6L48.4 165.2L49 161.8L49.7 158.3L50.7 154.9L51.9 151.5L53.3 148.1L54.9 144.7L56.8 141.3L58.8 137.8L61.1 134.4L63.6 131L66.3 127.6L69.2 124.2L72.3 120.8L75.7 117.3L79.3 113.9L83.1 110.5L87.1 107.1L91.3 103.7L95.7 100.3L100.4 96.8L105.2 93.4L110.3 90L115.6 86.6L121.1 83.2L126.9 79.8L132.8 76.4L139 72.9L145.4 69.5L152 66.1L158.8 62.7L165.8 59.3L173.1 55.9L180.5 52.4L188.2 49L196.1 45.6L204.2 42.2L212.6 38.8L221.1 35.4"/>
+          <path class="curve" d="M48 172L50.6 172L53.2 171.8L55.7 171.6L58.3 171.3L60.9 170.9L63.5 170.5L66 169.9L68.6 169.3L71.2 168.6L73.8 167.7L76.3 166.9L78.9 165.9L81.5 164.8L84.1 163.7L86.6 162.4L89.2 161.1L91.8 159.7L94.4 158.2L96.9 156.7L99.5 155L102.1 153.3L104.7 151.4L107.2 149.5L109.8 147.5L112.4 145.4L115 143.3L117.6 141L120.1 138.7L122.7 136.2L125.3 133.7L127.9 131.1L130.4 128.5L133 125.7L135.6 122.9L138.2 119.9L140.7 116.9L143.3 113.8L145.9 110.6L148.5 107.3L151 104L153.6 100.5L156.2 97L158.8 93.4L161.3 89.7L163.9 85.9L166.5 82L169.1 78.1L171.6 74.1L174.2 69.9L176.8 65.7L179.4 61.4L182 57.1L184.5 52.6L187.1 48L189.7 43.4L192.3 38.7L194.8 33.9L197.4 29L200 24L202.6 19"/>
+          <path class="band" d="M117 141.5L117 85.7"/>
+          <circle class="dot" cx="48" cy="172" r="4.2"/>
+          <circle class="dot" cx="186" cy="50" r="4.2"/>
+          <path class="helper" d="M186 50L186 172"/>
+          <text class="label" x="186" y="190" style="text-anchor:middle">1</text>
+          <text class="label" x="93.7" y="84.2" style="text-anchor:end">y = √x</text>
+          <text class="label" x="163.9" y="156.1" style="text-anchor:end">y = x</text>
+          <text class="label sup" x="164.7" y="150.1">2</text>
+        </svg>
+        <figcaption>For each \(x\), \(y\) goes from \(x^2\) up to \(\sqrt{x}\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>8.</strong> (I) \(\displaystyle \int_{0}^{1}\!\int_{3x}^{3} e^{y^2}\,dy\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Problem</span><span class="work">there is no formula for the antiderivative of \(e^{y^2}\), so we should change the order</span></li>
+        <li><span class="step">Region</span><span class="work">\(0 \le x \le 1\) and \(3x \le y \le 3\), a triangle above the line \(y = 3x\), which is \(x = \dfrac y3\)</span></li>
+        <li><span class="step">Set up</span><span class="work">\[\int_{0}^{3}\!\int_{0}^{y/3} e^{y^2}\,dx\,dy\]</span></li>
+        <li><span class="step">Inner</span><span class="work">\[\left.xe^{y^2}\right|_{0}^{y/3} = \frac13ye^{y^2}\]</span></li>
+        <li><span class="step">Outer</span><span class="work">\(u = y^2\), \(\;y\,dy = \dfrac12\,du\), and the new limits are 0 and 9: \[\int_0^9\frac16e^u\,du = \frac{e^9 - 1}{6}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(e&#8313; &minus; 1)/6</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 206" role="img" aria-label="A triangle with vertices (0, 0), (0, 3), and (1, 3), above the line y equals 3 x. A horizontal segment goes from the vertical axis to the line">
+          <path class="box" d="M56 174L174 36L56 36z"/>
+          <path class="axis" d="M24 174H222M56 196V12"/>
+          <path class="mark" d="M226 174l-8 -4.5v9zM56 8l-4.5 8h9z"/>
+          <text class="label" x="224" y="192" style="text-anchor:end">x</text>
+          <text class="label" x="65" y="20">y</text>
+          <path class="curve" d="M56 174L182.3 26.3"/>
+          <path class="helper" d="M174 36L174 174"/>
+          <path class="band" d="M56 91.2L126.8 91.2"/>
+          <text class="label" x="48" y="41" style="text-anchor:end">3</text>
+          <text class="label" x="48" y="95.2" style="text-anchor:end">y</text>
+          <text class="label" x="174" y="192" style="text-anchor:middle">1</text>
+          <text class="label" x="102.5" y="137.2">x = y/3</text>
+        </svg>
+        <figcaption>For each \(y\) from 0 to 3, \(x\) goes from 0 to \(y/3\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>9.</strong> (J, H) A garden is the triangle bounded by the axes and the line \(y = 4 - 2x\) (in meters). The density of plants at the point \((x, y)\) is \(6 + 3x\) plants per square meter. How many plants are there? What is the average density?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Region</span><span class="work">the line meets the \(x\)-axis at \(x = 2\). For each \(x\) from 0 to 2, \(y\) goes from 0 to \(4 - 2x\).</span></li>
+        <li><span class="step">Set up</span><span class="work">\[\int_{0}^{2}\!\int_{0}^{4-2x} (6 + 3x)\,dy\,dx\]</span></li>
+        <li><span class="step">Inner</span><span class="work">\[(6 + 3x)(4 - 2x) = 24 - 6x^2\]</span></li>
+        <li><span class="step">Outer</span><span class="work">\[\left.(24x - 2x^3)\right|_{0}^{2} = 48 - 16 = 32\]</span></li>
+        <li><span class="step">Average</span><span class="work">the area is \(\dfrac{2\cdot 4}{2} = 4\), so the average density is \(\dfrac{32}{4} = 8\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>32 plants; 8 plants per square meter</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before the exam</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Redo the homework problems that you had to look up.</li>
+    <li>Write the formulas from memory, and compare them with the list on this page.</li>
+    <li>Solve three of the practice problems again, starting from a blank page.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Review for Exam 2</p>
+</footer>
+
+</div>
+</body>
+</html>

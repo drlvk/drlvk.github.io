@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 9.2 &mdash; Partial derivatives</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: one class for section 9.2, 80 minutes. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. Wind chill formula: National Weather Service, weather.gov/safety/cold-faqs. (Exercise 59 in the textbook has the older formula.) -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Partial derivatives</h1>
+  <p class="standfirst">Section 9.2. How to find the derivative of a function of several variables: choose one variable, and treat all the others as constants. What these derivatives mean, and how to find second-order derivatives.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">Definition</a>
+  <a href="#rules">Rules</a>
+  <a href="#meaning">Meaning</a>
+  <a href="#second">Second order</a>
+  <a href="#three">Three variables</a>
+  <a href="#zero">Both are zero</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">9.2 &middot; Definition</span>Partial derivatives</h2>
+
+  <p>At the end of the last class we took the function \(f(x, y) = x^2y - 3y\) and fixed \(y = 5\). This gave us a function of one variable, \(5x^2 - 15\), whose derivative is \(10x\).</p>
+
+  <p>We don&rsquo;t really need to know the value of \(y\) for this. It is enough to remember that \(y\) is a constant. Then the derivative of \(x^2y\) is \(2xy\), just like the derivative of \(5x^2\) is \(10x\). And the derivative of \(3y\) is 0, because it is a constant.</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <ul class="keys">
+      <li>The <strong>partial derivative</strong> of \(f\) with respect to \(x\) is the derivative that we get by treating \(x\) as a variable and \(y\) as a constant. Notation: \(f_x\) or \(\dfrac{\partial f}{\partial x}\).</li>
+      <li>The partial derivative of \(f\) with respect to \(y\) is the derivative that we get by treating \(y\) as a variable and \(x\) as a constant. Notation: \(f_y\) or \(\dfrac{\partial f}{\partial y}\).</li>
+    </ul>
+  </div>
+
+  <p>We don&rsquo;t write \(f'\) for functions of several variables, because it would not be clear which variable is used.</p>
+
+  <p>There is also a formal definition, with a limit, similar to the one in section 3.4:</p>
+
+  \[f_x(x, y) = \lim_{h\to 0}\frac{f(x+h, y) - f(x, y)}{h}\]
+
+  <div class="problem">
+    <p><strong>1.</strong> Let \(f(x, y) = x^3 + 4x^2y - y^2 + 7\). Find \(f_x\) and \(f_y\). Then find \(f_x(1, 2)\) and \(f_y(1, 2)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First</span><span class="work">\(y\) is a constant. In \(4x^2y\) it is a constant factor, so it stays. The terms \(-y^2\) and 7 are constants, so they disappear. \[f_x = 3x^2 + 8xy\]</span></li>
+        <li><span class="step">Second</span><span class="work">\(x\) is a constant. The term \(x^3\) disappears, and \(4x^2\) is a constant factor in front of \(y\). \[f_y = 4x^2 - 2y\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[f_x(1, 2) = 3\cdot 1 + 8\cdot 1\cdot 2 = 19\]\[f_y(1, 2) = 4\cdot 1 - 2\cdot 2 = 0\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f<sub>x</sub>(1, 2) = 19 and f<sub>y</sub>(1, 2) = 0</p>
+      <p>Find the derivative first, and only then plug in the numbers.</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Two kinds of constants</p>
+    <p>When we differentiate with respect to \(x\), a <strong>term</strong> without \(x\) becomes 0. But a <strong>factor</strong> without \(x\) stays. For example, the derivative of \(y^3 + x^2\) is \(2x\), and the derivative of \(y^3x^2\) is \(2xy^3\).</p>
+  </div>
+</section>
+
+<section id="rules">
+  <h2><span class="marker">9.2 &middot; Practice</span>Using the rules for derivatives</h2>
+
+  <p>All the rules from Chapter 4 work in the same way: chain rule, product rule, quotient rule.</p>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find both partial derivatives of (a) \(f(x, y) = e^{3x+y^2}\) &nbsp;&nbsp; (b) \(g(x, y) = \ln(4x + y^3)\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">the chain rule: \((e^u)' = e^uu'\), where \(u = 3x + y^2\). With respect to \(x\), \(u' = 3\). With respect to \(y\), \(u' = 2y\). \[f_x = 3e^{3x+y^2}\]\[f_y = 2ye^{3x+y^2}\]</span></li>
+        <li><span class="step">Part (b)</span><span class="work">the chain rule: \((\ln u)' = \dfrac{u'}{u}\), where \(u = 4x + y^3\) \[g_x = \frac{4}{4x+y^3}\]\[g_y = \frac{3y^2}{4x+y^3}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 3e<sup>u</sup> and 2ye<sup>u</sup>, where u = 3x + y&sup2; &nbsp; (b) 4/(4x + y&sup3;) and 3y&sup2;/(4x + y&sup3;)</p>
+      <p>The other variable does not disappear from the <strong>inside</strong> of a function. In part (a), the exponent is the same in \(f\), \(f_x\), and \(f_y\).</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> Find both partial derivatives of \(f(x, y) = y\cos(x^2y)\). Do we need the product rule?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First</span><span class="work">with respect to \(x\), the factor \(y\) in front is a constant. There is no need for the product rule, only for the chain rule: \[f_x = y\cdot(-\sin(x^2y))\cdot 2xy\]\[= -2xy^2\sin(x^2y)\]</span></li>
+        <li><span class="step">Second</span><span class="work">with respect to \(y\), both factors contain the variable. Use the product rule: \[f_y = 1\cdot\cos(x^2y)\]\[{} + y\cdot(-\sin(x^2y))\cdot x^2\]\[= \cos(x^2y) - x^2y\sin(x^2y)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f<sub>x</sub> = &minus;2xy&sup2; sin(x&sup2;y); f<sub>y</sub> = cos(x&sup2;y) &minus; x&sup2;y sin(x&sup2;y)</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">When to use the product rule</p>
+    <p>Only when both factors contain the variable with respect to which we differentiate. The same is true for the quotient rule: it is needed only when this variable is in the denominator.</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>4.</strong> Find both partial derivatives of \(f(x, y) = \dfrac{xy}{x+y}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First</span><span class="work">the quotient rule. With respect to \(x\), the derivative of \(xy\) is \(y\), and the derivative of \(x + y\) is 1. \[f_x = \frac{y(x+y) - xy\cdot 1}{(x+y)^2} = \frac{y^2}{(x+y)^2}\]</span></li>
+        <li><span class="step">Second</span><span class="work">with respect to \(y\), the derivative of \(xy\) is \(x\), and the derivative of \(x + y\) is 1. \[f_y = \frac{x(x+y) - xy\cdot 1}{(x+y)^2} = \frac{x^2}{(x+y)^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f<sub>x</sub> = y&sup2;/(x + y)&sup2;; f<sub>y</sub> = x&sup2;/(x + y)&sup2;</p>
+      <p>This function does not change when we swap \(x\) and \(y\). So \(f_y\) can also be found by swapping the letters in \(f_x\).</p>
+    </div>
+  </details>
+</section>
+
+<section id="meaning">
+  <h2><span class="marker">9.2 &middot; Idea</span>What partial derivatives mean</h2>
+
+  <p>As with ordinary derivatives, there is a geometric interpretation and a physical interpretation.</p>
+
+  <ul>
+    <li><strong>Geometry</strong>: \(f_x\) is the slope of the surface \(z = f(x, y)\) in the \(x\)-direction, and \(f_y\) is its slope in the \(y\)-direction.</li>
+    <li><strong>Physics</strong>: \(f_x\) is the rate of change of \(f\) when only \(x\) is changing, and \(f_y\) is the rate of change when only \(y\) is changing.</li>
+  </ul>
+
+  <figure class="fig">
+    <svg viewBox="0 0 430 246" role="img" aria-label="A surface with a point on it. Two curves pass through the point: one goes in the x-direction and the other goes in the y-direction. The tangent line to the first curve is drawn">
+      <path class="axis" d="M176 152L76.4 213.2"/>
+      <path class="mark" d="M72.1 215.8L76.7 208L81.1 215.2z"/>
+      <text class="label" x="63.1" y="219.8" style="text-anchor:end">x</text>
+      <path class="axis" d="M176 152L345.8 200.8"/>
+      <path class="mark" d="M350.6 202.2L341.8 204L344.1 195.9z"/>
+      <text class="label" x="358.6" y="207.2">y</text>
+      <path class="box" d="M176 27L172.1 29.5L168.2 32.3L164.3 35.4L160.4 38.8L156.5 42.5L152.6 46.4L148.7 50.6L144.8 55.1L140.9 59.9L137 65L133.1 70.3L129.2 76L125.4 81.9L121.5 88L117.6 94.5L113.7 101.3L109.8 108.3L105.9 115.6L102 123.2L98.1 131.1L98.1 131.1L104.9 133.2L111.7 135.7L118.6 138.4L125.4 141.5L132.2 145L139.1 148.7L145.9 152.8L152.7 157.2L159.6 161.9L166.4 166.9L173.3 172.3L180.1 178L186.9 184L193.8 190.3L200.6 197L207.4 204L214.3 211.3L221.1 218.9L227.9 226.9L234.8 235.2L234.8 235.2L238.7 227.3L242.5 219.7L246.4 212.4L250.3 205.3L254.2 198.6L258.1 192.1L262 185.9L265.9 180L269.8 174.4L273.7 169.1L277.6 164L281.5 159.2L285.4 154.7L289.3 150.5L293.2 146.5L297.1 142.9L301 139.5L304.9 136.4L308.8 133.6L312.7 131.1L312.7 131.1L305.8 122.8L299 114.8L292.2 107.2L285.3 99.9L278.5 92.9L271.7 86.2L264.8 79.9L258 73.9L251.2 68.2L244.3 62.8L237.5 57.8L230.7 53.1L223.8 48.7L217 44.6L210.2 40.9L203.3 37.4L196.5 34.3L189.7 31.6L182.8 29.1L176 27z"/>
+      <path class="grid" d="M198.8 35.3L196.2 37L193.6 38.8L191 40.7L188.4 42.7L185.8 44.9L183.2 47.2L180.6 49.6L178 52.1L175.4 54.8L172.8 57.5L170.2 60.4L167.6 63.5L165 66.6L162.4 69.9L159.8 73.3L157.2 76.9L154.6 80.5L152 84.3L149.4 88.2L146.8 92.2L144.2 96.4L141.6 100.7L139 105.1L136.4 109.6L133.8 114.3L131.2 119.1L128.7 124L126.1 129L123.5 134.1L120.9 139.4"/>
+      <path class="grid" d="M221.6 47.3L219 48.9L216.4 50.7L213.8 52.6L211.2 54.7L208.6 56.8L206 59.1L203.4 61.5L200.8 64L198.2 66.7L195.6 69.5L193 72.4L190.4 75.4L187.8 78.6L185.2 81.9L182.6 85.3L180 88.8L177.4 92.5L174.8 96.2L172.2 100.1L169.6 104.2L167 108.3L164.4 112.6L161.8 117L159.2 121.6L156.6 126.2L154 131L151.4 135.9L148.8 140.9L146.2 146.1L143.6 151.4"/>
+      <path class="grid" d="M244.3 62.8L241.7 64.5L239.1 66.3L236.5 68.2L233.9 70.2L231.4 72.4L228.8 74.7L226.2 77.1L223.6 79.6L221 82.2L218.4 85L215.8 87.9L213.2 91L210.6 94.1L208 97.4L205.4 100.8L202.8 104.3L200.2 108L197.6 111.8L195 115.7L192.4 119.7L189.8 123.9L187.2 128.2L184.6 132.6L182 137.1L179.4 141.8L176.8 146.5L174.2 151.5L171.6 156.5L169 161.6L166.4 166.9"/>
+      <path class="grid" d="M267.1 82L264.5 83.6L261.9 85.4L259.3 87.3L256.7 89.4L254.1 91.5L251.5 93.8L248.9 96.2L246.3 98.7L243.7 101.4L241.1 104.2L238.5 107.1L235.9 110.1L233.4 113.3L230.8 116.6L228.2 120L225.6 123.5L223 127.2L220.4 130.9L217.8 134.8L215.2 138.9L212.6 143L210 147.3L207.4 151.7L204.8 156.3L202.2 160.9L199.6 165.7L197 170.6L194.4 175.6L191.8 180.8L189.2 186.1"/>
+      <path class="grid" d="M289.9 104.7L287.3 106.4L284.7 108.2L282.1 110.1L279.5 112.1L276.9 114.3L274.3 116.5L271.7 119L269.1 121.5L266.5 124.1L263.9 126.9L261.3 129.8L258.7 132.9L256.1 136L253.5 139.3L250.9 142.7L248.3 146.2L245.7 149.9L243.1 153.7L240.5 157.6L237.9 161.6L235.4 165.8L232.8 170.1L230.2 174.5L227.6 179L225 183.7L222.4 188.4L219.8 193.3L217.2 198.4L214.6 203.5L212 208.8"/>
+      <path class="grid" d="M163 36.5L167.6 37.9L172.1 39.4L176.7 41.1L181.2 42.9L185.8 44.9L190.3 47L194.9 49.2L199.5 51.6L204 54.1L208.6 56.8L213.1 59.6L217.7 62.6L222.2 65.7L226.8 69L231.4 72.4L235.9 75.9L240.5 79.6L245 83.4L249.6 87.4L254.1 91.5L258.7 95.8L263.2 100.2L267.8 104.7L272.4 109.4L276.9 114.3L281.5 119.2L286 124.4L290.6 129.6L295.1 135.1L299.7 140.6"/>
+      <path class="grid" d="M150 49.2L154.6 50.6L159.1 52.1L163.7 53.8L168.2 55.6L172.8 57.5L177.4 59.6L181.9 61.9L186.5 64.3L191 66.8L195.6 69.5L200.1 72.3L204.7 75.3L209.3 78.4L213.8 81.6L218.4 85L222.9 88.6L227.5 92.3L232 96.1L236.6 100.1L241.1 104.2L245.7 108.4L250.3 112.8L254.8 117.4L259.4 122.1L263.9 126.9L268.5 131.9L273 137L277.6 142.3L282.1 147.7L286.7 153.3"/>
+      <path class="grid" d="M137 65L141.6 66.4L146.2 67.9L150.7 69.6L155.3 71.4L159.8 73.3L164.4 75.4L168.9 77.7L173.5 80.1L178 82.6L182.6 85.3L187.2 88.1L191.7 91.1L196.3 94.2L200.8 97.4L205.4 100.8L209.9 104.4L214.5 108L219 111.9L223.6 115.8L228.2 120L232.7 124.2L237.3 128.6L241.8 133.2L246.4 137.9L250.9 142.7L255.5 147.7L260 152.8L264.6 158.1L269.2 163.5L273.7 169.1"/>
+      <path class="grid" d="M124.1 83.9L128.6 85.3L133.2 86.8L137.7 88.5L142.3 90.3L146.8 92.2L151.4 94.3L155.9 96.6L160.5 99L165.1 101.5L169.6 104.2L174.2 107L178.7 110L183.3 113.1L187.8 116.3L192.4 119.7L196.9 123.3L201.5 127L206.1 130.8L210.6 134.8L215.2 138.9L219.7 143.1L224.3 147.5L228.8 152.1L233.4 156.8L237.9 161.6L242.5 166.6L247.1 171.7L251.6 177L256.2 182.4L260.7 188"/>
+      <path class="grid" d="M111.1 105.9L115.6 107.3L120.2 108.8L124.7 110.5L129.3 112.3L133.8 114.3L138.4 116.4L143 118.6L147.5 121L152.1 123.5L156.6 126.2L161.2 129L165.7 132L170.3 135.1L174.8 138.4L179.4 141.8L184 145.3L188.5 149L193.1 152.8L197.6 156.8L202.2 160.9L206.7 165.2L211.3 169.6L215.9 174.1L220.4 178.8L225 183.7L229.5 188.6L234.1 193.8L238.6 199L243.2 204.4L247.7 210"/>
+      <path class="axis" d="M176 27L176 14.5"/>
+      <path class="mark" d="M176 9.5L180.2 17.5L171.8 17.5z"/>
+      <text class="label" x="185" y="17.5">z</text>
+      <path class="curve-2" d="M137 65L141.6 66.4L146.2 67.9L150.7 69.6L155.3 71.4L159.8 73.3L164.4 75.4L168.9 77.7L173.5 80.1L178 82.6L182.6 85.3L187.2 88.1L191.7 91.1L196.3 94.2L200.8 97.4L205.4 100.8L209.9 104.4L214.5 108L219 111.9L223.6 115.8L228.2 120L232.7 124.2L237.3 128.6L241.8 133.2L246.4 137.9L250.9 142.7L255.5 147.7L260 152.8L264.6 158.1L269.2 163.5L273.7 169.1"/>
+      <path class="curve" d="M251.9 68.8L249.3 70.5L246.7 72.3L244.1 74.2L241.5 76.2L238.9 78.4L236.3 80.6L233.7 83L231.2 85.6L228.6 88.2L226 91L223.4 93.9L220.8 97L218.2 100.1L215.6 103.4L213 106.8L210.4 110.3L207.8 114L205.2 117.8L202.6 121.7L200 125.7L197.4 129.9L194.8 134.1L192.2 138.6L189.6 143.1L187 147.7L184.4 152.5L181.8 157.4L179.2 162.5L176.6 167.6L174 172.9"/>
+      <path class="axis" d="M251.9 54.8L158.4 179.7"/>
+      <circle class="dot" cx="213" cy="106.8" r="4.2"/>
+      <text class="label" x="152.4" y="195.7" style="text-anchor:middle">tangent line</text>
+    </svg>
+    <figcaption>On the solid curve \(y\) is fixed, and its slope at this point is \(f_x\). On the dashed curve \(x\) is fixed, and its slope is \(f_y\).</figcaption>
+  </figure>
+
+  <p>Imagine that you are standing on a hill. How steep is it? This depends on the direction in which you walk. The two partial derivatives describe two of the directions.</p>
+
+  <div class="problem">
+    <p><strong>5.</strong> In section 9.1 we had the wind chill function</p>
+    <p>\(W(T, V) = 35.74 + 0.6215T - 35.75V^{0.16} + 0.4275TV^{0.16}\)</p>
+    <p>Find \(W_T(20, 15)\) and \(W_V(20, 15)\). What do these numbers mean?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First</span><span class="work">\(V\) is a constant: \[W_T = 0.6215 + 0.4275V^{0.16}\]\[W_T(20, 15) \approx 1.3\]</span></li>
+        <li><span class="step">Second</span><span class="work">\(T\) is a constant: \[W_V = -5.72V^{-0.84} + 0.0684TV^{-0.84}\]\[W_V(20, 15) \approx -0.45\]</span></li>
+        <li><span class="step">Meaning</span><span class="work">when it is 20 degrees with a wind of 15 mph, one more degree of temperature raises the wind chill by about 1.3 degrees. One more mph of wind lowers it by about 0.45 degrees.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>about 1.3 and &minus;0.45</p>
+      <p>The signs make sense: warmer air makes it feel warmer, and stronger wind makes it feel colder.</p>
+    </div>
+  </details>
+</section>
+
+<section id="second">
+  <h2><span class="marker">9.2 &middot; Definition</span>Second-order partial derivatives</h2>
+
+  <p>A partial derivative is again a function of \(x\) and \(y\), so we can find its partial derivatives. There are four of them:</p>
+
+  <ul>
+    <li>\(f_{xx}\): differentiate \(f_x\) with respect to \(x\)</li>
+    <li>\(f_{xy}\): differentiate \(f_x\) with respect to \(y\)</li>
+    <li>\(f_{yx}\): differentiate \(f_y\) with respect to \(x\)</li>
+    <li>\(f_{yy}\): differentiate \(f_y\) with respect to \(y\)</li>
+  </ul>
+
+  <div class="problem">
+    <p><strong>6.</strong> Find all first- and second-order partial derivatives of \(f(x, y) = x^3y^2 + 4x - y^5\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First order</span><span class="work">\[f_x = 3x^2y^2 + 4\]\[f_y = 2x^3y - 5y^4\]</span></li>
+        <li><span class="step">From the first</span><span class="work">\[f_{xx} = 6xy^2\]\[f_{xy} = 6x^2y\]</span></li>
+        <li><span class="step">From the second</span><span class="work">\[f_{yx} = 6x^2y\]\[f_{yy} = 2x^3 - 20y^3\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f<sub>xx</sub> = 6xy&sup2;, f<sub>xy</sub> = f<sub>yx</sub> = 6x&sup2;y, f<sub>yy</sub> = 2x&sup3; &minus; 20y&sup3;</p>
+    </div>
+  </details>
+
+  <p>Is it a coincidence that \(f_{xy}\) and \(f_{yx}\) are the same? No, it is not.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>For all functions in this course, \(f_{xy} = f_{yx}\). The order does not matter.</li>
+    </ul>
+    <p>This is a good way to check your work: find both, and see if they agree.</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>7.</strong> Find all second-order partial derivatives of \(f(x, y) = x^2e^{3y}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First order</span><span class="work">\[f_x = 2xe^{3y}\]\[f_y = 3x^2e^{3y}\]</span></li>
+        <li><span class="step">Second order</span><span class="work">\[f_{xx} = 2e^{3y}\]\[f_{xy} = f_{yx} = 6xe^{3y}\]\[f_{yy} = 9x^2e^{3y}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f<sub>xx</sub> = 2e<sup>3y</sup>, f<sub>xy</sub> = f<sub>yx</sub> = 6xe<sup>3y</sup>, f<sub>yy</sub> = 9x&sup2;e<sup>3y</sup></p>
+    </div>
+  </details>
+</section>
+
+<section id="three">
+  <h2><span class="marker">9.2 &middot; Practice</span>Functions of three variables</h2>
+
+  <p>When there are three variables, one of them is a variable, and the other two are constants.</p>
+
+  <div class="problem">
+    <p><strong>8.</strong> Let \(f(x, y, z) = x^2yz^3 + 2z - y\). Find \(f_x\), \(f_y\), \(f_z\), and \(f_{xz}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First order</span><span class="work">\[f_x = 2xyz^3\]\[f_y = x^2z^3 - 1\]\[f_z = 3x^2yz^2 + 2\]</span></li>
+        <li><span class="step">Second order</span><span class="work">differentiate \(f_x\) with respect to \(z\): \[f_{xz} = 6xyz^2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f<sub>x</sub> = 2xyz&sup3;, f<sub>y</sub> = x&sup2;z&sup3; &minus; 1, f<sub>z</sub> = 3x&sup2;yz&sup2; + 2, f<sub>xz</sub> = 6xyz&sup2;</p>
+    </div>
+  </details>
+</section>
+
+<section id="zero">
+  <h2><span class="marker">9.2 &middot; Method</span>Where are both partial derivatives equal to 0?</h2>
+
+  <p>For functions of one variable, we found critical numbers by solving \(f'(x) = 0\). For functions of two variables, both partial derivatives should be 0. We get two equations with two unknowns.</p>
+
+  <div class="problem">
+    <p><strong>9.</strong> Let \(f(x, y) = x^2 + xy + y^2 - 5x - 4y\). Find \(x\) and \(y\) such that \(f_x = 0\) and \(f_y = 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Derivatives</span><span class="work">\[f_x = 2x + y - 5 = 0\]\[f_y = x + 2y - 4 = 0\]</span></li>
+        <li><span class="step">Express</span><span class="work">one variable from the first equation: \(y = 5 - 2x\)</span></li>
+        <li><span class="step">Plug in</span><span class="work">to the second equation: \[x + 2(5 - 2x) - 4 = 0\]\[-3x + 6 = 0\]So \(x = 2\), and \(y = 5 - 2\cdot 2 = 1\).</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x = 2 and y = 1</p>
+    </div>
+  </details>
+
+  <p>In section 9.3 we will use such points to find the maxima and minima of functions of two variables.</p>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Find \(f_x\) and \(f_y\) for \(f(x, y) = xe^{xy}\). Which one of them requires the product rule?</li>
+    <li>Find all second-order partial derivatives of \(f(x, y) = x^4y - 2y^3\). You should get \(f_{xx} = 12x^2y\), \(f_{xy} = 4x^3\), and \(f_{yy} = -12y\).</li>
+    <li>Review how to solve a system of two equations. We will need this in the next class.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 9.2</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 11.2 &mdash; Linear differential equations, part 1</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: first of two classes for section 11.2, 80 minutes. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Linear differential equations, part 1</h1>
+  <p class="standfirst">Section 11.2, first class. How to solve a linear equation by multiplying it by an integrating factor, which turns the left side into the derivative of a product.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">Product rule</a>
+  <a href="#factor">Integrating factor</a>
+  <a href="#sign">The sign of P</a>
+  <a href="#power">1/x</a>
+  <a href="#both">Two methods</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">11.2 &middot; Idea</span>The product rule in reverse</h2>
+
+  <p>In the last section we could not solve the equation \(\dfrac{dy}{dx} = x + y\), because the variables cannot be separated. Today we will learn a method for such equations. Let&rsquo;s begin with an example where it works immediately.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> Solve the equation \(x^2\dfrac{dy}{dx} + 2xy = 6x^2\), where \(x &gt; 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Look</span><span class="work">this is not separable. But look at the left side: \(2x\) is the derivative of \(x^2\). By the product rule, \[\left(x^2y\right)' = x^2\frac{dy}{dx} + 2xy\]So the left side is the derivative of a product!</span></li>
+        <li><span class="step">Rewrite</span><span class="work">\[\left(x^2y\right)' = 6x^2\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[x^2y = 2x^3 + C\]</span></li>
+        <li><span class="step">Solve</span><span class="work">divide by \(x^2\): \[y = 2x + \frac{C}{x^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = 2x + C/x&sup2;</p>
+    </div>
+  </details>
+
+  <p>We were lucky with this equation. What if the left side is not the derivative of a product? Then we will multiply the equation by something, to make it so.</p>
+</section>
+
+<section id="factor">
+  <h2><span class="marker">11.2 &middot; Method</span>Linear equations and the integrating factor</h2>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <ul class="keys">
+      <li>A <strong>linear</strong> first-order differential equation is an equation that can be written as \[\frac{dy}{dx} + P(x)y = Q(x)\]</li>
+    </ul>
+    <p>Here \(P(x)\) and \(Q(x)\) contain only \(x\). There is no \(y^2\), no \(e^y\), and no \(y\) in a denominator.</p>
+  </div>
+
+  <p>Multiply the equation by some function \(I(x)\):</p>
+
+  \[I\,\frac{dy}{dx} + I\,P\,y = I\,Q\]
+
+  <p>Compare the left side with the product rule, \((I\,y)' = I\,\dfrac{dy}{dx} + I'\,y\). We need \(I' = I\,P\). But this is a differential equation for \(I\), and it is separable!</p>
+
+  \[\frac{dI}{I} = P\,dx, \qquad \ln I = \int P\,dx\]
+
+  <div class="card">
+    <p class="card-label">Integrating factor</p>
+    <ul class="keys">
+      <li>\[I(x) = e^{\int P(x)\,dx}\]</li>
+    </ul>
+    <p>We need only one such function, so there is no need for \(C\) here.</p>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Five steps</p>
+    <ol>
+      <li>Write the equation as \(\dfrac{dy}{dx} + P(x)y = Q(x)\). The coefficient of \(\dfrac{dy}{dx}\) must be 1.</li>
+      <li>Find the integrating factor \(I(x) = e^{\int P(x)\,dx}\).</li>
+      <li>Multiply the equation by \(I(x)\). The left side becomes \((I(x)\,y)'\).</li>
+      <li>Integrate both sides. Don&rsquo;t forget \(C\).</li>
+      <li>Divide by \(I(x)\).</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p><strong>2.</strong> Solve the equation \(\dfrac{dy}{dx} + 4y = 3e^{-x}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">the equation is already in the right form, with \(P(x) = 4\)</span></li>
+        <li><span class="step">Step 2</span><span class="work">\(\int 4\,dx = 4x\), so \(I(x) = e^{4x}\)</span></li>
+        <li><span class="step">Step 3</span><span class="work">multiply by \(e^{4x}\): \[e^{4x}\frac{dy}{dx} + 4e^{4x}y = 3e^{-x}e^{4x}\]\[\left(e^{4x}y\right)' = 3e^{3x}\]</span></li>
+        <li><span class="step">Step 4</span><span class="work">\[e^{4x}y = \int 3e^{3x}\,dx = e^{3x} + C\]</span></li>
+        <li><span class="step">Step 5</span><span class="work">divide by \(e^{4x}\), which is the same as to multiply by \(e^{-4x}\): \[y = e^{-x} + Ce^{-4x}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = e<sup>&minus;x</sup> + Ce<sup>&minus;4x</sup></p>
+      <p>In step 3, the left side always becomes \((I\,y)'\). This is how we chose \(I\). If you are not sure, check it by the product rule.</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Caution</p>
+    <p>In step 5, divide <strong>every</strong> term, including \(C\). The answer is not \(e^{-x} + C\).</p>
+  </div>
+</section>
+
+<section id="sign">
+  <h2><span class="marker">11.2 &middot; Practice</span>Watch the sign</h2>
+
+  <p>Now we can return to the equation that we could not solve before.</p>
+
+  <div class="problem">
+    <p><strong>3.</strong> Solve the equation \(\dfrac{dy}{dx} = x + y\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">move \(y\) to the left side: \[\frac{dy}{dx} - y = x\]So \(P(x) = -1\). Not 1.</span></li>
+        <li><span class="step">Step 2</span><span class="work">\(\int (-1)\,dx = -x\), so \(I(x) = e^{-x}\)</span></li>
+        <li><span class="step">Step 3</span><span class="work">\[\left(e^{-x}y\right)' = xe^{-x}\]</span></li>
+        <li><span class="step">Step 4</span><span class="work">integrate by parts, using the columns (see the picture below): \[e^{-x}y = -xe^{-x} - e^{-x} + C\]</span></li>
+        <li><span class="step">Step 5</span><span class="work">multiply by \(e^x\): \[y = -x - 1 + Ce^x\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = &minus;x &minus; 1 + Ce<sup>x</sup></p>
+      <p>Let&rsquo;s check. The left side: \(\dfrac{dy}{dx} = -1 + Ce^x\). The right side: \(x + y = x - x - 1 + Ce^x\). They are equal.</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 138" role="img" aria-label="Two columns. The left column has x, 1, 0. The right column has e to the negative x, negative e to the negative x, e to the negative x. Arrows go from each row on the left to the next row on the right, with the signs plus and minus">
+          <text class="label-soft" x="42" y="20" style="text-anchor:middle">derivatives</text>
+          <text class="label-soft" x="174" y="20" style="text-anchor:middle">integrals</text>
+          <path class="axis" d="M10 29L226 29"/>
+          <text class="label" x="56" y="52" style="text-anchor:end">x</text>
+          <text class="label" x="170" y="52" style="text-anchor:end">e</text>
+          <text class="label sup" x="171" y="46">−x</text>
+          <path class="axis" d="M70 49L139.3 74.3"/>
+          <path class="mark" d="M144 76L135 77.2L137.9 69.3z"/>
+          <text class="label-key" x="113" y="52" style="text-anchor:middle">+</text>
+          <text class="label" x="56" y="82" style="text-anchor:end">1</text>
+          <text class="label" x="170" y="82" style="text-anchor:end">−e</text>
+          <text class="label sup" x="171" y="76">−x</text>
+          <path class="axis" d="M70 79L139.3 104.3"/>
+          <path class="mark" d="M144 106L135 107.2L137.9 99.3z"/>
+          <text class="label-key" x="113" y="82" style="text-anchor:middle">−</text>
+          <text class="label" x="56" y="112" style="text-anchor:end">0</text>
+          <text class="label" x="170" y="112" style="text-anchor:end">e</text>
+          <text class="label sup" x="171" y="106">−x</text>
+        </svg>
+        <figcaption>The columns for \(\int xe^{-x}\,dx\) in step 4.</figcaption>
+      </figure>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 206" role="img" aria-label="Several solutions of the equation y prime equals x plus y. One of them is the line y equals negative x minus 1. Solutions above the line turn up, and solutions below it turn down">
+          <path class="axis" d="M7.6 67.7L10.2 69.2L12.7 70.8L15.3 72.3L17.9 73.9L20.4 75.5L23 77.1L25.5 78.7L28.1 80.3L30.7 81.9L33.2 83.6L35.8 85.3L38.4 87L40.9 88.7L43.5 90.4L46 92.2L48.6 93.9L51.2 95.7L53.7 97.6L56.3 99.4L58.9 101.3L61.4 103.3L64 105.2L66.6 107.2L69.1 109.3L71.7 111.4L74.2 113.5L76.8 115.7L79.4 118L81.9 120.3L84.5 122.7L87.1 125.1L89.6 127.7L92.2 130.3L94.7 133L97.3 135.8L99.9 138.7L102.4 141.7L105 144.8L107.6 148.1L110.1 151.4L112.7 155L115.3 158.6L117.8 162.5L120.4 166.5L122.9 170.7L125.5 175.2L128.1 179.8L130.6 184.7L133.2 189.8L135.8 195.2"/>
+          <path class="axis" d="M7.6 66.4L10.8 68.3L14.1 70.1L17.3 72L20.6 73.8L23.8 75.7L27 77.6L30.3 79.4L33.5 81.3L36.8 83.2L40 85.1L43.2 87L46.5 88.9L49.7 90.8L53 92.8L56.2 94.7L59.4 96.7L62.7 98.6L65.9 100.6L69.2 102.6L72.4 104.7L75.6 106.7L78.9 108.8L82.1 110.9L85.4 113L88.6 115.2L91.8 117.4L95.1 119.6L98.3 121.9L101.6 124.2L104.8 126.5L108 129L111.3 131.4L114.5 134L117.8 136.6L121 139.3L124.2 142L127.5 144.9L130.7 147.9L134 150.9L137.2 154.1L140.4 157.4L143.7 160.9L146.9 164.5L150.2 168.3L153.4 172.3L156.6 176.4L159.9 180.8L163.1 185.5L166.4 190.4L169.6 195.6"/>
+          <path class="axis" d="M7.6 65.6L11.8 67.8L16 70.1L20.1 72.3L24.3 74.6L28.5 76.8L32.7 79L36.8 81.2L41 83.4L45.2 85.6L49.4 87.8L53.5 89.9L57.7 92.1L61.9 94.2L66.1 96.2L70.2 98.3L74.4 100.3L78.6 102.3L82.8 104.2L86.9 106.1L91.1 107.9L95.3 109.7L99.5 111.4L103.6 113L107.8 114.6L112 116L116.2 117.3L120.4 118.6L124.5 119.6L128.7 120.6L132.9 121.3L137.1 121.9L141.2 122.2L145.4 122.3L149.6 122.2L153.8 121.7L157.9 120.9L162.1 119.7L166.3 118L170.5 115.9L174.6 113.2L178.8 109.9L183 106L187.2 101.2L191.3 95.6L195.5 89L199.7 81.3L203.9 72.4L208 62.1L212.2 50.2L216.4 36.6"/>
+          <path class="axis" d="M7.6 64.3L10.8 66L14 67.6L17.2 69.2L20.4 70.8L23.7 72.3L26.9 73.9L30.1 75.4L33.3 76.9L36.5 78.4L39.7 79.8L42.9 81.2L46.1 82.6L49.3 83.9L52.6 85.2L55.8 86.5L59 87.7L62.2 88.8L65.4 89.9L68.6 90.9L71.8 91.9L75 92.7L78.2 93.5L81.5 94.2L84.7 94.8L87.9 95.2L91.1 95.6L94.3 95.8L97.5 95.9L100.7 95.8L103.9 95.5L107.1 95.1L110.4 94.4L113.6 93.5L116.8 92.4L120 91L123.2 89.3L126.4 87.2L129.6 84.8L132.8 82.1L136 78.9L139.3 75.2L142.5 71L145.7 66.2L148.9 60.9L152.1 54.9L155.3 48.1L158.5 40.6L161.7 32.2L164.9 22.8L168.2 12.4"/>
+          <path class="axis" d="M6 104H226M112 200V10"/>
+          <path class="mark" d="M230 104l-8 -4.5v9zM112 6l-4.5 8h9z"/>
+          <text class="label" x="228" y="122" style="text-anchor:end">x</text>
+          <text class="label" x="121" y="18">y</text>
+          <path class="curve" d="M7.6 66L216.4 182"/>
+          <text class="label" x="164.2" y="139">y = −x − 1</text>
+        </svg>
+        <figcaption>Some of the solutions \(y = -x - 1 + Ce^x\). For \(C = 0\) we get a line.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="power">
+  <h2><span class="marker">11.2 &middot; Practice</span>When P contains 1/x</h2>
+
+  <p>The formula for \(I(x)\) often gives us \(e\) to the power of a logarithm. We should simplify it. Recall that \(e^{\ln x} = x\), and that \(k\ln x = \ln(x^k)\).</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\[e^{k\ln x} = x^k\]</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Not correct</p>
+    <ul class="keys">
+      <li>\(e^{-2\ln x} = -2x\)</li>
+      <li>\(e^{-2\ln x} = e^{-2}x\)</li>
+    </ul>
+    <p>The number \(k\) becomes an <strong>exponent</strong>: \(e^{-2\ln x} = x^{-2}\).</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>4.</strong> Solve the equation \(x\dfrac{dy}{dx} - 2y = x^3\cos x\), where \(x &gt; 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">divide by \(x\): \[\frac{dy}{dx} - \frac{2}{x}\,y = x^2\cos x\]</span></li>
+        <li><span class="step">Step 2</span><span class="work">\(P(x) = -\dfrac2x\), so \(\int P\,dx = -2\ln x\) and \[I(x) = e^{-2\ln x} = x^{-2}\]</span></li>
+        <li><span class="step">Step 3</span><span class="work">\[\left(x^{-2}y\right)' = x^{-2}\cdot x^2\cos x = \cos x\]</span></li>
+        <li><span class="step">Step 4</span><span class="work">\[x^{-2}y = \sin x + C\]</span></li>
+        <li><span class="step">Step 5</span><span class="work">multiply by \(x^2\): \[y = x^2\sin x + Cx^2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = x&sup2; sin x + Cx&sup2;</p>
+      <p>What if we forget to divide by \(x\) in step 1? Then we would take \(P(x) = -2\), and the method would not work, because the left side would not be the derivative of a product.</p>
+    </div>
+  </details>
+</section>
+
+<section id="both">
+  <h2><span class="marker">11.2 &middot; Practice</span>One equation, two methods</h2>
+
+  <div class="problem">
+    <p><strong>5.</strong> Solve the equation \(\dfrac{dy}{dx} + y\cos x = \cos x\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 2</span><span class="work">\(P(x) = \cos x\), so \(I(x) = e^{\sin x}\)</span></li>
+        <li><span class="step">Step 3</span><span class="work">\[\left(e^{\sin x}y\right)' = e^{\sin x}\cos x\]</span></li>
+        <li><span class="step">Step 4</span><span class="work">substitute \(u = \sin x\), \(\;du = \cos x\,dx\): \[e^{\sin x}y = \int e^u\,du = e^{\sin x} + C\]</span></li>
+        <li><span class="step">Step 5</span><span class="work">\[y = 1 + Ce^{-\sin x}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = 1 + Ce<sup>&minus;sin x</sup></p>
+    </div>
+  </details>
+
+  <p>Could we solve it by separation of variables? Yes: \(\dfrac{dy}{dx} = \cos x - y\cos x = (1 - y)\cos x\). This gives \(\dfrac{dy}{1 - y} = \cos x\,dx\), and then the same answer. Some equations are both linear and separable. In the next class we will practice choosing the method.</p>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Memorize the five steps and the formula for the integrating factor.</li>
+    <li>Solve the equation \(\dfrac{dy}{dx} + 2y = 4x\). You should get \(y = 2x - 1 + Ce^{-2x}\).</li>
+    <li>Find the integrating factor for \(x\dfrac{dy}{dx} + 5y = 1\), where \(x &gt; 0\). You should get \(x^5\).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 11.2, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

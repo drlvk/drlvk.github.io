@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 11.2 &mdash; Linear differential equations, part 2</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: second of two classes for section 11.2, about 60 minutes because of the quiz. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. The numbers in the word problems are invented. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Linear differential equations, part 2</h1>
+  <p class="standfirst">Section 11.2, second class. Initial value problems, two applications where something comes in and something goes out, and how to choose between the two methods.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#warmup">Warm-up</a>
+  <a href="#ivp">Initial value</a>
+  <a href="#applications">Applications</a>
+  <a href="#method">Which method?</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="warmup">
+  <h2><span class="marker">11.2 &middot; Warm-up</span>Finding the integrating factor</h2>
+
+  <p>Recall the method for linear equations: write the equation as \(\dfrac{dy}{dx} + P(x)y = Q(x)\), and then multiply it by \(I(x) = e^{\int P(x)\,dx}\). The left side becomes \((I(x)\,y)'\).</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find the integrating factor for each equation. Do not solve. Assume that \(x &gt; 0\).</p>
+    <p>(a) \(\dfrac{dy}{dx} - 5y = x^2\) &nbsp;&nbsp; (b) \(x\dfrac{dy}{dx} + 4y = 1\)</p>
+    <p>(c) \(\dfrac{dy}{dx} = 2xy + e^x\)</p>
+    <p>(d) \((x^2 + 1)\dfrac{dy}{dx} + 2xy = 3x^2\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">\(P(x) = -5\), so \(I(x) = e^{-5x}\)</span></li>
+        <li><span class="step">Part (b)</span><span class="work">divide by \(x\) first. \(P(x) = \dfrac4x\), so \(I(x) = e^{4\ln x} = x^4\)</span></li>
+        <li><span class="step">Part (c)</span><span class="work">move \(2xy\) to the left side first. \(P(x) = -2x\), so \(I(x) = e^{-x^2}\)</span></li>
+        <li><span class="step">Part (d)</span><span class="work">divide by \(x^2 + 1\) first. \(P(x) = \dfrac{2x}{x^2 + 1}\). Substitute \(u = x^2 + 1\): \[\int P(x)\,dx = \ln(x^2 + 1)\]\[I(x) = e^{\ln(x^2 + 1)} = x^2 + 1\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) e<sup>&minus;5x</sup> &nbsp; (b) x&#8308; &nbsp; (c) e<sup>u</sup>, where u = &minus;x&sup2; &nbsp; (d) x&sup2; + 1</p>
+      <p>In part (d), we divided the equation by \(x^2 + 1\), and now we should multiply it by the same \(x^2 + 1\). So the original equation was fine: its left side was already the derivative of \((x^2 + 1)y\).</p>
+    </div>
+  </details>
+</section>
+
+<section id="ivp">
+  <h2><span class="marker">11.2 &middot; Practice</span>Initial value problems</h2>
+
+  <div class="problem">
+    <p><strong>2.</strong> Solve the initial value problem \((x^2 + 1)\dfrac{dy}{dx} + 2xy = 3x^2\), \(\;y(0) = 4\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">as we saw in problem 1(d), this is \[\left((x^2 + 1)y\right)' = 3x^2\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[(x^2 + 1)y = x^3 + C\]</span></li>
+        <li><span class="step">Condition</span><span class="work">plug in \(x = 0\) and \(y = 4\) now, before dividing: \[1\cdot 4 = 0 + C, \quad C = 4\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[y = \frac{x^3 + 4}{x^2 + 1}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = (x&sup3; + 4)/(x&sup2; + 1)</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">When to find the constant</p>
+    <p>We can find \(C\) right after the integration, or at the very end. Both ways give the same answer, but the first one is often easier.</p>
+  </div>
+</section>
+
+<section id="applications">
+  <h2><span class="marker">11.2 &middot; Application</span>What comes in and what goes out</h2>
+
+  <p>Many quantities in biology change for two reasons: something comes in, and something goes out. Then</p>
+
+  <div class="card">
+    <p class="card-label">Balance</p>
+    <ul class="keys">
+      <li>rate of change = rate in &minus; rate out</li>
+    </ul>
+  </div>
+
+  <h3>A pill</h3>
+
+  <div class="problem">
+    <p><strong>3.</strong> You take a pill with 30 mg of medicine. After \(t\) hours, it releases medicine into the blood at the rate \(30e^{-t}\) mg per hour. At the same time, the body removes medicine from the blood at a rate equal to 0.5 times the amount that is there.</p>
+    <p>(a) Find the amount \(M(t)\) of medicine in the blood.</p>
+    <p>(b) When is this amount the greatest?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Equation</span><span class="work">rate in minus rate out: \[\frac{dM}{dt} = 30e^{-t} - 0.5M\]At the beginning there is no medicine in the blood, so \(M(0) = 0\).</span></li>
+        <li><span class="step">Factor</span><span class="work">move \(0.5M\) to the left side: \[\frac{dM}{dt} + 0.5M = 30e^{-t}\]\(P = 0.5\), so \(I(t) = e^{0.5t}\)</span></li>
+        <li><span class="step">Multiply</span><span class="work">\[\left(e^{0.5t}M\right)' = 30e^{-t}e^{0.5t} = 30e^{-0.5t}\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[e^{0.5t}M = -60e^{-0.5t} + C\]When \(t = 0\), this is \(0 = -60 + C\), so \(C = 60\).</span></li>
+        <li><span class="step">Solve</span><span class="work">multiply by \(e^{-0.5t}\): \[M = 60e^{-0.5t} - 60e^{-t}\]</span></li>
+        <li><span class="step">Maximum</span><span class="work">\[M' = -30e^{-0.5t} + 60e^{-t} = 0\]So \(60e^{-t} = 30e^{-0.5t}\). Divide by \(60e^{-0.5t}\): \[e^{-0.5t} = \frac12, \quad t = 2\ln 2 \approx 1.4\]Then \(e^{-t} = \dfrac14\), and \(M = 60\cdot\dfrac12 - 60\cdot\dfrac14 = 15\).</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) M = 60e<sup>&minus;0.5t</sup> &minus; 60e<sup>&minus;t</sup> &nbsp; (b) after about 1.4 hours; there are 15 mg in the blood</p>
+      <p>The pill has 30 mg, because \(\int_0^\infty 30e^{-t}\,dt = 30\). But there are never more than 15 mg in the blood at the same time.</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 300 196" role="img" aria-label="The amount of medicine in the blood. It starts at 0, rises to the maximum of 15 mg at about 1.4 hours, and then slowly decreases toward 0">
+          <path class="axis" d="M28 160H288M44 172V14"/>
+          <path class="mark" d="M292 160l-8 -4.5v9zM44 10l-4.5 8h9z"/>
+          <text class="label" x="290" y="178" style="text-anchor:end">t</text>
+          <text class="label" x="53" y="22">M</text>
+          <path class="curve" d="M44 160L47.4 136L50.7 115.7L54.1 98.7L57.5 84.6L60.8 73L64.2 63.7L67.6 56.2L70.9 50.5L74.3 46.2L77.7 43.2L81 41.2L84.4 40.2L87.8 40L91.1 40.5L94.5 41.6L97.9 43.1L101.2 45.1L104.6 47.3L107.9 49.9L111.3 52.6L114.7 55.6L118 58.6L121.4 61.8L124.8 65L128.1 68.3L131.5 71.5L134.9 74.8L138.2 78L141.6 81.2L145 84.3L148.3 87.4L151.7 90.4L155.1 93.3L158.4 96.2L161.8 98.9L165.2 101.6L168.5 104.2L171.9 106.7L175.3 109.2L178.6 111.5L182 113.8L185.4 115.9L188.7 118L192.1 120L195.5 121.9L198.8 123.7L202.2 125.5L205.6 127.2L208.9 128.8L212.3 130.3L215.7 131.8L219 133.2L222.4 134.5L225.7 135.8L229.1 137L232.5 138.1L235.8 139.2L239.2 140.3L242.6 141.3L245.9 142.2L249.3 143.1L252.7 144L256 144.8L259.4 145.6L262.8 146.3L266.1 147L269.5 147.7L272.9 148.3L276.2 148.9L279.6 149.5"/>
+          <path class="helper" d="M44 40L87 40"/>
+          <path class="helper" d="M87 40L87 160"/>
+          <circle class="dot" cx="87" cy="40" r="4.2"/>
+          <text class="label" x="38" y="45" style="text-anchor:end">15</text>
+          <text class="label" x="87" y="178" style="text-anchor:middle">1.4</text>
+        </svg>
+        <figcaption>The amount of medicine in the blood (in mg) after t hours.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <p>This equation cannot be solved by separation of variables, because the right side contains both \(t\) and \(M\), and it cannot be factored.</p>
+
+  <h3>An island</h3>
+
+  <div class="problem">
+    <p><strong>4.</strong> Every year, 10% of the birds on an island die, and 20 new birds arrive from other places. Now there are 50 birds. How many will there be after \(t\) years? What will happen in the long run?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Equation</span><span class="work">\[\frac{dy}{dt} = 20 - 0.1y, \quad y(0) = 50\]</span></li>
+        <li><span class="step">Factor</span><span class="work">\(\dfrac{dy}{dt} + 0.1y = 20\), so \(I(t) = e^{0.1t}\)</span></li>
+        <li><span class="step">Multiply</span><span class="work">\[\left(e^{0.1t}y\right)' = 20e^{0.1t}\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[e^{0.1t}y = 200e^{0.1t} + C\]When \(t = 0\), this is \(50 = 200 + C\), so \(C = -150\).</span></li>
+        <li><span class="step">Solve</span><span class="work">\[y = 200 - 150e^{-0.1t}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = 200 &minus; 150e<sup>&minus;0.1t</sup>; the population approaches 200</p>
+      <p>The limit makes sense: when there are 200 birds, 10% of them is 20, exactly as many as arrive.</p>
+      <p>This is limited growth from section 11.1. Indeed, \(20 - 0.1y = 0.1(200 - y)\), so \(k = 0.1\) and \(N = 200\). We could solve it by separation of variables as well.</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 180" role="img" aria-label="The number of birds on the island. It starts at 50 and approaches 200 from below">
+          <path class="axis" d="M28 150H224M44 162V12"/>
+          <path class="mark" d="M228 150l-8 -4.5v9zM44 8l-4.5 8h9z"/>
+          <text class="label" x="226" y="168" style="text-anchor:end">t</text>
+          <text class="label" x="53" y="20">y</text>
+          <path class="helper" d="M44 40L218 40"/>
+          <path class="curve" d="M44 122.5L46.9 117.5L49.8 112.8L52.6 108.4L55.5 104.3L58.4 100.4L61.2 96.7L64.1 93.3L67 90L69.9 87L72.8 84.2L75.6 81.5L78.5 79L81.4 76.6L84.2 74.4L87.1 72.3L90 70.4L92.9 68.5L95.8 66.8L98.6 65.2L101.5 63.6L104.4 62.2L107.2 60.9L110.1 59.6L113 58.4L115.9 57.3L118.8 56.2L121.6 55.3L124.5 54.3L127.4 53.5L130.2 52.7L133.1 51.9L136 51.2L138.9 50.5L141.8 49.9L144.6 49.3L147.5 48.7L150.4 48.2L153.2 47.7L156.1 47.2L159 46.8L161.9 46.4L164.8 46L167.6 45.6L170.5 45.3L173.4 45L176.2 44.7L179.1 44.4L182 44.1L184.9 43.9L187.8 43.6L190.6 43.4L193.5 43.2L196.4 43L199.2 42.8L202.1 42.7L205 42.5L207.9 42.3L210.8 42.2L213.6 42.1L216.5 41.9"/>
+          <circle class="dot" cx="44" cy="122.5" r="4.2"/>
+          <text class="label" x="38" y="45" style="text-anchor:end">200</text>
+          <text class="label" x="36" y="127.5" style="text-anchor:end">50</text>
+        </svg>
+        <figcaption>The number of birds after t years.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="method">
+  <h2><span class="marker">11.2 &middot; Review</span>Separable or linear?</h2>
+
+  <p>When you see a differential equation, ask two questions.</p>
+
+  <ul>
+    <li>Can the right side be factored into a part with \(x\) and a part with \(y\)? Then it is <strong>separable</strong>.</li>
+    <li>Does it have the form \(\dfrac{dy}{dx} + P(x)y = Q(x)\)? Then it is <strong>linear</strong>.</li>
+  </ul>
+
+  <div class="problem">
+    <p><strong>5.</strong> Are these equations separable, linear, both, or neither?</p>
+    <p>(a) \(\dfrac{dy}{dx} = xy^2\) &nbsp;&nbsp; (b) \(\dfrac{dy}{dx} = x^2 + \dfrac{y}{x}\)</p>
+    <p>(c) \(\dfrac{dy}{dx} = 3y + 6\) &nbsp;&nbsp; (d) \(\dfrac{dy}{dx} = x^2 + y^2\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">separable: \(y^{-2}\,dy = x\,dx\). Not linear, because of \(y^2\).</span></li>
+        <li><span class="step">Part (b)</span><span class="work">linear: \(\dfrac{dy}{dx} - \dfrac1x\,y = x^2\). Not separable.</span></li>
+        <li><span class="step">Part (c)</span><span class="work">both. We can factor \(3(y + 2)\), or write \(\dfrac{dy}{dx} - 3y = 6\).</span></li>
+        <li><span class="step">Part (d)</span><span class="work">neither. We cannot factor \(x^2 + y^2\), and it is not linear because of \(y^2\).</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) separable &nbsp; (b) linear &nbsp; (c) both &nbsp; (d) neither</p>
+    </div>
+  </details>
+
+  <p>What can we do with an equation like (d)? There is no nice formula for its solution. But we can still find the solution approximately. This is the topic of section 11.3.</p>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Solve the initial value problem \(x\dfrac{dy}{dx} - y = x^3\), \(\;y(1) = 2\), where \(x &gt; 0\). You should get \(y = \dfrac{x^3}{2} + \dfrac{3x}{2}\).</li>
+    <li>Solve problem 4 again, by separation of variables.</li>
+    <li>Review the equation of a tangent line. The method in the next class is based on tangent lines.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 11.2, part 2</p>
+</footer>
+
+</div>
+</body>
+</html>

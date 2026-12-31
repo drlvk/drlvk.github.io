@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 9.3 &mdash; Maxima and minima, part 2</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: second of two classes for section 9.3, about 60 minutes because of the quiz. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Maxima and minima, part 2</h1>
+  <p class="standfirst">Section 9.3, second class. Functions with several critical points, and word problems with two variables: the least amount of glass for an aquarium, and the line that fits the data best.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#warmup">Warm-up</a>
+  <a href="#several">Several points</a>
+  <a href="#applications">Applications</a>
+  <a href="#additional">Additional</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="warmup">
+  <h2><span class="marker">9.3 &middot; Warm-up</span>The test, once more</h2>
+
+  <p>To classify a critical point, we use \(D = f_{xx}f_{yy} - (f_{xy})^2\). If \(D &lt; 0\), it is a saddle point. If \(D &gt; 0\), it is a relative extremum, and the sign of \(f_{xx}\) shows which kind: positive means a minimum, negative means a maximum.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> A function has a critical point with the following second derivatives. What kind of point is it?</p>
+    <p>(a) \(f_{xx} = 3\), \(f_{yy} = 2\), \(f_{xy} = -1\)</p>
+    <p>(b) \(f_{xx} = -1\), \(f_{yy} = -6\), \(f_{xy} = 2\)</p>
+    <p>(c) \(f_{xx} = 4\), \(f_{yy} = 1\), \(f_{xy} = 2\)</p>
+    <p>(d) \(f_{xx} = 1\), \(f_{yy} = -3\), and we don&rsquo;t know \(f_{xy}\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">\(D = 6 - 1 = 5 &gt; 0\) and \(f_{xx} &gt; 0\), a relative minimum</span></li>
+        <li><span class="step">Part (b)</span><span class="work">\(D = 6 - 4 = 2 &gt; 0\) and \(f_{xx} &lt; 0\), a relative maximum</span></li>
+        <li><span class="step">Part (c)</span><span class="work">\(D = 4 - 4 = 0\), no information</span></li>
+        <li><span class="step">Part (d)</span><span class="work">\(D = -3 - (f_{xy})^2\). A square cannot be negative, so \(D &lt; 0\). This is a saddle point.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) relative minimum &nbsp; (b) relative maximum &nbsp; (c) no information &nbsp; (d) saddle point</p>
+      <p>In part (d), the slice in the \(x\)-direction bends up, and the slice in the \(y\)-direction bends down. This already makes it a saddle.</p>
+    </div>
+  </details>
+</section>
+
+<section id="several">
+  <h2><span class="marker">9.3 &middot; Practice</span>Several critical points</h2>
+
+  <p>The hardest step is usually to solve the system of equations. When we can factor one of the equations, we get several cases.</p>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find and classify the critical points of</p>
+    <p>\(f(x, y) = 3x^2y + y^3 - 3x^2 - 3y^2 + 2\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">\[f_x = 6xy - 6x\]\[f_y = 3x^2 + 3y^2 - 6y\]</span></li>
+        <li><span class="step">Step 2</span><span class="work">the first equation can be factored: \[6x(y - 1) = 0\]So either \(x = 0\) or \(y = 1\).</span></li>
+        <li><span class="step">Case 1</span><span class="work">\(x = 0\). Plug this into the second equation: \[3y^2 - 6y = 3y(y - 2) = 0\]So \(y = 0\) or \(y = 2\). The points are \((0, 0)\) and \((0, 2)\).</span></li>
+        <li><span class="step">Case 2</span><span class="work">\(y = 1\). Plug this into the second equation: \[3x^2 + 3 - 6 = 0, \quad x^2 = 1\]So \(x = 1\) or \(x = -1\). The points are \((1, 1)\) and \((-1, 1)\).</span></li>
+        <li><span class="step">Step 3</span><span class="work">\(f_{xx} = 6y - 6\), \(\;f_{yy} = 6y - 6\), \(\;f_{xy} = 6x\) \[D = (6y - 6)^2 - 36x^2\]</span></li>
+        <li><span class="step">First point</span><span class="work">at \((0, 0)\): \(\;D = 36\) and \(f_{xx} = -6\), a relative maximum, \(f(0, 0) = 2\)</span></li>
+        <li><span class="step">Second point</span><span class="work">at \((0, 2)\): \(\;D = 36\) and \(f_{xx} = 6\), a relative minimum, \(f(0, 2) = -2\)</span></li>
+        <li><span class="step">Other two</span><span class="work">at \((1, 1)\) and \((-1, 1)\): \(\;D = -36\), saddle points</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>relative maximum 2 at (0, 0); relative minimum &minus;2 at (0, 2); saddle points at (1, 1) and (&minus;1, 1)</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Caution</p>
+    <p>The numbers \(x = 0\) and \(y = 1\) both came from the first equation. They don&rsquo;t form a critical point \((0, 1)\). Indeed, \(f_y(0, 1) = 3 - 6 = -3\), which is not 0. A critical point must satisfy both equations.</p>
+  </div>
+
+  <p>Recall the level curves from section 9.1. They show us the critical points on a map, without any calculations.</p>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 330 272" role="img" aria-label="Level curves of the function from problem 2. Closed curves surround the maximum at (0, 0) and the minimum at (0, 2). The level curves for the value 0 are a horizontal line and an ellipse, which cross at the two saddle points (1, 1) and (negative 1, 1)">
+      <path class="axis" d="M14 202H296M150 266V8"/>
+      <path class="mark" d="M300 202l-8 -4.5v9zM150 4l-4.5 8h9z"/>
+      <text class="label" x="298" y="220" style="text-anchor:end">x</text>
+      <text class="label" x="159" y="16">y</text>
+      <path class="axis" d="M141.3 122.7L138.8 122.4L135.8 122L133.3 121.6L130.8 121.1L128.3 120.4L125.8 119.6L123.9 118.9L121.5 117.8L119.6 116.8L117.8 115.6L115.9 114.1L114.4 112.7L112.9 110.9L111.6 109L110.6 107.1L109.7 104.8L109.1 102.8L108.5 99.7L108.2 97.2L108.1 94.1L108.2 91L108.5 88.5L108.9 85.4L109.4 83L110.1 80.5L110.8 78L111.6 75.7L112.3 73.7L113.4 71.2L114.2 69.3L115.3 67.2L116.5 65L117.6 63.1L118.9 61.3L120.2 59.4L121.5 57.7L122.7 56.2L124.3 54.4L125.8 52.9L127.5 51.3L129 50.1L130.8 48.7L132.6 47.4L134.5 46.3L136.8 45.1L138.8 44.3L141.3 43.4L143.8 42.8L146.3 42.3L149.4 42.1L152.5 42.2L155.6 42.6L158.1 43.2L160.2 43.9L162.4 44.8L164.5 45.8L166.7 47L168.6 48.2L170.3 49.5L171.8 50.7L173.6 52.3L175.1 53.8L176.7 55.5L177.9 56.9L179.4 58.8L180.7 60.6L182 62.5L183.1 64.4L184.2 66.2L185.3 68.4L186.4 70.6L187.2 72.5L188.1 74.9L189 77.4L189.7 79.6L190.3 81.9L190.9 84.6L191.4 87.3L191.7 89.8L191.9 92.9L191.9 96L191.6 99.1L191.2 101.6L190.6 104L189.7 106.4L188.7 108.4L187.6 110.2L186.1 112.1L184.7 113.6L182.9 115.2L181 116.4L179.1 117.5L177.3 118.4L174.8 119.4L172.6 120.2L170.4 120.8L167.7 121.4L164.9 121.9L162.4 122.3L159.3 122.6L156.8 122.8L153.7 123L150.6 123L147.5 123L144.4 122.9L141.3 122.7z"/>
+      <path class="axis" d="M144.3 237.3L146.9 237.7L150 237.9L153.1 237.7L155.7 237.3L158.3 236.7L160.5 236L163 234.9L164.9 234L166.7 233L168.6 231.7L170.5 230.4L172.3 228.8L173.9 227.4L175.4 225.9L176.8 224.3L178.4 222.5L179.8 220.7L181 219L182.2 217.1L183.5 215L184.5 213.2L185.5 211.3L186.6 208.9L187.4 207L188.4 204.5L189.1 202.5L189.8 200.1L190.4 197.7L191 195.2L191.5 192.1L191.7 189.6L191.9 186.5L191.9 183.4L191.5 180.3L191.1 177.8L190.4 175.3L189.6 173.5L188.4 171.1L187.2 169.2L186 167.7L184.3 166L182.8 164.8L181 163.6L178.8 162.3L176.7 161.3L174.5 160.5L172.3 159.8L169.8 159.1L167.4 158.5L164.3 158L161.8 157.6L159.1 157.4L156.2 157.1L153.1 157L150 157L146.9 157L143.8 157.1L140.9 157.4L138.2 157.6L135.7 158L132.6 158.5L130.2 159.1L127.7 159.8L125.5 160.5L123.3 161.3L121.2 162.3L119 163.6L117.2 164.8L115.7 166L114 167.7L112.8 169.2L111.6 171.1L110.4 173.5L109.6 175.3L108.9 177.8L108.5 180.3L108.1 183.4L108.1 186.5L108.3 189.6L108.5 192.1L109 195.2L109.6 197.7L110.2 200.1L110.9 202.5L111.6 204.5L112.6 207L113.4 208.9L114.5 211.3L115.5 213.2L116.5 215L117.8 217.1L119 219L120.2 220.7L121.6 222.5L123.2 224.3L124.6 225.9L126.1 227.4L127.7 228.8L129.5 230.4L131.4 231.7L133.3 233L135.1 234L137 234.9L139.5 236L141.7 236.7L144.3 237.3z"/>
+      <path class="helper" d="M173.4 260.9L175.4 259.9L177.3 258.8L179.1 257.7L181 256.5L182.9 255.2L184.7 253.8L186.6 252.3L188.2 251L189.7 249.7L191.5 248L192.9 246.6L194.6 244.9L196 243.5L197.7 241.7L199 240.2L200.4 238.6L201.9 236.7L203.3 235L204.6 233.4L205.8 231.8L207.2 229.9L208.5 228L209.8 226.2L211.1 224.3L212.4 222.5L213.6 220.6L214.8 218.7L216 216.9L217.2 215L218.3 213.2L219.5 211.3L220.7 209.3L221.9 207.2L223.2 205.2L224.3 203.2L225.5 201.4L226.6 199.5L227.7 197.7L228.9 195.8L230.1 193.9L231.2 192.1L232.5 190.2L233.7 188.4L235 186.5L236.3 184.6L237.7 182.8L239.1 180.9L240.5 179.2L241.8 177.7L243.4 176L244.9 174.4L246.4 172.9L248 171.4L249.8 169.8L251.3 168.5L252.9 167.3L254.8 165.9L256.6 164.7L258.5 163.5L260.5 162.3L262.8 161.1L264.7 160.2L266.8 159.2L269 158.3L271.4 157.4L273.4 156.6L275.9 155.8L278.3 155"/>
+      <path class="helper" d="M19.8 154.5L22.3 155.2L24.8 156L27 156.7L29.1 157.5L31.6 158.5L33.4 159.3L35.9 160.5L37.8 161.4L39.6 162.4L41.6 163.6L43.6 164.8L45.4 166L47.1 167.3L48.9 168.7L50.8 170.3L52.3 171.6L53.9 173.1L55.5 174.7L57 176.3L58.3 177.8L59.9 179.7L61.3 181.5L62.6 183.1L63.8 184.8L65.1 186.6L66.3 188.4L67.5 190.2L68.8 192.1L70 194.1L71.3 196L72.5 198L73.7 200.1L74.9 202L76 203.9L77.2 205.7L78.3 207.6L79.4 209.4L80.6 211.3L81.8 213.3L83 215.3L84.3 217.3L85.5 219.2L86.8 221.1L88 223L89.2 224.8L90.5 226.6L91.7 228.4L93 230.1L94.2 231.8L95.6 233.6L97.1 235.5L98.5 237.3L99.8 238.8L101.2 240.4L102.9 242.3L104.1 243.6L105.8 245.4L107.2 246.8L109 248.5L110.4 249.7L112.2 251.3L114 252.8L115.7 254.1L117.4 255.3L119.2 256.6L121.1 257.8L123.1 259L125.2 260.2"/>
+      <path class="helper" d="M19.8 125.5L22.3 124.8L24.8 124L27 123.3L29.1 122.5L31.6 121.5L33.4 120.7L35.9 119.5L37.8 118.6L39.6 117.6L41.6 116.4L43.6 115.2L45.4 114L47.1 112.7L48.9 111.3L50.8 109.7L52.3 108.4L53.9 106.9L55.5 105.3L57 103.7L58.3 102.2L59.9 100.3L61.3 98.5L62.6 96.9L63.8 95.2L65.1 93.4L66.3 91.6L67.5 89.8L68.8 87.9L70 85.9L71.3 84L72.5 82L73.7 79.9L74.9 78L76 76.1L77.2 74.3L78.3 72.4L79.4 70.6L80.6 68.7L81.8 66.7L83 64.7L84.3 62.7L85.5 60.8L86.8 58.9L88 57L89.2 55.2L90.5 53.4L91.7 51.6L93 49.9L94.2 48.2L95.6 46.4L97.1 44.5L98.5 42.7L99.8 41.2L101.2 39.6L102.9 37.7L104.1 36.4L105.8 34.6L107.2 33.2L109 31.5L110.4 30.3L112.2 28.7L114 27.2L115.7 25.9L117.4 24.7L119.2 23.4L121.1 22.2L123.1 21L125.2 19.8"/>
+      <path class="helper" d="M173.4 19.1L175.4 20.1L177.3 21.2L179.1 22.3L181 23.5L182.9 24.8L184.7 26.2L186.6 27.7L188.2 29L189.7 30.3L191.5 32L192.9 33.4L194.6 35.1L196 36.5L197.7 38.3L199 39.8L200.4 41.4L201.9 43.3L203.3 45L204.6 46.6L205.8 48.2L207.2 50.1L208.5 52L209.8 53.8L211.1 55.7L212.4 57.5L213.6 59.4L214.8 61.3L216 63.1L217.2 65L218.3 66.8L219.5 68.7L220.7 70.7L221.9 72.8L223.2 74.8L224.3 76.8L225.5 78.6L226.6 80.5L227.7 82.3L228.9 84.2L230.1 86.1L231.2 87.9L232.5 89.8L233.7 91.6L235 93.5L236.3 95.4L237.7 97.2L239.1 99.1L240.5 100.8L241.8 102.3L243.4 104L244.9 105.6L246.4 107.1L248 108.6L249.8 110.2L251.3 111.5L252.9 112.7L254.8 114.1L256.6 115.3L258.5 116.5L260.5 117.7L262.8 118.9L264.7 119.8L266.8 120.8L269 121.7L271.4 122.6L273.4 123.4L275.9 124.2L278.3 125"/>
+      <path class="helper" d="M204 260.9L205.8 259.1L207.1 257.8L208.9 256L210.1 254.7L211.8 252.8L213.2 251.3L214.6 249.7L216.2 247.9L217.6 246.3L218.8 244.8L220.3 242.9L221.8 241.1L223.2 239.3L224.4 237.7L225.7 236.1L227.1 234.2L228.5 232.4L229.9 230.5L231.2 228.7L232.5 227L233.7 225.3L234.9 223.6L236.2 221.8L237.6 220L238.9 218.1L240.3 216.3L241.7 214.4L243 212.6L244.2 211L245.5 209.3L246.8 207.6L248.3 205.7L249.7 203.9L251.1 202.2L252.3 200.7L253.8 198.9L255.4 197.1L256.6 195.7L258.2 193.9L259.7 192.3L261.2 190.8L262.8 189.2L264.3 187.7L265.9 186.2L267.7 184.6L269.2 183.4L270.9 182L272.8 180.5L274.6 179.1L276.4 177.8L278.2 176.6L280.1 175.3"/>
+      <path class="helper" d="M19.8 175.2L21.7 176.5L23.5 177.7L25.3 179.1L27 180.3L28.6 181.5L30.3 183L32.2 184.6L33.7 185.9L35.3 187.4L37 189L38.4 190.4L40 192.1L41.5 193.6L42.9 195.2L44.6 197L45.8 198.5L47.2 200.1L48.8 202L50.2 203.8L51.4 205.3L52.7 207L54.1 208.8L55.5 210.7L56.9 212.5L58.2 214.3L59.5 216L60.7 217.7L62 219.4L63.3 221.2L64.7 223.1L66 224.9L67.4 226.8L68.8 228.7L70 230.4L71.3 232L72.5 233.7L73.9 235.5L75.3 237.3L76.7 239.2L78.1 240.9L79.3 242.5L80.7 244.2L82.2 246L83.7 247.7L84.9 249.2L86.5 251L88 252.7L89.3 254.1L91.1 255.9L92.3 257.3L94.1 259L95.4 260.3"/>
+      <path class="helper" d="M19.8 104.8L21.7 103.5L23.5 102.3L25.3 100.9L27 99.7L28.6 98.5L30.3 97L32.2 95.4L33.7 94.1L35.3 92.6L37 91L38.4 89.6L40 87.9L41.5 86.4L42.9 84.8L44.6 83L45.8 81.5L47.2 79.9L48.8 78L50.2 76.2L51.4 74.7L52.7 73L54.1 71.2L55.5 69.3L56.9 67.5L58.2 65.7L59.5 64L60.7 62.3L62 60.6L63.3 58.8L64.7 56.9L66 55.1L67.4 53.2L68.8 51.3L70 49.6L71.3 48L72.5 46.3L73.9 44.5L75.3 42.7L76.7 40.8L78.1 39.1L79.3 37.5L80.7 35.8L82.2 34L83.7 32.3L84.9 30.8L86.5 29L88 27.3L89.3 25.9L91.1 24.1L92.3 22.7L94.1 21L95.4 19.7"/>
+      <path class="helper" d="M204 19.1L205.8 20.9L207.1 22.2L208.9 24L210.1 25.3L211.8 27.2L213.2 28.7L214.6 30.3L216.2 32.1L217.6 33.7L218.8 35.2L220.3 37.1L221.8 38.9L223.2 40.7L224.4 42.3L225.7 43.9L227.1 45.8L228.5 47.6L229.9 49.5L231.2 51.3L232.5 53L233.7 54.7L234.9 56.4L236.2 58.2L237.6 60L238.9 61.9L240.3 63.7L241.7 65.6L243 67.4L244.2 69L245.5 70.7L246.8 72.4L248.3 74.3L249.7 76.1L251.1 77.8L252.3 79.3L253.8 81.1L255.4 82.9L256.6 84.3L258.2 86.1L259.7 87.7L261.2 89.2L262.8 90.8L264.3 92.3L265.9 93.8L267.7 95.4L269.2 96.6L270.9 98L272.8 99.5L274.6 100.9L276.4 102.2L278.2 103.4L280.1 104.7"/>
+      <path class="curve" d="M19.8 140L280.2 140"/>
+      <path class="curve" d="M212 140L211.8 131.6L211.2 123.2L210.3 114.9L209 106.8L207.3 98.9L205.2 91.2L202.9 83.9L200.2 76.9L197.1 70.3L193.8 64.1L190.3 58.3L186.4 53.1L182.4 48.4L178.1 44.3L173.7 40.8L169.2 37.9L164.5 35.6L159.7 33.9L154.9 32.9L150 32.6L145.1 32.9L140.3 33.9L135.5 35.6L130.8 37.9L126.3 40.8L121.9 44.3L117.6 48.4L113.6 53.1L109.7 58.3L106.2 64.1L102.9 70.3L99.8 76.9L97.1 83.9L94.8 91.2L92.7 98.9L91 106.8L89.7 114.9L88.8 123.2L88.2 131.6L88 140L88.2 148.4L88.8 156.8L89.7 165.1L91 173.2L92.7 181.1L94.8 188.8L97.1 196.1L99.8 203.1L102.9 209.7L106.2 215.9L109.7 221.7L113.6 226.9L117.6 231.6L121.9 235.7L126.3 239.2L130.8 242.1L135.5 244.4L140.3 246.1L145.1 247.1L150 247.4L154.9 247.1L159.7 246.1L164.5 244.4L169.2 242.1L173.7 239.2L178.1 235.7L182.4 231.6L186.4 226.9L190.3 221.7L193.8 215.9L197.1 209.7L200.2 203.1L202.9 196.1L205.2 188.8L207.3 181.1L209 173.2L210.3 165.1L211.2 156.8L211.8 148.4z"/>
+      <circle class="dot" cx="150" cy="202" r="4.2"/>
+      <circle class="dot" cx="150" cy="78" r="4.2"/>
+      <circle class="dot" cx="212" cy="140" r="4.2"/>
+      <circle class="dot" cx="88" cy="140" r="4.2"/>
+      <text class="label-key" x="242" y="133" style="text-anchor:middle">saddle</text>
+      <text class="label-key" x="58" y="133" style="text-anchor:middle">saddle</text>
+      <text class="label-key" x="157" y="196">max</text>
+      <text class="label-key" x="157" y="72">min</text>
+    </svg>
+    <figcaption>Level curves of the function in problem 2. The solid red line and ellipse correspond to the value 0.</figcaption>
+  </figure>
+
+  <ul>
+    <li>Near a relative maximum or minimum, the level curves are closed curves around the point.</li>
+    <li>At a saddle point, a level curve crosses itself.</li>
+  </ul>
+
+  <p>On a hiking map, these are the peaks, the pits, and the mountain passes.</p>
+</section>
+
+<section id="applications">
+  <h2><span class="marker">9.3 &middot; Application</span>Word problems with two variables</h2>
+
+  <p>The strategy is the same as in section 6.2: write the objective function, use the other information to eliminate the extra variables, find the critical point, and check that it is what we need. The difference is that now we can have two variables left.</p>
+
+  <h3>The aquarium</h3>
+
+  <div class="problem">
+    <p><strong>3.</strong> An aquarium has a rectangular base and no top. Its volume should be 4 cubic feet. Which dimensions require the least amount of glass?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Objective</span><span class="work">we want to minimize the area of glass. In section 9.1 we found that \[S = xy + 2xz + 2yz\]</span></li>
+        <li><span class="step">Eliminate</span><span class="work">the volume is \(xyz = 4\), so \(z = \dfrac{4}{xy}\). Plug this in: \[S = xy + \frac{8}{y} + \frac{8}{x}\]where \(x &gt; 0\) and \(y &gt; 0\)</span></li>
+        <li><span class="step">Derivatives</span><span class="work">\[S_x = y - \frac{8}{x^2}, \quad S_y = x - \frac{8}{y^2}\]</span></li>
+        <li><span class="step">Solve</span><span class="work">from the first equation, \(y = \dfrac{8}{x^2}\). Then \(\dfrac{8}{y^2} = 8\cdot\dfrac{x^4}{64} = \dfrac{x^4}{8}\), and the second equation becomes \[x = \frac{x^4}{8}, \quad x^3 = 8, \quad x = 2\]Then \(y = \dfrac{8}{2^2} = 2\), and \(z = \dfrac{4}{2\cdot 2} = 1\).</span></li>
+        <li><span class="step">Test</span><span class="work">\(S_{xx} = \dfrac{16}{x^3} = 2\), \(\;S_{yy} = \dfrac{16}{y^3} = 2\), \(\;S_{xy} = 1\) \[D = 2\cdot 2 - 1^2 = 3 &gt; 0\]and \(S_{xx} &gt; 0\). This is a relative minimum.</span></li>
+        <li><span class="step">Area</span><span class="work">\[S = 2\cdot 2 + \frac82 + \frac82 = 12\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>the base is 2 ft by 2 ft, the height is 1 ft; 12 square feet of glass</p>
+      <p>This time we could divide by \(x\), because the length of an aquarium is not 0.</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 150" role="img" aria-label="An open box with a square base 2 by 2 and height 1">
+          <path class="box" d="M118 62L66.1 93.9L66.1 47.9L118 16z"/>
+          <path class="box" d="M118 62L193.9 83.8L193.9 37.8L118 16z"/>
+          <path class="box" d="M66.1 93.9L142 115.7L142 69.7L66.1 47.9z"/>
+          <path class="box" d="M193.9 83.8L142 115.7L142 69.7L193.9 37.8z"/>
+          <text class="label" x="96" y="119.8" style="text-anchor:middle">2</text>
+          <text class="label" x="178" y="114.8" style="text-anchor:middle">2</text>
+          <text class="label" x="201.9" y="65.8">1</text>
+        </svg>
+        <figcaption>The optimal aquarium. Its height is half of the side of the base.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <p>We found a <strong>relative</strong> minimum. Is it the absolute minimum? Here it is: when \(x\) or \(y\) is very small or very large, a lot of glass is needed. In word problems, if there is only one critical point, and it is a relative minimum or maximum, then it is usually the absolute one.</p>
+
+  <div class="note">
+    <p class="card-label">Usually, but not always</p>
+    <p>For one variable, the critical point theorem (section 6.1) says that one critical number is enough. This theorem is <strong>not true</strong> for two variables. For example, \(f(x, y) = x^2 + y^2(1 - x)^3\) has only one critical point, \((0, 0)\), and it is a relative minimum with the value 0. But \(f(4, 2) = 16 + 4\cdot(-27) = -92\).</p>
+  </div>
+
+  <h3>The line of best fit</h3>
+
+  <div class="problem">
+    <p><strong>4.</strong> A biologist measures the height of a plant once a week. At \(x = 0\), 1, and 2 weeks, the height is 1, 2, and 6 cm. Which line \(y = mx + b\) fits these data best?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Errors</span><span class="work">at \(x = 0\) the line gives \(b\), and the error is \(b - 1\). At \(x = 1\) the error is \(m + b - 2\). At \(x = 2\) it is \(2m + b - 6\).</span></li>
+        <li><span class="step">Objective</span><span class="work">some errors are positive and some are negative, so they could cancel out. This is why we add their squares: \[S = (b-1)^2 + (m+b-2)^2\]\[{} + (2m+b-6)^2\]The variables are \(m\) and \(b\).</span></li>
+        <li><span class="step">Derivatives</span><span class="work">use the chain rule: \[S_m = 2(m+b-2)\]\[{} + 2(2m+b-6)\cdot 2\]\[= 10m + 6b - 28\]\[S_b = 2(b-1) + 2(m+b-2)\]\[{} + 2(2m+b-6)\]\[= 6m + 6b - 18\]</span></li>
+        <li><span class="step">Solve</span><span class="work">subtract the second equation from the first one: \(4m - 10 = 0\), so \(m = 2.5\). Then \(6b = 18 - 15 = 3\), and \(b = 0.5\).</span></li>
+        <li><span class="step">Test</span><span class="work">\[S_{mm} = 10, \quad S_{bb} = 6, \quad S_{mb} = 6\]\[D = 10\cdot 6 - 6^2 = 24 &gt; 0\]This is a minimum.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = 2.5x + 0.5</p>
+      <p>The errors are 0.5, \(-1\), and 0.5. The plant grows by about 2.5 cm per week.</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 196" role="img" aria-label="Three points (0, 1), (1, 2), and (2, 6), and the line y equals 2.5 x plus 0.5. Vertical segments connect the points to the line">
+          <path class="axis" d="M18 168H222M44 184V12"/>
+          <path class="mark" d="M226 168l-8 -4.5v9zM44 8l-4.5 8h9z"/>
+          <text class="label" x="224" y="186" style="text-anchor:end">x</text>
+          <text class="label" x="53" y="20">y</text>
+          <path class="curve" d="M29.2 168L220.1 13.2"/>
+          <path class="band" d="M44 144L44 156"/>
+          <path class="band" d="M118 120L118 96"/>
+          <path class="band" d="M192 24L192 36"/>
+          <circle class="dot" cx="44" cy="144" r="4.2"/>
+          <circle class="dot" cx="118" cy="120" r="4.2"/>
+          <circle class="dot" cx="192" cy="24" r="4.2"/>
+          <path class="grid" d="M118 164V172M192 164V172"/>
+          <text class="label" x="118" y="185" style="text-anchor:middle">1</text>
+          <text class="label" x="192" y="185" style="text-anchor:middle">2</text>
+          <text class="label" x="126" y="132">2</text>
+          <text class="label" x="183" y="26" style="text-anchor:end">6</text>
+          <text class="label" x="35" y="148" style="text-anchor:end">1</text>
+        </svg>
+        <figcaption>The line \(y = 2.5x + 0.5\). The thick segments are the errors.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <p>This line is called the <strong>least squares line</strong>. It is what a spreadsheet draws as a trendline. The method is the same for any number of points.</p>
+</section>
+
+<section id="additional">
+  <h2><span class="marker">9.3 &middot; Additional example</span>With an exponential function</h2>
+
+  <div class="problem">
+    <p><strong>5.</strong> Find and classify the critical points of \(f(x, y) = (x^2 + y^2)e^{-x}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">the product rule for \(x\): \[f_x = 2xe^{-x} - (x^2 + y^2)e^{-x}\]\[= (2x - x^2 - y^2)e^{-x}\]\[f_y = 2ye^{-x}\]</span></li>
+        <li><span class="step">Step 2</span><span class="work">\(e^{-x}\) is never 0. So the second equation means \(y = 0\). Then the first one becomes \[2x - x^2 = x(2 - x) = 0\]The critical points are \((0, 0)\) and \((2, 0)\).</span></li>
+        <li><span class="step">Step 3</span><span class="work">\[f_{xx} = (2 - 4x + x^2 + y^2)e^{-x}\]\[f_{yy} = 2e^{-x}, \quad f_{xy} = -2ye^{-x}\]</span></li>
+        <li><span class="step">First point</span><span class="work">at \((0, 0)\): \(\;f_{xx} = 2\), \(f_{yy} = 2\), \(f_{xy} = 0\). So \(D = 4 &gt; 0\), a relative minimum with the value 0.</span></li>
+        <li><span class="step">Second point</span><span class="work">at \((2, 0)\): \(\;f_{xx} = -2e^{-2}\), \(f_{yy} = 2e^{-2}\), \(f_{xy} = 0\). The first two have opposite signs, so \(D &lt; 0\), a saddle point.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>relative minimum 0 at (0, 0); saddle point at (2, 0)</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Redo problem 2, starting from a blank page. Did you get all four critical points?</li>
+    <li>Solve the aquarium problem for the volume of 32 cubic feet. You should get the base 4 ft by 4 ft and the height 2 ft.</li>
+    <li>The next class is about integrals of functions of two variables. Review how to compute definite integrals (section 7.4).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 9.3, part 2</p>
+</footer>
+
+</div>
+</body>
+</html>

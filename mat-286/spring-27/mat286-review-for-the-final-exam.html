@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; Review &mdash; Review for the final exam</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: review class before the final exam. The problems were written from the lecture pages. It is not based on an actual lecture or on past exams. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Review for the final exam</h1>
+  <p class="standfirst">How to prepare, how to choose the method, and mixed problems from the entire course with solutions.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#plan">Plan</a>
+  <a href="#mixed">Mixed problems</a>
+  <a href="#next">Before the exam</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="plan">
+  <h2><span class="marker">Final exam &middot; Review</span>How to prepare</h2>
+
+  <p>The final exam covers the entire course. There are three lists of what you should be able to do, with formulas and practice problems:</p>
+
+  <ul>
+    <li><a href="mat286-review-for-exam-1.html">Review for Exam 1</a>: integration (Chapters 7 and 8)</li>
+    <li><a href="mat286-review-for-exam-2.html">Review for Exam 2</a>: functions of several variables (Chapter 9)</li>
+    <li><a href="mat286-review-for-exam-3.html">Review for Exam 3</a>: differential equations (Chapter 11)</li>
+  </ul>
+
+  <p>Start with the formulas. Then go over your exams, and redo the problems where you lost points. After this, try the problems below. They are from different chapters and in random order, so you have to decide which method to use, just like on the exam.</p>
+
+  <h3>Which method?</h3>
+
+  <div class="card">
+    <p class="card-label">When you see an integral</p>
+    <ul class="keys">
+      <li>Can you rewrite it as a sum of functions that you can integrate?</li>
+      <li>Is there a function inside of another function, and its derivative as a factor? Use substitution.</li>
+      <li>Is it a product of a polynomial with an exponential function, sine, cosine, or logarithm? Use integration by parts.</li>
+      <li>Is one of the limits infinite? Write a limit.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="card-label">When you see a differential equation</p>
+    <ul class="keys">
+      <li>Is it one of the three models: exponential, limited, logistic? Use the formula.</li>
+      <li>Can you separate the variables?</li>
+      <li>Is it linear? Write it as \(\dfrac{dy}{dx} + P(x)y = Q(x)\), and use an integrating factor.</li>
+      <li>Does the problem ask for an approximation? Use Euler&rsquo;s method.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="mixed">
+  <h2><span class="marker">Final exam &middot; Practice</span>Mixed problems</h2>
+
+  <p>Try each problem before you open the solution.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int xe^{-x/3}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Parts</span><span class="work">\(u = x\) and \(dv = e^{-x/3}\,dx\), so \(du = dx\) and \(v = -3e^{-x/3}\)</span></li>
+        <li><span class="step">Formula</span><span class="work">\[-3xe^{-x/3} + \int 3e^{-x/3}\,dx\]\[= -3xe^{-x/3} - 9e^{-x/3} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;3xe<sup>&minus;x/3</sup> &minus; 9e<sup>&minus;x/3</sup> + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find and classify the critical points of \(f(x, y) = x^2 - xy + y^2 + 3y\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Solve</span><span class="work">\(f_x = 2x - y = 0\), so \(y = 2x\). Then \(f_y = -x + 2y + 3 = 3x + 3 = 0\), so \(x = -1\) and \(y = -2\).</span></li>
+        <li><span class="step">Test</span><span class="work">\(f_{xx} = 2\), \(f_{yy} = 2\), \(f_{xy} = -1\), so \(D = 4 - 1 = 3 &gt; 0\) and \(f_{xx} &gt; 0\)</span></li>
+        <li><span class="step">Value</span><span class="work">\[f(-1, -2) = 1 - 2 + 4 - 6 = -3\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>relative minimum &minus;3 at (&minus;1, &minus;2)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> Solve the initial value problem \(\dfrac{dy}{dx} = 3x^2e^{-y}\), \(\;y(0) = 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Separate</span><span class="work">\[e^y\,dy = 3x^2\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\(e^y = x^3 + C\). When \(x = 0\) and \(y = 0\), this is \(1 = C\).</span></li>
+        <li><span class="step">Solve</span><span class="work">\[y = \ln(x^3 + 1)\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = ln(x&sup3; + 1)</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>4.</strong> \(\displaystyle\int_0^{\pi/2}\frac{\cos x}{1 + \sin x}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = 1 + \sin x\), \(\;du = \cos x\,dx\). The new limits are 1 and 2.</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int_1^2\frac1u\,du = \left.\ln u\right|_{1}^{2} = \ln 2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>ln 2</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> Find \(f_x\), \(f_y\), and \(f_{xy}\) for \(f(x, y) = \ln(x^2 + y)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First</span><span class="work">\[f_x = \frac{2x}{x^2 + y}, \quad f_y = \frac{1}{x^2 + y}\]</span></li>
+        <li><span class="step">Mixed</span><span class="work">differentiate \(f_y = (x^2 + y)^{-1}\) with respect to \(x\): \[f_{xy} = -\frac{2x}{(x^2 + y)^2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>f<sub>x</sub> = 2x/(x&sup2; + y); f<sub>y</sub> = 1/(x&sup2; + y); f<sub>xy</sub> = &minus;2x/(x&sup2; + y)&sup2;</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>6.</strong> Find the area of the region enclosed by \(y = \sqrt{x}\) and \(y = x^2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Meet</span><span class="work">at \(x = 0\) and \(x = 1\). Between them, \(\sqrt{x}\) is on top.</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int_0^1\left(x^{1/2} - x^2\right)dx\]\[= \left.\left(\frac23x^{3/2} - \frac{x^3}{3}\right)\right|_{0}^{1} = \frac23 - \frac13 = \frac13\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>1/3</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>7.</strong> A patient receives a medicine through an IV at the rate of 4 mg per hour. The body removes 20% of the medicine per hour. At first, there was no medicine in the blood. When will there be 10 mg? What is the amount in the long run?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Equation</span><span class="work">\[\frac{dM}{dt} = 4 - 0.2M = 0.2(20 - M)\]This is limited growth.</span></li>
+        <li><span class="step">Solve</span><span class="work">\[M = 20 - 20e^{-0.2t}\]</span></li>
+        <li><span class="step">Time</span><span class="work">\(10 = 20 - 20e^{-0.2t}\), so \(e^{-0.2t} = \dfrac12\) and \(t = \dfrac{\ln 2}{0.2} \approx 3.5\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>after about 3.5 hours; 20 mg in the long run</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>8.</strong> Compute \(\displaystyle \int_{0}^{1}\!\int_{y}^{1} 6x^2\,dx\,dy\). Then change the order of integration, and compute it again.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">As given</span><span class="work">inner: \(\;\left.2x^3\right|_{y}^{1} = 2 - 2y^3\). Outer: \[\left.\left(2y - \frac{y^4}{2}\right)\right|_{0}^{1} = 2 - \frac12 = \frac32\]</span></li>
+        <li><span class="step">Region</span><span class="work">\(0 \le y \le 1\) and \(y \le x \le 1\), a triangle below the line \(y = x\)</span></li>
+        <li><span class="step">Other order</span><span class="work">\[\int_{0}^{1}\!\int_{0}^{x} 6x^2\,dy\,dx = \int_0^1 6x^3\,dx = \frac32\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>3/2</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 196" role="img" aria-label="The triangle with vertices (0, 0), (1, 0), and (1, 1), below the line y equals x">
+          <path class="box" d="M56 160L182 160L182 38z"/>
+          <path class="axis" d="M26 160H222M56 182V12"/>
+          <path class="mark" d="M226 160l-8 -4.5v9zM56 8l-4.5 8h9z"/>
+          <text class="label" x="224" y="178" style="text-anchor:end">x</text>
+          <text class="label" x="65" y="20">y</text>
+          <path class="curve" d="M56 160L192.1 28.2"/>
+          <path class="helper" d="M56 38L182 38"/>
+          <text class="label" x="48" y="43" style="text-anchor:end">1</text>
+          <text class="label" x="182" y="178" style="text-anchor:middle">1</text>
+          <text class="label" x="111" y="92.9" style="text-anchor:end">y = x</text>
+        </svg>
+        <figcaption>The region of integration in problem 8.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>9.</strong> \(\displaystyle\int_1^\infty\frac{6}{x^4}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Limit</span><span class="work">\[\lim_{b\to\infty}\int_1^b 6x^{-4}\,dx = \lim_{b\to\infty}\left.(-2x^{-3})\right|_{1}^{b}\]\[= \lim_{b\to\infty}\left(-\frac{2}{b^3} + 2\right) = 2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>2</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>10.</strong> Solve the initial value problem \(\dfrac{dy}{dx} + \dfrac{y}{x} = 6x\), \(\;y(1) = 5\), where \(x &gt; 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Factor</span><span class="work">\(P(x) = \dfrac1x\), so \(I(x) = e^{\ln x} = x\)</span></li>
+        <li><span class="step">Multiply</span><span class="work">\[(xy)' = 6x^2\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\(xy = 2x^3 + C\). When \(x = 1\), this is \(5 = 2 + C\), so \(C = 3\).</span></li>
+        <li><span class="step">Solve</span><span class="work">\[y = 2x^2 + \frac3x\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = 2x&sup2; + 3/x</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>11.</strong> Suppose that \(\dfrac{dy}{dx} = y - x\) and \(y(0) = 2\). Use Euler&rsquo;s method with \(h = 0.5\) to approximate \(y(1)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First step</span><span class="work">the slope is \(2 - 0 = 2\), so \(y(0.5) \approx 2 + 0.5\cdot 2 = 3\)</span></li>
+        <li><span class="step">Second step</span><span class="work">the slope is \(3 - 0.5 = 2.5\), so \(y(1) \approx 3 + 0.5\cdot 2.5 = 4.25\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y(1) &asymp; 4.25</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>12.</strong> The region under the curve \(y = e^{x/2}\) on the interval \([0, 2]\) is rotated about the horizontal axis. Find the volume of the solid.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Square</span><span class="work">\(\left(e^{x/2}\right)^2 = e^x\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\pi\int_0^2 e^x\,dx = \pi(e^2 - 1) \approx 20\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&pi;(e&sup2; &minus; 1), about 20</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before the exam</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Write all the formulas from the three lists from memory.</li>
+    <li>Redo the problems from your three exams, starting from a blank page.</li>
+    <li>Get enough sleep. A tired person makes more mistakes with signs.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Review for the final exam</p>
+</footer>
+
+</div>
+</body>
+</html>

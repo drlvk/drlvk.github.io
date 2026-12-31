@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 7.1, 7.2 &mdash; Antiderivatives and substitution</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: review class for sections 7.1 and 7.2, 80 minutes. Condensed from the MAT 285 lectures on these sections, with new examples. It is not based on an actual MAT 286 lecture. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Antiderivatives and substitution</h1>
+  <p class="standfirst">Sections 7.1 and 7.2, a review of MAT&nbsp;285. The integrals that should be memorized, how to find the constant, and the method of substitution.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#anti">Antiderivatives</a>
+  <a href="#substitution">Substitution</a>
+  <a href="#when">When it works</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="anti">
+  <h2><span class="marker">7.1 &middot; Review</span>Antiderivatives</h2>
+
+  <p>MAT 286 begins where MAT&nbsp;285 ended: with integrals. During this week we will review them. Most topics of this course depend on being able to integrate.</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <ul class="keys">
+      <li>If \(F' = f\), then \(F\) is an <strong>antiderivative</strong> of \(f\). All antiderivatives of \(f\) are described by the <strong>indefinite integral</strong>: \[\int f(x)\,dx = F(x) + C\]</li>
+    </ul>
+  </div>
+
+  <p>For example, \(\int 2x\,dx = x^2 + C\). The constant \(C\) is there because \(x^2 + 17\) has the same derivative as \(x^2\).</p>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 236 190" role="img" aria-label="Five graphs of the form y equals x squared plus C. They are the same parabola, shifted up and down">
+      <path class="axis" d="M12 140H222M118 184V12"/>
+      <path class="mark" d="M226 140l-8 -4.5v9zM118 8l-4.5 8h9z"/>
+      <text class="label" x="224" y="158" style="text-anchor:end">x</text>
+      <text class="label" x="127" y="20">y</text>
+      <path class="curve" d="M22 50.7L26.8 63L31.6 74.8L36.4 85.8L41.2 96.3L46 106.1L50.8 115.3L55.6 123.9L60.4 131.8L65.2 139.1L70 145.7L74.8 151.7L79.6 157.1L84.4 161.9L89.2 166L94 169.5L98.8 172.3L103.6 174.5L108.4 176.1L113.2 177.1L118 177.4L122.8 177.1L127.6 176.1L132.4 174.5L137.2 172.3L142 169.5L146.8 166L151.6 161.9L156.4 157.1L161.2 151.7L166 145.7L170.8 139.1L175.6 131.8L180.4 123.9L185.2 115.3L190 106.1L194.8 96.3L199.6 85.8L204.4 74.8L209.2 63L214 50.7"/>
+      <path class="curve" d="M22 26.5L26.8 38.8L31.6 50.6L36.4 61.6L41.2 72.1L46 81.9L50.8 91.1L55.6 99.7L60.4 107.6L65.2 114.9L70 121.5L74.8 127.5L79.6 132.9L84.4 137.7L89.2 141.8L94 145.3L98.8 148.1L103.6 150.3L108.4 151.9L113.2 152.9L118 153.2L122.8 152.9L127.6 151.9L132.4 150.3L137.2 148.1L142 145.3L146.8 141.8L151.6 137.7L156.4 132.9L161.2 127.5L166 121.5L170.8 114.9L175.6 107.6L180.4 99.7L185.2 91.1L190 81.9L194.8 72.1L199.6 61.6L204.4 50.6L209.2 38.8L214 26.5"/>
+      <path class="curve" d="M27.7 16.8L32.2 27.7L36.7 38.1L41.2 47.9L45.7 57.2L50.3 65.9L54.8 74L59.3 81.6L63.8 88.6L68.3 95.1L72.8 101L77.4 106.3L81.9 111L86.4 115.3L90.9 118.9L95.4 122L99.9 124.5L104.5 126.5L109 127.9L113.5 128.7L118 129L122.5 128.7L127 127.9L131.5 126.5L136.1 124.5L140.6 122L145.1 118.9L149.6 115.3L154.1 111L158.6 106.3L163.2 101L167.7 95.1L172.2 88.6L176.7 81.6L181.2 74L185.7 65.9L190.3 57.2L194.8 47.9L199.3 38.1L203.8 27.7L208.3 16.8"/>
+      <path class="curve" d="M38 16.8L42 25.4L46 33.5L50 41.2L54 48.5L58 55.3L62 61.7L66 67.6L70 73.1L74 78.2L78 82.8L82 87L86 90.7L90 94L94 96.9L98 99.3L102 101.3L106 102.8L110 103.9L114 104.6L118 104.8L122 104.6L126 103.9L130 102.8L134 101.3L138 99.3L142 96.9L146 94L150 90.7L154 87L158 82.8L162 78.2L166 73.1L170 67.6L174 61.7L178 55.3L182 48.5L186 41.2L190 33.5L194 25.4L198 16.8"/>
+      <path class="curve" d="M49.9 16.8L53.3 23L56.7 28.9L60.1 34.5L63.5 39.8L66.9 44.7L70.3 49.3L73.7 53.6L77.1 57.6L80.5 61.3L83.9 64.7L87.3 67.7L90.8 70.4L94.2 72.8L97.6 74.9L101 76.6L104.4 78L107.8 79.2L111.2 80L114.6 80.4L118 80.6L121.4 80.4L124.8 80L128.2 79.2L131.6 78L135 76.6L138.4 74.9L141.8 72.8L145.2 70.4L148.7 67.7L152.1 64.7L155.5 61.3L158.9 57.6L162.3 53.6L165.7 49.3L169.1 44.7L172.5 39.8L175.9 34.5L179.3 28.9L182.7 23L186.1 16.8"/>
+    </svg>
+    <figcaption>All antiderivatives of \(2x\): the graphs differ by a vertical shift.</figcaption>
+  </figure>
+
+  <p>The derivative is the rate of change of some quantity. The integral recovers the quantity from its rate of change.</p>
+
+  <h3>What should be memorized</h3>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>\(\displaystyle\int x^a\,dx = \frac{x^{a+1}}{a+1} + C\), &nbsp; if \(a \ne -1\)</li>
+      <li>\(\displaystyle\int \frac1x\,dx = \ln|x| + C\)</li>
+      <li>\(\displaystyle\int e^{kx}\,dx = \frac1k\,e^{kx} + C\)</li>
+      <li>\(\displaystyle\int \cos x\,dx = \sin x + C\)</li>
+      <li>\(\displaystyle\int \sin x\,dx = -\cos x + C\)</li>
+      <li>\(\displaystyle\int \sec^2x\,dx = \tan x + C\)</li>
+    </ul>
+    <p>Constant factors can be pulled out of integrals, and integrals distribute over sums and differences.</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int\left(6x^2 - \frac{4}{x^3} + 5\right)dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">\(\dfrac{4}{x^3} = 4x^{-3}\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">increase each exponent by 1, and divide by the new exponent: \[6\cdot\frac{x^3}{3} - 4\cdot\frac{x^{-2}}{-2} + 5x + C\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[2x^3 + \frac{2}{x^2} + 5x + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>2x&sup3; + 2/x&sup2; + 5x + C</p>
+      <p>The exponent \(-3\) becomes \(-2\), not \(-4\).</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\displaystyle\int\left(8\sqrt{x} + 2\sin x - e^{-2x}\right)dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integrate</span><span class="work">\(\sqrt{x} = x^{1/2}\), and in the last term \(k = -2\): \[8\cdot\frac{x^{3/2}}{3/2} - 2\cos x - \frac{e^{-2x}}{-2} + C\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">\[\frac{16}{3}x^{3/2} - 2\cos x + \frac12e^{-2x} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(16/3)x<sup>3/2</sup> &minus; 2 cos x + (1/2)e<sup>&minus;2x</sup> + C</p>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Not correct</p>
+    <ul class="keys">
+      <li>\(\displaystyle\int f(x)g(x)\,dx = \int f(x)\,dx\cdot\int g(x)\,dx\)</li>
+    </ul>
+    <p>There is no product rule or quotient rule for integrals. If there is a product or a quotient, try to rewrite it.</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>3.</strong> \(\displaystyle\int\frac{(x+3)^2}{x}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">expand the square, and divide each term by \(x\): \[\frac{x^2 + 6x + 9}{x} = x + 6 + \frac9x\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\frac{x^2}{2} + 6x + 9\ln|x| + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x&sup2;/2 + 6x + 9 ln|x| + C</p>
+    </div>
+  </details>
+
+  <h3>Finding the constant</h3>
+
+  <div class="problem">
+    <p><strong>4.</strong> A plant is 4 cm tall. After \(t\) weeks, it grows at the rate of \(0.6\sqrt{t}\) cm per week. How tall will it be after 9 weeks?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integrate</span><span class="work">the height \(h\) is an antiderivative of the rate: \[h(t) = \int 0.6t^{1/2}\,dt\]\[= 0.6\cdot\frac23t^{3/2} + C = 0.4t^{3/2} + C\]</span></li>
+        <li><span class="step">Constant</span><span class="work">\(h(0) = 4\), so \(C = 4\)</span></li>
+        <li><span class="step">Plug in</span><span class="work">\(9^{3/2} = 3^3 = 27\), so \[h(9) = 0.4\cdot 27 + 4 = 14.8\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>14.8 cm</p>
+    </div>
+  </details>
+</section>
+
+<section id="substitution">
+  <h2><span class="marker">7.2 &middot; Review</span>Substitution</h2>
+
+  <p>Some products can be integrated by substitution. It is the chain rule read backwards.</p>
+
+  <div class="card">
+    <p class="card-label">The substitution rule</p>
+    <ul class="keys">
+      <li>If \(u = g(x)\), then \(du = g'(x)\,dx\), and \[\int f(g(x))\,g'(x)\,dx = \int f(u)\,du\]</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Four steps</p>
+    <ol>
+      <li>Choose \(u\): an expression that sits under a root, or is raised to a power, or is in the denominator, or is inside of a function.</li>
+      <li>Find \(du = u'\,dx\).</li>
+      <li>Replace everything that contains \(x\) by \(u\). If you cannot get rid of \(x\), this substitution does not work.</li>
+      <li>Integrate, and return to \(x\).</li>
+    </ol>
+  </div>
+
+  <h3>Linear substitution</h3>
+
+  <div class="problem">
+    <p><strong>5.</strong> (a) \(\displaystyle\int(5x - 2)^7\,dx\) &nbsp;&nbsp; (b) \(\displaystyle\int\cos(4x)\,dx\) &nbsp;&nbsp; (c) \(\displaystyle\int\frac{1}{3x+1}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">\(u = 5x - 2\), so \(du = 5\,dx\), and \(dx = \dfrac15\,du\): \[\int u^7\cdot\frac15\,du = \frac15\cdot\frac{u^8}{8} + C\]\[= \frac{(5x-2)^8}{40} + C\]</span></li>
+        <li><span class="step">Part (b)</span><span class="work">\(u = 4x\), and \(dx = \dfrac14\,du\): \[\frac14\sin(4x) + C\]</span></li>
+        <li><span class="step">Part (c)</span><span class="work">\(u = 3x + 1\), and \(dx = \dfrac13\,du\): \[\frac13\ln|3x+1| + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) (5x &minus; 2)&#8312;/40 + C &nbsp; (b) (1/4) sin(4x) + C &nbsp; (c) (1/3) ln|3x + 1| + C</p>
+    </div>
+  </details>
+
+  <p>There is a pattern: when the inside is linear, integrate as usual, and divide by the coefficient of \(x\). After some practice, you can do this without writing the substitution.</p>
+
+  <h3>Other substitutions</h3>
+
+  <p>When the inside is not linear, we need \(du\) to be present in the integral, up to a constant factor.</p>
+
+  <div class="problem">
+    <p><strong>6.</strong> \(\displaystyle\int x^2e^{x^3}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = x^3\), so \(du = 3x^2\,dx\), and \(x^2\,dx = \dfrac13\,du\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int e^u\cdot\frac13\,du = \frac13e^u + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[\frac13e^{x^3} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/3)e<sup>u</sup> + C, where u = x&sup3;</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>7.</strong> \(\displaystyle\int\frac{x}{(x^2+5)^2}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = x^2 + 5\), so \(du = 2x\,dx\), and \(x\,dx = \dfrac12\,du\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int u^{-2}\cdot\frac12\,du = \frac12\cdot\frac{u^{-1}}{-1} + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[-\frac{1}{2(x^2+5)} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;1/(2(x&sup2; + 5)) + C</p>
+      <p>There is no logarithm here, because the denominator is \(u^2\), not \(u\).</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>8.</strong> \(\displaystyle\int\frac{(\ln x)^2}{x}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(\ln x\) is raised to a power, so \(u = \ln x\), and \(du = \dfrac1x\,dx\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int u^2\,du = \frac{u^3}{3} + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[\frac{(\ln x)^3}{3} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(ln x)&sup3;/3 + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>9.</strong> \(\displaystyle\int x(x-3)^4\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Substitute</span><span class="work">\(u = x - 3\), so \(du = dx\). There is one more \(x\) to replace: \(x = u + 3\).</span></li>
+        <li><span class="step">Expand</span><span class="work">\[\int(u+3)u^4\,du = \int(u^5 + 3u^4)\,du\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\frac{u^6}{6} + \frac{3u^5}{5} + C\]</span></li>
+        <li><span class="step">Return</span><span class="work">\[\frac{(x-3)^6}{6} + \frac{3(x-3)^5}{5} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(x &minus; 3)&#8310;/6 + 3(x &minus; 3)&#8309;/5 + C</p>
+    </div>
+  </details>
+</section>
+
+<section id="when">
+  <h2><span class="marker">7.2 &middot; Practice</span>When does substitution work?</h2>
+
+  <div class="problem">
+    <p><strong>10.</strong> Which of these integrals can be found by substitution?</p>
+    <p>(a) \(\displaystyle\int xe^{x^2}\,dx\) &nbsp;&nbsp; (b) \(\displaystyle\int e^{x^2}\,dx\)</p>
+    <p>(c) \(\displaystyle\int xe^x\,dx\) &nbsp;&nbsp; (d) \(\displaystyle\int\frac{e^{\sqrt{x}}}{\sqrt{x}}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">yes. \(u = x^2\), and \(x\,dx = \dfrac12\,du\).</span></li>
+        <li><span class="step">Part (b)</span><span class="work">no. We would need the factor \(x\), and it is not there. In fact, there is no formula for this integral.</span></li>
+        <li><span class="step">Part (c)</span><span class="work">no. There is nothing inside of the exponential function except \(x\) itself.</span></li>
+        <li><span class="step">Part (d)</span><span class="work">yes. \(u = \sqrt{x}\), \(\;du = \dfrac{1}{2\sqrt{x}}\,dx\), so the integral is \[\int 2e^u\,du = 2e^{\sqrt{x}} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) and (d)</p>
+      <p>The integral in part (c) looks simple, but we need a new method for it: integration by parts. We will learn it in section 8.2.</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Memorize the six integrals. You will use them in every class.</li>
+    <li>Find \(\displaystyle\int x^3\sqrt{x^4+2}\,dx\). You should get \(\dfrac16(x^4+2)^{3/2} + C\). Check it by taking the derivative.</li>
+    <li>Find \(\displaystyle\int\cos^3x\sin x\,dx\). You should get \(-\dfrac14\cos^4x + C\).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Sections 7.1 and 7.2</p>
+</footer>
+
+</div>
+</body>
+</html>

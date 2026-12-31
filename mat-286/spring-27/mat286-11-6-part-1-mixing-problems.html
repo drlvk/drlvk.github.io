@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 11.6 &mdash; Applications of differential equations, part 1</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: first of two classes for section 11.6, about 60 minutes because of the quiz. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. The numbers in the word problems are invented, but realistic: ocean water has about 35 grams of salt per liter, and a person in a lecture classroom exhales about 0.0042 liters of carbon dioxide per second, or 0.015 cubic meters per hour (Persily and de Jonge, 2017, pmc.ncbi.nlm.nih.gov/articles/PMC5666301, Table 5). -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Applications of differential equations, part 1</h1>
+  <p class="standfirst">Section 11.6, first class. Mixing problems: salt in an aquarium, a chemical in a pond, and carbon dioxide in a classroom. How to write the equation, and how to solve it.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">Idea</a>
+  <a href="#steps">Steps</a>
+  <a href="#clean">Cleaning</a>
+  <a href="#room">A classroom</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">11.6 &middot; Idea</span>Mixing problems</h2>
+
+  <p>In section 11.2, a pill was releasing medicine into the blood, and birds were arriving on an island. In all such problems, the equation comes from the same idea:</p>
+
+  <div class="card">
+    <p class="card-label">Balance</p>
+    <ul class="keys">
+      <li>rate of change = rate in &minus; rate out</li>
+    </ul>
+  </div>
+
+  <p>Today we will consider a tank of water with something dissolved in it. Water flows in, it is mixed well, and the mixture flows out. This could be an aquarium, a lake, or even a room, with air instead of water.</p>
+
+  <p>The unknown function \(y\) is the <strong>amount</strong> of the substance in the tank (for example, in grams). It is not the same as the <strong>concentration</strong>, which is the amount per unit of volume.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>concentration = \(\dfrac{\text{amount}}{\text{volume}}\)</li>
+      <li>rate (of the substance) = concentration &times; rate of flow</li>
+    </ul>
+  </div>
+
+  <p>The units help us to remember this: if the water has 35 grams of salt per liter, and it flows at 10 liters per minute, then</p>
+
+  \[35\,\frac{\text{g}}{\text{L}}\cdot 10\,\frac{\text{L}}{\text{min}} = 350\,\frac{\text{g}}{\text{min}}\]
+</section>
+
+<section id="steps">
+  <h2><span class="marker">11.6 &middot; Method</span>How to write the equation</h2>
+
+  <div class="card">
+    <p class="card-label">Five steps</p>
+    <ol>
+      <li>Let \(y\) be the amount of the substance at time \(t\).</li>
+      <li>Find the volume \(V\). If the rates of flow in and out are the same, it does not change.</li>
+      <li>Rate in: the concentration of what flows in, times the rate of flow.</li>
+      <li>Rate out: the concentration in the tank is \(\dfrac{y}{V}\). Multiply it by the rate of flow out.</li>
+      <li>Write \(\dfrac{dy}{dt}\) = rate in &minus; rate out, together with the initial condition.</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p><strong>1.</strong> An aquarium has 200 liters of fresh water. To make it suitable for ocean fish, we pump in water that contains 35 grams of salt per liter, at the rate of 10 liters per minute. The mixture flows out at the same rate.</p>
+    <p>(a) Find the amount of salt in the aquarium after \(t\) minutes.</p>
+    <p>(b) How much salt will there be after one hour? What is the concentration?</p>
+    <p>(c) What happens in the long run?</p>
+  </div>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 300 190" role="img" aria-label="A tank with 200 liters of water. A pipe brings in 10 liters per minute with 35 grams of salt per liter. Another pipe takes out 10 liters per minute of the mixture">
+      <path class="box" d="M92 66H208V158H92z"/>
+      <path class="axis" d="M92 40L92 158"/>
+      <path class="axis" d="M208 40L208 158"/>
+      <path class="axis" d="M92 158L208 158"/>
+      <path class="axis" d="M24 26L113 26"/>
+      <path class="mark" d="M118 26L110 30.2L110 21.8z"/>
+      <path class="axis" d="M118 26L118 53"/>
+      <path class="mark" d="M118 58L113.8 50L122.2 50z"/>
+      <path class="axis" d="M208 142L279 142"/>
+      <path class="mark" d="M284 142L276 146.2L276 137.8z"/>
+      <text class="label" x="22" y="17">in: 10 L/min, 35 g/L</text>
+      <text class="label" x="150" y="108" style="text-anchor:middle">200 L</text>
+      <text class="label-soft" x="150" y="126" style="text-anchor:middle">y grams of salt</text>
+      <text class="label" x="216" y="132">out: 10 L/min</text>
+    </svg>
+    <figcaption>The amount of water does not change, but the amount of salt does.</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rate in</span><span class="work">\[35\cdot 10 = 350 \text{ g/min}\]</span></li>
+        <li><span class="step">Rate out</span><span class="work">the concentration in the aquarium is \(\dfrac{y}{200}\), so \[\frac{y}{200}\cdot 10 = \frac{y}{20} = 0.05y\]</span></li>
+        <li><span class="step">Equation</span><span class="work">\[\frac{dy}{dt} = 350 - 0.05y\]In the beginning the water was fresh, so \(y(0) = 0\).</span></li>
+        <li><span class="step">Solve</span><span class="work">this is a linear equation, \(\dfrac{dy}{dt} + 0.05y = 350\), with the integrating factor \(e^{0.05t}\): \[\left(e^{0.05t}y\right)' = 350e^{0.05t}\]\[e^{0.05t}y = \frac{350}{0.05}e^{0.05t} + C\]\[= 7000e^{0.05t} + C\]</span></li>
+        <li><span class="step">Constant</span><span class="work">when \(t = 0\), this is \(0 = 7000 + C\), so \(C = -7000\)</span></li>
+        <li><span class="step">Function</span><span class="work">\[y = 7000 - 7000e^{-0.05t}\]</span></li>
+        <li><span class="step">One hour</span><span class="work">plug in \(t = 60\), not 1: \[y(60) = 7000 - 7000e^{-3} \approx 6651\]The concentration is \(\dfrac{6651}{200} \approx 33.3\) grams per liter.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) y = 7000 &minus; 7000e<sup>&minus;0.05t</sup> &nbsp; (b) about 6651 g; 33.3 g/L &nbsp; (c) approaches 7000 g</p>
+      <p>The long-run amount makes sense: 7000 grams in 200 liters is 35 grams per liter, the same as in the water that flows in. After a long time, all the old water is replaced.</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 186" role="img" aria-label="The amount of salt starts at 0 and approaches 7000 grams from below">
+          <path class="axis" d="M36 156H224M52 168V12"/>
+          <path class="mark" d="M228 156l-8 -4.5v9zM52 8l-4.5 8h9z"/>
+          <text class="label" x="226" y="174" style="text-anchor:end">t</text>
+          <text class="label" x="61" y="20">y</text>
+          <path class="helper" d="M52 35.6L222 35.6"/>
+          <path class="curve" d="M52 156L54.8 148L57.6 140.6L60.4 133.7L63.2 127.2L66 121.2L68.8 115.5L71.6 110.2L74.4 105.3L77.2 100.7L80 96.4L82.8 92.4L85.6 88.6L88.4 85.1L91.2 81.9L94 78.8L96.8 75.9L99.6 73.3L102.4 70.8L105.2 68.5L108 66.3L110.8 64.3L113.6 62.4L116.4 60.6L119.2 59L122 57.4L124.8 56L127.6 54.6L130.4 53.4L133.2 52.2L136.1 51.1L138.9 50.1L141.7 49.1L144.5 48.2L147.3 47.4L150.1 46.6L152.9 45.9L155.7 45.2L158.5 44.6L161.3 44L164.1 43.4L166.9 42.9L169.7 42.4L172.5 42L175.3 41.6L178.1 41.2L180.9 40.8L183.7 40.5L186.5 40.1L189.3 39.8L192.1 39.6L194.9 39.3L197.7 39L200.5 38.8L203.3 38.6L206.1 38.4L208.9 38.2L211.7 38L214.5 37.9L217.3 37.7L220.1 37.6"/>
+          <path class="helper" d="M175 41.6L175 156"/>
+          <circle class="dot" cx="175" cy="41.6" r="4.2"/>
+          <text class="label" x="46" y="40.6" style="text-anchor:end">7000</text>
+          <text class="label" x="175" y="174" style="text-anchor:middle">60</text>
+        </svg>
+        <figcaption>The amount of salt (in grams) after t minutes.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Common mistakes</p>
+    <p>The rate in is not 35, it is \(35\cdot 10\). The rate out is not \(10y\), it is \(10\cdot\dfrac{y}{200}\). And watch the units of time: the flow is per <strong>minute</strong>, so one hour is \(t = 60\).</p>
+  </div>
+</section>
+
+<section id="clean">
+  <h2><span class="marker">11.6 &middot; Practice</span>When clean water flows in</h2>
+
+  <div class="problem">
+    <p><strong>2.</strong> A pond contains 5000 cubic meters of water, polluted with 20 kg of a chemical. A stream brings 250 cubic meters of clean water per day, and the same amount flows out. When will only 1 kg of the chemical be left?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rate in</span><span class="work">clean water contains no chemical, so the rate in is 0</span></li>
+        <li><span class="step">Rate out</span><span class="work">\[\frac{y}{5000}\cdot 250 = 0.05y\]</span></li>
+        <li><span class="step">Equation</span><span class="work">\(\dfrac{dy}{dt} = -0.05y\), with \(y(0) = 20\)</span></li>
+        <li><span class="step">Solve</span><span class="work">this is exponential decay, \(y = 20e^{-0.05t}\)</span></li>
+        <li><span class="step">Time</span><span class="work">\(1 = 20e^{-0.05t}\), so \(e^{-0.05t} = \dfrac1{20}\) and \[t = \frac{\ln 20}{0.05} \approx 60\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>after about 60 days</p>
+      <p>In 20 days, the stream brings as much water as there is in the pond. But this is not enough to clean it, because the clean water mixes with the polluted water. After 20 days, \(y = 20e^{-1} \approx 7.4\) kg are still there.</p>
+    </div>
+  </details>
+</section>
+
+<section id="room">
+  <h2><span class="marker">11.6 &middot; Application</span>The air in a classroom</h2>
+
+  <p>Here the &ldquo;tank&rdquo; is a room, and there are two sources.</p>
+
+  <div class="problem">
+    <p><strong>3.</strong> A classroom has 300 cubic meters of air. Fresh air contains 0.04% of carbon dioxide. The ventilation brings in 600 cubic meters of fresh air per hour, and the same amount of air leaves. There are 40 people in the room, and together they exhale 0.6 cubic meters of carbon dioxide per hour. At the beginning of the class, the air in the room is fresh. What will be the concentration of carbon dioxide after one hour? In the long run?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rate in</span><span class="work">from ventilation and from people: \[0.0004\cdot 600 + 0.6 = 0.84\]</span></li>
+        <li><span class="step">Rate out</span><span class="work">\[\frac{y}{300}\cdot 600 = 2y\]</span></li>
+        <li><span class="step">Equation</span><span class="work">\(\dfrac{dy}{dt} = 0.84 - 2y\). At first, \(y(0) = 0.0004\cdot 300 = 0.12\).</span></li>
+        <li><span class="step">Solve</span><span class="work">\(\dfrac{dy}{dt} + 2y = 0.84\), the integrating factor is \(e^{2t}\): \[\left(e^{2t}y\right)' = 0.84e^{2t}\]\[e^{2t}y = 0.42e^{2t} + C\]When \(t = 0\), this is \(0.12 = 0.42 + C\), so \(C = -0.3\). \[y = 0.42 - 0.3e^{-2t}\]</span></li>
+        <li><span class="step">One hour</span><span class="work">now \(t\) is in hours: \[y(1) = 0.42 - 0.3e^{-2} \approx 0.379\]The concentration is \(\dfrac{0.379}{300} \approx 0.0013\), or 0.13%.</span></li>
+        <li><span class="step">Long run</span><span class="work">\[\frac{0.42}{300} = 0.0014\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>about 0.13% after one hour; 0.14% in the long run</p>
+      <p>This is more than three times higher than in fresh air. Is it time to open a window?</p>
+    </div>
+  </details>
+
+  <p>All equations today had the form \(\dfrac{dy}{dt} = a - by\) with constant \(a\) and \(b\), because the volume did not change. They are both linear and separable, so you can use either method. In the next class, the volume will change.</p>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Solve problem 1 again, if the aquarium has 1400 grams of salt at the beginning. You should get \(y = 7000 - 5600e^{-0.05t}\), and about 6721 grams after one hour.</li>
+    <li>Explain in your own words why the rate out contains y divided by the volume.</li>
+    <li>Review the formula \(e^{k\ln x} = x^k\) from section 11.2. We will need it in the next class.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 11.6, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

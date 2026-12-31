@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 11.1 &mdash; Differential equations, part 2</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: second of two classes for section 11.1, 80 minutes. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. The numbers in the word problems are invented. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Differential equations, part 2</h1>
+  <p class="standfirst">Section 11.1, second class. Exponential, limited, and logistic growth: what each model assumes, and how to solve its differential equation. How to predict the future of a population without solving anything.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#exponential">Exponential</a>
+  <a href="#limited">Limited</a>
+  <a href="#logistic">Logistic</a>
+  <a href="#equilibrium">Equilibrium</a>
+  <a href="#summary">Summary</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="exponential">
+  <h2><span class="marker">11.1 &middot; Model</span>Exponential growth and decay</h2>
+
+  <p>To write a differential equation, we translate words into formulas. &ldquo;The rate of change of \(y\)&rdquo; is \(\dfrac{dy}{dt}\). &ldquo;Proportional to&rdquo; means &ldquo;equal to a constant times&rdquo;.</p>
+
+  <p>For example, a population grows at a rate that is proportional to its size. This makes sense: if there are twice as many animals, then they have twice as many babies. The equation is</p>
+
+  \[\frac{dy}{dt} = ky\]
+
+  <div class="problem">
+    <p><strong>1.</strong> Solve this equation with the initial condition \(y(0) = y_0\), where \(y_0 &gt; 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Separate</span><span class="work">\[\frac{dy}{y} = k\,dt\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\(\ln y = kt + C\). There is no need for the absolute value, because a population is positive.</span></li>
+        <li><span class="step">Solve</span><span class="work">\[y = e^{kt+C} = e^Ce^{kt} = Me^{kt}\]where the constant \(e^C\) is called \(M\)</span></li>
+        <li><span class="step">Condition</span><span class="work">when \(t = 0\), we get \(y_0 = Me^0 = M\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>y = y<sub>0</sub>e<sup>kt</sup></p>
+    </div>
+  </details>
+
+  <p>This is the formula from section 2.3. We used it for bald eagles, with \(k = 0.0698\), and for radioactive decay, where \(k\) was negative. Now we know where it comes from: from the assumption that the rate of change is proportional to the amount.</p>
+
+  <div class="problem">
+    <p><strong>2.</strong> Caffeine leaves the body at a rate that is proportional to its amount. Suppose that you drink a cup of coffee with 120 mg of caffeine, and five hours later 60 mg are left. When will there be only 20 mg?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Function</span><span class="work">\(y = 120e^{kt}\), where \(t\) is in hours</span></li>
+        <li><span class="step">Constant</span><span class="work">\(60 = 120e^{5k}\), so \(e^{5k} = \dfrac12\) and \[k = \frac{\ln(1/2)}{5} = -\frac{\ln 2}{5} \approx -0.139\]</span></li>
+        <li><span class="step">Time</span><span class="work">\(20 = 120e^{kt}\), so \(e^{kt} = \dfrac16\) and \[t = \frac{\ln(1/6)}{k} = \frac{5\ln 6}{\ln 2} \approx 12.9\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>after about 13 hours</p>
+      <p>If you drink this coffee at 5 pm, there will still be some caffeine at 6 am.</p>
+    </div>
+  </details>
+</section>
+
+<section id="limited">
+  <h2><span class="marker">11.1 &middot; Model</span>Limited growth</h2>
+
+  <p>Nothing can grow exponentially forever. Suppose that there is a maximal value \(N\), and the rate of growth is proportional to how much room is left:</p>
+
+  \[\frac{dy}{dt} = k(N - y)\]
+
+  <div class="problem">
+    <p><strong>3.</strong> A fish is 4 cm long when it begins to feed, and it can grow up to 60 cm. Its length after \(t\) years satisfies \(\dfrac{dL}{dt} = 0.3(60 - L)\). Find \(L\) as a function of \(t\). How long is the fish after 5 years?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Separate</span><span class="work">\[\frac{dL}{60 - L} = 0.3\,dt\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">substitute \(u = 60 - L\), \(\;du = -dL\): \[-\ln(60 - L) = 0.3t + C\]</span></li>
+        <li><span class="step">Solve</span><span class="work">change the signs, and then raise \(e\) to the power of both sides: \[\ln(60 - L) = -0.3t - C\]\[60 - L = e^{-C}e^{-0.3t} = Me^{-0.3t}\]\[L = 60 - Me^{-0.3t}\]</span></li>
+        <li><span class="step">Condition</span><span class="work">when \(t = 0\): \(\;4 = 60 - M\), so \(M = 56\)</span></li>
+        <li><span class="step">After 5 years</span><span class="work">\[L(5) = 60 - 56e^{-1.5} \approx 47.5\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>L = 60 &minus; 56e<sup>&minus;0.3t</sup>; about 47.5 cm</p>
+      <p>As \(t \to \infty\), \(e^{-0.3t} \to 0\), so the length approaches 60, but never reaches it.</p>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Limited growth</p>
+    <ul class="keys">
+      <li>The solution of \(\dfrac{dy}{dt} = k(N - y)\) is \(y = N - Me^{-kt}\), where \(M = N - y_0\).</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <p class="card-label">Don&rsquo;t lose the minus</p>
+    <p>The integral of \(\dfrac{1}{60 - L}\) is \(-\ln(60 - L)\), because the derivative of \(60 - L\) is \(-1\). Without this minus, we would get \(e^{0.3t}\) in the answer, and the fish would shrink.</p>
+  </div>
+
+  <p>The same equation describes how things cool down. <strong>Newton&rsquo;s law of cooling</strong> says that the temperature \(T\) changes at a rate proportional to the difference between \(T\) and the temperature of the surroundings. Here \(N\) is the temperature around the object, and \(T\) approaches it from above.</p>
+
+  <div class="problem">
+    <p><strong>4.</strong> A bird leaves its nest to look for food. The eggs were at 38&deg;C, and the air is at 18&deg;C. After 10 minutes, the eggs are at 34&deg;C. When will they cool down to 28&deg;C?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Function</span><span class="work">\(N = 18\) and \(M = 18 - 38 = -20\), so \[T = 18 + 20e^{-kt}\]</span></li>
+        <li><span class="step">Constant</span><span class="work">\(34 = 18 + 20e^{-10k}\), so \(e^{-10k} = \dfrac{16}{20} = 0.8\) and \[k = -\frac{\ln 0.8}{10} \approx 0.0223\]</span></li>
+        <li><span class="step">Time</span><span class="work">\(28 = 18 + 20e^{-kt}\), so \(e^{-kt} = 0.5\) and \[t = -\frac{\ln 0.5}{k} \approx 31\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>after about 31 minutes</p>
+    </div>
+  </details>
+</section>
+
+<section id="logistic">
+  <h2><span class="marker">11.1 &middot; Model</span>Logistic growth</h2>
+
+  <p>In the limited growth model, the growth is the fastest at the very beginning. This is fine for the length of a fish. But a small population cannot grow fast: there are too few animals to have babies. The rate of growth should be proportional both to \(y\) and to the room that is left. This is the <strong>logistic equation</strong>:</p>
+
+  \[\frac{dy}{dt} = k\left(1 - \frac{y}{N}\right)y\]
+
+  <p>The number \(N\) is called the <strong>carrying capacity</strong>.</p>
+
+  <ul>
+    <li>When \(y\) is small, \(1 - \dfrac{y}{N}\) is close to 1. The equation is almost \(\dfrac{dy}{dt} = ky\), exponential growth.</li>
+    <li>When \(y\) is close to \(N\), \(1 - \dfrac{y}{N}\) is close to 0, and the growth almost stops.</li>
+  </ul>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 150" role="img" aria-label="Three graphs. Exponential growth goes up faster and faster. Limited growth rises quickly at first and levels off below the line y equals N. Logistic growth is S-shaped: slow at first, then fast, then it levels off below the line y equals N">
+      <path class="axis" d="M14 118H142M24 126V12"/>
+      <path class="mark" d="M146 118l-8 -4.5v9zM24 8l-4.5 8h9z"/>
+      <text class="label" x="144" y="136" style="text-anchor:end">t</text>
+      <text class="label" x="33" y="20">y</text>
+      <path class="curve" d="M24 111L25.8 110.7L27.5 110.4L29.3 110.1L31.1 109.7L32.8 109.4L34.6 109L36.4 108.6L38.1 108.2L39.9 107.8L41.7 107.3L43.4 106.9L45.2 106.4L47 105.9L48.7 105.4L50.5 104.8L52.3 104.3L54 103.7L55.8 103.1L57.6 102.4L59.4 101.8L61.1 101.1L62.9 100.3L64.7 99.6L66.4 98.8L68.2 98L70 97.1L71.7 96.2L73.5 95.3L75.3 94.3L77 93.3L78.8 92.2L80.6 91.1L82.3 89.9L84.1 88.7L85.9 87.5L87.6 86.2L89.4 84.8L91.2 83.4L92.9 81.9L94.7 80.3L96.5 78.7L98.2 77L100 75.2L101.8 73.4L103.5 71.5L105.3 69.5L107.1 67.4L108.8 65.2L110.6 63L112.4 60.6L114.1 58.1L115.9 55.6L117.7 52.9L119.4 50.1L121.2 47.2L123 44.1L124.7 40.9L126.5 37.6L128.3 34.2L130.1 30.6"/>
+      <text class="label" x="80" y="144" style="text-anchor:middle">exponential</text>
+      <path class="axis" d="M174 118H302M184 126V12"/>
+      <path class="mark" d="M306 118l-8 -4.5v9zM184 8l-4.5 8h9z"/>
+      <text class="label" x="304" y="136" style="text-anchor:end">t</text>
+      <text class="label" x="193" y="20">y</text>
+      <path class="curve" d="M184 111L185.9 106L187.8 101.3L189.7 96.9L191.6 92.8L193.4 88.9L195.3 85.4L197.2 82L199.1 78.9L201 75.9L202.9 73.2L204.8 70.6L206.7 68.3L208.6 66L210.5 63.9L212.3 62L214.2 60.1L216.1 58.4L218 56.8L219.9 55.4L221.8 54L223.7 52.7L225.6 51.4L227.5 50.3L229.4 49.2L231.2 48.2L233.1 47.3L235 46.4L236.9 45.6L238.8 44.9L240.7 44.2L242.6 43.5L244.5 42.9L246.4 42.3L248.3 41.8L250.1 41.3L252 40.8L253.9 40.3L255.8 39.9L257.7 39.5L259.6 39.2L261.5 38.8L263.4 38.5L265.3 38.2L267.2 38L269.1 37.7L270.9 37.5L272.8 37.2L274.7 37L276.6 36.8L278.5 36.6L280.4 36.5L282.3 36.3L284.2 36.2L286.1 36L287.9 35.9L289.8 35.8L291.7 35.6L293.6 35.5L295.5 35.4L297.4 35.3"/>
+      <text class="label" x="240" y="144" style="text-anchor:middle">limited</text>
+      <path class="helper" d="M184 34L300 34"/>
+      <text class="label" x="290" y="28" style="text-anchor:middle">N</text>
+      <path class="axis" d="M334 118H462M344 126V12"/>
+      <path class="mark" d="M466 118l-8 -4.5v9zM344 8l-4.5 8h9z"/>
+      <text class="label" x="464" y="136" style="text-anchor:end">t</text>
+      <text class="label" x="353" y="20">y</text>
+      <path class="curve" d="M344 111L345.9 110.3L347.8 109.6L349.7 108.7L351.6 107.8L353.4 106.9L355.3 105.8L357.2 104.7L359.1 103.5L361 102.3L362.9 100.9L364.8 99.4L366.7 97.9L368.6 96.3L370.5 94.6L372.4 92.8L374.2 90.9L376.1 89L378 87L379.9 84.9L381.8 82.8L383.7 80.7L385.6 78.5L387.5 76.4L389.4 74.2L391.2 72L393.1 69.9L395 67.8L396.9 65.7L398.8 63.7L400.7 61.7L402.6 59.9L404.5 58L406.4 56.3L408.3 54.6L410.1 53.1L412 51.6L413.9 50.2L415.8 48.9L417.7 47.7L419.6 46.5L421.5 45.5L423.4 44.5L425.3 43.6L427.2 42.7L429.1 41.9L430.9 41.2L432.8 40.6L434.7 40L436.6 39.4L438.5 38.9L440.4 38.5L442.3 38L444.2 37.7L446.1 37.3L447.9 37L449.8 36.7L451.7 36.5L453.6 36.2L455.5 36L457.4 35.8"/>
+      <text class="label" x="400" y="144" style="text-anchor:middle">logistic</text>
+      <path class="helper" d="M344 34L460 34"/>
+      <text class="label" x="450" y="28" style="text-anchor:middle">N</text>
+    </svg>
+    <figcaption>Three models of growth, with the same initial value.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Logistic growth</p>
+    <ul class="keys">
+      <li>The solution of the logistic equation is \(\displaystyle y = \frac{N}{1 + be^{-kt}}\), where \(b = \dfrac{N - y_0}{y_0}\).</li>
+    </ul>
+    <p>We saw such functions in section 4.4. The letters are different: there we had \(L\) instead of \(N\), and \(e^{-k(t-a)}\) instead of \(be^{-kt}\).</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>5.</strong> There are 500 students in a dormitory. The flu begins with 5 students, and spreads according to the logistic equation with \(k = 0.8\), where \(t\) is in days. How many students have had the flu after 3 days? When will it be half of the dormitory?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Function</span><span class="work">\(N = 500\) and \(b = \dfrac{500 - 5}{5} = 99\), so \[y = \frac{500}{1 + 99e^{-0.8t}}\]</span></li>
+        <li><span class="step">After 3 days</span><span class="work">\[y(3) = \frac{500}{1 + 99e^{-2.4}} \approx 50\]</span></li>
+        <li><span class="step">Half</span><span class="work">\(250 = \dfrac{500}{1 + 99e^{-0.8t}}\), so \(1 + 99e^{-0.8t} = 2\) and \[e^{-0.8t} = \frac{1}{99}, \quad t = \frac{\ln 99}{0.8} \approx 5.7\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>about 50 students after 3 days; half of them after about 5.7 days</p>
+      <p>A logistic population grows the fastest when \(y = \dfrac{N}{2}\). This is the inflection point of the graph.</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 236 190" role="img" aria-label="The logistic curve for the flu problem. It starts near 5, passes the height 250 at about 5.7 days, and levels off near 500">
+          <path class="axis" d="M30 160H222M44 170V12"/>
+          <path class="mark" d="M226 160l-8 -4.5v9zM44 8l-4.5 8h9z"/>
+          <text class="label" x="224" y="178" style="text-anchor:end">t</text>
+          <text class="label" x="53" y="20">y</text>
+          <path class="helper" d="M44 35L214 35"/>
+          <path class="helper" d="M44 97.5L127.3 97.5"/>
+          <path class="helper" d="M127.3 97.5L127.3 160"/>
+          <path class="curve" d="M44 158.8L46.8 158.5L49.7 158.3L52.5 158L55.3 157.7L58.1 157.3L61 156.9L63.8 156.3L66.6 155.8L69.4 155.1L72.3 154.3L75.1 153.4L77.9 152.3L80.8 151.1L83.6 149.7L86.4 148.1L89.2 146.4L92.1 144.3L94.9 142.1L97.7 139.5L100.5 136.7L103.4 133.6L106.2 130.2L109 126.6L111.9 122.6L114.7 118.4L117.5 114L120.3 109.3L123.2 104.6L126 99.7L128.8 94.8L131.7 90L134.5 85.3L137.3 80.6L140.1 76.2L143 72L145.8 68.1L148.6 64.5L151.4 61.1L154.3 58L157.1 55.2L159.9 52.7L162.8 50.5L165.6 48.5L168.4 46.7L171.2 45.2L174.1 43.8L176.9 42.6L179.7 41.6L182.5 40.7L185.4 39.9L188.2 39.2L191 38.6L193.9 38.1L196.7 37.7L199.5 37.3L202.3 37L205.2 36.7L208 36.4L210.8 36.2L213.6 36.1"/>
+          <circle class="dot" cx="127.3" cy="97.5" r="4.2"/>
+          <text class="label" x="38" y="40" style="text-anchor:end">500</text>
+          <text class="label" x="38" y="102.5" style="text-anchor:end">250</text>
+          <text class="label" x="127.3" y="178" style="text-anchor:middle">5.7</text>
+        </svg>
+        <figcaption>The number of students who have had the flu, after t days. The growth is the fastest in the middle, at 250.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Where does this formula come from?</p>
+    <p>The logistic equation is separable, but the integral is difficult. There is a trick: write the equation for \(z = \dfrac1y\) instead of \(y\). By the chain rule, \[\frac{dz}{dt} = -\frac{1}{y^2}\cdot\frac{dy}{dt}\]\[= -k\left(\frac1y - \frac1N\right) = k\left(\frac1N - z\right)\]This is limited growth! So \(z\) equals \(\dfrac1N\) plus a constant times \(e^{-kt}\). Flip this fraction to get \(y\).</p>
+  </div>
+</section>
+
+<section id="equilibrium">
+  <h2><span class="marker">11.1 &middot; Method</span>Equilibrium points</h2>
+
+  <p>Sometimes we can predict the future of a population without solving the equation. When the right side is 0, the population does not change. Such values of \(y\) are called <strong>equilibrium points</strong>. For the logistic equation, they are 0 and \(N\).</p>
+
+  <p>What happens near them? When \(0 &lt; y &lt; N\), the right side is positive, and \(y\) goes up. When \(y &gt; N\), it is negative, and \(y\) goes down. In both cases, \(y\) moves toward \(N\) and away from 0.</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <ul class="keys">
+      <li>An equilibrium point is <strong>stable</strong> if nearby values of \(y\) move toward it.</li>
+      <li>It is <strong>unstable</strong> if nearby values move away from it.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p><strong>6.</strong> When there are too few animals, they cannot find a mate or defend themselves. Then the population may follow the equation</p>
+    <p>\(\dfrac{dy}{dt} = k\,y\,(y - 20)(100 - y)\), where \(k &gt; 0\).</p>
+    <p>Find the equilibrium points and determine if they are stable. What will happen if we start with 10 animals? With 30? With 130?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Solve</span><span class="work">the right side is 0 when \(y = 0\), \(y = 20\), or \(y = 100\)</span></li>
+        <li><span class="step">Signs</span><span class="work">make a sign chart, as in section 5.1:\[0 &lt; y &lt; 20: \text{ negative}\]\[20 &lt; y &lt; 100: \text{ positive}\]\[y &gt; 100: \text{ negative}\]</span></li>
+        <li><span class="step">Stability</span><span class="work">the population moves toward 0 and toward 100, so these are stable. It moves away from 20, so 20 is unstable.</span></li>
+        <li><span class="step">Prediction</span><span class="work">10 animals will die out. 30 animals will grow to 100. 130 animals will decrease to 100.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>0 and 100 are stable; 20 is unstable</p>
+      <p>This is important for endangered species. If the population falls below 20, it will not recover by itself.</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 440 214" role="img" aria-label="Solutions of the equation in problem 6. A solution that starts at 10 goes down to 0. Solutions that start at 30 and at 60 go up to 100. A solution that starts at 130 goes down to 100. The horizontal lines at 0, 20, and 100 are the equilibrium solutions">
+          <path class="axis" d="M92 184H428M104 200V12"/>
+          <path class="mark" d="M432 184l-8 -4.5v9zM104 8l-4.5 8h9z"/>
+          <text class="label" x="430" y="202" style="text-anchor:end">t</text>
+          <text class="label" x="113" y="20">y</text>
+          <path class="helper" d="M104 160.4L416 160.4"/>
+          <path class="helper" d="M104 66L416 66"/>
+          <text class="label" x="84" y="189" style="text-anchor:end">0</text>
+          <text class="label" x="84" y="165.4" style="text-anchor:end">20</text>
+          <text class="label" x="84" y="71" style="text-anchor:end">100</text>
+          <path class="curve" d="M104 172.2L107.9 172.4L111.8 172.6L115.6 172.8L119.5 173.1L123.4 173.3L127.2 173.5L131.1 173.7L135 173.9L138.9 174.1L142.8 174.3L146.6 174.5L150.5 174.7L154.4 174.9L158.2 175.2L162.1 175.4L166 175.6L169.9 175.8L173.8 176L177.6 176.2L181.5 176.3L185.4 176.5L189.2 176.7L193.1 176.9L197 177.1L200.9 177.3L204.8 177.5L208.6 177.6L212.5 177.8L216.4 178L220.2 178.2L224.1 178.3L228 178.5L231.9 178.6L235.8 178.8L239.6 179L243.5 179.1L247.4 179.3L251.2 179.4L255.1 179.5L259 179.7L262.9 179.8L266.8 179.9L270.6 180.1L274.5 180.2L278.4 180.3L282.2 180.4L286.1 180.6L290 180.7L293.9 180.8L297.8 180.9L301.6 181L305.5 181.1L309.4 181.2L313.2 181.3L317.1 181.4L321 181.5L324.9 181.5L328.8 181.6L332.6 181.7L336.5 181.8L340.4 181.9L344.2 181.9L348.1 182L352 182.1L355.9 182.2L359.8 182.2L363.6 182.3L367.5 182.3L371.4 182.4L375.2 182.5L379.1 182.5L383 182.6L386.9 182.6L390.8 182.7L394.6 182.7L398.5 182.8L402.4 182.8L406.2 182.9L410.1 182.9L414 182.9"/>
+          <path class="curve" d="M104 148.6L107.9 148.1L111.8 147.6L115.6 147L119.5 146.4L123.4 145.8L127.2 145.1L131.1 144.4L135 143.7L138.9 142.9L142.8 142.1L146.6 141.2L150.5 140.3L154.4 139.4L158.2 138.4L162.1 137.3L166 136.1L169.9 134.9L173.8 133.7L177.6 132.3L181.5 130.9L185.4 129.4L189.2 127.8L193.1 126.2L197 124.4L200.9 122.6L204.8 120.6L208.6 118.6L212.5 116.5L216.4 114.3L220.2 112L224.1 109.7L228 107.3L231.9 104.9L235.8 102.4L239.6 99.9L243.5 97.5L247.4 95L251.2 92.6L255.1 90.3L259 88L262.9 85.9L266.8 83.9L270.6 82L274.5 80.2L278.4 78.6L282.2 77.1L286.1 75.7L290 74.5L293.9 73.4L297.8 72.5L301.6 71.6L305.5 70.9L309.4 70.2L313.2 69.6L317.1 69.1L321 68.7L324.9 68.3L328.8 68L332.6 67.7L336.5 67.4L340.4 67.2L344.2 67.1L348.1 66.9L352 66.8L355.9 66.7L359.8 66.6L363.6 66.5L367.5 66.4L371.4 66.3L375.2 66.3L379.1 66.3L383 66.2L386.9 66.2L390.8 66.2L394.6 66.1L398.5 66.1L402.4 66.1L406.2 66.1L410.1 66.1L414 66.1"/>
+          <path class="curve" d="M104 113.2L107.9 110.9L111.8 108.5L115.6 106.1L119.5 103.7L123.4 101.2L127.2 98.7L131.1 96.3L135 93.8L138.9 91.5L142.8 89.2L146.6 87L150.5 84.9L154.4 82.9L158.2 81.1L162.1 79.4L166 77.8L169.9 76.4L173.8 75.1L177.6 74L181.5 72.9L185.4 72L189.2 71.2L193.1 70.5L197 69.9L200.9 69.4L204.8 68.9L208.6 68.5L212.5 68.1L216.4 67.8L220.2 67.6L224.1 67.3L228 67.1L231.9 67L235.8 66.8L239.6 66.7L243.5 66.6L247.4 66.5L251.2 66.4L255.1 66.4L259 66.3L262.9 66.3L266.8 66.2L270.6 66.2L274.5 66.2L278.4 66.1L282.2 66.1L286.1 66.1L290 66.1L293.9 66.1L297.8 66.1L301.6 66.1L305.5 66L309.4 66L313.2 66L317.1 66L321 66L324.9 66L328.8 66L332.6 66L336.5 66L340.4 66L344.2 66L348.1 66L352 66L355.9 66L359.8 66L363.6 66L367.5 66L371.4 66L375.2 66L379.1 66L383 66L386.9 66L390.8 66L394.6 66L398.5 66L402.4 66L406.2 66L410.1 66L414 66"/>
+          <path class="curve" d="M104 30.6L107.9 38.9L111.8 44.7L115.6 49L119.5 52.2L123.4 54.7L127.2 56.7L131.1 58.3L135 59.6L138.9 60.6L142.8 61.5L146.6 62.2L150.5 62.8L154.4 63.3L158.2 63.7L162.1 64.1L166 64.4L169.9 64.6L173.8 64.8L177.6 65L181.5 65.1L185.4 65.3L189.2 65.4L193.1 65.5L197 65.6L200.9 65.6L204.8 65.7L208.6 65.7L212.5 65.8L216.4 65.8L220.2 65.8L224.1 65.9L228 65.9L231.9 65.9L235.8 65.9L239.6 65.9L243.5 65.9L247.4 65.9L251.2 66L255.1 66L259 66L262.9 66L266.8 66L270.6 66L274.5 66L278.4 66L282.2 66L286.1 66L290 66L293.9 66L297.8 66L301.6 66L305.5 66L309.4 66L313.2 66L317.1 66L321 66L324.9 66L328.8 66L332.6 66L336.5 66L340.4 66L344.2 66L348.1 66L352 66L355.9 66L359.8 66L363.6 66L367.5 66L371.4 66L375.2 66L379.1 66L383 66L386.9 66L390.8 66L394.6 66L398.5 66L402.4 66L406.2 66L410.1 66L414 66"/>
+          <path class="axis" d="M38 163.9L38 174.3"/>
+          <path class="mark" d="M38 179.3L33.8 171.3L42.2 171.3z"/>
+          <path class="axis" d="M38 151L38 82.8"/>
+          <path class="mark" d="M38 77.8L42.2 85.8L33.8 85.8z"/>
+          <path class="axis" d="M38 25.9L38 46.8"/>
+          <path class="mark" d="M38 51.8L33.8 43.8L42.2 43.8z"/>
+          <path class="axis" d="M32 184L44 184"/>
+          <path class="axis" d="M32 160.4L44 160.4"/>
+          <path class="axis" d="M32 66L44 66"/>
+        </svg>
+        <figcaption>The arrows on the left show where the population goes up and where it goes down. The curves on the right are the solutions that start with 10, 30, 60, and 130 animals.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="summary">
+  <h2><span class="marker">11.1 &middot; Review</span>Three models</h2>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li><strong>Exponential</strong>: \(\dfrac{dy}{dt} = ky\), &nbsp; \(y = y_0e^{kt}\)</li>
+      <li><strong>Limited</strong>: \(\dfrac{dy}{dt} = k(N - y)\), &nbsp; \(y = N - (N - y_0)e^{-kt}\)</li>
+      <li><strong>Logistic</strong>: \(\dfrac{dy}{dt} = k\left(1 - \dfrac yN\right)y\), &nbsp; \(y = \dfrac{N}{1 + be^{-kt}}\)</li>
+    </ul>
+    <p>You should be able to solve the first two equations by separation of variables, and not only remember the answer.</p>
+  </div>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Solve the initial value problem \(\dfrac{dy}{dt} = 0.5(10 - y)\), \(\;y(0) = 2\), by separation of variables. You should get \(y = 10 - 8e^{-0.5t}\).</li>
+    <li>Find the equilibrium points of \(\dfrac{dy}{dt} = (y - 1)(y - 4)\). You should find that 1 is stable and 4 is unstable.</li>
+    <li>Memorize the three equations and what each of them means in words.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 11.1, part 2</p>
+</footer>
+
+</div>
+</body>
+</html>

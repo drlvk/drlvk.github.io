@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 7.5 &mdash; The area between two curves</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: written from the textbook, section 7.5, in the style of the MAT 285 notes. It is not based on an actual lecture. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>The area between two curves</h1>
+  <p class="standfirst">Section 7.5. When a region has one graph on top and another graph at the bottom, its area is the integral of top minus bottom. How to find the limits of integration, and what to do when the curves cross.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#recall">Recall</a>
+  <a href="#idea">Top minus bottom</a>
+  <a href="#interval">Given interval</a>
+  <a href="#enclosed">Enclosed regions</a>
+  <a href="#cross">Curves that cross</a>
+  <a href="#change">Total change</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="recall">
+  <h2><span class="marker">7.4 &middot; Warm-up</span>Area between a graph and the horizontal axis</h2>
+
+  <p>In section 7.4 we used definite integrals to find the area between the graph of a function and the horizontal axis.</p>
+
+  <ul>
+    <li>When \(f(x) \ge 0\) on \([a, b]\), the area is \(\int_a^b f(x)\,dx\).</li>
+    <li>When \(f(x) \le 0\) on \([a, b]\), the area is \(-\int_a^b f(x)\,dx\).</li>
+    <li>When the function changes sign, we divide the interval into parts and integrate separately on each one.</li>
+  </ul>
+
+  <div class="problem">
+    <p>Find the area between the graph of \(x^2 - 4\) and the horizontal axis on the interval \([0, 3]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Sign</span><span class="work">\(x^2 - 4 = 0\) when \(x = \pm 2\), but \(-2\) is not in the interval. The function is negative on \([0, 2]\) and positive on \([2, 3]\).</span></li>
+        <li><span class="step">From 0 to 2</span><span class="work">\[-\int_{0}^{2} (x^2-4)\,dx = -\left.\left(\frac{x^3}{3} - 4x\right)\right|_{0}^{2}\]\[= -\left(\frac83 - 8\right) = \frac{16}{3}\]</span></li>
+        <li><span class="step">From 2 to 3</span><span class="work">\[\int_{2}^{3} (x^2-4)\,dx = \left.\left(\frac{x^3}{3} - 4x\right)\right|_{2}^{3}\]\[= (9-12) - \left(\frac83 - 8\right) = \frac73\]</span></li>
+        <li><span class="step">Add</span><span class="work">\(\dfrac{16}{3} + \dfrac73 = \dfrac{23}{3}\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>23/3</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 300 186" role="img" aria-label="The parabola y equals x squared minus 4. From 0 to 2 it is below the horizontal axis, and from 2 to 3 it is above it. Both regions are shaded">
+          <path class="box" d="M50 104L50 164L53.5 164L57 163.8L60.5 163.7L64 163.4L67.5 163.1L71 162.7L74.5 162.2L78 161.6L81.5 161L85 160.2L88.5 159.5L92 158.6L95.5 157.7L99 156.7L102.5 155.6L106 154.4L109.5 153.2L113 151.8L116.5 150.5L120 149L123.5 147.5L127 145.8L130.5 144.2L134 142.4L137.5 140.6L141 138.6L144.5 136.7L148 134.6L151.5 132.5L155 130.2L158.5 128L162 125.6L165.5 123.2L169 120.7L172.5 118.1L176 115.4L179.5 112.7L183 109.8L186.5 107L190 104L190 104z"/>
+          <path class="box" d="M190 104L190 104L193.5 101L197 97.8L200.5 94.7L204 91.4L207.5 88.1L211 84.7L214.5 81.2L218 77.6L221.5 74L225 70.2L228.5 66.5L232 62.6L235.5 58.7L239 54.6L242.5 50.6L246 46.4L249.5 42.2L253 37.8L256.5 33.5L260 29L260 104z"/>
+          <path class="axis" d="M16 104H286M50 178V14"/>
+          <path class="mark" d="M290 104l-8 -4.5v9zM50 10l-4.5 8h9z"/>
+          <text class="label" x="288" y="122" style="text-anchor:end">x</text>
+          <text class="label" x="59" y="22">y</text>
+          <path class="curve" d="M18.5 161L22.6 161.7L26.7 162.3L30.8 162.9L34.9 163.3L39 163.6L43.1 163.9L47.2 164L51.3 164L55.4 163.9L59.5 163.7L63.5 163.4L67.6 163L71.7 162.6L75.8 162L79.9 161.3L84 160.5L88.1 159.6L92.2 158.5L96.3 157.4L100.4 156.2L104.5 154.9L108.6 153.5L112.7 152L116.8 150.3L120.9 148.6L125 146.8L129.1 144.9L133.2 142.8L137.3 140.7L141.4 138.5L145.4 136.1L149.5 133.7L153.6 131.1L157.7 128.5L161.8 125.7L165.9 122.9L170 119.9L174.1 116.8L178.2 113.7L182.3 110.4L186.4 107.1L190.5 103.6L194.6 100L198.7 96.3L202.8 92.6L206.9 88.7L211 84.7L215.1 80.6L219.2 76.4L223.2 72.1L227.3 67.7L231.4 63.2L235.5 58.6L239.6 53.9L243.7 49.1L247.8 44.2L251.9 39.2L256 34.1L260.1 28.9L264.2 23.5"/>
+          <text class="label" x="181" y="97" style="text-anchor:middle">2</text>
+          <text class="label" x="260" y="122" style="text-anchor:middle">3</text>
+          <text class="label" x="106" y="128" style="text-anchor:middle">−</text>
+          <text class="label" x="240.4" y="90.5" style="text-anchor:middle">+</text>
+          <text class="label" x="214.5" y="30" style="text-anchor:end">y = x</text>
+          <text class="label sup" x="215.5" y="24">2</text>
+          <text class="label" x="222.5" y="30">− 4</text>
+        </svg>
+        <figcaption>The function \(x^2 - 4\) changes sign at \(x = 2\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <p>Note that the horizontal axis is also a graph: its equation is \(y = 0\). What if we replace it by the graph of another function?</p>
+</section>
+
+<section id="idea">
+  <h2><span class="marker">7.5 &middot; Idea</span>The area between two curves</h2>
+
+  <p>Suppose that on the interval \([a, b]\) the graph of \(f\) is above the graph of \(g\). To find the area between them, we can take the area under \(f\) and subtract the area under \(g\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 146" role="img" aria-label="Three pictures. The area under the upper graph f, minus the area under the lower graph g, equals the area of the region between the two graphs">
+      <path class="box" d="M30 116L30 28.6L32.2 27.8L34.4 27.2L36.5 26.7L38.7 26.3L40.9 26L43 25.9L45.2 26L47.4 26.2L49.6 26.5L51.8 27L53.9 27.6L56.1 28.3L58.3 29.1L60.5 30.1L62.6 31.1L64.8 32.3L67 33.4L69.1 34.7L71.3 36L73.5 37.3L75.7 38.6L77.8 39.9L80 41.2L82.2 42.5L84.4 43.7L86.5 44.8L88.7 45.9L90.9 46.9L93.1 47.7L95.2 48.5L97.4 49.1L99.6 49.6L101.8 50L104 50.2L106.1 50.3L108.3 50.2L110.5 50L112.7 49.6L114.8 49.2L117 48.5L117 116z"/>
+      <path class="curve" d="M15 36.3L16.9 35.1L18.9 34L20.9 32.9L22.8 31.8L24.8 30.9L26.7 29.9L28.7 29.1L30.6 28.4L32.5 27.7L34.5 27.1L36.5 26.7L38.4 26.3L40.3 26.1L42.3 26L44.2 26L46.2 26.1L48.2 26.3L50.1 26.6L52 27.1L54 27.6L55.9 28.3L57.9 29L59.9 29.8L61.8 30.7L63.8 31.7L65.7 32.7L67.7 33.8L69.6 35L71.6 36.1L73.5 37.3L75.4 38.5L77.4 39.7L79.4 40.8L81.3 42L83.2 43.1L85.2 44.1L87.1 45.1L89.1 46.1L91 46.9L93 47.7L95 48.4L96.9 49L98.8 49.4L100.8 49.8L102.8 50.1L104.7 50.2L106.6 50.3L108.6 50.2L110.6 50L112.5 49.7L114.5 49.3L116.4 48.7L118.3 48.1L120.3 47.4L122.3 46.6L124.2 45.7L126.1 44.7L128.1 43.7L130.1 42.6L132 41.5"/>
+      <text class="label" x="130" y="32.5" style="text-anchor:middle">f</text>
+      <path class="axis" d="M4 116L138 116"/>
+      <text class="label" x="30" y="134" style="text-anchor:middle">a</text>
+      <text class="label" x="117" y="134" style="text-anchor:middle">b</text>
+      <path class="box" d="M196 116L196 86.3L198.2 87.4L200.3 88.5L202.5 89.4L204.7 90.3L206.9 91.1L209.1 91.8L211.2 92.3L213.4 92.8L215.6 93L217.8 93.2L219.9 93.2L222.1 93L224.3 92.7L226.4 92.3L228.6 91.8L230.8 91.1L233 90.3L235.1 89.4L237.3 88.4L239.5 87.4L241.7 86.3L243.8 85.1L246 84L248.2 82.8L250.4 81.6L252.6 80.5L254.7 79.4L256.9 78.4L259.1 77.5L261.2 76.7L263.4 75.9L265.6 75.3L267.8 74.8L269.9 74.5L272.1 74.3L274.3 74.2L276.5 74.3L278.6 74.5L280.8 74.9L283 75.3L283 116z"/>
+      <path class="curve-2" d="M181 78.6L182.9 79.5L184.9 80.4L186.8 81.4L188.8 82.5L190.8 83.5L192.7 84.6L194.7 85.6L196.6 86.6L198.6 87.6L200.5 88.5L202.4 89.4L204.4 90.2L206.3 90.9L208.3 91.6L210.2 92.1L212.2 92.5L214.2 92.9L216.1 93.1L218.1 93.2L220 93.2L221.9 93L223.9 92.8L225.9 92.5L227.8 92L229.8 91.4L231.7 90.8L233.7 90L235.6 89.2L237.6 88.3L239.5 87.4L241.4 86.4L243.4 85.4L245.4 84.3L247.3 83.3L249.2 82.2L251.2 81.2L253.1 80.2L255.1 79.3L257.1 78.4L259 77.5L260.9 76.8L262.9 76.1L264.9 75.5L266.8 75L268.8 74.7L270.7 74.4L272.6 74.2L274.6 74.2L276.6 74.3L278.5 74.5L280.4 74.8L282.4 75.2L284.4 75.7L286.3 76.3L288.2 77L290.2 77.8L292.1 78.7L294.1 79.6L296.1 80.6L298 81.6"/>
+      <text class="label" x="296" y="100.6" style="text-anchor:middle">g</text>
+      <path class="axis" d="M170 116L304 116"/>
+      <text class="label" x="196" y="134" style="text-anchor:middle">a</text>
+      <text class="label" x="283" y="134" style="text-anchor:middle">b</text>
+      <path class="box" d="M362 28.6L364.4 27.7L366.8 27L369.2 26.5L371.7 26.2L374.1 26L376.5 26L378.9 26.1L381.3 26.5L383.8 27L386.2 27.7L388.6 28.5L391 29.4L393.4 30.5L395.8 31.7L398.2 33L400.7 34.4L403.1 35.8L405.5 37.3L407.9 38.8L410.3 40.2L412.8 41.6L415.2 43L417.6 44.3L420 45.5L422.4 46.6L424.8 47.6L427.2 48.5L429.7 49.2L432.1 49.7L434.5 50L436.9 50.2L439.3 50.2L441.8 50.1L444.2 49.7L446.6 49.2L449 48.5L449 75.3L446.6 74.8L444.2 74.4L441.8 74.2L439.3 74.2L436.9 74.4L434.5 74.7L432.1 75.2L429.7 75.9L427.2 76.7L424.8 77.6L422.4 78.7L420 79.8L417.6 81L415.2 82.3L412.8 83.6L410.3 84.9L407.9 86.2L405.5 87.4L403.1 88.5L400.7 89.6L398.2 90.6L395.8 91.4L393.4 92.1L391 92.6L388.6 93L386.2 93.2L383.8 93.2L381.3 93L378.9 92.7L376.5 92.2L374.1 91.5L371.7 90.7L369.2 89.7L366.8 88.7L364.4 87.5L362 86.3z"/>
+      <path class="curve" d="M347 36.3L348.9 35.1L350.9 34L352.9 32.9L354.8 31.8L356.8 30.9L358.7 29.9L360.6 29.1L362.6 28.4L364.6 27.7L366.5 27.1L368.4 26.7L370.4 26.3L372.4 26.1L374.3 26L376.2 26L378.2 26.1L380.1 26.3L382.1 26.6L384.1 27.1L386 27.6L387.9 28.3L389.9 29L391.9 29.8L393.8 30.7L395.8 31.7L397.7 32.7L399.6 33.8L401.6 35L403.6 36.1L405.5 37.3L407.4 38.5L409.4 39.7L411.4 40.8L413.3 42L415.2 43.1L417.2 44.1L419.1 45.1L421.1 46.1L423.1 46.9L425 47.7L426.9 48.4L428.9 49L430.9 49.4L432.8 49.8L434.8 50.1L436.7 50.2L438.6 50.3L440.6 50.2L442.6 50L444.5 49.7L446.4 49.3L448.4 48.7L450.4 48.1L452.3 47.4L454.2 46.6L456.2 45.7L458.1 44.7L460.1 43.7L462.1 42.6L464 41.5"/>
+      <path class="curve-2" d="M347 78.6L348.9 79.5L350.9 80.4L352.9 81.4L354.8 82.5L356.8 83.5L358.7 84.6L360.6 85.6L362.6 86.6L364.6 87.6L366.5 88.5L368.4 89.4L370.4 90.2L372.4 90.9L374.3 91.6L376.2 92.1L378.2 92.5L380.1 92.9L382.1 93.1L384.1 93.2L386 93.2L387.9 93L389.9 92.8L391.9 92.5L393.8 92L395.8 91.4L397.7 90.8L399.6 90L401.6 89.2L403.6 88.3L405.5 87.4L407.4 86.4L409.4 85.4L411.4 84.3L413.3 83.3L415.2 82.2L417.2 81.2L419.1 80.2L421.1 79.3L423.1 78.4L425 77.5L426.9 76.8L428.9 76.1L430.9 75.5L432.8 75L434.8 74.7L436.7 74.4L438.6 74.2L440.6 74.2L442.6 74.3L444.5 74.5L446.4 74.8L448.4 75.2L450.4 75.7L452.3 76.3L454.2 77L456.2 77.8L458.1 78.7L460.1 79.6L462.1 80.6L464 81.6"/>
+      <text class="label" x="462" y="32.5" style="text-anchor:middle">f</text>
+      <text class="label" x="462" y="100.6" style="text-anchor:middle">g</text>
+      <path class="axis" d="M336 116L470 116"/>
+      <text class="label" x="362" y="134" style="text-anchor:middle">a</text>
+      <text class="label" x="449" y="134" style="text-anchor:middle">b</text>
+      <text class="label" x="154" y="72" style="text-anchor:middle">−</text>
+      <text class="label" x="320" y="72" style="text-anchor:middle">=</text>
+    </svg>
+    <figcaption>The area under \(f\) minus the area under \(g\) is the area between the two graphs.</figcaption>
+  </figure>
+
+  \[\int_{a}^{b} f(x)\,dx - \int_{a}^{b} g(x)\,dx\]
+
+  \[= \int_{a}^{b} (f(x)-g(x))\,dx\]
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>If \(f(x) \ge g(x)\) on the interval \([a, b]\), then the area between the graphs of \(f\) and \(g\) on this interval is \[\int_{a}^{b} (f(x)-g(x))\,dx\]</li>
+    </ul>
+    <p>In words: integrate <strong>top minus bottom</strong>.</p>
+  </div>
+
+  <p>Here is another way to see this. Imagine filling the region with thin rectangles, as we did in section 7.3. Each rectangle has width \(dx\), and its height is \(f(x) - g(x)\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 400 172" role="img" aria-label="A region between two graphs. The horizontal axis passes through the region. One thin vertical rectangle goes from the bottom graph to the top graph">
+      <path class="box" d="M75 38.3L82.6 36.5L90.2 34.8L97.8 33.3L105.3 32L112.9 30.8L120.5 29.9L128.1 29.3L135.7 28.8L143.2 28.7L150.8 28.8L158.4 29.1L166 29.8L173.6 30.6L181.2 31.7L188.8 33L196.3 34.5L203.9 36.1L211.5 37.9L219.1 39.7L226.7 41.7L234.2 43.6L241.8 45.6L249.4 47.6L257 49.5L264.6 51.2L272.2 52.9L279.8 54.4L287.3 55.7L294.9 56.8L302.5 57.7L310.1 58.4L317.7 58.8L325.2 58.9L332.8 58.8L340.4 58.4L348 57.8L348 139.1L340.4 140.5L332.8 141.8L325.2 143.1L317.7 144.2L310.1 145.2L302.5 146.1L294.9 146.8L287.3 147.4L279.8 147.8L272.2 148.1L264.6 148.2L257 148.1L249.4 147.9L241.8 147.5L234.2 146.9L226.7 146.1L219.1 145.3L211.5 144.3L203.9 143.1L196.3 141.9L188.8 140.6L181.2 139.2L173.6 137.8L166 136.3L158.4 134.9L150.8 133.4L143.2 132L135.7 130.6L128.1 129.3L120.5 128.1L112.9 126.9L105.3 125.9L97.8 125.1L90.2 124.3L82.6 123.7L75 123.3z"/>
+      <path class="axis" d="M12 96L386 96"/>
+      <path class="curve" d="M43.8 46.3L49.4 44.8L55 43.4L60.6 41.9L66.2 40.5L71.8 39.1L77.3 37.7L82.9 36.4L88.5 35.2L94.1 34L99.7 32.9L105.3 32L110.9 31.1L116.5 30.4L122.1 29.8L127.7 29.3L133.2 28.9L138.8 28.7L144.4 28.7L150 28.8L155.6 29L161.2 29.3L166.8 29.8L172.4 30.5L178 31.2L183.6 32.1L189.1 33L194.7 34.1L200.3 35.3L205.9 36.5L211.5 37.9L217.1 39.2L222.7 40.6L228.3 42.1L233.9 43.5L239.5 45L245 46.5L250.6 47.9L256.2 49.3L261.8 50.6L267.4 51.9L273 53.1L278.6 54.2L284.2 55.2L289.8 56.1L295.4 56.9L300.9 57.6L306.5 58.1L312.1 58.5L317.7 58.8L323.3 58.9L328.9 58.9L334.5 58.7L340.1 58.4L345.7 58L351.2 57.5L356.8 56.8L362.4 56L368 55L373.6 54L379.2 52.9"/>
+      <path class="curve-2" d="M43.8 123.4L49.4 123.2L55 123L60.6 123L66.2 123.1L71.8 123.2L77.3 123.4L82.9 123.8L88.5 124.2L94.1 124.7L99.7 125.3L105.3 125.9L110.9 126.7L116.5 127.4L122.1 128.3L127.7 129.2L133.2 130.2L138.8 131.2L144.4 132.2L150 133.3L155.6 134.3L161.2 135.4L166.8 136.5L172.4 137.6L178 138.6L183.6 139.7L189.1 140.7L194.7 141.6L200.3 142.6L205.9 143.4L211.5 144.3L217.1 145L222.7 145.7L228.3 146.3L233.9 146.8L239.5 147.3L245 147.7L250.6 147.9L256.2 148.1L261.8 148.2L267.4 148.2L273 148.1L278.6 147.9L284.2 147.6L289.8 147.2L295.4 146.8L300.9 146.3L306.5 145.6L312.1 144.9L317.7 144.2L323.3 143.4L328.9 142.5L334.5 141.5L340.1 140.6L345.7 139.6L351.2 138.5L356.8 137.4L362.4 136.4L368 135.3L373.6 134.2L379.2 133.1"/>
+      <path class="axis" d="M165.5 30.6L165.5 137.7"/>
+      <path class="axis" d="M181.1 30.6L181.1 137.7"/>
+      <path class="axis" d="M165.5 30.6L181.1 30.6"/>
+      <path class="axis" d="M165.5 137.7L181.1 137.7"/>
+      <text class="label" x="173.3" y="156.7" style="text-anchor:middle">dx</text>
+      <text class="label" x="191.1" y="78">height = top − bottom</text>
+      <text class="label" x="371.4" y="44.4" style="text-anchor:middle">top</text>
+      <text class="label" x="371.4" y="154.6" style="text-anchor:middle">bottom</text>
+      <text class="label" x="67" y="112" style="text-anchor:middle">a</text>
+      <text class="label" x="356" y="112" style="text-anchor:middle">b</text>
+      <text class="label-soft" x="384" y="112" style="text-anchor:end">x</text>
+    </svg>
+    <figcaption>The height of a thin rectangle is top minus bottom, wherever the horizontal axis is.</figcaption>
+  </figure>
+
+  <p>The height is &ldquo;top minus bottom&rdquo; even when one graph or both graphs are below the horizontal axis. For example, if the top is at 3 and the bottom is at \(-2\), the height is \(3 - (-2) = 5\). So, the formula works no matter where the horizontal axis is.</p>
+
+  <h3>What about the formulas from section 7.4?</h3>
+
+  <p>They are special cases of the new formula, with \(y = 0\) being one of the two graphs.</p>
+
+  <ul>
+    <li>When \(f(x) \ge 0\), the top is \(f\) and the bottom is 0. The area is \(\int_a^b(f(x) - 0)\,dx\).</li>
+    <li>When \(f(x) \le 0\), the top is 0 and the bottom is \(f\). The area is \(\int_a^b(0 - f(x))\,dx\), which is \(-\int_a^b f(x)\,dx\).</li>
+  </ul>
+</section>
+
+<section id="interval">
+  <h2><span class="marker">7.5 &middot; Practice</span>When the interval is given</h2>
+
+  <p>We need to know which function is on top. It is not necessary to draw the graphs for this. If the curves do not cross, plug any number from the interval into both functions, and compare.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find the area between the curves \(y = x^2 + 3\) and \(y = 2x\) on the interval \([0, 3]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Do they cross?</span><span class="work">solve \(x^2 + 3 = 2x\), which is \(x^2 - 2x + 3 = 0\). Under the root in the quadratic formula we have \((-2)^2 - 4\cdot 3 = -8\), so there are no solutions. The curves do not cross.</span></li>
+        <li><span class="step">Top</span><span class="work">plug in \(x = 1\): the first function is \(1 + 3 = 4\), the second is 2. So \(x^2 + 3\) is on top.</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int_{0}^{3} \left((x^2+3) - 2x\right)\,dx\]\[= \left.\left(\frac{x^3}{3} + 3x - x^2\right)\right|_{0}^{3}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= (9 + 9 - 9) - 0 = 9\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>9</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 300 206" role="img" aria-label="The parabola y equals x squared plus 3 is above the line y equals 2x. The region between them from 0 to 3 is shaded">
+          <path class="box" d="M50 136.5L55.5 136.4L61 136.2L66.5 135.7L72 135.1L77.5 134.3L83 133.4L88.5 132.2L94 130.9L99.5 129.5L105 127.8L110.5 126L116 124L121.5 121.8L127 119.5L132.5 117L138 114.3L143.5 111.4L149 108.4L154.5 105.2L160 101.8L165.5 98.2L171 94.5L176.5 90.6L182 86.5L187.5 82.2L193 77.8L198.5 73.2L204 68.4L209.5 63.5L215 58.4L220.5 53.1L226 47.6L231.5 42L237 36.2L242.5 30.2L248 24L248 99L242.5 101.1L237 103.2L231.5 105.2L226 107.3L220.5 109.4L215 111.5L209.5 113.6L204 115.7L198.5 117.8L193 119.8L187.5 121.9L182 124L176.5 126.1L171 128.2L165.5 130.2L160 132.3L154.5 134.4L149 136.5L143.5 138.6L138 140.7L132.5 142.8L127 144.8L121.5 146.9L116 149L110.5 151.1L105 153.2L99.5 155.2L94 157.3L88.5 159.4L83 161.5L77.5 163.6L72 165.7L66.5 167.8L61 169.8L55.5 171.9L50 174z"/>
+          <path class="axis" d="M16 174H288M50 200V14"/>
+          <path class="mark" d="M292 174l-8 -4.5v9zM50 10l-4.5 8h9z"/>
+          <text class="label" x="290" y="192" style="text-anchor:end">x</text>
+          <text class="label" x="59" y="22">y</text>
+          <path class="curve" d="M23.6 134.5L27.4 135L31.2 135.5L35 135.9L38.8 136.1L42.6 136.3L46.4 136.5L50.2 136.5L54 136.5L57.9 136.3L61.7 136.1L65.5 135.8L69.3 135.4L73.1 135L76.9 134.4L80.7 133.8L84.5 133.1L88.3 132.3L92.1 131.4L95.9 130.5L99.7 129.4L103.5 128.3L107.3 127.1L111.1 125.8L114.9 124.4L118.7 122.9L122.6 121.4L126.4 119.8L130.2 118.1L134 116.3L137.8 114.4L141.6 112.4L145.4 110.4L149.2 108.3L153 106.1L156.8 103.8L160.6 101.4L164.4 98.9L168.2 96.4L172 93.8L175.8 91.1L179.6 88.3L183.5 85.4L187.3 82.4L191.1 79.4L194.9 76.3L198.7 73.1L202.5 69.8L206.3 66.4L210.1 63L213.9 59.4L217.7 55.8L221.5 52.1L225.3 48.3L229.1 44.4L232.9 40.5L236.7 36.4L240.5 32.3L244.3 28.1L248.2 23.8L252 19.5"/>
+          <path class="curve-2" d="M10.4 189L274.4 89"/>
+          <text class="label" x="248" y="192" style="text-anchor:middle">3</text>
+          <text class="label" x="132.5" y="79" style="text-anchor:end">y = x</text>
+          <text class="label sup" x="133.5" y="73">2</text>
+          <text class="label" x="141.5" y="79">+ 3</text>
+          <text class="label" x="191.9" y="146.5">y = 2x</text>
+        </svg>
+        <figcaption>The region is between \(x = 0\) and \(x = 3\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find the area between the curves \(y = e^{2x}\) and \(y = x\) on the interval \([0, 1]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Top</span><span class="work">on this interval \(e^{2x} \ge e^0 = 1\), while \(x \le 1\). So \(e^{2x}\) is on top.</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int_{0}^{1} (e^{2x} - x)\,dx = \left.\left(\frac12e^{2x} - \frac{x^2}{2}\right)\right|_{0}^{1}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= \left(\frac12e^2 - \frac12\right) - \left(\frac12 - 0\right)\]\[= \frac12e^2 - 1\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/2)e&sup2; &minus; 1, about 2.69</p>
+      <p>Don&rsquo;t forget that \(e^0 = 1\), so plugging in 0 does not always give 0.</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">What if we mix them up?</p>
+    <p>If we integrate bottom minus top by mistake, we get the same number with a minus sign. The area of a region is never negative, so a negative answer means that the order was wrong.</p>
+  </div>
+</section>
+
+<section id="enclosed">
+  <h2><span class="marker">7.5 &middot; Method</span>When the interval is not given</h2>
+
+  <p>Often the problem asks for the area of the region <strong>enclosed</strong> by two curves, and no interval is given. Then the limits of integration are the points where the curves intersect.</p>
+
+  <div class="card">
+    <p class="card-label">Three steps</p>
+    <ol>
+      <li>Solve the equation \(f(x) = g(x)\). Its solutions are the limits of integration.</li>
+      <li>Plug a number between the limits into both functions, to find which one is on top.</li>
+      <li>Integrate top minus bottom.</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find the area of the region enclosed by \(y = x^2\) and \(y = x + 2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Intersect</span><span class="work">\(x^2 = x + 2\), so \(x^2 - x - 2 = 0\), which is \((x-2)(x+1) = 0\). The solutions are \(x = -1\) and \(x = 2\).</span></li>
+        <li><span class="step">Top</span><span class="work">plug in \(x = 0\): we get 0 and 2. So \(x + 2\) is on top.</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int_{-1}^{2} (x + 2 - x^2)\,dx\]\[= \left.\left(\frac{x^2}{2} + 2x - \frac{x^3}{3}\right)\right|_{-1}^{2}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= \left(2 + 4 - \frac83\right) - \left(\frac12 - 2 + \frac13\right)\]\[= \frac{10}{3} + \frac76 = \frac92\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>9/2</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 300 190" role="img" aria-label="The line y equals x plus 2 and the parabola y equals x squared intersect at the points negative 1, 1 and 2, 4. The region enclosed by them is shaded">
+          <path class="box" d="M68 131L72.5 128.6L77 126.2L81.5 123.8L86 121.3L90.5 118.9L95 116.5L99.5 114.1L104 111.7L108.5 109.2L113 106.8L117.5 104.4L122 102L126.5 99.6L131 97.2L135.5 94.8L140 92.3L144.5 89.9L149 87.5L153.5 85.1L158 82.7L162.5 80.2L167 77.8L171.5 75.4L176 73L180.5 70.6L185 68.2L189.5 65.8L194 63.3L198.5 60.9L203 58.5L207.5 56.1L212 53.7L216.5 51.2L221 48.8L225.5 46.4L230 44L230 44L225.5 53.5L221 62.5L216.5 71.2L212 79.4L207.5 87.3L203 94.8L198.5 101.8L194 108.4L189.5 114.7L185 120.5L180.5 126L176 131L171.5 135.6L167 139.9L162.5 143.7L158 147.1L153.5 150.1L149 152.8L144.5 155L140 156.8L135.5 158.2L131 159.2L126.5 159.8L122 160L117.5 159.8L113 159.2L108.5 158.2L104 156.8L99.5 155L95 152.8L90.5 150.1L86 147.1L81.5 143.7L77 139.9L72.5 135.6L68 131z"/>
+          <path class="axis" d="M12 160H286M122 184V14"/>
+          <path class="mark" d="M290 160l-8 -4.5v9zM122 10l-4.5 8h9z"/>
+          <text class="label" x="288" y="178" style="text-anchor:end">x</text>
+          <text class="label" x="131" y="22">y</text>
+          <path class="curve" d="M5.9 25.9L9.9 34.9L13.8 43.6L17.8 52L21.7 60L25.7 67.8L29.7 75.2L33.6 82.3L37.6 89.1L41.5 95.6L45.5 101.8L49.5 107.7L53.4 113.2L57.4 118.5L61.3 123.4L65.3 128L69.3 132.3L73.2 136.3L77.2 140L81.1 143.4L85.1 146.5L89.1 149.2L93 151.6L97 153.8L100.9 155.6L104.9 157.1L108.9 158.3L112.8 159.2L116.8 159.7L120.7 160L124.7 159.9L128.7 159.6L132.6 158.9L136.6 157.9L140.5 156.6L144.5 155L148.5 153L152.4 150.8L156.4 148.2L160.3 145.4L164.3 142.2L168.3 138.7L172.2 134.9L176.2 130.8L180.1 126.4L184.1 121.6L188.1 116.6L192 111.2L196 105.6L199.9 99.6L203.9 93.3L207.9 86.7L211.8 79.8L215.8 72.5L219.7 65L223.7 57.1L227.7 49L231.6 40.5L235.6 31.7L239.5 22.6L243.5 13.2"/>
+          <path class="curve-2" d="M19.4 157.1L267.8 23.7"/>
+          <path class="helper" d="M68 131L68 160"/>
+          <path class="helper" d="M230 44L230 160"/>
+          <circle class="dot" cx="68" cy="131" r="4.2"/>
+          <circle class="dot" cx="230" cy="44" r="4.2"/>
+          <text class="label" x="68" y="178" style="text-anchor:middle">−1</text>
+          <text class="label" x="230" y="178" style="text-anchor:middle">2</text>
+          <text class="label" x="176" y="51.2" style="text-anchor:end">y = x + 2</text>
+          <text class="label" x="218" y="138.2" style="text-anchor:end">y = x</text>
+          <text class="label sup" x="219" y="132.2">2</text>
+        </svg>
+        <figcaption>The line is on top, and the parabola is at the bottom.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find the area of the region enclosed by \(y = \sqrt{x}\) and \(y = x/2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Intersect</span><span class="work">\(\sqrt{x} = \dfrac{x}{2}\). Square both sides: \(x = \dfrac{x^2}{4}\), so \(x^2 - 4x = 0\), which is \(x(x-4) = 0\). The solutions are \(x = 0\) and \(x = 4\).</span></li>
+        <li><span class="step">Top</span><span class="work">plug in \(x = 1\): we get 1 and 1/2. So \(\sqrt{x}\) is on top.</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int_{0}^{4} \left(x^{1/2} - \frac{x}{2}\right)\,dx\]\[= \left.\left(\frac23x^{3/2} - \frac{x^2}{4}\right)\right|_{0}^{4}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= \left(\frac23\cdot 8 - 4\right) - 0 = \frac43\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>4/3</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 340 164" role="img" aria-label="The graph of the square root of x is above the line y equals x over 2 between their intersection points 0, 0 and 4, 2">
+          <path class="box" d="M36 134L38.9 122.8L41.8 118.2L44.7 114.6L47.6 111.6L50.5 109L53.4 106.6L56.3 104.4L59.2 102.4L62.1 100.5L65 98.6L67.9 96.9L70.8 95.3L73.7 93.7L76.6 92.2L79.5 90.7L82.4 89.3L85.3 87.9L88.2 86.6L91.1 85.3L94 84L96.9 82.8L99.8 81.6L102.7 80.4L105.6 79.2L108.5 78.1L111.4 77L114.3 75.9L117.2 74.8L120.1 73.8L123 72.8L125.9 71.8L128.8 70.8L131.7 69.8L134.6 68.8L137.5 67.9L140.4 66.9L143.3 66L146.2 65.1L149.1 64.2L152 63.3L154.9 62.4L157.8 61.5L160.7 60.7L163.6 59.8L166.5 59L169.4 58.2L172.3 57.4L175.2 56.5L178.1 55.7L181 54.9L183.9 54.2L186.8 53.4L189.7 52.6L192.6 51.8L195.5 51.1L198.4 50.3L201.3 49.6L204.2 48.9L207.1 48.1L210 47.4L212.9 46.7L215.8 46L218.7 45.3L221.6 44.6L224.5 43.9L227.4 43.2L230.3 42.5L233.2 41.8L236.1 41.1L239 40.5L241.9 39.8L244.8 39.1L247.7 38.5L250.6 37.8L253.5 37.2L256.4 36.5L259.3 35.9L262.2 35.3L265.1 34.6L268 34L268 34L265.1 35.2L262.2 36.5L259.3 37.8L256.4 39L253.5 40.2L250.6 41.5L247.7 42.8L244.8 44L241.9 45.2L239 46.5L236.1 47.8L233.2 49L230.3 50.2L227.4 51.5L224.5 52.8L221.6 54L218.7 55.2L215.8 56.5L212.9 57.8L210 59L207.1 60.2L204.2 61.5L201.3 62.8L198.4 64L195.5 65.2L192.6 66.5L189.7 67.8L186.8 69L183.9 70.2L181 71.5L178.1 72.8L175.2 74L172.3 75.2L169.4 76.5L166.5 77.8L163.6 79L160.7 80.2L157.8 81.5L154.9 82.8L152 84L149.1 85.2L146.2 86.5L143.3 87.8L140.4 89L137.5 90.2L134.6 91.5L131.7 92.8L128.8 94L125.9 95.2L123 96.5L120.1 97.8L117.2 99L114.3 100.2L111.4 101.5L108.5 102.8L105.6 104L102.7 105.2L99.8 106.5L96.9 107.8L94 109L91.1 110.2L88.2 111.5L85.3 112.8L82.4 114L79.5 115.2L76.6 116.5L73.7 117.8L70.8 119L67.9 120.2L65 121.5L62.1 122.8L59.2 124L56.3 125.2L53.4 126.5L50.5 127.8L47.6 129L44.7 130.2L41.8 131.5L38.9 132.8L36 134z"/>
+          <path class="axis" d="M12 134H328M36 158V14"/>
+          <path class="mark" d="M332 134l-8 -4.5v9zM36 10l-4.5 8h9z"/>
+          <text class="label" x="330" y="152" style="text-anchor:end">x</text>
+          <text class="label" x="45" y="22">y</text>
+          <path class="curve" d="M36 134L36.1 131.8L36.5 129.5L37 127.3L37.9 125.1L38.9 122.8L40.2 120.6L41.7 118.3L43.4 116.1L45.4 113.9L47.6 111.6L50 109.4L52.7 107.2L55.6 104.9L58.7 102.7L62.1 100.5L65.7 98.2L69.5 96L73.6 93.8L77.9 91.5L82.4 89.3L87.2 87L92.1 84.8L97.4 82.6L102.8 80.3L108.5 78.1L114.4 75.9L120.6 73.6L126.9 71.4L133.6 69.2L140.4 66.9L147.5 64.7L154.8 62.4L162.3 60.2L170.1 58L178.1 55.7L186.3 53.5L194.8 51.3L203.5 49L212.4 46.8L221.6 44.6L231 42.3L240.6 40.1L250.5 37.8L260.6 35.6L270.9 33.4L281.5 31.1L292.2 28.9L303.3 26.7L314.5 24.4L326 22.2"/>
+          <path class="curve-2" d="M18.6 141.5L314.4 14"/>
+          <circle class="dot" cx="36" cy="134" r="4.2"/>
+          <circle class="dot" cx="268" cy="34" r="4.2"/>
+          <text class="label" x="272" y="56">(4, 2)</text>
+          <text class="label" x="111.4" y="59" style="text-anchor:end">y = √x</text>
+          <text class="label" x="181" y="96.5">y = x/2</text>
+        </svg>
+        <figcaption>The curves intersect at \(x = 0\) and \(x = 4\).</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Caution</p>
+    <p>Do not divide both sides of an equation by \(x\). In the last example this would give only \(x = 4\), and we would lose the other solution, \(x = 0\). Move everything to one side and factor.</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>3.</strong> Find the area of the region enclosed by \(y = x + \cos(x^2)\) and \(y = x^2 + \cos(x^2)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Intersect</span><span class="work">the term \(\cos(x^2)\) is on both sides, so it cancels: \(x = x^2\), which is \(x(1-x) = 0\). The solutions are \(x = 0\) and \(x = 1\).</span></li>
+        <li><span class="step">Top</span><span class="work">\(\cos(x^2)\) is the same in both functions, so compare \(x\) and \(x^2\). At \(x = 1/2\) we get 1/2 and 1/4. So the first function is on top.</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\int_{0}^{1} \left(x + \cos(x^2) - x^2 - \cos(x^2)\right)\,dx\]\[= \int_{0}^{1} (x - x^2)\,dx = \left.\left(\frac{x^2}{2} - \frac{x^3}{3}\right)\right|_{0}^{1}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= \frac12 - \frac13 = \frac16\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>1/6</p>
+      <p>Recall from section 7.2 that we do not know how to integrate \(\cos(x^2)\). Here we don&rsquo;t need to: simplify top minus bottom <strong>before</strong> integrating.</p>
+    </div>
+  </details>
+</section>
+
+<section id="cross">
+  <h2><span class="marker">7.5 &middot; Method</span>When the curves cross inside the interval</h2>
+
+  <p>What if one function is on top on some part of the interval, and the other function is on top on another part?</p>
+
+  <div class="card">
+    <p class="card-label">Three steps</p>
+    <ol>
+      <li>Solve \(f(x) = g(x)\) to find where the curves cross.</li>
+      <li>Divide the interval into parts at those points.</li>
+      <li>On each part, find which function is on top, and integrate top minus bottom. Then add the areas.</li>
+    </ol>
+  </div>
+
+  <div class="problem">
+    <p><strong>1.</strong> Find the area between the curves \(y = 4/x\) and \(y = 1\) on the interval \([2, 8]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Cross</span><span class="work">\(4/x = 1\) when \(x = 4\). This is inside of the interval, so we have two parts, \([2, 4]\) and \([4, 8]\).</span></li>
+        <li><span class="step">Top</span><span class="work">at \(x = 2\) we get \(4/2 = 2\), so \(4/x\) is on top in the first part. At \(x = 8\) we get \(4/8 = 1/2\), so 1 is on top in the second part.</span></li>
+        <li><span class="step">From 2 to 4</span><span class="work">\[\int_{2}^{4} \left(\frac4x - 1\right)\,dx = \left.(4\ln x - x)\right|_{2}^{4}\]\[= (4\ln 4 - 4) - (4\ln 2 - 2)\]\[= 4\ln 4 - 4\ln 2 - 2 = 4\ln 2 - 2\]</span></li>
+        <li><span class="step">From 4 to 8</span><span class="work">\[\int_{4}^{8} \left(1 - \frac4x\right)\,dx = \left.(x - 4\ln x)\right|_{4}^{8}\]\[= (8 - 4\ln 8) - (4 - 4\ln 4)\]\[= 4 - 4\ln 8 + 4\ln 4 = 4 - 4\ln 2\]</span></li>
+        <li><span class="step">Add</span><span class="work">\[(4\ln 2 - 2) + (4 - 4\ln 2) = 2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>2</p>
+      <p>We used the properties of logarithms: \(\ln 4 - \ln 2 = \ln\dfrac42 = \ln 2\), and also \(\ln 8 - \ln 4 = \ln 2\).</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 460 180" role="img" aria-label="The curve y equals 4 over x and the horizontal line y equals 1 cross at x equals 4. The curve is above the line from 2 to 4, and below it from 4 to 8. Both regions are shaded">
+          <path class="box" d="M126 40L128.7 42.9L131.3 45.7L134 48.3L136.7 50.8L139.3 53.2L142 55.4L144.7 57.6L147.3 59.6L150 61.6L152.7 63.5L155.3 65.3L158 67L160.7 68.7L163.3 70.2L166 71.8L168.7 73.2L171.3 74.6L174 76L176.7 77.3L179.3 78.6L182 79.8L184.7 81L187.3 82.1L190 83.2L192.7 84.3L195.3 85.3L198 86.3L200.7 87.2L203.3 88.2L206 89.1L208.7 90L211.3 90.8L214 91.7L216.7 92.5L219.3 93.2L222 94L222 94L219.3 94L216.7 94L214 94L211.3 94L208.7 94L206 94L203.3 94L200.7 94L198 94L195.3 94L192.7 94L190 94L187.3 94L184.7 94L182 94L179.3 94L176.7 94L174 94L171.3 94L168.7 94L166 94L163.3 94L160.7 94L158 94L155.3 94L152.7 94L150 94L147.3 94L144.7 94L142 94L139.3 94L136.7 94L134 94L131.3 94L128.7 94L126 94z"/>
+          <path class="box" d="M222 94L227.3 94L232.7 94L238 94L243.3 94L248.7 94L254 94L259.3 94L264.7 94L270 94L275.3 94L280.7 94L286 94L291.3 94L296.7 94L302 94L307.3 94L312.7 94L318 94L323.3 94L328.7 94L334 94L339.3 94L344.7 94L350 94L355.3 94L360.7 94L366 94L371.3 94L376.7 94L382 94L387.3 94L392.7 94L398 94L403.3 94L408.7 94L414 94L414 121L408.7 120.6L403.3 120.2L398 119.8L392.7 119.4L387.3 119L382 118.5L376.7 118.1L371.3 117.6L366 117.1L360.7 116.6L355.3 116.1L350 115.6L344.7 115.1L339.3 114.5L334 113.9L328.7 113.3L323.3 112.7L318 112L312.7 111.3L307.3 110.6L302 109.9L296.7 109.1L291.3 108.3L286 107.5L280.7 106.6L275.3 105.7L270 104.8L264.7 103.8L259.3 102.8L254 101.7L248.7 100.6L243.3 99.4L238 98.2L232.7 96.8L227.3 95.5L222 94z"/>
+          <path class="axis" d="M12 148H448M30 172V14"/>
+          <path class="mark" d="M452 148l-8 -4.5v9zM30 10l-4.5 8h9z"/>
+          <text class="label" x="450" y="166" style="text-anchor:end">x</text>
+          <text class="label" x="39" y="22">y</text>
+          <path class="curve" d="M106.8 13L112.3 22.1L117.8 30L123.4 36.9L128.9 43.1L134.4 48.7L139.9 53.7L145.4 58.2L151 62.3L156.5 66L162 69.5L167.5 72.6L173 75.5L178.6 78.2L184.1 80.7L189.6 83L195.1 85.2L200.6 87.2L206.2 89.1L211.7 90.9L217.2 92.6L222.7 94.2L228.2 95.7L233.8 97.1L239.3 98.5L244.8 99.7L250.3 100.9L255.8 102.1L261.4 103.2L266.9 104.2L272.4 105.2L277.9 106.2L283.4 107.1L289 108L294.5 108.8L300 109.6L305.5 110.4L311 111.1L316.6 111.8L322.1 112.5L327.6 113.2L333.1 113.8L338.6 114.4L344.2 115L349.7 115.6L355.2 116.1L360.7 116.7L366.2 117.2L371.8 117.7L377.3 118.1L382.8 118.6L388.3 119.1L393.8 119.5L399.4 119.9L404.9 120.3L410.4 120.7L415.9 121.1L421.4 121.5L427 121.9L432.5 122.2L438 122.6"/>
+          <path class="curve-2" d="M30 94L438 94"/>
+          <path class="helper" d="M126 148L126 94"/>
+          <text class="label" x="126" y="166" style="text-anchor:middle">2</text>
+          <path class="helper" d="M222 148L222 94"/>
+          <text class="label" x="222" y="166" style="text-anchor:middle">4</text>
+          <path class="helper" d="M414 148L414 121"/>
+          <text class="label" x="414" y="166" style="text-anchor:middle">8</text>
+          <text class="label" x="148.4" y="42.7">y = 4/x</text>
+          <text class="label" x="78" y="86" style="text-anchor:middle">y = 1</text>
+        </svg>
+        <figcaption>The curves cross at \(x = 4\), and the top and bottom change places.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> Find the area of the regions enclosed by \(y = x^3\) and \(y = 4x\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Cross</span><span class="work">\(x^3 = 4x\), so \(x^3 - 4x = 0\), which is \(x(x-2)(x+2) = 0\). There are three solutions: \(-2\), 0, and 2. So we have two parts, \([-2, 0]\) and \([0, 2]\).</span></li>
+        <li><span class="step">Top</span><span class="work">at \(x = -1\) we get \(-1\) and \(-4\), so \(x^3\) is on top in the first part. At \(x = 1\) we get 1 and 4, so \(4x\) is on top in the second part.</span></li>
+        <li><span class="step">From &minus;2 to 0</span><span class="work">\[\int_{-2}^{0} (x^3 - 4x)\,dx = \left.\left(\frac{x^4}{4} - 2x^2\right)\right|_{-2}^{0}\]\[= 0 - (4 - 8) = 4\]</span></li>
+        <li><span class="step">From 0 to 2</span><span class="work">\[\int_{0}^{2} (4x - x^3)\,dx = \left.\left(2x^2 - \frac{x^4}{4}\right)\right|_{0}^{2}\]\[= (8 - 4) - 0 = 4\]</span></li>
+        <li><span class="step">Add</span><span class="work">\(4 + 4 = 8\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>8</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 320 224" role="img" aria-label="The graphs of y equals x cubed and y equals 4x intersect at negative 2, 0, and 2. From negative 2 to 0 the cubic is on top, and from 0 to 2 the line is on top">
+          <path class="box" d="M48 192L51.1 185.5L54.2 179.4L57.3 173.6L60.4 168.2L63.6 163.1L66.7 158.3L69.8 153.8L72.9 149.6L76 145.8L79.1 142.1L82.2 138.8L85.3 135.7L88.4 132.9L91.6 130.3L94.7 127.9L97.8 125.7L100.9 123.8L104 122L107.1 120.4L110.2 119L113.3 117.8L116.4 116.7L119.6 115.8L122.7 115L125.8 114.3L128.9 113.7L132 113.2L135.1 112.9L138.2 112.6L141.3 112.4L144.4 112.2L147.6 112.1L150.7 112L153.8 112L156.9 112L160 112L160 112L156.9 114.2L153.8 116.4L150.7 118.7L147.6 120.9L144.4 123.1L141.3 125.3L138.2 127.6L135.1 129.8L132 132L128.9 134.2L125.8 136.4L122.7 138.7L119.6 140.9L116.4 143.1L113.3 145.3L110.2 147.6L107.1 149.8L104 152L100.9 154.2L97.8 156.4L94.7 158.7L91.6 160.9L88.4 163.1L85.3 165.3L82.2 167.6L79.1 169.8L76 172L72.9 174.2L69.8 176.4L66.7 178.7L63.6 180.9L60.4 183.1L57.3 185.3L54.2 187.6L51.1 189.8L48 192z"/>
+          <path class="box" d="M160 112L163.1 109.8L166.2 107.6L169.3 105.3L172.4 103.1L175.6 100.9L178.7 98.7L181.8 96.4L184.9 94.2L188 92L191.1 89.8L194.2 87.6L197.3 85.3L200.4 83.1L203.6 80.9L206.7 78.7L209.8 76.4L212.9 74.2L216 72L219.1 69.8L222.2 67.6L225.3 65.3L228.4 63.1L231.6 60.9L234.7 58.7L237.8 56.4L240.9 54.2L244 52L247.1 49.8L250.2 47.6L253.3 45.3L256.4 43.1L259.6 40.9L262.7 38.7L265.8 36.4L268.9 34.2L272 32L272 32L268.9 38.5L265.8 44.6L262.7 50.4L259.6 55.8L256.4 60.9L253.3 65.7L250.2 70.2L247.1 74.4L244 78.2L240.9 81.9L237.8 85.2L234.7 88.3L231.6 91.1L228.4 93.7L225.3 96.1L222.2 98.3L219.1 100.2L216 102L212.9 103.6L209.8 105L206.7 106.2L203.6 107.3L200.4 108.2L197.3 109L194.2 109.7L191.1 110.3L188 110.8L184.9 111.1L181.8 111.4L178.7 111.6L175.6 111.8L172.4 111.9L169.3 112L166.2 112L163.1 112L160 112z"/>
+          <path class="axis" d="M12 112H306M160 218V12"/>
+          <path class="mark" d="M310 112l-8 -4.5v9zM160 8l-4.5 8h9z"/>
+          <text class="label" x="308" y="130" style="text-anchor:end">x</text>
+          <text class="label" x="169" y="20">y</text>
+          <path class="curve" d="M37.9 215.6L42 205.6L46.1 196.2L50.1 187.5L54.2 179.4L58.3 172L62.3 165L66.4 158.7L70.5 152.9L74.5 147.5L78.6 142.7L82.7 138.3L86.8 134.4L90.8 130.9L94.9 127.7L99 125L103 122.5L107.1 120.4L111.2 118.6L115.2 117.1L119.3 115.8L123.4 114.8L127.4 114L131.5 113.3L135.6 112.8L139.7 112.5L143.7 112.2L147.8 112.1L151.9 112L155.9 112L160 112L164.1 112L168.1 112L172.2 111.9L176.3 111.8L180.3 111.5L184.4 111.2L188.5 110.7L192.6 110L196.6 109.2L200.7 108.2L204.8 106.9L208.8 105.4L212.9 103.6L217 101.5L221 99L225.1 96.3L229.2 93.1L233.2 89.6L237.3 85.7L241.4 81.3L245.5 76.5L249.5 71.1L253.6 65.3L257.7 59L261.7 52L265.8 44.6L269.9 36.5L273.9 27.8L278 18.4L282.1 8.4"/>
+          <path class="curve-2" d="M22.8 210L297.2 14"/>
+          <path class="helper" d="M48 112L48 192"/>
+          <circle class="dot" cx="48" cy="192" r="4.2"/>
+          <path class="helper" d="M272 112L272 32"/>
+          <circle class="dot" cx="272" cy="32" r="4.2"/>
+          <circle class="dot" cx="160" cy="112" r="4.2"/>
+          <text class="label" x="48" y="105" style="text-anchor:middle">−2</text>
+          <text class="label" x="272" y="130" style="text-anchor:middle">2</text>
+          <text class="label" x="227.2" y="48" style="text-anchor:end">y = 4x</text>
+          <text class="label" x="260.2" y="107" style="text-anchor:end">y = x</text>
+          <text class="label sup" x="261.2" y="102">3</text>
+        </svg>
+        <figcaption>Two regions, with \(x^3\) on top in the left one, and \(4x\) on top in the right one.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Not correct</p>
+    <ul class="keys">
+      <li>Integrating from \(-2\) to 2 without dividing the interval is <strong>incorrect</strong>: \[\int_{-2}^{2} (4x - x^3)\,dx = 0\]</li>
+    </ul>
+    <p>One part contributes 4 and the other part contributes &minus;4, so they cancel out. But the area is not zero.</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>3.</strong> Find the area between the curves \(y = \cos x\) and \(y = \sin x\) on the interval \([0, \pi/2]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Cross</span><span class="work">\(\cos x = \sin x\) at \(x = \pi/4\), where both are equal to \(\sqrt2/2\)</span></li>
+        <li><span class="step">Top</span><span class="work">at 0 we have \(\cos 0 = 1\) and \(\sin 0 = 0\), so cosine is on top first. At \(\pi/2\) it is the other way around.</span></li>
+        <li><span class="step">First</span><span class="work">\[\int_{0}^{\pi/4} (\cos x - \sin x)\,dx\]\[= \left.(\sin x + \cos x)\right|_{0}^{\pi/4}\]\[= \left(\frac{\sqrt2}{2} + \frac{\sqrt2}{2}\right) - (0 + 1)\]\[= \sqrt2 - 1\]</span></li>
+        <li><span class="step">Second</span><span class="work">\[\int_{\pi/4}^{\pi/2} (\sin x - \cos x)\,dx\]\[= \left.(-\cos x - \sin x)\right|_{\pi/4}^{\pi/2}\]\[= (0 - 1) - \left(-\frac{\sqrt2}{2} - \frac{\sqrt2}{2}\right)\]\[= \sqrt2 - 1\]</span></li>
+        <li><span class="step">Add</span><span class="work">\((\sqrt2 - 1) + (\sqrt2 - 1) = 2\sqrt2 - 2\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>2&radic;2 &minus; 2, about 0.83</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 360 176" role="img" aria-label="The graphs of cosine and sine from 0 to pi over 2. They cross at pi over 4. Cosine is on top before pi over 4, and sine is on top after it">
+          <path class="box" d="M44 36L47.7 36L51.4 36.1L55.1 36.2L58.8 36.4L62.5 36.6L66.3 36.9L70 37.2L73.7 37.6L77.4 38L81.1 38.5L84.8 39L88.5 39.5L92.2 40.2L95.9 40.8L99.6 41.5L103.3 42.3L107.1 43.1L110.8 43.9L114.5 44.8L118.2 45.7L121.9 46.7L125.6 47.8L129.3 48.8L133 49.9L136.7 51.1L140.4 52.3L144.1 53.5L147.8 54.8L151.6 56.1L155.3 57.5L159 58.9L162.7 60.3L166.4 61.8L170.1 63.3L173.8 64.9L177.5 66.5L177.5 66.5L173.8 68.1L170.1 69.7L166.4 71.4L162.7 73.2L159 74.9L155.3 76.7L151.6 78.5L147.8 80.3L144.1 82.2L140.4 84.1L136.7 86L133 88L129.3 90L125.6 92L121.9 94L118.2 96L114.5 98.1L110.8 100.2L107.1 102.3L103.3 104.4L99.6 106.6L95.9 108.7L92.2 110.9L88.5 113.1L84.8 115.3L81.1 117.5L77.4 119.7L73.7 121.9L70 124.2L66.3 126.4L62.5 128.7L58.8 130.9L55.1 133.2L51.4 135.5L47.7 137.7L44 140z"/>
+          <path class="box" d="M177.5 66.5L181.2 64.9L184.9 63.3L188.6 61.8L192.4 60.3L196.1 58.9L199.8 57.5L203.5 56.1L207.2 54.8L210.9 53.5L214.6 52.3L218.3 51.1L222 49.9L225.7 48.8L229.4 47.8L233.2 46.7L236.9 45.7L240.6 44.8L244.3 43.9L248 43.1L251.7 42.3L255.4 41.5L259.1 40.8L262.8 40.2L266.5 39.5L270.2 39L273.9 38.5L277.7 38L281.4 37.6L285.1 37.2L288.8 36.9L292.5 36.6L296.2 36.4L299.9 36.2L303.6 36.1L307.3 36L311 36L311 140L307.3 137.7L303.6 135.5L299.9 133.2L296.2 130.9L292.5 128.7L288.8 126.4L285.1 124.2L281.4 121.9L277.7 119.7L273.9 117.5L270.2 115.3L266.5 113.1L262.8 110.9L259.1 108.7L255.4 106.6L251.7 104.4L248 102.3L244.3 100.2L240.6 98.1L236.9 96L233.2 94L229.4 92L225.7 90L222 88L218.3 86L214.6 84.1L210.9 82.2L207.2 80.3L203.5 78.5L199.8 76.7L196.1 74.9L192.4 73.2L188.6 71.4L184.9 69.7L181.2 68.1L177.5 66.5z"/>
+          <path class="axis" d="M12 140H348M44 166V14"/>
+          <path class="mark" d="M352 140l-8 -4.5v9zM44 10l-4.5 8h9z"/>
+          <text class="label" x="350" y="158" style="text-anchor:end">x</text>
+          <text class="label" x="53" y="22">y</text>
+          <path class="curve" d="M23.6 36.7L28.7 36.4L33.8 36.2L38.9 36L44 36L49.1 36L54.2 36.2L59.3 36.4L64.4 36.7L69.5 37.2L74.6 37.7L79.7 38.3L84.8 39L89.9 39.8L95 40.6L100.1 41.6L105.2 42.7L110.3 43.8L115.4 45L120.5 46.4L125.6 47.8L130.7 49.2L135.8 50.8L140.9 52.4L146 54.2L151.1 56L156.2 57.8L161.3 59.8L166.4 61.8L171.5 63.9L176.6 66.1L181.7 68.3L186.8 70.6L191.9 72.9L197 75.4L202.1 77.8L207.2 80.4L212.3 82.9L217.4 85.6L222.5 88.3L227.6 91L232.7 93.8L237.8 96.6L242.9 99.4L248 102.3L253.1 105.2L258.2 108.2L263.3 111.2L268.4 114.2L273.5 117.2L278.6 120.3L283.7 123.3L288.8 126.4L293.9 129.5L299 132.6L304.1 135.8L309.2 138.9L314.3 142L319.4 145.1L324.5 148.2L329.6 151.3"/>
+          <path class="curve-2" d="M23.6 152.5L28.8 149.3L34 146.1L39.2 142.9L44.5 139.7L49.7 136.5L54.9 133.3L60.1 130.2L65.3 127L70.5 123.8L75.7 120.7L80.9 117.6L86.2 114.5L91.4 111.4L96.6 108.3L101.8 105.3L107 102.3L112.2 99.4L117.4 96.5L122.7 93.6L127.9 90.7L133.1 88L138.3 85.2L143.5 82.5L148.7 79.9L153.9 77.3L159.1 74.8L164.4 72.4L169.6 70L174.8 67.7L180 65.4L185.2 63.2L190.4 61.1L195.6 59.1L200.9 57.1L206.1 55.2L211.3 53.4L216.5 51.7L221.7 50L226.9 48.5L232.1 47L237.3 45.6L242.6 44.3L247.8 43.1L253 42L258.2 41L263.4 40.1L268.6 39.2L273.8 38.5L279.1 37.8L284.3 37.3L289.5 36.8L294.7 36.5L299.9 36.2L305.1 36.1L310.3 36L315.5 36L320.8 36.2L326 36.4L331.2 36.7L336.4 37.2"/>
+          <path class="helper" d="M177.5 140L177.5 66.5"/>
+          <text class="label" x="177.5" y="158" style="text-anchor:middle">π/4</text>
+          <text class="label" x="297" y="158" style="text-anchor:middle">π/2</text>
+          <text class="label" x="115.4" y="37">cos x</text>
+          <text class="label" x="258.2" y="33.9" style="text-anchor:end">sin x</text>
+        </svg>
+        <figcaption>Cosine is on top before \(\pi/4\), and sine is on top after it.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="change">
+  <h2><span class="marker">7.5 &middot; Application</span>The area between two rates of change</h2>
+
+  <p>Recall from section 7.3 that the integral of the rate of change is the total change. Often there are two rates: something is added at one rate, and removed at another rate. For example, births and deaths in a population, or a medicine that is absorbed and eliminated.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>The net rate of change is (rate in) \(-\) (rate out). Its integral is the total change.</li>
+    </ul>
+  </div>
+
+  <p>So, when the rate in is greater, the area between the two curves is how much the quantity has <strong>grown</strong>.</p>
+
+  <div class="problem">
+    <p>In a colony of bees, new bees emerge at the rate \(b(t) = 500 + 10t - 0.1t^2\) per day, and bees die at the rate \(d(t) = 380 + 6t\) per day, where \(t\) is the time in days. At time \(t = 0\) the colony has 10,000 bees.</p>
+    <p>(a) For how many days will the population grow?</p>
+    <p>(b) What will be the population at that time?</p>
+    <p>(c) What will be the population at \(t = 90\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">the population grows while \(b(t) &gt; d(t)\). Solve \(b(t) = d(t)\): \[500 + 10t - 0.1t^2 = 380 + 6t\]\[0.1t^2 - 4t - 120 = 0\]\[t^2 - 40t - 1200 = 0\]\[(t-60)(t+20) = 0\]Only \(t = 60\) makes sense. At \(t = 0\) we have \(500 &gt; 380\), so the population grows for 60 days.</span></li>
+        <li><span class="step">Part (b)</span><span class="work">\[\int_{0}^{60} (b(t) - d(t))\,dt\]\[= \int_{0}^{60} (120 + 4t - 0.1t^2)\,dt\]\[= \left.\left(120t + 2t^2 - 0.1\,\frac{t^3}{3}\right)\right|_{0}^{60}\]\[= 7200 + 7200 - 7200 = 7200\]The population becomes 10,000 + 7,200 = 17,200.</span></li>
+        <li><span class="step">Part (c)</span><span class="work">\[\int_{60}^{90} (120 + 4t - 0.1t^2)\,dt\]\[= \left.\left(120t + 2t^2 - 0.1\,\frac{t^3}{3}\right)\right|_{60}^{90}\]\[= 2700 - 7200 = -4500\]The population decreases by 4,500, and becomes 17,200 &minus; 4,500 = 12,700.</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 60 days &nbsp; (b) 17,200 bees &nbsp; (c) 12,700 bees</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 450 206" role="img" aria-label="The rates at which bees emerge and die, for t from 0 to 90 days. The curve for emerging bees is on top until day 60, and the line for dying bees is on top after that. Both regions are shaded">
+          <path class="box" d="M52 93L58.7 90.4L65.3 87.9L72 85.5L78.7 83.2L85.3 80.9L92 78.8L98.7 76.7L105.3 74.7L112 72.9L118.7 71.1L125.3 69.3L132 67.7L138.7 66.2L145.3 64.7L152 63.4L158.7 62.1L165.3 60.9L172 59.8L178.7 58.8L185.3 57.9L192 57.1L198.7 56.3L205.3 55.7L212 55.1L218.7 54.6L225.3 54.2L232 53.9L238.7 53.7L245.3 53.5L252 53.5L258.7 53.5L265.3 53.7L272 53.9L278.7 54.2L285.3 54.6L292 55.1L292 55.1L285.3 56.7L278.7 58.2L272 59.8L265.3 61.4L258.7 63L252 64.6L245.3 66.1L238.7 67.7L232 69.3L225.3 70.9L218.7 72.5L212 74L205.3 75.6L198.7 77.2L192 78.8L185.3 80.4L178.7 81.9L172 83.5L165.3 85.1L158.7 86.7L152 88.3L145.3 89.8L138.7 91.4L132 93L125.3 94.6L118.7 96.2L112 97.7L105.3 99.3L98.7 100.9L92 102.5L85.3 104.1L78.7 105.6L72 107.2L65.3 108.8L58.7 110.4L52 112z"/>
+          <path class="box" d="M292 55.1L295.3 54.3L298.7 53.5L302 52.7L305.3 51.9L308.7 51.1L312 50.3L315.3 49.5L318.7 48.8L322 48L325.3 47.2L328.7 46.4L332 45.6L335.3 44.8L338.7 44L342 43.2L345.3 42.4L348.7 41.7L352 40.9L355.3 40.1L358.7 39.3L362 38.5L365.3 37.7L368.7 36.9L372 36.1L375.3 35.3L378.7 34.5L382 33.8L385.3 33L388.7 32.2L392 31.4L395.3 30.6L398.7 29.8L402 29L405.3 28.2L408.7 27.4L412 26.6L412 78.8L408.7 77.7L405.3 76.7L402 75.7L398.7 74.7L395.3 73.8L392 72.9L388.7 71.9L385.3 71.1L382 70.2L378.7 69.3L375.3 68.5L372 67.7L368.7 66.9L365.3 66.2L362 65.4L358.7 64.7L355.3 64L352 63.4L348.7 62.7L345.3 62.1L342 61.5L338.7 60.9L335.3 60.4L332 59.8L328.7 59.3L325.3 58.8L322 58.3L318.7 57.9L315.3 57.5L312 57.1L308.7 56.7L305.3 56.3L302 56L298.7 55.7L295.3 55.4L292 55.1z"/>
+          <path class="axis" d="M16 172H438M52 198V14"/>
+          <path class="mark" d="M442 172l-8 -4.5v9zM52 10l-4.5 8h9z"/>
+          <text class="label" x="440" y="190" style="text-anchor:end">t</text>
+          <text class="label" x="61" y="22">bees per day</text>
+          <path class="curve" d="M52 93L58.3 90.5L64.7 88.2L71 85.9L77.3 83.6L83.7 81.5L90 79.4L96.3 77.4L102.7 75.5L109 73.7L115.3 71.9L121.7 70.3L128 68.7L134.3 67.2L140.7 65.7L147 64.4L153.3 63.1L159.7 61.9L166 60.8L172.3 59.8L178.7 58.8L185 57.9L191.3 57.1L197.7 56.4L204 55.8L210.3 55.2L216.7 54.7L223 54.3L229.3 54L235.7 53.8L242 53.6L248.3 53.5L254.7 53.5L261 53.6L267.3 53.7L273.7 54L280 54.3L286.3 54.7L292.7 55.1L299 55.7L305.3 56.3L311.7 57L318 57.8L324.3 58.7L330.7 59.6L337 60.6L343.3 61.7L349.7 62.9L356 64.2L362.3 65.5L368.7 66.9L375 68.4L381.3 70L387.7 71.7L394 73.4L400.3 75.2L406.7 77.1L413 79.1L419.3 81.2L425.7 83.3L432 85.5"/>
+          <path class="curve-2" d="M52 112L432 21.9"/>
+          <path class="helper" d="M292 172L292 55.1"/>
+          <path class="helper" d="M412 172L412 78.8"/>
+          <text class="label" x="292" y="190" style="text-anchor:middle">60</text>
+          <text class="label" x="412" y="190" style="text-anchor:middle">90</text>
+          <text class="label" x="148" y="77.2" style="text-anchor:middle">+</text>
+          <text class="label" x="384" y="56.7" style="text-anchor:middle">−</text>
+          <text class="label" x="148" y="48.8" style="text-anchor:middle">b(t), emerge</text>
+          <text class="label" x="184" y="105.6" style="text-anchor:middle">d(t), die</text>
+          <text class="label-soft" x="44" y="97" style="text-anchor:end">500</text>
+          <text class="label-soft" x="44" y="116" style="text-anchor:end">380</text>
+        </svg>
+        <figcaption>The population grows for 60 days, and then it decreases.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Area or total change?</p>
+    <p>In part (c) we did not switch to top minus bottom, because the question is about the total change, which can be negative. When the question is about the <strong>area</strong>, we make each part positive. When it is about the <strong>total change</strong>, we keep the sign.</p>
+  </div>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Memorize the formula for the area between two curves, and the three steps for enclosed regions.</li>
+    <li>Find the area of the region enclosed by \(y = x^2\) and \(y = 8 - x^2\). You should get 64/3.</li>
+    <li>Find the area between \(y = 4/x\) and \(y = 1\) on the interval \([2, 4]\) only. Why don&rsquo;t we need to divide this interval?</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 7.5</p>
+</footer>
+
+</div>
+</body>
+</html>

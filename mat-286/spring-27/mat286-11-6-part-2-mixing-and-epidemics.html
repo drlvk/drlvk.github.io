@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 11.6 &mdash; Applications of differential equations, part 2</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: second of two classes for section 11.6, about 60 minutes because of the quiz. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. The numbers in the word problems are invented. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Applications of differential equations, part 2</h1>
+  <p class="standfirst">Section 11.6, second class. Mixing problems when the volume changes, the peak of an epidemic, and how to choose the equation for a word problem.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#volume">Changing volume</a>
+  <a href="#epidemics">Epidemics</a>
+  <a href="#review">Review</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="volume">
+  <h2><span class="marker">11.6 &middot; Practice</span>Mixing problems when the volume changes</h2>
+
+  <p>In the last class, the same amount of water was flowing in and out. If the rates are different, then the volume changes. For example, if 4 liters per minute flow in, and 2 liters per minute flow out, then the volume grows by 2 liters per minute. A tank that had 100 liters at first will have</p>
+
+  \[V = 100 + 2t\]
+
+  <p>Nothing else changes in the method: the concentration in the tank is still \(\dfrac{y}{V}\).</p>
+
+  <div class="card">
+    <p class="card-label">Volume</p>
+    <ul class="keys">
+      <li>\(V = V_0 + (\text{flow in} - \text{flow out})\cdot t\)</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p><strong>1.</strong> A tank contains 100 liters of water with 300 grams of salt. Pure water flows in at 4 liters per minute, and the mixture flows out at 2 liters per minute. How much salt is in the tank after 50 minutes?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Volume</span><span class="work">\[V = 100 + 2t\]</span></li>
+        <li><span class="step">Rates</span><span class="work">the rate in is 0, because the water is pure. The rate out is \[\frac{y}{100 + 2t}\cdot 2 = \frac{y}{50 + t}\]</span></li>
+        <li><span class="step">Equation</span><span class="work">\(\dfrac{dy}{dt} = -\dfrac{y}{50 + t}\), with \(y(0) = 300\)</span></li>
+        <li><span class="step">Separate</span><span class="work">\[\frac{dy}{y} = -\frac{dt}{50 + t}\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\ln y = -\ln(50 + t) + C\]</span></li>
+        <li><span class="step">Solve</span><span class="work">raise \(e\) to the power of both sides, and call the constant \(e^C\) by the letter \(M\): \[y = \frac{M}{50 + t}\]</span></li>
+        <li><span class="step">Constant</span><span class="work">\(300 = \dfrac{M}{50}\), so \(M = 15000\)</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[y(50) = \frac{15000}{100} = 150\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>150 grams</p>
+      <p>When the volume is constant, we get an exponential function. When it changes, we get a <strong>power</strong> of \(V\) instead.</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> A 40-liter tank is half full of fresh water. Water with 5 grams of salt per liter flows in at 2 liters per minute, and the mixture flows out at 1 liter per minute. How much salt will be in the tank when it is full?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Volume</span><span class="work">\(V = 20 + t\). The tank is full when \(20 + t = 40\), so \(t = 20\).</span></li>
+        <li><span class="step">Rates</span><span class="work">in: \(5\cdot 2 = 10\). Out: \(\dfrac{y}{20 + t}\cdot 1\).</span></li>
+        <li><span class="step">Equation</span><span class="work">\[\frac{dy}{dt} = 10 - \frac{y}{20 + t}, \quad y(0) = 0\]This is not separable. But it is linear.</span></li>
+        <li><span class="step">Factor</span><span class="work">\(\dfrac{dy}{dt} + \dfrac{1}{20 + t}\,y = 10\), so \[I(t) = e^{\ln(20 + t)} = 20 + t\]</span></li>
+        <li><span class="step">Multiply</span><span class="work">\[\left((20 + t)y\right)' = 10(20 + t)\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[(20 + t)y = 5(20 + t)^2 + C\]When \(t = 0\), this is \(0 = 5\cdot 400 + C\), so \(C = -2000\).</span></li>
+        <li><span class="step">Full tank</span><span class="work">plug in \(t = 20\): \[40y = 5\cdot 1600 - 2000 = 6000\]So \(y = \dfrac{6000}{40} = 150\).</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>150 grams</p>
+      <p>The water that flows in brought \(10\cdot 20 = 200\) grams of salt, and 50 of them flowed out.</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Which method?</p>
+    <p>If pure water flows in, the equation is separable. If the water that flows in contains salt and the volume changes, use an integrating factor.</p>
+  </div>
+</section>
+
+<section id="epidemics">
+  <h2><span class="marker">11.6 &middot; Application</span>The spread of an epidemic</h2>
+
+  <p>In section 11.1 we used the logistic equation for the flu in a dormitory. Why does it describe an epidemic? A new infection happens when an infected person meets someone who is not infected yet. If \(y\) people out of \(N\) are infected, then the number of such meetings is proportional to both \(y\) and \(N - y\).</p>
+
+  \[\frac{dy}{dt} = k\left(1 - \frac{y}{N}\right)y, \quad y = \frac{N}{1 + be^{-kt}}\]
+
+  <p>where \(b = \dfrac{N - y_0}{y_0}\). This model assumes that people remain infectious, and that everyone can meet everyone. Real epidemics are more complicated.</p>
+
+  <p>The news usually report not the total \(y\), but the number of <strong>new cases per day</strong>, which is \(\dfrac{dy}{dt}\). When is it the greatest?</p>
+
+  <p>The right side is \(k\left(y - \dfrac{y^2}{N}\right)\), a quadratic function of \(y\). Its derivative with respect to \(y\) is \(k\left(1 - \dfrac{2y}{N}\right)\), which is 0 when \(y = \dfrac N2\). Plug this into the equation:</p>
+
+  <div class="card">
+    <p class="card-label">The peak of an epidemic</p>
+    <ul class="keys">
+      <li>It happens when \(y = \dfrac{N}{2}\), half of the population.</li>
+      <li>At that time, the number of new cases per day is \(\dfrac{kN}{4}\).</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p><strong>3.</strong> A town has 10,000 people. An epidemic begins with 20 infected people, and a week later there are 150.</p>
+    <p>(a) Find \(k\).</p>
+    <p>(b) When will the peak happen? How many new cases per day will there be?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Function</span><span class="work">\(b = \dfrac{10000 - 20}{20} = 499\), so \[y = \frac{10000}{1 + 499e^{-kt}}\]</span></li>
+        <li><span class="step">One week</span><span class="work">\(150 = \dfrac{10000}{1 + 499e^{-7k}}\), so \[1 + 499e^{-7k} = \frac{10000}{150} \approx 66.667\]\[e^{-7k} \approx \frac{65.667}{499} \approx 0.1316\]</span></li>
+        <li><span class="step">Solve</span><span class="work">\[k \approx -\frac{\ln 0.1316}{7} \approx 0.29\]</span></li>
+        <li><span class="step">Peak</span><span class="work">\(y = 5000\) means that \(1 + 499e^{-kt} = 2\), so \(e^{-kt} = \dfrac{1}{499}\) and \[t = \frac{\ln 499}{k} \approx \frac{6.21}{0.29} \approx 21\]</span></li>
+        <li><span class="step">New cases</span><span class="work">\[\frac{kN}{4} = \frac{0.29\cdot 10000}{4} = 725\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) k &asymp; 0.29 &nbsp; (b) after about 21 days, with about 725 new cases per day</p>
+    </div>
+  </details>
+
+  <p>What if people wash their hands, wear masks, and stay at home when they are sick? Then \(k\) becomes smaller. Suppose that it is 0.145, twice as small. Then the peak is twice as low, and it comes twice as late. This is what &ldquo;flatten the curve&rdquo; means.</p>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 300 196" role="img" aria-label="Two bell-shaped epidemic curves. The first one has its peak of 725 new cases per day on day 21. The second one, with k twice as small, is lower and wider, with a peak of 362 per day on day 43">
+      <path class="axis" d="M34 162H290M50 174V12"/>
+      <path class="mark" d="M294 162l-8 -4.5v9zM50 8l-4.5 8h9z"/>
+      <text class="label" x="292" y="180" style="text-anchor:end">t</text>
+      <path class="curve" d="M50 160.9L51.7 160.7L53.4 160.5L55.1 160.3L56.8 160L58.5 159.6L60.2 159.2L61.9 158.7L63.6 158.1L65.2 157.5L66.9 156.7L68.6 155.8L70.3 154.7L72 153.5L73.7 152.1L75.4 150.4L77.1 148.5L78.8 146.3L80.5 143.7L82.2 140.8L83.9 137.4L85.6 133.6L87.3 129.3L89 124.4L90.7 119L92.4 113L94.1 106.4L95.8 99.2L97.4 91.6L99.1 83.6L100.8 75.3L102.5 67L104.2 58.8L105.9 51L107.6 43.8L109.3 37.7L111 32.7L112.7 29.3L114.4 27.4L116.1 27.3L117.8 28.9L119.5 32.2L121.2 37L122.9 43L124.6 50.1L126.2 57.8L127.9 66L129.6 74.3L131.3 82.6L133 90.7L134.7 98.3L136.4 105.5L138.1 112.2L139.8 118.3L141.5 123.8L143.2 128.7L144.9 133.1L146.6 137L148.3 140.4L150 143.4L151.7 146L153.4 148.2L155.1 150.2L156.8 151.9L158.4 153.3L160.1 154.6L161.8 155.7L163.5 156.6L165.2 157.4L166.9 158.1L168.6 158.6L170.3 159.1L172 159.6L173.7 159.9L175.4 160.2L177.1 160.5L178.8 160.7L180.5 160.9L182.2 161.1L183.9 161.2L185.6 161.3L187.2 161.4L188.9 161.5L190.6 161.6L192.3 161.6L194 161.7L195.7 161.7L197.4 161.8L199.1 161.8L200.8 161.8L202.5 161.9"/>
+      <path class="curve-2" d="M50 161.5L52.6 161.4L55.2 161.3L57.7 161.2L60.3 161.1L62.9 161L65.5 160.9L68 160.7L70.6 160.6L73.2 160.4L75.8 160.2L78.3 160L80.9 159.7L83.5 159.4L86.1 159.1L88.6 158.7L91.2 158.3L93.8 157.8L96.4 157.3L98.9 156.7L101.5 156L104.1 155.3L106.7 154.5L109.2 153.5L111.8 152.5L114.4 151.4L117 150.1L119.5 148.7L122.1 147.2L124.7 145.5L127.3 143.7L129.8 141.7L132.4 139.6L135 137.2L137.6 134.7L140.1 132.1L142.7 129.3L145.3 126.3L147.9 123.3L150.4 120.2L153 117L155.6 113.8L158.2 110.7L160.7 107.7L163.3 104.9L165.9 102.3L168.5 99.9L171.1 98L173.6 96.4L176.2 95.3L178.8 94.7L181.4 94.6L183.9 95L186.5 95.9L189.1 97.2L191.7 99L194.2 101.1L196.8 103.6L199.4 106.3L202 109.3L204.5 112.3L207.1 115.5L209.7 118.7L212.3 121.8L214.8 124.9L217.4 127.9L220 130.8L222.6 133.5L225.1 136.1L227.7 138.5L230.3 140.7L232.9 142.8L235.4 144.7L238 146.4L240.6 148L243.2 149.5L245.7 150.8L248.3 152L250.9 153.1L253.5 154L256 154.9L258.6 155.7L261.2 156.4L263.8 157L266.3 157.6L268.9 158.1L271.5 158.5L274.1 158.9L276.6 159.2L279.2 159.6L281.8 159.8"/>
+      <path class="helper" d="M50 27.2L115.3 27.2"/>
+      <path class="helper" d="M115.3 27.2L115.3 162"/>
+      <path class="helper" d="M50 94.6L180.7 94.6"/>
+      <path class="helper" d="M180.7 94.6L180.7 162"/>
+      <text class="label" x="44" y="32.2" style="text-anchor:end">725</text>
+      <text class="label" x="44" y="99.6" style="text-anchor:end">362</text>
+      <text class="label" x="115.3" y="180" style="text-anchor:middle">21</text>
+      <text class="label" x="180.7" y="180" style="text-anchor:middle">43</text>
+      <text class="label" x="129.3" y="33.7">k = 0.29</text>
+      <text class="label" x="188.7" y="87.7">k = 0.145</text>
+    </svg>
+    <figcaption>New cases per day. With a smaller \(k\), the curve is lower, and the peak comes later.</figcaption>
+  </figure>
+</section>
+
+<section id="review">
+  <h2><span class="marker">11.6 &middot; Review</span>Which equation?</h2>
+
+  <div class="problem">
+    <p><strong>4.</strong> Write a differential equation for each situation, and an initial condition if it is known. Do not solve.</p>
+    <p>(a) A colony of yeast grows at a rate proportional to its size, with \(k = 0.3\).</p>
+    <p>(b) A potato at 20&deg;C is placed in an oven at 200&deg;C.</p>
+    <p>(c) A rumor spreads among 800 students. It was started by 2 of them.</p>
+    <p>(d) A patient receives 5 mg of medicine per hour through an IV. The body removes 10% of the medicine per hour. At first, there was no medicine in the body.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">exponential growth: \(\dfrac{dy}{dt} = 0.3y\)</span></li>
+        <li><span class="step">Part (b)</span><span class="work">Newton&rsquo;s law of cooling (here it is heating): \(\dfrac{dT}{dt} = k(200 - T)\), \(\;T(0) = 20\)</span></li>
+        <li><span class="step">Part (c)</span><span class="work">a rumor spreads like an epidemic, so this is logistic: \(\dfrac{dy}{dt} = k\left(1 - \dfrac{y}{800}\right)y\), \(\;y(0) = 2\)</span></li>
+        <li><span class="step">Part (d)</span><span class="work">rate in minus rate out: \(\dfrac{dM}{dt} = 5 - 0.1M\), \(\;M(0) = 0\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>exponential; limited; logistic; rate in minus rate out</p>
+      <p>The right equation is the most important part of a word problem. If the equation is wrong, then all the calculations that follow are useless.</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Solve problem 2 again, if the tank has 40 grams of salt at the beginning. You should get 170 grams when the tank is full.</li>
+    <li>Redo problem 1, starting from a blank page.</li>
+    <li>Look through your notes for Chapter 11: separation of variables, linear equations, Euler&rsquo;s method, applications. Write down your questions.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 11.6, part 2</p>
+</footer>
+
+</div>
+</body>
+</html>

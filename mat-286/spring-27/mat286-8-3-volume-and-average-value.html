@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 8.3 &mdash; Volume and average value</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: one class for section 8.3, about 60 minutes (there is a quiz on that day). Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Volume and average value</h1>
+  <p class="standfirst">Section 8.3. Two applications of integrals: the volume of a solid that we get by rotating a region about the horizontal axis, and the average value of a function.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">Slices</a>
+  <a href="#volume">Volumes</a>
+  <a href="#ball">Ball and egg</a>
+  <a href="#average">Average value</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">8.3 &middot; Idea</span>Finding a volume with an integral</h2>
+
+  <p>When we were finding areas, we imagined filling a region with thin rectangles. The integral adds up the areas of all these rectangles. The same idea works for <strong>volumes</strong>: we imagine cutting a solid into thin slices, and add up their volumes.</p>
+
+  <p>Take the region under the graph of \(f\) on the interval \([a, b]\), and rotate it about the horizontal axis. The result is called a <strong>solid of revolution</strong>. Many objects have such a shape: a bottle, a vase, a bowl, an egg.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 184" role="img" aria-label="Left: the region under a graph from a to b, with a thin vertical rectangle. Right: the solid that we get by rotating this region about the horizontal axis. The thin rectangle becomes a thin disk with radius f of x and thickness dx">
+      <path class="box" d="M43.6 138L43.6 50.9L47.4 49.4L51.2 48.2L54.9 47.2L58.7 46.5L62.5 45.9L66.3 45.7L70.1 45.6L73.8 45.8L77.6 46.3L81.4 46.9L85.2 47.8L89 49L92.7 50.3L96.5 51.9L100.3 53.6L104.1 55.5L107.9 57.5L111.6 59.7L115.4 62L119.2 64.3L123 66.7L126.8 69.2L130.5 71.7L134.3 74.2L138.1 76.6L141.9 79L145.7 81.3L149.4 83.5L153.2 85.6L157 87.5L160.8 89.3L164.6 90.9L168.3 92.3L172.1 93.5L175.9 94.4L179.7 95.2L183.5 95.7L187.2 96L191 96L194.8 95.8L194.8 138z"/>
+      <path class="axis" d="M8 138L214 138"/>
+      <path class="curve" d="M26.8 59.3L29.9 57.5L33 55.8L36.2 54.2L39.3 52.7L42.4 51.4L45.5 50.1L48.6 49L51.8 48.1L54.9 47.3L58 46.6L61.1 46.1L64.2 45.8L67.4 45.6L70.5 45.6L73.6 45.8L76.7 46.1L79.8 46.6L83 47.3L86.1 48.1L89.2 49L92.3 50.2L95.4 51.4L98.6 52.8L101.7 54.2L104.8 55.8L107.9 57.5L111 59.3L114.2 61.2L117.3 63.1L120.4 65.1L123.5 67.1L126.6 69.1L129.8 71.2L132.9 73.2L136 75.2L139.1 77.2L142.2 79.2L145.4 81.1L148.5 82.9L151.6 84.7L154.7 86.3L157.8 87.9L161 89.3L164.1 90.7L167.2 91.9L170.3 92.9L173.4 93.8L176.6 94.6L179.7 95.2L182.8 95.6L185.9 95.9L189 96L192.2 95.9L195.3 95.7L198.4 95.3L201.5 94.8L204.6 94.1L207.8 93.2L210.9 92.2L214 91"/>
+      <text class="label" x="43.6" y="156" style="text-anchor:middle">a</text>
+      <text class="label" x="194.8" y="156" style="text-anchor:middle">b</text>
+      <text class="label" x="210" y="81" style="text-anchor:middle">f</text>
+      <path class="axis" d="M95 138L95 53.3"/>
+      <path class="axis" d="M104.6 138L104.6 53.3"/>
+      <path class="axis" d="M95 53.3L104.6 53.3"/>
+      <text class="label-soft" x="99.8" y="156" style="text-anchor:middle">dx</text>
+      <text class="label" x="109.8" y="102">f(x)</text>
+      <path class="axis" d="M232 88L253.4 88"/>
+      <path class="curve" d="M269.4 21.2L272.1 20.5L274.9 19.8L277.6 19.2L280.3 18.7L283.1 18.2L285.8 17.8L288.5 17.5L291.2 17.3L294 17.2L296.7 17.2L299.4 17.2L302.2 17.3L304.9 17.5L307.6 17.8L310.4 18.2L313.1 18.6L315.8 19.1L318.5 19.7L321.3 20.4L324 21.1L326.7 22L329.5 22.8L332.2 23.7L334.9 24.7L337.6 25.8L340.4 26.8L343.1 28L345.8 29.1L348.6 30.3L351.3 31.5L354 32.7L356.8 34L359.5 35.3L362.2 36.5L364.9 37.8L367.7 39L370.4 40.3L373.1 41.5L375.9 42.7L378.6 43.9L381.3 45.1L384.1 46.2L386.8 47.3L389.5 48.3L392.2 49.3L395 50.2L397.7 51.1L400.4 51.9L403.2 52.6L405.9 53.3L408.6 53.9L411.4 54.4L414.1 54.8L416.8 55.2L419.6 55.5L422.3 55.6L425 55.8L427.7 55.8L430.5 55.7L433.2 55.6"/>
+      <path class="curve" d="M269.4 154.8L272.1 155.5L274.9 156.2L277.6 156.8L280.3 157.3L283.1 157.8L285.8 158.2L288.5 158.5L291.2 158.7L294 158.8L296.7 158.8L299.4 158.8L302.2 158.7L304.9 158.5L307.6 158.2L310.4 157.8L313.1 157.4L315.8 156.9L318.5 156.3L321.3 155.6L324 154.9L326.7 154L329.5 153.2L332.2 152.3L334.9 151.3L337.6 150.2L340.4 149.2L343.1 148L345.8 146.9L348.6 145.7L351.3 144.5L354 143.3L356.8 142L359.5 140.7L362.2 139.5L364.9 138.2L367.7 137L370.4 135.7L373.1 134.5L375.9 133.3L378.6 132.1L381.3 130.9L384.1 129.8L386.8 128.7L389.5 127.7L392.2 126.7L395 125.8L397.7 124.9L400.4 124.1L403.2 123.4L405.9 122.7L408.6 122.1L411.4 121.6L414.1 121.2L416.8 120.8L419.6 120.5L422.3 120.4L425 120.2L427.7 120.2L430.5 120.3L433.2 120.4"/>
+      <path class="axis" d="M269.4 21.2A16 66.8 0 0 0 269.4 154.8"/>
+      <path class="helper" d="M269.4 21.2A16 66.8 0 0 1 269.4 154.8"/>
+      <ellipse class="box" cx="433.2" cy="88" rx="7.8" ry="32.4"/>
+      <path class="axis" d="M433.2 88L466 88"/>
+      <path class="axis" d="M325.2 23.1A15.6 64.9 0 0 0 325.2 152.9"/>
+      <ellipse class="box" cx="335.2" cy="88" rx="15.6" ry="64.9"/>
+      <path class="axis" d="M325.2 23.1L335.2 23.1"/>
+      <path class="axis" d="M325.2 152.9L335.2 152.9"/>
+      <path class="axis" d="M335.2 88L335.2 23.1"/>
+      <circle class="dot" cx="335.2" cy="88" r="4.2"/>
+      <text class="label" x="354.2" y="64">f(x)</text>
+      <text class="label-soft" x="330.2" y="170.9" style="text-anchor:middle">dx</text>
+    </svg>
+    <figcaption>A thin rectangle becomes a thin disk, with radius \(f(x)\) and thickness \(dx\).</figcaption>
+  </figure>
+
+  <p>If we cut this solid into thin slices, like a cucumber, then every slice is a thin disk.</p>
+
+  <ul>
+    <li>The radius of the disk is \(f(x)\), the distance from the axis to the graph.</li>
+    <li>The area of the disk is \(\pi r^2 = \pi(f(x))^2\).</li>
+    <li>The thickness of the disk is \(dx\), so its volume is \(\pi(f(x))^2\,dx\).</li>
+  </ul>
+
+  <p>The integral adds up the volumes of all the slices.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>When the region under the graph of \(f\) on \([a, b]\) is rotated about the horizontal axis, the volume of the solid is \[V = \int_a^b\pi(f(x))^2\,dx\]</li>
+    </ul>
+    <p>Since \(\pi\) is a constant factor, we can pull it out: \(V = \pi\int_a^b(f(x))^2\,dx\).</p>
+  </div>
+</section>
+
+<section id="volume">
+  <h2><span class="marker">8.3 &middot; Practice</span>Volumes of solids of revolution</h2>
+
+  <div class="card">
+    <p class="card-label">Steps</p>
+    <ol>
+      <li>Find the limits. If they are not given, solve \(f(x) = 0\).</li>
+      <li>Square the function, and simplify.</li>
+      <li>Integrate, and multiply by \(\pi\).</li>
+    </ol>
+  </div>
+
+  <p>In each problem, the region is rotated about the horizontal axis. Find the volume of the solid.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> The region under the line \(y = x/2\) on the interval \([0, 6]\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Square</span><span class="work">\(\left(\dfrac{x}{2}\right)^2 = \dfrac{x^2}{4}\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\pi\int_0^6\frac{x^2}{4}\,dx = \pi\left.\frac{x^3}{12}\right|_{0}^{6}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= \pi\cdot\frac{216}{12} = 18\pi\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>18&pi;</p>
+      <p>This solid is a cone with radius 3 and height 6. The formula from geometry gives the same: \(\dfrac13\pi r^2h = \dfrac13\pi\cdot 9\cdot 6 = 18\pi\).</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 300 176" role="img" aria-label="The line y equals x over 2 from 0 to 6, and the cone that we get by rotating the region under it. The cone has height 6 and radius 3">
+          <ellipse class="box" cx="240" cy="88" rx="19" ry="66"/>
+          <path class="axis" d="M12 88L240 88"/>
+          <path class="axis" d="M240 88L292 88"/>
+          <path class="curve" d="M36 88L240 22"/>
+          <path class="curve" d="M36 88L240 154"/>
+          <path class="axis" d="M240 88L240 22"/>
+          <circle class="dot" cx="240" cy="88" r="4.2"/>
+          <text class="label" x="236" y="61.6" style="text-anchor:end">3</text>
+          <text class="label" x="151.6" y="104" style="text-anchor:middle">6</text>
+          <text class="label" x="121" y="46.2" style="text-anchor:middle">y = x/2</text>
+          <text class="label-soft" x="290" y="104" style="text-anchor:end">x</text>
+        </svg>
+        <figcaption>The cone is lying on its side: its height is horizontal.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> The region under the curve \(y = \sqrt{x} + 1\) on the interval \([0, 4]\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Square</span><span class="work">don&rsquo;t forget the middle term: \[(\sqrt{x}+1)^2 = x + 2\sqrt{x} + 1\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\pi\int_0^4(x + 2x^{1/2} + 1)\,dx\]\[= \pi\left.\left(\frac{x^2}{2} + \frac43x^{3/2} + x\right)\right|_{0}^{4}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= \pi\left(8 + \frac{32}{3} + 4\right) = \frac{68\pi}{3}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>68&pi;/3, about 71.2</p>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Not correct</p>
+    <ul class="keys">
+      <li>\((\sqrt{x}+1)^2\) is <strong>not</strong> equal to \(x + 1\). Powers do not distribute over addition.</li>
+      <li>\(\int_a^b(f(x))^2\,dx\) is <strong>not</strong> equal to \(\left(\int_a^b f(x)\,dx\right)^2\). Square first, then integrate.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p><strong>3.</strong> The region bounded by \(y = 2x - x^2\) and the horizontal axis</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Limits</span><span class="work">\(2x - x^2 = 0\) means \(x(2-x) = 0\), so \(x = 0\) and \(x = 2\)</span></li>
+        <li><span class="step">Square</span><span class="work">\[(2x - x^2)^2 = 4x^2 - 4x^3 + x^4\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[\pi\int_0^2(4x^2 - 4x^3 + x^4)\,dx\]\[= \pi\left.\left(\frac{4x^3}{3} - x^4 + \frac{x^5}{5}\right)\right|_{0}^{2}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= \pi\left(\frac{32}{3} - 16 + \frac{32}{5}\right) = \frac{16\pi}{15}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>16&pi;/15, about 3.35</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 300 164" role="img" aria-label="The parabola y equals 2x minus x squared from 0 to 2, and its reflection. Together they show the solid, which has the shape of a lemon">
+          <path class="box" d="M50 82L56.7 75.3L63.3 69.1L70 63.3L76.7 58L83.3 53.1L90 48.7L96.7 44.8L103.3 41.3L110 38.3L116.7 35.8L123.3 33.7L130 32.1L136.7 30.9L143.3 30.2L150 30L156.7 30.2L163.3 30.9L170 32.1L176.7 33.7L183.3 35.8L190 38.3L196.7 41.3L203.3 44.8L210 48.7L216.7 53.1L223.3 58L230 63.3L236.7 69.1L243.3 75.3L250 82L250 82L243.3 88.7L236.7 94.9L230 100.7L223.3 106L216.7 110.9L210 115.3L203.3 119.2L196.7 122.7L190 125.7L183.3 128.2L176.7 130.3L170 131.9L163.3 133.1L156.7 133.8L150 134L143.3 133.8L136.7 133.1L130 131.9L123.3 130.3L116.7 128.2L110 125.7L103.3 122.7L96.7 119.2L90 115.3L83.3 110.9L76.7 106L70 100.7L63.3 94.9L56.7 88.7L50 82z"/>
+          <path class="axis" d="M16 82L290 82"/>
+          <path class="curve" d="M50 82L53.3 78.6L56.7 75.3L60 72.1L63.3 69.1L66.7 66.1L70 63.3L73.3 60.6L76.7 58L80 55.5L83.3 53.1L86.7 50.9L90 48.7L93.3 46.7L96.7 44.8L100 43L103.3 41.3L106.7 39.8L110 38.3L113.3 37L116.7 35.8L120 34.7L123.3 33.7L126.7 32.8L130 32.1L133.3 31.4L136.7 30.9L140 30.5L143.3 30.2L146.7 30.1L150 30L153.3 30.1L156.7 30.2L160 30.5L163.3 30.9L166.7 31.4L170 32.1L173.3 32.8L176.7 33.7L180 34.7L183.3 35.8L186.7 37L190 38.3L193.3 39.8L196.7 41.3L200 43L203.3 44.8L206.7 46.7L210 48.7L213.3 50.9L216.7 53.1L220 55.5L223.3 58L226.7 60.6L230 63.3L233.3 66.1L236.7 69.1L240 72.1L243.3 75.3L246.7 78.6L250 82"/>
+          <path class="curve" d="M50 82L53.3 85.4L56.7 88.7L60 91.9L63.3 94.9L66.7 97.9L70 100.7L73.3 103.4L76.7 106L80 108.5L83.3 110.9L86.7 113.1L90 115.3L93.3 117.3L96.7 119.2L100 121L103.3 122.7L106.7 124.2L110 125.7L113.3 127L116.7 128.2L120 129.3L123.3 130.3L126.7 131.2L130 131.9L133.3 132.6L136.7 133.1L140 133.5L143.3 133.8L146.7 133.9L150 134L153.3 133.9L156.7 133.8L160 133.5L163.3 133.1L166.7 132.6L170 131.9L173.3 131.2L176.7 130.3L180 129.3L183.3 128.2L186.7 127L190 125.7L193.3 124.2L196.7 122.7L200 121L203.3 119.2L206.7 117.3L210 115.3L213.3 113.1L216.7 110.9L220 108.5L223.3 106L226.7 103.4L230 100.7L233.3 97.9L236.7 94.9L240 91.9L243.3 88.7L246.7 85.4L250 82"/>
+          <path class="axis" d="M150 30A13 52 0 0 0 150 134"/>
+          <path class="helper" d="M150 30A13 52 0 0 1 150 134"/>
+          <text class="label" x="42" y="98" style="text-anchor:middle">0</text>
+          <text class="label" x="258" y="98" style="text-anchor:middle">2</text>
+          <text class="label" x="92" y="23.8" style="text-anchor:end">y = 2x − x</text>
+          <text class="label sup" x="93" y="17.8">2</text>
+          <text class="label-soft" x="288" y="98" style="text-anchor:end">x</text>
+        </svg>
+        <figcaption>This solid looks like a lemon.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>4.</strong> (a) The region under the curve \(y = e^{-x}\) on the interval \([0, 1]\)</p>
+    <p>(b) The region under the curve \(y = \sec x\) on the interval \([-\pi/4, \pi/4]\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">to square an exponential function, multiply the exponent by 2: \((e^{-x})^2 = e^{-2x}\). \[\pi\int_0^1e^{-2x}\,dx = \pi\left.\left(-\frac12e^{-2x}\right)\right|_{0}^{1}\]\[= \pi\left(-\frac12e^{-2} + \frac12\right)\]</span></li>
+        <li><span class="step">Part (b)</span><span class="work">recall that \(\sec^2x\) is the derivative of \(\tan x\): \[\pi\int_{-\pi/4}^{\pi/4}\sec^2x\,dx = \pi\left.\tan x\right|_{-\pi/4}^{\pi/4}\]\[= \pi(1 - (-1)) = 2\pi\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) (&pi;/2)(1 &minus; e<sup>&minus;2</sup>), about 1.36 &nbsp; (b) 2&pi;</p>
+      <p>We don&rsquo;t know how to integrate \(\sec x\), but \(\sec^2x\) is easy. Sometimes squaring makes the function simpler.</p>
+    </div>
+  </details>
+</section>
+
+<section id="ball">
+  <h2><span class="marker">8.3 &middot; Application</span>The volume of a ball, and of an egg</h2>
+
+  <p>In section 7.3 we used the function \(y = \sqrt{9-x^2}\). Its graph is the top half of the circle of radius 3. When we rotate it, we get a ball.</p>
+
+  <div class="problem">
+    <p><strong>5.</strong> Find the volume of a ball of radius 3.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Square</span><span class="work">the root disappears: \(\left(\sqrt{9-x^2}\right)^2 = 9 - x^2\)</span></li>
+        <li><span class="step">Integrate</span><span class="work">\(x\) goes from \(-3\) to 3: \[\pi\int_{-3}^3(9-x^2)\,dx = \pi\left.\left(9x - \frac{x^3}{3}\right)\right|_{-3}^{3}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= \pi\left((27-9) - (-27+9)\right) = 36\pi\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>36&pi;</p>
+      <p>The formula from geometry gives the same: \(\dfrac43\pi r^3 = \dfrac43\pi\cdot 27 = 36\pi\). Now we know where this formula comes from.</p>
+    </div>
+  </details>
+
+  <p>What about an egg? Let&rsquo;s say it is 6 cm long and 4 cm wide. We can get this shape by multiplying the function by \(2/3\), so that the maximal radius is 2 instead of 3.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 170" role="img" aria-label="Left: a ball with radius 3. Right: an egg, which is 6 units long and 4 units wide. Both are solids of revolution">
+      <ellipse class="box" cx="118" cy="86" rx="69" ry="69"/>
+      <path class="axis" d="M14 86L222 86"/>
+      <path class="axis" d="M138.7 20.2A15.8 65.8 0 0 0 138.7 151.8"/>
+      <path class="helper" d="M138.7 20.2A15.8 65.8 0 0 1 138.7 151.8"/>
+      <path class="curve" d="M187 86L186.8 80.6L186.2 75.2L185.1 69.9L183.6 64.7L181.7 59.6L179.5 54.7L176.8 49.9L173.8 45.4L170.5 41.2L166.8 37.2L162.8 33.5L158.6 30.2L154.1 27.2L149.3 24.5L144.4 22.3L139.3 20.4L134.1 18.9L128.8 17.8L123.4 17.2L118 17L112.6 17.2L107.2 17.8L101.9 18.9L96.7 20.4L91.6 22.3L86.7 24.5L81.9 27.2L77.4 30.2L73.2 33.5L69.2 37.2L65.5 41.2L62.2 45.4L59.2 49.9L56.5 54.7L54.3 59.6L52.4 64.7L50.9 69.9L49.8 75.2L49.2 80.6L49 86"/>
+      <text class="label" x="43" y="102" style="text-anchor:end">−3</text>
+      <text class="label" x="193" y="102">3</text>
+      <text class="label-soft" x="220" y="80" style="text-anchor:end">x</text>
+      <ellipse class="box" cx="356" cy="86" rx="69" ry="46"/>
+      <path class="axis" d="M252 86L460 86"/>
+      <path class="axis" d="M376.7 42.1A10.5 43.9 0 0 0 376.7 129.9"/>
+      <path class="helper" d="M376.7 42.1A10.5 43.9 0 0 1 376.7 129.9"/>
+      <path class="curve" d="M425 86L424.8 82.4L424.2 78.8L423.1 75.3L421.6 71.8L419.7 68.4L417.5 65.1L414.8 62L411.8 59L408.5 56.1L404.8 53.5L400.8 51L396.6 48.8L392.1 46.8L387.3 45L382.4 43.5L377.3 42.3L372.1 41.3L366.8 40.6L361.4 40.1L356 40L350.6 40.1L345.2 40.6L339.9 41.3L334.7 42.3L329.6 43.5L324.7 45L319.9 46.8L315.4 48.8L311.2 51L307.2 53.5L303.5 56.1L300.2 59L297.2 62L294.5 65.1L292.3 68.4L290.4 71.8L288.9 75.3L287.8 78.8L287.2 82.4L287 86"/>
+      <text class="label" x="281" y="102" style="text-anchor:end">−3</text>
+      <text class="label" x="431" y="102">3</text>
+      <text class="label-soft" x="458" y="80" style="text-anchor:end">x</text>
+    </svg>
+    <figcaption>The curves are \(y = \sqrt{9-x^2}\) and \(y = \frac23\sqrt{9-x^2}\).</figcaption>
+  </figure>
+
+  <p>When the function is multiplied by \(2/3\), its square is multiplied by \((2/3)^2 = 4/9\). So, the volume of the egg is</p>
+
+  \[\frac49\cdot 36\pi = 16\pi \approx 50\text{ cubic cm}\]
+</section>
+
+<section id="average">
+  <h2><span class="marker">8.3 &middot; Definition</span>The average value of a function</h2>
+
+  <p>To find the average of several numbers, we add them up and divide by how many there are. The average of 3, 7, and 8 is \(18/3 = 6\).</p>
+
+  <p>But what is the average temperature during a day? Temperature is a function of time, and it has infinitely many values. The integral can add them up. Instead of the number of values, we divide by the length of the interval.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>The average value of \(f\) on the interval \([a, b]\) is \[\frac{1}{b-a}\int_a^b f(x)\,dx\]</li>
+    </ul>
+  </div>
+
+  <p>Here is a geometric interpretation. Imagine that the graph is the surface of water in a tank, with waves on it. When the water calms down, its level is the average value.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 430 160" role="img" aria-label="A wavy graph from a to b, with the region under it shaded, and a horizontal dashed line at the average height. The parts of the region above the line fill the gaps below the line">
+      <path class="box" d="M68 128L68 34L73 32.2L78 31.4L83 31.6L88 32.7L93 34.7L98 37.5L103 41L108 44.9L113 49.2L118 53.6L123 58L128 62.2L133 66L138 69.4L143 72.2L148 74.4L153 76L158 77L163 77.4L168 77.3L173 76.9L178 76.2L183 75.4L188 74.6L193 73.9L198 73.3L203 73L208 73L213 73.3L218 73.8L223 74.6L228 75.4L233 76.3L238 77.1L243 77.7L248 77.9L253 77.8L258 77L263 75.7L268 73.8L273 71.2L278 68L283 64.3L288 60.2L293 55.9L298 51.4L303 47L308 42.8L313 39.1L318 35.9L323 33.5L328 31.9L333 31.3L338 31.6L343 33L348 35.2L353 38.3L358 42.2L363 46.6L368 51.4L368 128z"/>
+      <path class="axis" d="M14 128L420 128"/>
+      <path class="curve" d="M68 34L71.8 32.6L75.5 31.7L79.2 31.4L83 31.6L86.8 32.3L90.5 33.6L94.2 35.3L98 37.5L101.8 40.1L105.5 42.9L109.2 46L113 49.2L116.8 52.5L120.5 55.8L124.2 59.1L128 62.2L131.8 65.1L135.5 67.8L139.2 70.2L143 72.2L146.8 73.9L150.5 75.3L154.2 76.3L158 77L161.8 77.3L165.5 77.4L169.2 77.3L173 76.9L176.8 76.4L180.5 75.8L184.2 75.2L188 74.6L191.8 74.1L195.5 73.6L199.2 73.2L203 73L206.8 73L210.5 73.1L214.2 73.4L218 73.8L221.8 74.4L225.5 75L229.2 75.7L233 76.3L236.8 76.9L240.5 77.4L244.2 77.8L248 77.9L251.8 77.9L255.5 77.5L259.2 76.8L263 75.7L266.8 74.3L270.5 72.6L274.2 70.5L278 68L281.8 65.3L285.5 62.3L289.2 59.2L293 55.9L296.8 52.5L300.5 49.2L304.2 45.9L308 42.8L311.8 39.9L315.5 37.4L319.2 35.2L323 33.5L326.8 32.2L330.5 31.5L334.2 31.3L338 31.6L341.8 32.5L345.5 34L349.2 35.9L353 38.3L356.8 41.2L360.5 44.3L364.2 47.8L368 51.4"/>
+      <path class="curve-2" d="M68 58.5L368 58.5"/>
+      <text class="label" x="68" y="146" style="text-anchor:middle">a</text>
+      <text class="label" x="368" y="146" style="text-anchor:middle">b</text>
+      <text class="label" x="209" y="50.5" style="text-anchor:middle">average</text>
+      <text class="label" x="376" y="55.4">f</text>
+    </svg>
+    <figcaption>The rectangle under the dashed line has the same area as the region under the graph.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p><strong>6.</strong> Find the average value of \(f(x) = x^2\) on the interval \([0, 3]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integrate</span><span class="work">\[\int_0^3x^2\,dx = \left.\frac{x^3}{3}\right|_{0}^{3} = 9\]</span></li>
+        <li><span class="step">Divide</span><span class="work">by the length of the interval: \(\dfrac{9}{3-0} = 3\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>3</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 300 196" role="img" aria-label="The parabola y equals x squared from 0 to 3, with the region under it shaded, and the horizontal line y equals 3, which is the average value">
+          <path class="box" d="M44 166L44 166L49.1 165.9L54.2 165.7L59.3 165.2L64.4 164.6L69.5 163.8L74.6 162.9L79.7 161.7L84.8 160.4L89.9 158.9L95 157.3L100.1 155.5L105.2 153.4L110.3 151.3L115.4 148.9L120.5 146.4L125.6 143.7L130.7 140.8L135.8 137.8L140.9 134.5L146 131.1L151.1 127.6L156.2 123.8L161.3 119.9L166.4 115.8L171.5 111.5L176.6 107.1L181.7 102.4L186.8 97.6L191.9 92.7L197 87.5L202.1 82.2L207.2 76.7L212.3 71.1L217.4 65.2L222.5 59.2L227.6 53L232.7 46.6L237.8 40.1L242.9 33.4L248 26.5L248 166z"/>
+          <path class="axis" d="M16 166H288M44 190V12"/>
+          <path class="mark" d="M292 166l-8 -4.5v9zM44 8l-4.5 8h9z"/>
+          <text class="label" x="290" y="184" style="text-anchor:end">x</text>
+          <text class="label" x="53" y="20">y</text>
+          <path class="curve" d="M10 162.1L14 163L18 163.7L22.1 164.4L26.1 164.9L30.1 165.4L34.1 165.7L38.2 165.9L42.2 166L46.2 166L50.2 165.9L54.3 165.6L58.3 165.3L62.3 164.9L66.3 164.3L70.3 163.7L74.4 162.9L78.4 162L82.4 161.1L86.4 160L90.5 158.8L94.5 157.5L98.5 156L102.5 154.5L106.6 152.9L110.6 151.1L114.6 149.3L118.6 147.3L122.7 145.3L126.7 143.1L130.7 140.8L134.7 138.4L138.7 135.9L142.8 133.3L146.8 130.6L150.8 127.8L154.8 124.8L158.9 121.8L162.9 118.6L166.9 115.4L170.9 112L175 108.5L179 104.9L183 101.2L187 97.4L191.1 93.5L195.1 89.5L199.1 85.4L203.1 81.1L207.1 76.8L211.2 72.3L215.2 67.8L219.2 63.1L223.2 58.3L227.3 53.4L231.3 48.4L235.3 43.3L239.3 38.1L243.4 32.8L247.4 27.4L251.4 21.8"/>
+          <path class="curve-2" d="M44 119.5L271.8 119.5"/>
+          <text class="label" x="37" y="124.5" style="text-anchor:end">3</text>
+          <text class="label" x="248" y="184" style="text-anchor:middle">3</text>
+          <text class="label" x="193.6" y="63.7" style="text-anchor:end">y = x</text>
+          <text class="label sup" x="194.6" y="57.7">2</text>
+          <text class="label" x="105.2" y="112.5" style="text-anchor:middle">average</text>
+        </svg>
+        <figcaption>The average value is 3.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Two mistakes to avoid</p>
+    <p>The average value is <strong>not</strong> the average of the two values at the endpoints. In the last example this would be \((0 + 9)/2 = 4.5\).</p>
+    <p>It is also <strong>not</strong> the average rate of change from section 3.3, which is \(\dfrac{f(b) - f(a)}{b-a}\).</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>7.</strong> The temperature in a greenhouse is \(T(t) = 70 + 15\sin(\pi t/12)\) degrees, where \(t\) is the number of hours after 8 am. Find the average temperature from 8 am to 8 pm.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Set up</span><span class="work">from \(t = 0\) to \(t = 12\): \[\frac{1}{12}\int_0^{12}\left(70 + 15\sin(\pi t/12)\right)dt\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">dividing by \(\pi/12\) means multiplying by \(12/\pi\): \[= \frac{1}{12}\left.\left(70t - \frac{180}{\pi}\cos(\pi t/12)\right)\right|_{0}^{12}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\(\cos\pi = -1\) and \(\cos 0 = 1\): \[= \frac{1}{12}\left(840 + \frac{180}{\pi} + \frac{180}{\pi}\right)\]\[= 70 + \frac{30}{\pi} \approx 79.5\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>70 + 30/&pi;, about 79.5 degrees</p>
+      <p>Does this make sense? The temperature goes from 70 to 85 and back to 70, so the average should be between 70 and 85.</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 420 170" role="img" aria-label="The temperature from 8 am to 8 pm. It goes from 70 degrees up to 85 degrees and back to 70 degrees. The dashed line shows the average, about 79.5 degrees">
+          <path class="axis" d="M20 136H406M56 162V14"/>
+          <path class="mark" d="M410 136l-8 -4.5v9zM56 10l-4.5 8h9z"/>
+          <text class="label" x="408" y="154" style="text-anchor:end">t</text>
+          <text class="label" x="65" y="22">degrees</text>
+          <path class="curve" d="M56 111L61.6 106.9L67.2 102.9L72.7 98.9L78.3 94.9L83.9 91L89.5 87.1L95.1 83.3L100.6 79.5L106.2 75.9L111.8 72.4L117.4 69L123 65.7L128.5 62.5L134.1 59.5L139.7 56.6L145.3 53.9L150.9 51.3L156.4 49L162 46.8L167.6 44.8L173.2 43L178.8 41.4L184.3 40L189.9 38.8L195.5 37.8L201.1 37L206.7 36.5L212.2 36.1L217.8 36L223.4 36.1L229 36.4L234.6 37L240.1 37.7L245.7 38.7L251.3 39.9L256.9 41.3L262.5 42.9L268 44.7L273.6 46.6L279.2 48.8L284.8 51.2L290.4 53.7L295.9 56.4L301.5 59.3L307.1 62.3L312.7 65.4L318.3 68.7L323.8 72.1L329.4 75.7L335 79.3L340.6 83L346.2 86.8L351.7 90.7L357.3 94.6L362.9 98.6L368.5 102.6L374.1 106.7L379.6 110.7L385.2 114.8L390.8 118.8"/>
+          <path class="curve-2" d="M56 63.3L396.2 63.3"/>
+          <text class="label-soft" x="48" y="115" style="text-anchor:end">70</text>
+          <text class="label-soft" x="48" y="40" style="text-anchor:end">85</text>
+          <text class="label-soft" x="48" y="67.3" style="text-anchor:end">79.5</text>
+          <path class="helper" d="M380 136L380 111"/>
+          <text class="label" x="380" y="154" style="text-anchor:middle">12</text>
+          <text class="label" x="218" y="154" style="text-anchor:middle">6</text>
+          <path class="grid" d="M218 132V140"/>
+          <text class="label" x="218" y="81.3" style="text-anchor:middle">average</text>
+        </svg>
+        <figcaption>The temperature is above average for more than half of the time.</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Memorize the formulas for the volume and for the average value.</li>
+    <li>The region under the curve \(y = 3x^2\) on the interval \([0, 1]\) is rotated about the horizontal axis. Find the volume. You should get \(9\pi/5\).</li>
+    <li>Find the average value of \(\sqrt{2x+1}\) on the interval \([0, 4]\) by using substitution. You should get \(13/6\).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 8.3</p>
+</footer>
+
+</div>
+</body>
+</html>

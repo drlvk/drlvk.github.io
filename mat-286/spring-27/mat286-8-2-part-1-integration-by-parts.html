@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 8.2 part 1 &mdash; Integration by parts</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: class 1 of 2 for section 8.2, about 60 minutes (there is a quiz on that day). Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Integration by parts</h1>
+  <p class="standfirst">Section 8.2, part 1. How to integrate a product of two functions of different kinds, such as a polynomial and an exponential function. The formula comes from the product rule.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">Idea</a>
+  <a href="#formula">Formula</a>
+  <a href="#polynomial">Exponential and trig</a>
+  <a href="#logarithm">Logarithms</a>
+  <a href="#definite">Definite integrals</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">8.2 &middot; Idea</span>The product rule read backwards</h2>
+
+  <p>We know how to integrate \(x\), and we know how to integrate \(e^x\). But what is the integral of their product, \(\int xe^x\,dx\)?</p>
+
+  <p>Some might guess \(\dfrac{x^2}{2}e^x\), by integrating each factor separately. Let&rsquo;s check by taking the derivative, which needs the product rule:</p>
+
+  \[\left(\frac{x^2}{2}e^x\right)' = xe^x + \frac{x^2}{2}e^x\]
+
+  <p>There is an extra term, so this does not work. Integrals <strong>cannot</strong> be distributed over multiplication, just like derivatives.</p>
+
+  <p>Substitution does not help here either: there is no expression inside of another function, except \(x\) itself.</p>
+
+  <p>In section 7.2 we said that the Substitution Rule is the Chain Rule read backwards. What happens if we read the <strong>product rule</strong> backwards? Begin with a derivative that has the function we want:</p>
+
+  \[(xe^x)' = e^x + xe^x\]
+
+  <p>We want to integrate \(xe^x\), so let&rsquo;s move the other term to the other side.</p>
+
+  \[xe^x = (xe^x)' - e^x\]
+
+  \[\int xe^x\,dx = xe^x - \int e^x\,dx\]
+
+  \[= xe^x - e^x + C\]
+
+  <p>The integral we could not find was replaced by \(\int e^x\,dx\), which is easy. This is the idea of <strong>integration by parts</strong>.</p>
+</section>
+
+<section id="formula">
+  <h2><span class="marker">8.2 &middot; Rule</span>The formula for integration by parts</h2>
+
+  <p>The same can be done for any two functions \(u\) and \(v\). By the product rule, \((uv)' = uv' + vu'\). Integrate both sides, and write \(dv = v'\,dx\) and \(du = u'\,dx\):</p>
+
+  \[uv = \int u\,dv + \int v\,du\]
+
+  <div class="card">
+    <p class="card-label">Integration by parts</p>
+    <ul class="keys">
+      <li>\[\int u\,dv = uv - \int v\,du\]</li>
+    </ul>
+    <p>This formula replaces one integral by another. It helps when the new integral is simpler.</p>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Four steps</p>
+    <ol>
+      <li>Split the integral into two parts, \(u\) and \(dv\). The \(dx\) goes with \(dv\).</li>
+      <li>Find \(du\) by taking the derivative of \(u\). Find \(v\) by integrating \(dv\).</li>
+      <li>Write \(uv - \int v\,du\).</li>
+      <li>Find the remaining integral.</li>
+    </ol>
+  </div>
+
+  <p>When finding \(v\), we don&rsquo;t need to write \(+C\). One constant at the end is enough.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int xe^x\,dx\), using the formula</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Parts</span><span class="work">\(u = x\) and \(dv = e^x\,dx\)</span></li>
+        <li><span class="step">Then</span><span class="work">\(du = dx\) and \(v = e^x\)</span></li>
+        <li><span class="step">Formula</span><span class="work">\[\int \underbrace{x}_{u}\,\underbrace{e^x\,dx}_{dv}\]\[= \underbrace{x}_{u}\,\underbrace{e^x}_{v} - \int\underbrace{e^x}_{v}\,\underbrace{dx}_{du}\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[= xe^x - e^x + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>xe<sup>x</sup> &minus; e<sup>x</sup> + C</p>
+      <p>Check: the derivative is \[(e^x + xe^x) - e^x = xe^x\]</p>
+    </div>
+  </details>
+
+  <h3>What if we choose the parts the other way?</h3>
+
+  <p>Let&rsquo;s try \(u = e^x\) and \(dv = x\,dx\). Then \(du = e^x\,dx\) and \(v = \dfrac{x^2}{2}\), so</p>
+
+  \[\int xe^x\,dx = \frac{x^2}{2}e^x - \int\frac{x^2}{2}e^x\,dx\]
+
+  <p>This is true, but the new integral is more complicated than the one we had. It does not lead anywhere.</p>
+
+  <div class="card">
+    <p class="card-label">How to choose the parts</p>
+    <ul class="keys">
+      <li>\(u\) should become <strong>simpler</strong> when we take its derivative.</li>
+      <li>\(dv\) should be something we <strong>can integrate</strong>.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="polynomial">
+  <h2><span class="marker">8.2 &middot; Practice</span>A polynomial times an exponential or trigonometric function</h2>
+
+  <p>Here \(u\) is the polynomial, because its derivative is simpler. The exponential or trigonometric function does not get any worse when we integrate it.</p>
+
+  <p>Recall from section 7.2 how to integrate with a constant factor inside: we divide by it. For example, \(\int e^{3x}\,dx = \dfrac13e^{3x} + C\).</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int(2x+1)e^{3x}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Parts</span><span class="work">\(u = 2x + 1\) and \(dv = e^{3x}\,dx\)</span></li>
+        <li><span class="step">Then</span><span class="work">\(du = 2\,dx\) and \(v = \dfrac13e^{3x}\)</span></li>
+        <li><span class="step">Formula</span><span class="work">\[(2x+1)\,\frac13e^{3x} - \int\frac13e^{3x}\cdot 2\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">divide by 3 again: \[= \frac13(2x+1)e^{3x} - \frac23\cdot\frac13e^{3x} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/3)(2x + 1)e<sup>3x</sup> &minus; (2/9)e<sup>3x</sup> + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\displaystyle\int x\sin(3x)\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Parts</span><span class="work">\(u = x\) and \(dv = \sin(3x)\,dx\)</span></li>
+        <li><span class="step">Then</span><span class="work">\(du = dx\) and \(v = -\dfrac13\cos(3x)\)</span></li>
+        <li><span class="step">Formula</span><span class="work">\[x\left(-\frac13\cos(3x)\right)\]\[{} - \int\left(-\frac13\cos(3x)\right)dx\]</span></li>
+        <li><span class="step">Signs</span><span class="work">two minus signs make a plus: \[= -\frac13x\cos(3x) + \frac13\int\cos(3x)\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[= -\frac13x\cos(3x) + \frac19\sin(3x) + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&minus;(1/3)x cos(3x) + (1/9) sin(3x) + C</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Caution</p>
+    <p>Put \(v\) in parentheses when it has a minus sign. Most mistakes in integration by parts are mistakes with signs.</p>
+  </div>
+</section>
+
+<section id="logarithm">
+  <h2><span class="marker">8.2 &middot; Practice</span>Integrals with a logarithm</h2>
+
+  <p>We do not know how to integrate \(\ln x\). But its derivative is simple: \((\ln x)' = 1/x\). So, when there is a logarithm, choose \(u = \ln x\).</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int x^3\ln x\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Parts</span><span class="work">\(u = \ln x\) and \(dv = x^3\,dx\)</span></li>
+        <li><span class="step">Then</span><span class="work">\(du = \dfrac1x\,dx\) and \(v = \dfrac{x^4}{4}\)</span></li>
+        <li><span class="step">Formula</span><span class="work">\[(\ln x)\,\frac{x^4}{4} - \int\frac{x^4}{4}\cdot\frac1x\,dx\]</span></li>
+        <li><span class="step">Simplify</span><span class="work">before integrating: \[= \frac{x^4}{4}\ln x - \int\frac{x^3}{4}\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[= \frac{x^4}{4}\ln x - \frac{x^4}{16} + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(1/4)x&#8308; ln x &minus; (1/16)x&#8308; + C</p>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\displaystyle\int\ln x\,dx\). Where is the second part?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Parts</span><span class="work">\(u = \ln x\) and \(dv = dx\). The second part is just \(dx\).</span></li>
+        <li><span class="step">Then</span><span class="work">\(du = \dfrac1x\,dx\) and \(v = x\)</span></li>
+        <li><span class="step">Formula</span><span class="work">\[(\ln x)\,x - \int x\cdot\frac1x\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[= x\ln x - \int 1\,dx = x\ln x - x + C\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>x ln x &minus; x + C</p>
+      <p>So now we know how to integrate the natural logarithm.</p>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>When a polynomial is multiplied by an exponential function, sine, or cosine, \(u\) is the <strong>polynomial</strong>.</li>
+      <li>When there is a logarithm, \(u\) is the <strong>logarithm</strong>.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="definite">
+  <h2><span class="marker">8.2 &middot; Method</span>Definite integrals by parts</h2>
+
+  <p>The limits of integration apply to both terms. Unlike in substitution, the limits do not change, because the variable is still \(x\).</p>
+
+  \[\int_a^b u\,dv = \left.uv\right|_{a}^{b} - \int_a^b v\,du\]
+
+  <div class="problem">
+    <p><strong>1.</strong> \(\displaystyle\int_0^2\frac{x}{e^x}\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">\(\dfrac{1}{e^x} = e^{-x}\), so this is \(\int_0^2 xe^{-x}\,dx\)</span></li>
+        <li><span class="step">Parts</span><span class="work">\(u = x\) and \(dv = e^{-x}\,dx\)</span></li>
+        <li><span class="step">Then</span><span class="work">\(du = dx\) and \(v = -e^{-x}\)</span></li>
+        <li><span class="step">Formula</span><span class="work">\[\left.-xe^{-x}\right|_{0}^{2} - \int_0^2(-e^{-x})\,dx\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">\[= \left.\left(-xe^{-x} - e^{-x}\right)\right|_{0}^{2}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= (-2e^{-2} - e^{-2}) - (0 - 1)\]\[= 1 - 3e^{-2}\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>1 &minus; 3e&#8315;&sup2;, about 0.594</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 330 158" role="img" aria-label="The graph of x times e to the negative x. The region under the graph from 0 to 2 is shaded">
+          <path class="box" d="M46 126L46 126L49.1 114.1L52.2 103.4L55.3 93.7L58.4 85.1L61.5 77.3L64.6 70.4L67.7 64.3L70.8 59L73.9 54.3L77 50.2L80.1 46.7L83.2 43.7L86.3 41.2L89.4 39.1L92.5 37.4L95.6 36.1L98.7 35.2L101.8 34.5L104.9 34.1L108 34L111.1 34.1L114.2 34.5L117.3 35L120.4 35.6L123.5 36.5L126.6 37.4L129.7 38.5L132.8 39.7L135.9 41L139 42.3L142.1 43.8L145.2 45.2L148.3 46.8L151.4 48.4L154.5 50L157.6 51.6L160.7 53.3L163.8 55L166.9 56.6L170 58.3L170 126z"/>
+          <path class="axis" d="M16 126H318M46 150V18"/>
+          <path class="mark" d="M322 126l-8 -4.5v9zM46 14l-4.5 8h9z"/>
+          <text class="label" x="320" y="144" style="text-anchor:end">x</text>
+          <text class="label" x="55" y="26">y</text>
+          <path class="curve" d="M42.3 141.9L46.7 123.3L51.1 107.1L55.5 93.2L59.9 81.2L64.3 71.1L68.7 62.5L73.1 55.4L77.5 49.6L81.9 44.9L86.3 41.2L90.7 38.4L95.1 36.3L99.5 35L103.9 34.2L108.3 34L112.7 34.3L117.1 34.9L121.5 35.9L125.9 37.2L130.3 38.7L134.7 40.5L139.1 42.4L143.5 44.4L147.9 46.6L152.3 48.8L156.7 51.2L161.1 53.5L165.5 55.9L169.9 58.3L174.3 60.7L178.7 63.1L183.1 65.5L187.5 67.8L191.9 70.1L196.3 72.4L200.8 74.6L205.2 76.7L209.6 78.8L214 80.9L218.4 82.9L222.8 84.8L227.2 86.7L231.6 88.5L236 90.2L240.4 91.9L244.8 93.5L249.2 95.1L253.6 96.6L258 98L262.4 99.4L266.8 100.7L271.2 102L275.6 103.2L280 104.3L284.4 105.4L288.8 106.5L293.2 107.5L297.6 108.5L302 109.4L306.4 110.3"/>
+          <text class="label" x="170" y="144" style="text-anchor:middle">2</text>
+          <text class="label" x="238.2" y="58.5" style="text-anchor:end">y = x/e</text>
+          <text class="label sup" x="239.2" y="52.5">x</text>
+        </svg>
+        <figcaption>The integral is the area under the curve from 0 to 2.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> \(\displaystyle\int_1^e\ln x\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integrate</span><span class="work">we already found the antiderivative: \[\left.(x\ln x - x)\right|_{1}^{e}\]</span></li>
+        <li><span class="step">Plug in</span><span class="work">\[= (e\ln e - e) - (1\cdot\ln 1 - 1)\]\[= (e - e) - (0 - 1) = 1\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>1</p>
+
+      <figure class="fig fig-narrow">
+        <svg viewBox="0 0 330 150" role="img" aria-label="The graph of the natural logarithm. The region under the graph from 1 to e is shaded">
+          <path class="box" d="M118 104L118 104L121.2 101.4L124.4 98.9L127.5 96.5L130.7 94.2L133.9 91.9L137.1 89.8L140.3 87.7L143.4 85.7L146.6 83.7L149.8 81.8L153 80L156.1 78.2L159.3 76.5L162.5 74.8L165.7 73.2L168.9 71.6L172 70L175.2 68.5L178.4 67L181.6 65.6L184.8 64.1L187.9 62.8L191.1 61.4L194.3 60.1L197.5 58.8L200.6 57.5L203.8 56.3L207 55L210.2 53.8L213.4 52.7L216.5 51.5L219.7 50.4L222.9 49.3L226.1 48.2L229.3 47.1L232.4 46L235.6 45L238.8 44L242 43L245.2 42L245.2 104z"/>
+          <path class="axis" d="M16 104H318M44 144V16"/>
+          <path class="mark" d="M322 104l-8 -4.5v9zM44 12l-4.5 8h9z"/>
+          <text class="label" x="320" y="122" style="text-anchor:end">x</text>
+          <text class="label" x="53" y="24">y</text>
+          <path class="curve" d="M85.4 139.9L89.2 134.6L92.9 129.6L96.7 125.1L100.4 120.8L104.2 116.8L107.9 113.1L111.7 109.5L115.4 106.2L119.2 103L122.9 100L126.7 97.1L130.4 94.4L134.2 91.7L137.9 89.2L141.7 86.8L145.4 84.5L149.2 82.2L152.9 80L156.7 77.9L160.4 75.9L164.2 73.9L167.9 72L171.7 70.2L175.4 68.4L179.2 66.6L182.9 64.9L186.7 63.3L190.4 61.7L194.2 60.1L197.9 58.6L201.7 57.1L205.4 55.6L209.2 54.2L212.9 52.8L216.7 51.5L220.4 50.1L224.2 48.8L227.9 47.6L231.7 46.3L235.4 45.1L239.2 43.9L242.9 42.7L246.7 41.5L250.4 40.4L254.2 39.3L257.9 38.2L261.7 37.1L265.4 36.1L269.2 35L272.9 34L276.7 33L280.4 32L284.2 31L287.9 30.1L291.7 29.1L295.4 28.2L299.2 27.3L302.9 26.4L306.7 25.5L310.4 24.6"/>
+          <text class="label" x="116" y="122" style="text-anchor:middle">1</text>
+          <text class="label" x="245.2" y="122" style="text-anchor:middle">e</text>
+          <text class="label" x="217.9" y="34.6" style="text-anchor:end">y = ln x</text>
+        </svg>
+        <figcaption>This region has area exactly 1.</figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">A constant inside of the logarithm</p>
+    <p>What if we had \(\ln(5x)\) instead of \(\ln x\)? The derivative is still \(1/x\), because \(\ln(5x) = \ln 5 + \ln x\). So \(du = \dfrac1x\,dx\) again.</p>
+  </div>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Memorize the formula for integration by parts.</li>
+    <li>Find \(\int x\sin x\,dx\), and check the answer by taking its derivative. You should get \(-x\cos x + \sin x + C\).</li>
+    <li>Decide what \(u\) and \(dv\) should be in \(\int xe^{6x}\,dx\) and in \(\int x^2\ln x\,dx\).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 8.2, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

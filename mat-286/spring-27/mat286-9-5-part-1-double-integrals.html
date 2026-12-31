@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 286 &mdash; 9.5 &mdash; Double integrals, part 1</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- DRAFT: first of two classes for section 9.5, 80 minutes. Written from the textbook in the style of the MAT 285 notes. It is not based on an actual lecture. -->
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 286 &middot; Life Sciences Calculus II</p>
+  <h1>Double integrals, part 1</h1>
+  <p class="standfirst">Section 9.5, first class. How to integrate a function of two variables over a rectangle: one variable at a time. Why the order does not matter, and what the result means.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#idea">One variable</a>
+  <a href="#twice">Two integrals</a>
+  <a href="#double">Double integral</a>
+  <a href="#volume">Volume</a>
+  <a href="#average">Average value</a>
+  <a href="#next">Before next class</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="idea">
+  <h2><span class="marker">9.5 &middot; Idea</span>Integrating with respect to one variable</h2>
+
+  <p>In section 9.2 we learned to differentiate functions of two variables: one of them is a variable, and the other one is treated as a constant. We can integrate in the same way. How do we know which one is the variable? The symbol at the end of the integral tells us: \(dx\) or \(dy\).</p>
+
+  <p>For example, take the function \(3x^2y + 4x\). When we integrate with respect to \(y\), both \(3x^2\) and \(4x\) are constants:</p>
+
+  \[\int (3x^2y + 4x)\,dy = \frac{3x^2y^2}{2} + 4xy + C(x)\]
+
+  <p>Why do we write \(C(x)\)? The derivative with respect to \(y\) is 0 not only for numbers, but for everything that contains only \(x\). So the &ldquo;constant&rdquo; here can be any function of \(x\). We will not need it for long, because it cancels out in definite integrals.</p>
+
+  <div class="problem">
+    <p><strong>1.</strong> Compute (a) \(\displaystyle\int_0^2 (3x^2y + 4x)\,dy\) &nbsp;&nbsp; (b) \(\displaystyle\int_0^1 (3x^2y + 4x)\,dx\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">\(y\) is the variable. It goes from 0 to 2. \[\left.\left(\frac{3x^2y^2}{2} + 4xy\right)\right|_{0}^{2}\]\[= 6x^2 + 8x\]</span></li>
+        <li><span class="step">Part (b)</span><span class="work">\(x\) is the variable. It goes from 0 to 1. \[\left.\left(x^3y + 2x^2\right)\right|_{0}^{1}\]\[= y + 2\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>(a) 6x&sup2; + 8x &nbsp; (b) y + 2</p>
+      <p>The variable of integration disappears, because we replaced it by numbers. In part (a) the answer contains only \(x\), and in part (b) it contains only \(y\).</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">Which letter do we replace?</p>
+    <p>The limits are the values of the variable of integration. If you are not sure, write them in full: \(y = 0\) and \(y = 2\) in part (a), \(x = 0\) and \(x = 1\) in part (b).</p>
+  </div>
+</section>
+
+<section id="twice">
+  <h2><span class="marker">9.5 &middot; Method</span>Integrating twice</h2>
+
+  <p>The answer in part (a) is a function of \(x\). So we can integrate it again, now with respect to \(x\). This is called an <strong>iterated integral</strong>:</p>
+
+  \[\int_a^b\left[\int_c^d f(x, y)\,dy\right]dx\]
+
+  <p>Usually the brackets are not written. Work from the inside out: the inner integral first, and then the outer one.</p>
+
+  <div class="problem">
+    <p><strong>2.</strong> Compute (a) \(\displaystyle \int_{0}^{1}\!\int_{0}^{2} (3x^2y + 4x)\,dy\,dx\)</p>
+    <p>(b) \(\displaystyle \int_{0}^{2}\!\int_{0}^{1} (3x^2y + 4x)\,dx\,dy\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">the inner integral is with respect to \(y\), from 0 to 2. We already know that it is \(6x^2 + 8x\). \[\int_0^1 (6x^2 + 8x)\,dx\]\[= \left.(2x^3 + 4x^2)\right|_{0}^{1} = 6\]</span></li>
+        <li><span class="step">Part (b)</span><span class="work">the inner integral is with respect to \(x\), from 0 to 1. We already know that it is \(y + 2\). \[\int_0^2 (y + 2)\,dy\]\[= \left.\left(\frac{y^2}{2} + 2y\right)\right|_{0}^{2} = 2 + 4 = 6\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>6 in both parts</p>
+    </div>
+  </details>
+
+  <p>The computations were different, but the answer is the same. This is not a coincidence.</p>
+
+  <div class="card">
+    <p class="card-label">Fubini&rsquo;s theorem</p>
+    <ul class="keys">
+      <li>When all limits are numbers, the order of integration does not matter: \[\int_a^b\!\int_c^d f(x, y)\,dy\,dx\]\[= \int_c^d\!\int_a^b f(x, y)\,dx\,dy\]</li>
+    </ul>
+    <p>Compare this to derivatives, where \(f_{xy} = f_{yx}\).</p>
+  </div>
+
+  <div class="note">
+    <p class="card-label">Caution</p>
+    <p>The limits move together with their variable. In \(\displaystyle \int_{0}^{1}\!\int_{0}^{2} f\,dy\,dx\) the inner limits 0 and 2 are for \(y\), because \(dy\) is the inner one. If we only switch \(dx\) and \(dy\), and leave the limits where they are, we get a different integral.</p>
+  </div>
+</section>
+
+<section id="double">
+  <h2><span class="marker">9.5 &middot; Definition</span>Double integrals over a rectangle</h2>
+
+  <p>The inequalities \(a \le x \le b\) and \(c \le y \le d\) describe a rectangle in the plane. Let&rsquo;s call it \(R\).</p>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 236 158" role="img" aria-label="The rectangle R between x equals a and x equals b, and between y equals c and y equals d">
+      <path class="box" d="M70 38H190V104H70z"/>
+      <path class="axis" d="M18 132H222M34 150V12"/>
+      <path class="mark" d="M226 132l-8 -4.5v9zM34 8l-4.5 8h9z"/>
+      <text class="label" x="224" y="150" style="text-anchor:end">x</text>
+      <text class="label" x="43" y="20">y</text>
+      <path class="helper" d="M70 104L70 132"/>
+      <text class="label" x="70" y="149" style="text-anchor:middle">a</text>
+      <path class="helper" d="M190 104L190 132"/>
+      <text class="label" x="190" y="149" style="text-anchor:middle">b</text>
+      <path class="helper" d="M34 104L70 104"/>
+      <text class="label" x="27" y="109" style="text-anchor:end">c</text>
+      <path class="helper" d="M34 38L70 38"/>
+      <text class="label" x="27" y="43" style="text-anchor:end">d</text>
+      <text class="label" x="130" y="76" style="text-anchor:middle">R</text>
+    </svg>
+    <figcaption>The rectangle \(a \le x \le b\), \(\;c \le y \le d\).</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <ul class="keys">
+      <li>The <strong>double integral</strong> of \(f\) over the rectangle \(R\) is written as \(\displaystyle\iint_R f(x, y)\,dx\,dy\).</li>
+    </ul>
+    <p>To compute it, write an iterated integral with the limits from the rectangle. We can choose the order.</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>3.</strong> Compute \(\displaystyle\iint_R \frac{3y^2}{\sqrt{x}}\,dx\,dy\) where \(R\) is the rectangle \(1 \le x \le 4\), \(\;0 \le y \le 2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Set up</span><span class="work">let&rsquo;s integrate with respect to \(y\) first: \[\int_{1}^{4}\!\int_{0}^{2} \frac{3y^2}{\sqrt{x}}\,dy\,dx\]</span></li>
+        <li><span class="step">Inner</span><span class="work">\[\left.\frac{y^3}{\sqrt{x}}\right|_{0}^{2} = \frac{8}{\sqrt{x}}\]</span></li>
+        <li><span class="step">Outer</span><span class="work">rewrite it as \(8x^{-1/2}\) \[\int_1^4 8x^{-1/2}\,dx = \left.16x^{1/2}\right|_{1}^{4}\]\[= 32 - 16 = 16\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>16</p>
+    </div>
+  </details>
+
+  <div class="note">
+    <p class="card-label">A shortcut</p>
+    <p>The function in problem 3 is the product of \(x^{-1/2}\) and \(3y^2\). In such cases, we can compute two separate integrals and multiply them:</p>
+    <p>\[\int_1^4 x^{-1/2}\,dx\cdot\int_0^2 3y^2\,dy = 2\cdot 8 = 16\]</p>
+    <p>This works only for a product, not for a sum, and only when all limits are numbers.</p>
+  </div>
+
+  <h3>Choosing the order</h3>
+
+  <p>The answer is the same for both orders, but the amount of work can be very different.</p>
+
+  <div class="problem">
+    <p><strong>4.</strong> Compute \(\displaystyle\iint_R y\sin(xy)\,dx\,dy\) where \(R\) is the rectangle \(0 \le x \le 1\), \(\;0 \le y \le \pi\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Which order?</span><span class="work">if \(y\) is the variable, then \(y\sin(xy)\) is a product of two different functions, and we need integration by parts. If \(x\) is the variable, then \(y\) is just a constant. This is easier.</span></li>
+        <li><span class="step">Set up</span><span class="work">\[\int_{0}^{\pi}\!\int_{0}^{1} y\sin(xy)\,dx\,dy\]</span></li>
+        <li><span class="step">Inner</span><span class="work">substitute \(u = xy\). Since \(y\) is a constant, \(du = y\,dx\). \[\int \sin u\,du = -\cos u = -\cos(xy)\]Plug in \(x = 1\) and \(x = 0\): \[-\cos y - (-\cos 0) = 1 - \cos y\]</span></li>
+        <li><span class="step">Outer</span><span class="work">\[\int_0^\pi (1 - \cos y)\,dy\]\[= \left.(y - \sin y)\right|_{0}^{\pi} = \pi\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>&pi;</p>
+      <p>Don&rsquo;t forget the lower limit: \(\cos 0 = 1\), not 0.</p>
+    </div>
+  </details>
+</section>
+
+<section id="volume">
+  <h2><span class="marker">9.5 &middot; Application</span>What does it mean? Volume</h2>
+
+  <p>The integral \(\int_a^b f(x)\,dx\) is the area under the graph \(y = f(x)\). When there are two variables, the graph is a surface, and there is a <strong>volume</strong> under it.</p>
+
+  <div class="card">
+    <p class="card-label">Worth memorizing</p>
+    <ul class="keys">
+      <li>If \(f(x, y) \ge 0\), then \(\displaystyle\iint_R f(x, y)\,dx\,dy\) is the volume of the solid under the surface \(z = f(x, y)\) and above \(R\).</li>
+    </ul>
+  </div>
+
+  <p>Why is it so? In section 8.3 we were finding volumes by cutting a solid into thin slices, and adding up the volumes of the slices. We do the same here, but the slices are not disks.</p>
+
+  <figure class="fig fig-narrow">
+    <svg viewBox="0 0 250 208" role="img" aria-label="The solid under the surface z equals 9 minus x squared minus y, above the rectangle where x is between 0 and 2 and y is between 0 and 3. One slice, where x is fixed, is shaded">
+      <path class="axis" d="M45.2 165.2L26.6 176.6"/>
+      <path class="mark" d="M22.3 179.2L26.9 171.5L31.3 178.6z"/>
+      <text class="label" x="13.3" y="183.2" style="text-anchor:end">x</text>
+      <path class="axis" d="M207.4 166L228.6 172.1"/>
+      <path class="mark" d="M233.4 173.5L224.6 175.3L226.9 167.2z"/>
+      <text class="label" x="241.4" y="178.5">y</text>
+      <path class="axis" d="M96 32.3L96 19.2"/>
+      <path class="mark" d="M96 14.2L100.2 22.2L91.8 22.2z"/>
+      <text class="label" x="105" y="22.2">z</text>
+      <path class="helper" d="M45.2 165.2L96 134L207.4 166"/>
+      <path class="helper" d="M96 134L96 32.3"/>
+      <path class="axis" d="M96 32.3L94.3 33.4L92.6 34.6L90.9 35.9L89.2 37.3L87.5 38.8L85.8 40.3L84.1 42L82.4 43.8L80.8 45.7L79.1 47.7L77.4 49.8L75.7 52L74 54.3L72.3 56.7L70.6 59.2L68.9 61.8L67.2 64.5L65.5 67.3L63.8 70.2L62.1 73.2L60.4 76.3L58.7 79.5L57 82.8L55.3 86.2L53.7 89.7L52 93.3L50.3 97L48.6 100.8L46.9 104.7L45.2 108.7"/>
+      <path class="axis" d="M96 32.3L207.4 98.2"/>
+      <path class="box" d="M68.1 151.2L179.5 183.2L179.5 129L68.1 63.1z"/>
+      <path class="curve" d="M68.1 63.1L179.5 129"/>
+      <path class="axis" d="M45.2 165.2L156.6 197.2L207.4 166"/>
+      <path class="axis" d="M45.2 165.2L45.2 108.7L156.6 174.6L156.6 197.2"/>
+      <path class="axis" d="M207.4 98.2L205.7 99.3L204 100.5L202.3 101.8L200.6 103.2L199 104.7L197.3 106.3L195.6 108L193.9 109.7L192.2 111.6L190.5 113.6L188.8 115.7L187.1 117.9L185.4 120.2L183.7 122.6L182 125.1L180.3 127.7L178.6 130.4L176.9 133.2L175.2 136.1L173.5 139.1L171.8 142.2L170.2 145.4L168.5 148.7L166.8 152.1L165.1 155.6L163.4 159.2L161.7 162.9L160 166.7L158.3 170.6L156.6 174.6"/>
+      <path class="axis" d="M207.4 166L207.4 98.2"/>
+      <text class="label" x="36.2" y="167.2" style="text-anchor:end">2</text>
+      <text class="label" x="211.4" y="183" style="text-anchor:middle">3</text>
+      <text class="label" x="87" y="36.3" style="text-anchor:end">9</text>
+    </svg>
+    <figcaption>For each \(x\), the slice is the region under the curve \(z = 9 - x^2 - y\), where only \(y\) is changing.</figcaption>
+  </figure>
+
+  <p>Fix \(x\) and cut the solid with a vertical plane. The slice is the region under a curve, so its area is the integral \(\int_c^d f(x, y)\,dy\). This is exactly the inner integral. Its thickness is \(dx\), and the outer integral adds up all the slices.</p>
+
+  <div class="problem">
+    <p><strong>5.</strong> Find the volume of the solid under the surface \(z = 9 - x^2 - y\) and above the rectangle \(0 \le x \le 2\), \(\;0 \le y \le 3\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Set up</span><span class="work">\[\int_{0}^{2}\!\int_{0}^{3} (9 - x^2 - y)\,dy\,dx\]</span></li>
+        <li><span class="step">Inner</span><span class="work">\[\left.\left(9y - x^2y - \frac{y^2}{2}\right)\right|_{0}^{3}\]\[= 27 - 3x^2 - 4.5 = 22.5 - 3x^2\]</span></li>
+        <li><span class="step">Outer</span><span class="work">\[\int_0^2 (22.5 - 3x^2)\,dx\]\[= \left.(22.5x - x^3)\right|_{0}^{2} = 45 - 8 = 37\]</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>37 cubic units</p>
+      <p>The smallest height is at the corner \((2, 3)\), where \(z = 9 - 4 - 3 = 2\). So the function is positive on the entire rectangle.</p>
+      <p>Is the answer reasonable? The base has area 6, and the height is between 2 and 9. The volume should be between 12 and 54.</p>
+    </div>
+  </details>
+</section>
+
+<section id="average">
+  <h2><span class="marker">9.5 &middot; Application</span>Average value</h2>
+
+  <p>In section 8.3 we found the average value of a function on an interval: integrate, and divide by the length of the interval. For two variables, divide by the area.</p>
+
+  <div class="card">
+    <p class="card-label">Average value</p>
+    <ul class="keys">
+      <li>The average value of \(f\) over \(R\) is \(\displaystyle\frac{1}{A}\iint_R f(x, y)\,dx\,dy\), where \(A\) is the area of \(R\).</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p><strong>6.</strong> A field is a rectangle \(0 \le x \le 3\), \(\;0 \le y \le 2\). After a storm, the depth of snow is \(12 + 2xy\) cm. Find the average depth.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Set up</span><span class="work">\[\int_{0}^{3}\!\int_{0}^{2} (12 + 2xy)\,dy\,dx\]</span></li>
+        <li><span class="step">Inner</span><span class="work">\[\left.(12y + xy^2)\right|_{0}^{2} = 24 + 4x\]</span></li>
+        <li><span class="step">Outer</span><span class="work">\[\int_0^3 (24 + 4x)\,dx = \left.(24x + 2x^2)\right|_{0}^{3}\]\[= 72 + 18 = 90\]</span></li>
+        <li><span class="step">Divide</span><span class="work">the area is \(3\cdot 2 = 6\), so the average is \(\dfrac{90}{6} = 15\)</span></li>
+      </ol>
+      <p class="answer"><span class="tag">Answer</span>15 cm</p>
+      <p>If we could make the snow level without pressing it down, it would be 15 cm deep everywhere.</p>
+    </div>
+  </details>
+</section>
+
+<section id="next">
+  <h2><span class="marker">Follow-up</span>Before next class</h2>
+
+  <!-- ADDED: follows the pattern of the MAT 284 and MAT 285 pages. -->
+
+  <ul class="checklist">
+    <li>Compute \(\displaystyle\iint_R (xy^2 + 2x)\,dx\,dy\) over the rectangle \(0 \le x \le 2\), \(\;0 \le y \le 3\), in both orders. You should get 30 both times.</li>
+    <li>Explain in your own words why the inner integral is the area of a slice.</li>
+    <li>Review how to find the region enclosed by two curves (section 7.5). In the next class, the regions will not be rectangles.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 286 &middot; Section 9.5, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>
