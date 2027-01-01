@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 3.13 &mdash; Complemented subspaces</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Complemented subspaces</h1>
+  <p class="standfirst">Section 3.13. What can replace orthogonal complements in Banach spaces? Some subspaces have a complement, some do not.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#complements">Complements</a>
+  <a href="#idempotents">Idempotents</a>
+  <a href="#examples">Examples</a>
+  <a href="#uncomplemented">Uncomplemented</a>
+  <a href="#finite-dimensional">Finite-dimensional</a>
+  <a href="#constants">Projection constants</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="complements">
+  <h2><span class="marker">3.13 &middot; Definition</span>Complementary subspaces</h2>
+
+  <p>We do not have a notion of orthogonal subspaces of a Banach space (the annihilator and pre-annihilator are useful but they are in different spaces). But we can try the following.</p>
+
+  <div class="card">
+    <p class="card-label">Complementary subspace</p>
+    <p>Given a (closed) linear subspace \(\mathcal M\) in a Banach space \(X\), a <strong>complementary subspace</strong> for \(\mathcal M\) is another (closed) subspace \(\mathcal N\) such that \[\mathcal M \cap \mathcal N = \{0\}, \quad \mathcal M + \mathcal N = X\]If it exists, we say that \(\mathcal M\) is <strong>complemented</strong>.</p>
+  </div>
+
+  <p>Both conditions can be combined in one property: every element of \(X\) can be written, in a unique way, as \(a + b\) with \(a \in \mathcal M\) and \(b \in \mathcal N\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 216" role="img" aria-label="A plane labeled M and a slanted line labeled N which crosses it at 0. A vector x is the sum of a vector a in the plane and a vector b on the line">
+      <polygon class="box" points="44,192 110,112 412,112 346,192"/>
+      <path class="helper" d="M132.5 24.6L196 146"/>
+      <path class="helper" d="M196 146L226.4 204.1"/>
+      <path class="axis" d="M196 146L267.7 76.2"/>
+      <path class="mark" d="M272 72L268.3 81.1L262.8 75.4z"/>
+      <path class="axis" d="M196 146L312 159.3"/>
+      <path class="mark" d="M318 160L308.6 162.9L309.5 155z"/>
+      <path class="axis" d="M196 146L152.8 63.3"/>
+      <path class="mark" d="M150 58L157.7 64.1L150.6 67.8z"/>
+      <path class="helper" d="M272 72L318 160"/>
+      <path class="helper" d="M272 72L150 58"/>
+      <circle class="dot" cx="196" cy="146" r="3.2"/>
+      <text class="label" x="118.5" y="36.6" style="text-anchor:end">N</text>
+      <text class="label" x="374" y="130">M</text>
+      <text class="label-key" x="280" y="74">x = a + b</text>
+      <text class="label-key" x="324" y="174">a</text>
+      <text class="label-key" x="138" y="64" style="text-anchor:end">b</text>
+    </svg>
+    <figcaption>Complementary subspaces \(\mathcal M\) and \(\mathcal N\).</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>If \(\mathcal M\) and \(\mathcal N\) are complementary, then \(X\) is isomorphic to \(\mathcal M \oplus \mathcal N\). In particular, there is \(c &gt; 0\) such that for all \(a \in \mathcal M\), \(b \in \mathcal N\) \[\|a + b\| \ge c(\|a\| + \|b\|)\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Use the norm \(\|a\| + \|b\|\) on \(\mathcal M \oplus \mathcal N\), and let \(T(a, b) = a + b\). This is a bijection from \(\mathcal M \oplus \mathcal N\) to \(X\), and \(\|T\| \le 1\). By the OMT, \(T\) is an isomorphism.</p>
+
+    </div>
+  </details>
+
+  <!-- ADDED: the reference to Section 2.3. -->
+  <p>In \(\mathcal M \oplus \mathcal N\), we have natural projections (bounded idempotent operators) onto \(\mathcal M\) and onto \(\mathcal N\). With the isomorphism, projections can be transplanted to \(X\), resulting in idempotent operators \(P, Q \in \mathcal B(X)\):</p>
+
+  \[P(a + b) = a, \quad Q(a + b) = b\]
+
+  <p>Actually, \(P + Q = I\), so we can write \(P^\perp = I - P\) instead of \(Q\). The idempotent \(P\) has range \(\mathcal M\) and kernel \(\mathcal N\). This answers the question from Section 2.3: an idempotent constructed from two complementary subspaces is always bounded.</p>
+</section>
+
+<section id="idempotents">
+  <h2><span class="marker">3.13 &middot; Theorem</span>Complements and idempotents</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>\(\mathcal M\) and \(\mathcal N\) are complementary if and only if there is a bounded idempotent \(P\) with \(\mathcal M = \operatorname{ran}P\) and \(\mathcal N = \ker P\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>One direction is done. Conversely, if \(P\) is such an idempotent, then every \(x \in X\) can be written as \[x = Px + (x - Px)\]where \(Px \in \mathcal M\) and \(x - Px \in \mathcal N\). Also, \(\mathcal M \cap \mathcal N = \{0\}\) because \(Px = x\) for \(x \in \mathcal M\).</p>
+
+    </div>
+  </details>
+
+  <p>So there is a bijection between possible complements \(\mathcal N\) of a given subspace \(\mathcal M\), and bounded idempotents \(P\) with range \(\mathcal M\), via \(\mathcal N = \ker P\). Thus, a subspace \(\mathcal M\) is complemented if and only if it is the range of a bounded idempotent.</p>
+
+  <div class="card">
+    <p class="card-label">What to check</p>
+    <p>It suffices to construct a bounded operator \(P\) such that</p>
+<ul class="keys">
+      <li>\(Px \in \mathcal M\) for all \(x \in X\);</li>
+      <li>\(Px = x\) for all \(x \in \mathcal M\)</li>
+    </ul>
+  <p>because these properties imply that \(P\) is idempotent, with range \(\mathcal M\).</p>
+
+  </div>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">3.13 &middot; Examples</span>Examples of complemented subspaces</h2>
+
+  <p>Every subspace in a Hilbert space is complemented. Here are some other examples.</p>
+
+  <div class="problem">
+    <p>In \(\ell^p\), consider the subspace \(\mathcal M\) of sequences in which even-numbered elements are zero.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Let \(Px = y\), where \(y(n) = x(n)\) if \(n\) is odd, and \(y(n) = 0\) if \(n\) is even. Then \(\|Px\| \le \|x\|\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that every closed hyperplane \(\mathcal M = \ker f\), where \(f \in X^*\), \(f \ne 0\), is complemented. Estimate the norm of \(P\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Idempotent</span><span class="work">Pick \(u\) such that \(f(u) = 1\), and let \[Px = x - f(x)u\]Then \(f(Px) = 0\), and \(Px = x\) when \(f(x) = 0\).</span></li>
+        <li><span class="step">Choose the vector</span><span class="work">How to get \(u\)? Take \(v\) with \(\|v\| = 1\) and \(|f(v)| \ge (1 - \epsilon)\|f\|\), and let \(u = v/f(v)\).</span></li>
+        <li><span class="step">Norm</span><span class="work">\[\|Px\| \le \|x\| + |f(x)|\,\|u\|\]\[\le (1 + \|f\|\,\|u\|)\|x\|\]where \(\|u\| = 1/|f(v)|\). Hence \[\|P\| \le 1 + \frac{1}{1 - \epsilon} \approx 2 + \epsilon\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let \(X = c\), the space of convergent sequences with the \(\ell^\infty\) norm. Its subspace \(c_0\) is a closed hyperplane. Find the smallest possible \(\|P\|\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Natural choice</span><span class="work">Let \(Px = x - \lim x\). Then \(\|P\| = 2\), because \(P\) maps \((-1, 1, 1, 1, \dots)\) to \((-2, 0, 0, 0, \dots)\).</span></li>
+        <!-- ADDED: the class notes state this without a proof. -->
+        <li><span class="step">No improvement</span><span class="work">Any idempotent with range \(c_0\) is of the form \(Px = x - (\lim x)u\), where \(\lim u = 1\). Let \(x\) be the sequence with \(x(N) = -1\), and \(x(n) = 1\) for \(n \ne N\). Then \[|Px(N)| = |{-1} - u(N)| \to 2\]as \(N \to \infty\). So \(\|P\| \ge 2\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Can we always get \(P\colon X \to \ker f\) with \(\|P\| \le 2\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: the class notes ask this question without an answer. -->
+        <li><span class="step">Sometimes</span><span class="work">Yes, if \(f\) attains its norm: if \(\|v\| = 1\) and \(f(v) = \|f\|\), then \(u = v/\|f\|\) gives \(\|P\| \le 2\).</span></li>
+        <li><span class="step">But not always</span><span class="work">Let \(X = C[0, 1]\) and \[f(x) = \int_0^{1/2}x(t)\,dt - \int_{1/2}^1x(t)\,dt\]Then \(\|f\| = 1\), but the norm is not attained by a continuous function. As above, \(Px = x - f(x)u\) where \(f(u) = 1\), and therefore \(\|u\| &gt; 1\).</span></li>
+        <li><span class="step">Test function</span><span class="work">Let \(t_0\) be a point where \(|u(t_0)| = \|u\|\). For any \(\epsilon &gt; 0\) there is \(x\) such that \(\|x\| = 1\), \[|f(x) - 1| &lt; \epsilon, \quad x(t_0) = -\frac{u(t_0)}{|u(t_0)|}\]because changing \(x\) near one point has a small effect on the integral.</span></li>
+        <li><span class="step">Estimate</span><span class="work">\[|Px(t_0)| = |x(t_0) - f(x)u(t_0)|\]\[= \bigl|1 + f(x)\|u\|\bigr| \ge 1 + (1 - \epsilon)\|u\|\]So \(\|P\| \ge 1 + \|u\| &gt; 2\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that \(X^*\) is complemented in \(X^{***}\), for every Banach space \(X\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Restriction</span><span class="work">Let \(\rho\colon X \to X^{**}\) be the natural embedding. Its adjoint \[\rho^*\colon X^{***} \to X^*\]is the restriction of functionals from \(X^{**}\) to \(X\), and \(\|\rho^*\| = 1\).</span></li>
+        <li><span class="step">Evaluation</span><span class="work">The natural copy of \(X^*\) in \(X^{***}\) consists of the evaluations \(\operatorname{ev}_f(\varphi) = \varphi(f)\), where \(f \in X^*\) and \(\varphi \in X^{**}\).</span></li>
+        <li><span class="step">Check</span><span class="work">We need to know that \(\rho^*(\operatorname{ev}_f) = f\). Indeed, for all \(x \in X\) \[\rho^*(\operatorname{ev}_f)(x) = \operatorname{ev}_f(\rho(x))\]\[= \rho(x)(f) = f(x)\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">So, \(P\tau = \operatorname{ev}_{\rho^*(\tau)}\) is an idempotent on \(X^{***}\) with \(\|P\| = 1\), and its range is the natural copy of \(X^*\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="uncomplemented">
+  <h2><span class="marker">3.13 &middot; Theorem</span>Uncomplemented subspaces</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem (Phillips, 1940)</p>
+    <p>\(c_0\) is not complemented in \(\ell^\infty\).</p>
+  </div>
+
+  <p>Note that the operator \(Tx = \{x_n/n\}\) maps \(\ell^\infty\) to \(c_0\), but it is not idempotent.</p>
+
+  <div class="card">
+    <p class="card-label">Lemma</p>
+    <p>Suppose that \(T \in \mathcal B(\ell^\infty)\) is such that \(c_0 \subseteq \ker T\). Then there exists an infinite subset \(A \subset \mathbb N\) such that \(T(\chi_A) = 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: the class notes omit the proof of this lemma. This is the argument of R. Whitley (1966). -->
+        <li><span class="step">Many subsets</span><span class="work">There is an uncountable family of infinite subsets \(A_\alpha \subset \mathbb N\) such that \(A_\alpha \cap A_\beta\) is finite when \(\alpha \ne \beta\). Indeed, we can use \(\mathbb Q\) instead of \(\mathbb N\), and for every irrational \(\alpha\) let \(A_\alpha\) be a sequence of distinct rational numbers that converges to \(\alpha\).</span></li>
+        <li><span class="step">Suppose not</span><span class="work">Suppose \(T(\chi_{A_\alpha}) \ne 0\) for all \(\alpha\). Then for every \(\alpha\) there are \(n, k \in \mathbb N\) such that \[|T(\chi_{A_\alpha})(n)| \ge \frac1k\]Since there are only countably many pairs \((n, k)\), some pair works for infinitely many \(\alpha\).</span></li>
+        <li><span class="step">Combine</span><span class="work">Take \(m\) of these \(\alpha\), and let \[x = \sum_{j=1}^mc_j\chi_{A_{\alpha_j}}, \quad |c_j| = 1\]where \(c_j\) are chosen so that \(c_jT(\chi_{A_{\alpha_j}})(n) &gt; 0\). Then \[\|Tx\| \ge |Tx(n)| \ge \frac mk\]</span></li>
+        <li><span class="step">Contradiction</span><span class="work">The sets \(A_{\alpha_j}\) are disjoint except for finitely many elements. So \(x = y + z\), where \(\|y\|_\infty \le 1\) and \(z \in c_{00}\). Hence \(\|Tx\| = \|Ty\| \le \|T\|\), which is false when \(m &gt; k\|T\|\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Use the lemma to prove the theorem.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(P\) is a bounded idempotent with range \(c_0\), and let \(T = I - P\). Then \(\ker T = \operatorname{ran}P = c_0\). By the lemma, \(c_0\) contains \(\chi_A\) for some infinite set \(A\), which is impossible.</p>
+
+    </div>
+  </details>
+
+  <p>This has some consequences:</p>
+
+  <ul>
+    <li>\(X\) is not always complemented in \(X^{**}\);</li>
+    <li>\(c_0\) is not a dual space: it is not isomorphic to \(X^*\) for any \(X\).</li>
+  </ul>
+
+  <div class="problem">
+    <p>Show that \(\ell^\infty/c_0\) does not have a countable separating family of functionals.</p>
+  </div>
+
+  <!-- ADDED: this exercise is not in the class notes. It was mentioned in Section 3.12, part 2. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(\{f_n\}\) is such a family, with \(\|f_n\| \le 1\). Let \(Q\colon \ell^\infty \to \ell^\infty/c_0\) be the quotient map. The operator \[Tx = \{f_n(Qx)\}\]is bounded on \(\ell^\infty\), and \(\ker T = c_0\). This contradicts the lemma.</p>
+
+    </div>
+  </details>
+
+  <h3>Uncomplemented subspaces are everywhere</h3>
+
+  <p>Every Banach space that is not isomorphic to a Hilbert space contains an uncomplemented subspace (Lindenstrauss&ndash;Tzafriri, 1971).</p>
+
+  <p>Here is an example that comes up in analysis: the subspace of \(L^p([0, 1])\) that consists of functions \(f\) such that \(\hat f(n) = 0\) for all \(n &lt; 0\). It can be identified with the <strong>Hardy space</strong> \(H^p\) of holomorphic functions, by considering \(L^p\) on the unit circle, with \(z = e^{2\pi it}\): \[f(z) = \sum_{n=0}^\infty c_nz^n\]</p>
+
+  <p>There is a natural candidate for an idempotent with this range (remove the terms with \(n &lt; 0\)), but it is a bounded operator only when \(1 &lt; p &lt; \infty\).</p>
+
+  <div class="problem">
+    <p>Show that this operator is not bounded when \(p = \infty\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Conformal map</span><span class="work">Let \(\varphi\) be a conformal map of the unit disk onto a vertical strip such as \(|\operatorname{Re}w| &lt; 1\), with \(\varphi(0) = 0\).</span></li>
+        <li><span class="step">Real part</span><span class="work">The function \(f = \varphi + \overline\varphi = 2\operatorname{Re}\varphi\) is in \(L^\infty\).</span></li>
+        <!-- ADDED: the connection between the projection and the conformal map. -->
+        <li><span class="step">Projection</span><span class="work">If we remove the terms with \(n &lt; 0\) from its Fourier series, we get \(\varphi\), which is not in \(L^\infty\), because \(\operatorname{Im}\varphi\) is unbounded.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="finite-dimensional">
+  <h2><span class="marker">3.13 &middot; Theorem</span>Finite-dimensional subspaces</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Every finite-dimensional subspace \(\mathcal M \subseteq X\) is complemented.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Basis</span><span class="work">Pick some basis \(e_1, \dots, e_n\) of \(\mathcal M\); we can choose \(\|e_k\| = 1\) for all \(k\). Let \(f_1, \dots, f_n\) be the coordinate functionals on \(\mathcal M\).</span></li>
+        <li><span class="step">Biorthogonal system</span><span class="work">The pair of bases \((\{e_k\}, \{f_j\})\) is called a <strong>biorthogonal system</strong> because of the relations \[\langle e_k, f_j\rangle = \begin{cases}1 &amp; \text{if } j = k\\ 0 &amp; \text{if } j \ne k\end{cases}\]</span></li>
+        <li><span class="step">Extend</span><span class="work">By the Hahn&ndash;Banach theorem, we can extend \(f_1, \dots, f_n\) to \(F_1, \dots, F_n \in X^*\) with the same norms. Let \[Px = \sum_{k=1}^nF_k(x)e_k\]which is a bounded operator on \(X\).</span></li>
+        <li><span class="step">Check</span><span class="work">Clearly \(Px \in \mathcal M\). If \(x \in \mathcal M\), then \(F_k(x) = f_k(x)\) are the coordinates of \(x\), and so \(Px = x\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>It is sometimes useful to quantify the notion of being complemented.</p>
+
+  <div class="card">
+    <p class="card-label">Quantitative version</p>
+    <p>A subspace is called <strong>\(\lambda\)-complemented</strong> if it is the range of an idempotent \(P\) with \(\|P\| \le \lambda\). In particular, \(1\)-complemented is the best kind of complemented.</p>
+  </div>
+
+  <p>The above result offers no upper bound for \(\|P\|\) in terms of \(n\). We can see that \(\|P\| \le \sum_{k=1}^n\|f_k\|\) but this does not help much. Unless \(n = 1\), when we get \(\|P\| = 1\).</p>
+
+  <p>In general, we cannot expect \(\|P\| = 1\). For example, consider \(X = \mathbb R^3\) with the \(\ell^\infty\) norm and let \(\mathcal M\) be the plane \(x_1 + x_2 + x_3 = 0\). The natural choice of \(P\) is the idempotent that subtracts the mean of three coordinates from each coordinate. But then</p>
+
+  \[P(1, 1, -1) = \Bigl(\frac23, \frac23, -\frac43\Bigr)\]
+
+  <p>so \(\|P\| \ge \frac43\).</p>
+
+  <div class="problem">
+    <p>Show that other choices of \(P\) are not better.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: the class notes state this without a proof. -->
+        <li><span class="step">General form</span><span class="work">We have \(Px = x - (x_1 + x_2 + x_3)u\), where \(u_1 + u_2 + u_3 = 1\). So some coordinate of \(u\) is at least \(\frac13\), say \(u_1 \ge \frac13\).</span></li>
+        <li><span class="step">Estimate</span><span class="work">For \(x = (-1, 1, 1)\) we get \[(Px)_1 = -1 - u_1\]Hence \(\|P\| \ge 1 + u_1 \ge \frac43\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="constants">
+  <h2><span class="marker">3.13 &middot; Remarks</span>How well can they be complemented?</h2>
+
+  <p>Let \(\lambda_{\mathbb R}(n)\) be the smallest \(\lambda\) such that every \(n\)-dimensional subspace of any real Banach space is \(\lambda\)-complemented. Similarly for \(\lambda_{\mathbb C}(n)\).</p>
+
+  <ul>
+    <li><strong>Gr&uuml;nbaum&rsquo;s conjecture</strong> (1960): \(\lambda_{\mathbb R}(2) = \frac43\) (so the example above is the worst possible).</li>
+    <li><strong>Kadets&ndash;Snobar theorem</strong> (1971): \(\lambda_{\mathbb R}(n) \le \sqrt n\) for all \(n\).</li>
+    <li><strong>Chalmers&ndash;Lewicki</strong> (2010): \(\lambda_{\mathbb R}(2) = \frac43\).</li>
+    <li><strong><a href="https://www.sciencedirect.com/science/article/abs/pii/S0022123623001076">Der&#281;gowska&ndash;Lewandowska</a></strong> (2023): for all \(n\), \[\lambda_{\mathbb R}(n) \le \frac{2}{n+1}\Bigl(1 + \frac{n-1}{2}\sqrt{n+2}\Bigr)\]and this is an equality for \(n = 2, 3, 7, 23\). Also, \[\lambda_{\mathbb C}(n) \le \frac1n\bigl(1 + (n-1)\sqrt{n+1}\bigr)\]and this is an equality if \(\mathbb C^n\) contains \(n^2\) equiangular lines.</li>
+  </ul>
+
+  <!-- CORRECTED: the class notes list n = 1,...,17, 19, 24, 28, 35, 48 for the complex case. More examples of equiangular lines are known now. ADDED: recent results, checked in January 2027. -->
+  <h3>Recent results</h3>
+
+  <ul>
+    <li>Sets of \(n^2\) equiangular lines in \(\mathbb C^n\) are known for all \(n \le 53\) and for some larger \(n\), see <a href="https://en.wikipedia.org/wiki/SIC-POVM">the list</a>. <strong>Zauner&rsquo;s conjecture</strong> says that they exist for every \(n\), which would give \(\lambda_{\mathbb C}(n)\) for all \(n\). This is still open, but it would follow from <a href="https://arxiv.org/abs/2501.03970">certain conjectures in number theory</a>.</li>
+    <li>For real scalars, the exact value is not known even for \(n = 4\), see <a href="https://arxiv.org/abs/2505.24526">the paper by T. Kobos</a> (2025).</li>
+    <li>Is every complemented subspace of \(C(K)\) isomorphic to \(C(L)\) for some compact \(L\)? This was an open problem for many years. In 2023 Plebanek and Salguero Alarc&oacute;n constructed <a href="https://arxiv.org/abs/2111.13860">a counterexample</a>, in which the subspace is \(1\)-complemented.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 3.13</p>
+</footer>
+
+</div>
+</body>
+</html>

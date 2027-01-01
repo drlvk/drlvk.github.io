@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 3.6 &mdash; Hahn&ndash;Banach theorem</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Hahn&ndash;Banach theorem</h1>
+  <p class="standfirst">Section 3.6. Bounded linear functionals can be extended from a linear manifold to the whole space without increasing the norm.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#introduction">Introduction</a>
+  <a href="#zorn">Zorn&rsquo;s lemma</a>
+  <a href="#real-case">Real scalars</a>
+  <a href="#complex-case">Complex scalars</a>
+  <a href="#norming">Norming functionals</a>
+  <a href="#general-form">General form</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="introduction">
+  <h2><span class="marker">3.6 &middot; Motivation</span>What the theorem is about</h2>
+
+  <p>The Hahn&ndash;Banach theorem says (in part) that a bounded linear functional, defined on some linear manifold in a normed space, can be extended to the entire space, <strong>with the same norm</strong>.</p>
+
+  <p>This is not news when the manifold is dense. Indeed, we already saw that bounded functionals can be extended from \(\mathcal M\) to \(\overline{\mathcal M}\). So the point of the theorem is that we can extend a bounded linear functional that is initially defined only on some proper linear subspace.</p>
+
+  <p>The extension is non-constructive, it essentially relies on Zorn&rsquo;s lemma.</p>
+
+  <h3>Example of use</h3>
+
+  <p>Let \(c = \{x \in \ell^\infty : \lim x_n \text{ exists}\}\). We have a bounded linear functional on \(c\), defined by \(f(x) = \lim x_n\), with \(\|f\| = 1\). The Hahn&ndash;Banach theorem says that it extends to some \(F \in (\ell^\infty)^*\) with \(\|F\| = 1\).</p>
+
+  <div class="problem">
+    <p>Show that \(F\) is not of the form \(x \mapsto \sum x_ky_k\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We have \(F(e_k) = \lim e_k = 0\) for all \(k\), so all \(y_k\) would have to be \(0\). Yet \(F\) is not identically zero.</p>
+
+    </div>
+  </details>
+
+  <p>So, \((\ell^\infty)^*\) is <strong>not</strong> \(\ell^1\).</p>
+</section>
+
+<section id="zorn">
+  <h2><span class="marker">3.6 &middot; Preparation</span>Set-theoretic preparations</h2>
+
+  <p>Functions are sets. A function \(f\colon A \to Y\), where \(A \subseteq X\), is a subset of \(X \times Y\): the &ldquo;graph of \(f\)&rdquo; \(\{(x, y) : y = f(x)\}\).</p>
+
+  <p>The set of all functions from subsets of \(X\) to \(Y\) is partially ordered by inclusion. We have \(f \preceq g\) if \(f\) is a restriction of \(g\). In other words, \(g\) is an extension of \(f\).</p>
+
+  <div class="card">
+    <p class="card-label">Zorn&rsquo;s lemma</p>
+    <p>If we have a partially ordered set in which every chain (a totally ordered subset) has an upper bound, then that set contains a maximal element.</p>
+  </div>
+
+  <p>In relation to functions, Zorn&rsquo;s lemma says: if we have a (nonempty) family of functions which is closed under taking unions of chains, that family contains a maximal element \(F\). Maximality means we cannot extend \(F\) while staying in the family.</p>
+
+  <div class="card">
+    <p class="card-label">Key observation</p>
+    <p>The family of linear functionals of norm at most \(C\), defined on linear manifolds of some normed space \(X\), satisfies the above assumption.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Chain</span><span class="work">Let \(\{f_\alpha\}\) be a chain of linear functionals \(f_\alpha\colon \mathcal M_\alpha \to \mathbb F\) such that \(|f_\alpha(x)| \le C\|x\|\). For all \(\alpha, \beta\) we have \(\mathcal M_\alpha \subseteq \mathcal M_\beta\) and \(f_\alpha = f_\beta|_{\mathcal M_\alpha}\), or the other way around.</span></li>
+        <li><span class="step">Union</span><span class="work">Then the union of \(f_\alpha\) is defined on \(\mathcal M = \bigcup_\alpha\mathcal M_\alpha\). Any two elements of \(\mathcal M\) are contained in some \(\mathcal M_\alpha\). So \(\mathcal M\) is a linear manifold, and the union is linear and bounded by \(C\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="real-case">
+  <h2><span class="marker">3.6 &middot; Theorem</span>Hahn&ndash;Banach theorem for normed spaces</h2>
+
+  <div class="card">
+    <p class="card-label">Hahn&ndash;Banach theorem</p>
+    <p>Let \(\mathcal M\) be a linear manifold in a normed space \(X\), and \(f\colon \mathcal M \to \mathbb F\) a bounded linear functional. Then there exists \(F \in X^*\) such that \[F|_{\mathcal M} = f \quad \text{and} \quad \|F\| = \|f\|\]</p>
+  </div>
+
+  <h3>Proof for real scalars</h3>
+
+  <p>Let \(\mathbb F = \mathbb R\) and \(L = \|f\|\). The key step is to extend \(f\) to a linear manifold that properly contains \(\mathcal M\), assuming \(\mathcal M \ne X\).</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">New point</span><span class="work">Pick a point \(x \notin \mathcal M\) and consider the possible values of \(f(x)\). We must have \[|f(x) - f(y)| \le L\|x - y\|\]for all \(y \in \mathcal M\).</span></li>
+        <li><span class="step">Two bounds</span><span class="work">This means that \(f(x)\) must be between \[\alpha = \sup_{y\in\mathcal M}\bigl(f(y) - L\|x - y\|\bigr)\]\[\beta = \inf_{y\in\mathcal M}\bigl(f(y) + L\|x - y\|\bigr)\]</span></li>
+        <li><span class="step">Compare</span><span class="work">Why is \(\alpha \le \beta\)? Because for all \(y_1, y_2 \in \mathcal M\) \[f(y_1) - f(y_2) = f(y_1 - y_2)\]\[\le L\|y_1 - y_2\|\]\[\le L\|x - y_1\| + L\|x - y_2\|\]Therefore, we can choose \(f(x)\) between \(\alpha\) and \(\beta\).</span></li>
+        <li><span class="step">Extend</span><span class="work">Extend \(f\) to the span of \(\mathcal M \cup \{x\}\) by linearity: for \(y \in \mathcal M\) and \(t \in \mathbb R\), \[f(y + tx) = f(y) + tf(x)\]</span></li>
+        <li><span class="step">Check the norm</span><span class="work">We need \(|f(tx + y)| \le L\|tx + y\|\). This is true when \(t = 0\). Otherwise divide by \(|t|\): \[\Bigl|f(x) - f\Bigl(-\frac yt\Bigr)\Bigr| \le L\Bigl\|x - \Bigl(-\frac yt\Bigr)\Bigr\|\]which is true by the choice of \(f(x)\).</span></li>
+        <li><span class="step">Maximal element</span><span class="work">Consider the family of all linear functionals that extend \(f\) and have norm \(L\). Zorn&rsquo;s lemma says this family has a maximal element \(F\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">The extension process ensures that the domain of \(F\) is all of \(X\), otherwise \(F\) could be extended further.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="complex-case">
+  <h2><span class="marker">3.6 &middot; Proof</span>Proof for complex scalars</h2>
+
+  <p>Now let \(\mathbb F = \mathbb C\). Every complex vector space is also a real vector space. And if \(f\) is linear over \(\mathbb C\), then \(f_1 = \operatorname{Re}f\) is linear over \(\mathbb R\), with \(\|f_1\| \le \|f\|\). By the real case, we can extend it to \(F_1\) (still \(\mathbb R\)-linear), and then define</p>
+
+  \[F(x) = F_1(x) - iF_1(ix)\]
+
+  <p>to return to \(\mathbb C\)-linearity.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Complex-linear</span><span class="work">\(F\) is \(\mathbb R\)-linear, and \[F(ix) = F_1(ix) - iF_1(-x)\]\[= F_1(ix) + iF_1(x)\]\[= i\bigl(F_1(x) - iF_1(ix)\bigr) = iF(x)\]</span></li>
+        <!-- ADDED: the class notes state this without an explanation. -->
+        <li><span class="step">Extension</span><span class="work">\(F\) extends \(f\), because for \(x \in \mathcal M\) the real part of \(f(ix) = if(x)\) is \(-\operatorname{Im}f(x)\), and so \[F(x) = \operatorname{Re}f(x) + i\operatorname{Im}f(x) = f(x)\]</span></li>
+        <li><span class="step">Norm</span><span class="work">For every \(x \in X\) there exists \(\theta\) such that \(F(e^{i\theta}x)\) is real, hence equal to \(F_1(e^{i\theta}x)\). This implies \[|F(x)| = |F(e^{i\theta}x)| = |F_1(e^{i\theta}x)|\]\[\le \|f\|\,\|e^{i\theta}x\| = \|f\|\,\|x\|\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="norming">
+  <h2><span class="marker">3.6 &middot; Corollary</span>Norming functionals</h2>
+
+  <div class="card">
+    <p class="card-label">Norming functional</p>
+    <p>A <strong>norming functional</strong> of an element \(x\) of a normed space \(X\) is \(f \in X^*\) such that \[\|f\| = 1 \quad \text{and} \quad f(x) = \|x\|\]</p>
+  </div>
+
+  <p>Geometric interpretation: a tangent/supporting &ldquo;affine hyperplane&rdquo; \(\{y : f(y) = 1\}\) at the point \(x\) of the unit sphere. Indeed, \(|f(y)| \le 1\) if \(\|y\| \le 1\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 208" role="img" aria-label="A square unit ball with vertices on the axes. A solid line passes through its right vertex x and touches the ball only there. Another supporting line, dashed, passes through the same point">
+      <polygon class="box" points="232,104 170,42 108,104 170,166"/>
+      <path class="curve" d="M259 193.9L205 14.1"/>
+      <path class="helper" d="M182.6 193.9L276.3 23.4"/>
+      <circle class="dot" cx="170" cy="104" r="3"/>
+      <circle class="dot" cx="232" cy="104" r="4.2"/>
+      <text class="label-soft" x="167" y="122" style="text-anchor:middle">0</text>
+      <text class="label-key" x="244" y="109">x</text>
+      <text class="label" x="197" y="22.1" style="text-anchor:end">f = 1</text>
+      <text class="label-soft" x="98" y="54" style="text-anchor:middle">ball X</text>
+    </svg>
+    <figcaption>The hyperplane \(f = 1\) supports the unit ball at \(x\). It need not be unique.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Show that every \(x \ne 0\) has a norming functional.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(\mathcal M = \{tx : t \in \mathbb F\}\) and \(f(tx) = t\|x\|\). Then \(|f(tx)| = \|tx\|\), so \(\|f\| = 1\). By the Hahn&ndash;Banach theorem \(f\) extends to \(X\) with the same norm.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Norming functionals need not be unique. Give examples.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: the class notes ask for examples without giving them. -->
+        <li><span class="step">Hilbert space</span><span class="work">Here the norming functional is unique: \(f(y) = \langle y, x\rangle/\|x\|\).</span></li>
+        <li><span class="step">Not unique</span><span class="work">In \(\ell^1\), the norming functionals of \(e_1\) correspond to all \(\alpha \in \ell^\infty\) with \(\alpha_1 = 1\) and \(|\alpha_k| \le 1\) for all \(k\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>Note the difference between</p>
+
+  <ul>
+    <li>for every \(x\) there is \(f\) (as above);</li>
+    <li>for every \(f\) there is a unit vector \(x\) such that \(f(x) = \|f\|\) (this is not true in general).</li>
+  </ul>
+
+  <div class="problem">
+    <p>Let \(f \in X^*\), \(f \ne 0\). Show that the distance from a point \(z \notin \ker f\) to \(\ker f\) is attained if and only if \(f\) attains its norm on some unit vector.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: this exercise is not in the class notes. It connects norming functionals with nearest points in Section 3.4. -->
+        <li><span class="step">If</span><span class="work">Suppose \(f(x) = \|f\|\) where \(\|x\| = 1\). Then \[y = z - \frac{f(z)}{\|f\|}\,x \in \ker f\]and \(\|z - y\| = |f(z)|/\|f\|\). This is the smallest possible, since \(|f(z)| = |f(z - y)| \le \|f\|\,\|z - y\|\) for all \(y \in \ker f\).</span></li>
+        <li><span class="step">Only if</span><span class="work">In general, the distance is equal to \(|f(z)|/\|f\|\). If it is attained at \(y\), then the unit vector \(x = (z - y)/\|z - y\|\) satisfies \(|f(x)| = \|f\|\). Multiply \(x\) by a scalar to get \(f(x) = \|f\|\).</span></li>
+      </ol>
+  <p>For example, the functional \(f(x) = \sum\frac{n}{n+1}x_n\) on \(\ell^1\) from Section 3.4 does not attain its norm. On the other hand, a norming functional of \(x\) attains its norm at \(x/\|x\|\). So in every normed space there are closed hyperplanes for which the distance is always attained.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="general-form">
+  <h2><span class="marker">3.6 &middot; Theorem</span>General form of the Hahn&ndash;Banach theorem</h2>
+
+  <p>The real form of the theorem remains true if one replaces the boundedness condition \(|f(x)| \le L\|x\|\) with the subordination condition \(f(x) \le q(x)\), where \(q\) is sublinear.</p>
+
+  <div class="card">
+    <p class="card-label">Sublinear function</p>
+    <p>A function \(q\colon X \to \mathbb R\) is <strong>sublinear</strong> if it is</p>
+<ul class="keys">
+      <li>homogeneous of degree 1: \(q(tx) = tq(x)\) when \(t \ge 0\);</li>
+      <li>satisfies the triangle inequality \(q(x + y) \le q(x) + q(y)\).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Let \(\mathcal M\) be a linear manifold in a real vector space \(X\), and \(q\colon X \to \mathbb R\) a sublinear function. If \(f\colon \mathcal M \to \mathbb R\) is linear and \(f \le q\) on \(\mathcal M\), then \(f\) has a linear extension \(F\colon X \to \mathbb R\) such that \(F \le q\) on \(X\).</p>
+  </div>
+
+  <p>If we also had \(q(-x) = q(x)\), then \(q\) would be a seminorm (nonnegative but possibly \(0\) for some nonzero vectors).</p>
+
+  <p>In general, \(q\) can be negative somewhere. And even if it is nonnegative, it can be far from a norm. Consider \(q(x) = \sup\{f(x) : f \in \mathcal F\}\) for some bounded subset \(\mathcal F \subset X^*\).</p>
+
+  <p>The same proof works.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- CORRECTED: the class notes have q(x-y) in both formulas. Since q need not be even, the first one should have q(y-x). -->
+        <li><span class="step">Two bounds</span><span class="work">To extend \(f\) to a point \(x \notin \mathcal M\), state two bounds on \(f(x)\): \[\alpha = \sup_{y\in\mathcal M}\bigl(f(y) - q(y - x)\bigr)\]\[\beta = \inf_{y\in\mathcal M}\bigl(f(y) + q(x - y)\bigr)\]</span></li>
+        <!-- ADDED: the details of this and the next step. -->
+        <li><span class="step">Compare</span><span class="work">We have \(\alpha \le \beta\) because for \(y_1, y_2 \in \mathcal M\) \[f(y_1) - f(y_2) \le q(y_1 - y_2)\]\[\le q(y_1 - x) + q(x - y_2)\]Pick some number \(f(x)\) in between, and extend by linearity.</span></li>
+        <li><span class="step">Subordination</span><span class="work">Check that it still holds. For \(t &gt; 0\), \[f(y + tx) = t\Bigl(f(x) - f\Bigl(-\frac yt\Bigr)\Bigr)\]\[\le t\,q\Bigl(x + \frac yt\Bigr) = q(y + tx)\]because \(f(x) \le \beta\). Similarly, \[f(y - tx) = t\Bigl(f\Bigl(\frac yt\Bigr) - f(x)\Bigr)\]\[\le t\,q\Bigl(\frac yt - x\Bigr) = q(y - tx)\]because \(f(x) \ge \alpha\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Use Zorn&rsquo;s lemma as before.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 3.6</p>
+</footer>
+
+</div>
+</body>
+</html>

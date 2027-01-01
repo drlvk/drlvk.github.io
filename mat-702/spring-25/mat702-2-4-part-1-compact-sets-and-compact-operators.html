@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 2.4, part 1 &mdash; Compact sets and compact operators</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Compact sets and compact operators</h1>
+  <p class="standfirst">Section 2.4, part 1. Compact sets in a Hilbert space are closed, bounded, and almost finite-dimensional. Compact operators are the limits of finite-rank operators.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#compact-sets">Compact sets</a>
+  <a href="#totally-bounded">Totally bounded sets</a>
+  <a href="#compact-operators">Compact operators</a>
+  <a href="#properties">Properties and examples</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="compact-sets">
+  <h2><span class="marker">2.4 &middot; Recall</span>Compact vs closed and bounded</h2>
+
+  <p>In infinite-dimensional spaces compactness is a rare phenomenon: not every closed bounded set is compact. We begin by considering compact sets in a Hilbert space, and then introduce compact operators. The eigenvalues of compact operators are left for part 2.</p>
+
+  <p>Our ultimate goal in this chapter is to prove the Spectral Theorem for self-adjoint compact operators, which says they can be &ldquo;diagonalized&rdquo; in a certain way.</p>
+
+  <div class="card">
+    <p class="card-label">Compact set</p>
+    <p>A set \(K\) is <strong>compact</strong> if every open cover \(\{U_\alpha\}\) of \(K\) has a finite subcover \(\{U_{\alpha_k} : k = 1, \dots, N\}\).</p>
+  </div>
+
+  <p>In metric spaces this is equivalent to: every sequence in \(K\) has a subsequence that converges to some \(x \in K\).</p>
+
+  <p>Every compact set in a metric space is closed and bounded. The converse is true in \(\mathbb C^n\), but not in infinite-dimensional spaces such as \(\ell^2\).</p>
+
+  <div class="problem">
+    <p>The closed unit ball in \(\ell^2\) is not compact. Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The sequence \(\{e_n\}\) has no convergent subsequence, because \(\|e_n - e_m\| = \sqrt2\) when \(n \ne m\).</p>
+
+    </div>
+  </details>
+
+  <p>It turns out we should replace &ldquo;bounded&rdquo; with a stronger property.</p>
+
+  <div class="card">
+    <p class="card-label">Two kinds of bounded sets</p>
+    <ul class="keys">
+      <li>A set is <strong>bounded</strong> if it is contained in some ball. (Closed or open, does not matter.)</li>
+      <li>A set is <strong>totally bounded</strong> if for every \(r &gt; 0\) it can be covered by finitely many balls of radius \(r\).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>In a <em>complete</em> metric space, a set is compact if and only if it is closed and totally bounded.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Only if</span><span class="work">Cover the set by open balls of radius \(r\), and take a finite subcover.</span></li>
+        <li><span class="step">If</span><span class="work">Take any sequence. Cover the set by finitely many balls of radius 1, and pick a subsequence which stays in one of them. Repeat for radii \(\frac12, \frac13, \dots\), and notice that the &ldquo;diagonal&rdquo; subsequence is Cauchy: the diameters of its tails tend to 0.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="totally-bounded">
+  <h2><span class="marker">2.4 &middot; Theorem</span>Totally bounded sets in Hilbert spaces</h2>
+
+  <div class="card">
+    <p class="card-label">Claim 1</p>
+    <p>A subset \(E\) of a Hilbert space is totally bounded if and only if it is bounded and &ldquo;almost finite-dimensional&rdquo;, meaning that for every \(\epsilon &gt; 0\) it is contained in the \(\epsilon\)-neighborhood of some finite-dimensional linear subspace.</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 172" role="img" aria-label="Left: a thin elongated set E that stays within distance epsilon of a slanted line M. Right: the same set covered by five equal circles whose centers are on the line M">
+      <path class="axis" d="M16.6 123L219.4 61"/>
+      <path class="helper" d="M9.6 100L212.4 38.1"/>
+      <path class="helper" d="M23.6 145.9L226.4 84"/>
+      <path class="curve" d="M198.3 67.4L199.5 68.7L200 70.3L199.8 72.2L198.7 74.2L196.7 76.3L193.7 78.5L190 80.6L185.4 82.7L180.1 84.7L174.2 86.6L167.9 88.4L161.4 90.2L154.6 92L147.9 93.9L141.1 95.9L134.5 98.1L127.9 100.5L121.4 103L114.9 105.7L108.5 108.5L102 111.3L95.4 114L88.8 116.5L82.2 118.7L75.7 120.5L69.3 121.9L63.1 122.9L57.4 123.4L52.2 123.5L47.7 123.2L43.9 122.5L40.9 121.6L38.9 120.5L37.7 119.2L37.3 117.9L37.7 116.6L38.7 115.2L40.3 113.7L42.3 112.2L44.7 110.5L47.3 108.7L50.2 106.7L53.3 104.4L56.7 101.9L60.3 99.1L64.2 96.2L68.6 93.1L73.4 89.9L78.8 86.7L84.7 83.7L91.1 80.9L97.9 78.4L105.1 76.2L112.6 74.3L120.2 72.9L127.7 71.7L135.1 70.8L142.1 70.2L148.8 69.7L155 69.3L160.6 68.8L165.8 68.4L170.5 67.9L174.8 67.4L178.8 66.8L182.4 66.3L185.8 65.9L188.9 65.6L191.8 65.6L194.4 65.9L196.6 66.5L198.3 67.4"/>
+      <text class="label" x="223.4" y="63">M</text>
+      <text class="label-soft" x="91.9" y="65.9" style="text-anchor:middle">ε</text>
+      <text class="label-key" x="155.1" y="127.6">E</text>
+      <path class="axis" d="M254.6 123L457.4 61"/>
+      <path class="curve" d="M436.3 67.4L437.5 68.7L438 70.3L437.8 72.2L436.7 74.2L434.7 76.3L431.7 78.5L428 80.6L423.4 82.7L418.1 84.7L412.2 86.6L405.9 88.4L399.4 90.2L392.6 92L385.9 93.9L379.1 95.9L372.5 98.1L365.9 100.5L359.4 103L352.9 105.7L346.5 108.5L340 111.3L333.4 114L326.8 116.5L320.2 118.7L313.7 120.5L307.3 121.9L301.1 122.9L295.4 123.4L290.2 123.5L285.7 123.2L281.9 122.5L278.9 121.6L276.9 120.5L275.7 119.2L275.3 117.9L275.7 116.6L276.7 115.2L278.3 113.7L280.3 112.2L282.7 110.5L285.3 108.7L288.2 106.7L291.3 104.4L294.7 101.9L298.3 99.1L302.2 96.2L306.6 93.1L311.4 89.9L316.8 86.7L322.7 83.7L329.1 80.9L335.9 78.4L343.1 76.2L350.6 74.3L358.2 72.9L365.7 71.7L373.1 70.8L380.1 70.2L386.8 69.7L393 69.3L398.6 68.8L403.8 68.4L408.5 67.9L412.8 67.4L416.8 66.8L420.4 66.3L423.8 65.9L426.9 65.6L429.8 65.6L432.4 65.9L434.6 66.5L436.3 67.4"/>
+      <circle class="helper" cx="281.4" cy="114.8" r="27"/>
+      <circle class="helper" cx="318.7" cy="103.4" r="27"/>
+      <circle class="helper" cx="356" cy="92" r="27"/>
+      <circle class="helper" cx="393.3" cy="80.6" r="27"/>
+      <circle class="helper" cx="430.6" cy="69.2" r="27"/>
+      <circle class="dot" cx="281.4" cy="114.8" r="3"/>
+      <circle class="dot" cx="318.7" cy="103.4" r="3"/>
+      <circle class="dot" cx="356" cy="92" r="3"/>
+      <circle class="dot" cx="393.3" cy="80.6" r="3"/>
+      <circle class="dot" cx="430.6" cy="69.2" r="3"/>
+    </svg>
+    <figcaption>Left: the set \(E\) is contained in the \(\epsilon\)-neighborhood of a subspace \(\mathcal M\). Right: finitely many balls with centers in \(\mathcal M\) cover \(E\).</figcaption>
+  </figure>
+
+  <p>It is convenient to use the following term: an <strong>\(\epsilon\)-net</strong> for \(E\) is a set such that the distance from every \(x \in E\) to this set is less than \(\epsilon\). So, \(E\) is totally bounded if and only if it has a finite \(\epsilon\)-net for every \(\epsilon &gt; 0\).</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">If</span><span class="work">Suppose that \(\dim \mathcal M &lt; \infty\), and \(\operatorname{dist}(x, \mathcal M) &lt; \epsilon\) for all \(x \in E\). Let \(D\) be a ball centered at 0 that contains \(E\).</span></li>
+        <li><span class="step">Cover</span><span class="work">In \(\mathcal M\), bounded sets are totally bounded. So we can cover \(D \cap \mathcal M\) by finitely many balls of radius \(\epsilon\).</span></li>
+        <li><span class="step">Enlarge</span><span class="work">If \(x \in E\), then its projection onto \(\mathcal M\) is in \(D \cap \mathcal M\), at distance less than \(\epsilon\) from \(x\). So \(E\) is covered by the balls of radius \(2\epsilon\) with the same centers.</span></li>
+        <!-- ADDED: the class notes prove only the other direction here. -->
+        <li><span class="step">Only if</span><span class="work">Totally bounded sets are bounded. A finite \(\epsilon\)-net for \(E\) spans a finite-dimensional subspace, whose \(\epsilon\)-neighborhood contains \(E\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Using an orthonormal basis</h3>
+
+  <div class="problem">
+    <p>Every totally bounded set \(E\) is contained in a separable linear subspace. Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>For each \(n\), take a finite \(\frac1n\)-net for \(E\). The union of these nets is countable, and its closure contains \(E\). So the closed linear span of this union is a separable subspace that contains \(E\).</p>
+
+    </div>
+  </details>
+
+  <p>So we can focus on separable Hilbert spaces. Let \(\{e_1, e_2, \dots\}\) be some ONB of a separable Hilbert space \(\mathcal H\). Let \(P_n\) be the orthogonal projection onto the span of \(e_1, \dots, e_n\), and recall that \(P_n^\perp = I - P_n\). In coordinates,</p>
+
+  \[P_nx = (x_1, \dots, x_n, 0, 0, \dots)\]
+
+  \[P_n^\perp x = (0, \dots, 0, x_{n+1}, x_{n+2}, \dots)\]
+
+  <p>Note that \(\|P_n^\perp x\|\) is the distance from \(x\) to \(\operatorname{span}\{e_1, \dots, e_n\}\).</p>
+
+  <div class="card">
+    <p class="card-label">Claim 2</p>
+    <p>A bounded set \(E\) is totally bounded if and only if for every \(\epsilon &gt; 0\) there exists \(n\) such that \[\|P_n^\perp x\| &lt; \epsilon \quad \text{for all } x \in E\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Only if</span><span class="work">Cover \(E\) by finitely many balls of radius \(\epsilon/2\) with centers \(c_k\). Find \(n\) such that \(\|P_n^\perp c_k\| &lt; \epsilon/2\) for all \(k\).</span></li>
+        <li><span class="step">Same n</span><span class="work">The same \(n\) works for all \(x \in E\), since for some \(k\) \[\|P_n^\perp x - P_n^\perp c_k\| \le \|x - c_k\| &lt; \frac\epsilon2\]</span></li>
+        <li><span class="step">If</span><span class="work">Take \(n\) such that \(\|P_n^\perp x\| &lt; \epsilon/2\) for all \(x \in E\). Cover \(P_nE\) by finitely many balls of radius \(\epsilon/2\). The balls of radius \(\epsilon\) with these centers cover \(E\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>A <strong>closed, bounded</strong> set \(E\) is <strong>compact</strong> if and only if for every \(\epsilon &gt; 0\) there exists \(n\) such that \(\|P_n^\perp x\| &lt; \epsilon\) for all \(x \in E\).</p>
+  </div>
+
+  <p>This follows from the claim because \(\mathcal H\) is a complete metric space.</p>
+</section>
+
+<section id="compact-operators">
+  <h2><span class="marker">2.4 &middot; Definition</span>Compact operators</h2>
+
+  <p>Notation: \(\operatorname{ball} \mathcal H = \{x \in \mathcal H : \|x\| \le 1\}\).</p>
+
+  <div class="card">
+    <p class="card-label">Compact operator</p>
+    <p>An operator \(T \in \mathcal B(\mathcal H, \mathcal K)\) is <strong>compact</strong> if the closure of \(T(\operatorname{ball} \mathcal H)\) is compact. Equivalently, \(T(\operatorname{ball} \mathcal H)\) is totally bounded. Notation: \(T \in \mathcal B_0(\mathcal H, \mathcal K)\).</p>
+  </div>
+
+  <p>Let \(P_n\) be the projections from the previous section for an ONB of \(\mathcal K\), which we assume to be separable. From our description of compact sets we know that \(T\) is compact if and only if for every \(\epsilon &gt; 0\) there exists \(n\) such that \(\|P_n^\perp Tx\| &lt; \epsilon\) for all \(x \in \operatorname{ball} \mathcal H\). That is,</p>
+
+  \[\|T - P_nT\| = \|P_n^\perp T\| \to 0 \quad \text{as } n \to \infty\]
+
+  <div class="card">
+    <p class="card-label">Finite rank</p>
+    <p>An operator \(T\) has <strong>finite rank</strong> if \(\operatorname{ran} T\) is finite-dimensional.</p>
+  </div>
+
+  <p>We just saw that every compact operator \(T\) is the limit, in the operator norm, of finite-rank operators \(P_nT\).</p>
+
+  <div class="problem">
+    <p>Conversely, if a sequence of finite-rank operators \(T_n\) converges to \(T\) in the operator norm (meaning \(\|T_n - T\| \to 0\)), then \(T\) is compact. Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Approximate</span><span class="work">Given \(\epsilon &gt; 0\), pick \(n\) such that \(\|T_n - T\| &lt; \epsilon/2\).</span></li>
+        <li><span class="step">Cover</span><span class="work">\(T_n(\operatorname{ball} \mathcal H)\) is a bounded set in a finite-dimensional space, so we can cover it by finitely many balls of radius \(\epsilon/2\).</span></li>
+        <li><span class="step">Enlarge</span><span class="work">The balls of radius \(\epsilon\) with the same centers cover \(T(\operatorname{ball} \mathcal H)\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>Thus, \(\mathcal B_0(\mathcal H, \mathcal K)\) is the closure of the set of finite-rank operators, \(\mathcal B_{00}(\mathcal H, \mathcal K)\).</p>
+</section>
+
+<section id="properties">
+  <h2><span class="marker">2.4 &middot; Theorem</span>Properties of compact operators</h2>
+
+  <div class="card">
+    <p class="card-label">Properties</p>
+    <ul class="keys">
+      <li>If both \(A, B\) are compact, then the sum \(A + B\) is compact.</li>
+      <li>The adjoint of a compact operator is compact.</li>
+      <li>If at least one of \(A, B\) is compact, then the composition \(AB\) is compact.</li>
+    </ul>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Sum</span><span class="work">\[\|P_n^\perp(A+B)\|\]\[\le \|P_n^\perp A\| + \|P_n^\perp B\| \to 0\]</span></li>
+        <li><span class="step">Adjoint</span><span class="work">If \(\|P_n^\perp A\| \to 0\), then by taking adjoints, \(\|A^*P_n^\perp\| \to 0\). Since \(P_n^\perp = I - P_n\), \[\|A^* - A^*P_n\| \to 0\]Here \(A^*P_n\) has finite rank.</span></li>
+        <li><span class="step">Composition</span><span class="work">If \(B\) is compact, take finite-rank operators \(B_n \to B\). Then \(AB_n\) has finite rank, and \[\|AB_n - AB\| \le \|A\|\,\|B_n - B\| \to 0\]If \(A\) is compact, approximate \(A\) in the same way.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>How to prove an operator is not compact</h3>
+
+  <p>Find an infinite-dimensional subspace \(\mathcal M\) on which the operator \(A\) <strong>has a lower bound</strong>: there is \(c &gt; 0\) such that</p>
+
+  \[\|Ax\| \ge c\|x\| \quad \text{for all } x \in \mathcal M\]
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>For every finite-rank operator \(T\) there is a unit vector \(x \in \mathcal M \cap \ker T\), which shows that \[\|A - T\| \ge \|Ax - Tx\| = \|Ax\| \ge c\]So \(A\) is not a limit of finite-rank operators.</p>
+
+    </div>
+  </details>
+
+  <h3>Examples</h3>
+
+  <div class="problem">
+    <p>When is the multiplication operator \(M_b\,x = (b_nx_n)\) compact on \(\ell^2\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Norm</span><span class="work">Recall that \(\|M_b\| = \sup_n|b_n|\).</span></li>
+        <li><span class="step">Cut off</span><span class="work">\(P_n^\perp M_b\) is also a multiplication operator, with the first \(n\) multipliers replaced by 0. So \[\|P_n^\perp M_b\| = \sup\{|b_k| : k &gt; n\}\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">\(M_b\) is compact if and only if \(\lim b_n = 0\). In other words, \(b \in c_0\), where \(c_0\) is the space of all sequences with limit 0.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Are the shift operators compact?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Forward shift</span><span class="work">\(\|Sx\| = \|x\|\), so \(S\) has a lower bound on all of \(\ell^2\). It is not compact.</span></li>
+        <li><span class="step">Backward shift</span><span class="work">\(B = S^*\) is not compact either, because otherwise its adjoint \(B^* = S\) would be compact.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>What about integral operators? We will consider them in part 2.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 2.4, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

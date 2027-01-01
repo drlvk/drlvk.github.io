@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; Supplement &mdash; Sobolev spaces</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Sobolev spaces</h1>
+  <p class="standfirst">Functions with derivatives in a Lebesgue space. What these derivatives mean, and how they control the function itself.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#definition">Definition</a>
+  <a href="#infinity">Infinite exponent</a>
+  <a href="#line">Real line</a>
+  <a href="#higher-dimensions">Higher dimensions</a>
+  <a href="#absolute-continuity">Absolute continuity</a>
+  <a href="#example">Unbounded example</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="definition">
+  <h2><span class="marker">Beyond the textbook &middot; Definition</span>Sobolev spaces</h2>
+
+  <p>Let \(m\) be a positive integer and \(p \in [1, \infty)\).</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>The <strong>Sobolev space</strong> \(W^{m,p}(\mathbb R^n)\) is the <strong>completion</strong> of the vector space of smooth functions with compact support \(C_c^\infty(\mathbb R^n)\) with respect to the norm \[\|f\|_{m,p} = \sum_{|\alpha| \le m}\|f^{(\alpha)}\|_{L^p}\]Here \(f^{(\alpha)}\) means the partial derivative taken \(\alpha_k\) times in each variable \(x_k\), and the sum is over all multi-indices \(\alpha = (\alpha_1, \dots, \alpha_n)\) such that the sum \(|\alpha| = \alpha_1 + \dots + \alpha_n\) is at most \(m\).</p>
+  </div>
+
+  <p>In particular, \(f^{(0, \dots, 0)} = f\) is included in the sum. An equivalent norm is \[\Bigl(\sum_{|\alpha| \le m}\|f^{(\alpha)}\|_{L^p}^p\Bigr)^{1/p}\]\[= \Bigl(\int_{\mathbb R^n}\sum_{|\alpha| \le m}|f^{(\alpha)}|^p\Bigr)^{1/p}\]</p>
+
+  <h3>Weak derivatives</h3>
+
+  <p>This definition is abstract. What are the elements of this space? If \(\{f_k\} \subset C_c^\infty(\mathbb R^n)\) is a Cauchy sequence in the \(W^{m,p}\) norm, then for every \(\alpha\) with \(|\alpha| \le m\) the sequence \(\{f_k^{(\alpha)}\}\) is Cauchy in \(L^p\), and therefore converges to some \(f^{[\alpha]} \in L^p\).</p>
+
+  <p>Thus, an element of \(W^{m,p}(\mathbb R^n)\) can be understood as a <strong>collection</strong> of \(L^p\) functions \(\{f^{[\alpha]} : |\alpha| \le m\}\) where each \(f^{[\alpha]}\) is interpreted as a <strong>weak derivative</strong> of the function \(f = f^{[0, \dots, 0]}\). For example, an element of \(W^{1,p}(\mathbb R^2)\) consists of three functions \(f^{[0,0]}\), \(f^{[1,0]}\), and \(f^{[0,1]}\) in \(L^p\).</p>
+
+  <p>Of course, this collection is not arbitrary.</p>
+
+  <div class="card">
+    <p class="card-label">Weak derivatives and integration by parts</p>
+    <p>If \(f \in W^{m,p}(\mathbb R^n)\) and \(|\alpha| \le m\), then \[\int_{\mathbb R^n}f\varphi^{(\alpha)} = (-1)^{|\alpha|}\int_{\mathbb R^n}f^{[\alpha]}\varphi\]for all \(\varphi \in C_c^\infty(\mathbb R^n)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Smooth functions</span><span class="work">Integration by parts yields \[\int_{\mathbb R^n}f_k\varphi^{(\alpha)} = (-1)^{|\alpha|}\int_{\mathbb R^n}f_k^{(\alpha)}\varphi\]</span></li>
+        <li><span class="step">Limit</span><span class="work">Let \(k \to \infty\). Since \(f_k \to f\) in \(L^p\), H&ouml;lder&rsquo;s inequality implies \[\Bigl|\int f\varphi^{(\alpha)} - \int f_k\varphi^{(\alpha)}\Bigr|\]\[\le \|f - f_k\|_p\,\|\varphi^{(\alpha)}\|_q \to 0\]where \(q\) is the conjugate exponent. The same applies to the integrals on the right, because \(f_k^{(\alpha)} \to f^{[\alpha]}\) in \(L^p\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>A collection \(\{f^{[\alpha]} : |\alpha| \le m\}\) can be <strong>identified</strong> with \(f = f^{[0, \dots, 0]}\), because \(f \equiv 0\) implies that all \(f^{[\alpha]}\) are zero by the above formula. Thus, \(W^{m,p}(\mathbb R^n)\) becomes a linear manifold in \(L^p(\mathbb R^n)\). Since it contains \(C_c^\infty(\mathbb R^n)\), it is dense.</p>
+
+  <p><strong>The converse</strong> is true as well: if a function \(f \in L^p(\mathbb R^n)\) has companion functions \(f^{[\alpha]} \in L^p(\mathbb R^n)\) for which the above formula holds, then \(f \in W^{m,p}(\mathbb R^n)\). This is because a &ldquo;mollification&rdquo; process (with a cutoff, to make the support compact) produces a sequence \(\{f_k\} \subset C_c^\infty(\mathbb R^n)\) that approximates \(f\), so that its derivatives \(f_k^{(\alpha)}\) converge to \(f^{[\alpha]}\) as well.</p>
+</section>
+
+<section id="infinity">
+  <h2><span class="marker">Beyond the textbook &middot; Definition</span>The case of infinite exponent</h2>
+
+  <p>The case \(p = \infty\) is significantly different. The Sobolev norm \[\|f\|_{m,\infty} = \sum_{|\alpha| \le m}\|f^{(\alpha)}\|_{L^\infty}\]still makes sense, but the completion of \(C_c^\infty(\mathbb R^n)\) in this norm is just \(C_0^m(\mathbb R^n)\), the space of \(m\) times continuously differentiable functions which tend to \(0\) at infinity together with their derivatives up to order \(m\).</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>The Sobolev space \(W^{m,\infty}(\mathbb R^n)\) consists of bounded functions that are differentiable \(m - 1\) times with bounded and <strong>Lipschitz continuous</strong> derivatives.</p>
+  </div>
+
+  <p>The derivatives of order \(m\) come from the Lipschitz continuity, so they are in \(L^\infty\). For example, \(W^{1,\infty}(\mathbb R)\) consists of bounded Lipschitz functions.</p>
+
+  <div class="problem">
+    <p>When defining \(W^{m,\infty}(\mathbb R^n)\), do we need to impose boundedness on the derivatives of orders \(1, 2, \dots, m - 1\), or are they automatically bounded?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>They are automatically bounded, because a Lipschitz continuous derivative with a large value somewhere makes the function large. (A special case of this is an exercise.)</p>
+
+    </div>
+  </details>
+
+  <p>Let&rsquo;s stick to the case \(p &lt; \infty\) from now on.</p>
+</section>
+
+<section id="line">
+  <h2><span class="marker">Beyond the textbook &middot; Theorem</span>Embedding theorem on the real line</h2>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>For \(0 &lt; \alpha \le 1\), the <strong>H&ouml;lder space</strong> \(C^{0,\alpha}(\mathbb R^n)\) consists of functions with finite norm \[\sup_x|f(x)| + \sup_{x \ne y}\frac{|f(x) - f(y)|}{|x - y|^\alpha}\]</p>
+  </div>
+
+  <p>This is a Banach space, not separable. Similarly, the notation \(C^{k,\alpha}\) means that the \(k\)th order derivatives are \(\alpha\)-H&ouml;lder continuous.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If \(1 &lt; p &lt; \infty\), then \(W^{1,p}(\mathbb R)\) embeds into \(C^{0,\alpha}(\mathbb R)\) with \(\alpha = 1 - \frac1p\).</p>
+  </div>
+
+  <p>This means that the identity map is a bounded operator.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Increments</span><span class="work">For any \(\varphi \in C_c^\infty(\mathbb R)\) and \(a &lt; b\) we have \[|\varphi(a) - \varphi(b)| \le \int_a^b|\varphi^{\prime}(x)|\,dx\]\[\le (b - a)^{(p-1)/p}\Bigl(\int_a^b|\varphi^{\prime}|^p\Bigr)^{1/p}\]Hence \(|\varphi(a) - \varphi(b)| \le \|\varphi\|_{1,p}\,(b - a)^\alpha\).</span></li>
+        <li><span class="step">What is missing</span><span class="work">We would like to conclude that a sequence of \(C_c^\infty(\mathbb R)\) functions that converges in \(W^{1,p}\) norm also converges uniformly. So far we do not have that, for two reasons. We do not control an additive constant in \(\varphi\). And the factor \((b - a)^\alpha\) threatens to make this &ldquo;locally uniform convergence&rdquo;.</span></li>
+        <li><span class="step">Bounded interval</span><span class="work">If \(\varphi\) had support in some bounded interval \(\Omega\), then both problems would go away: let \(b\) be an endpoint of \(\Omega\), where \(\varphi = 0\), and get \[|\varphi(x)| \le \|\varphi\|_{1,p}\,(\operatorname{diam}\Omega)^\alpha\]</span></li>
+        <li><span class="step">Average</span><span class="work">But with the unbounded domain, we need help of the lower order terms: recall that \(\|\varphi\|_{1,p}\) includes \(\|\varphi\|_{L^p}\). For any \(x \in \mathbb R\) let \(B = (x - 1, x + 1)\) and note that \[\Bigl|\int_B\varphi\Bigr| \le 2^{(p-1)/p}\Bigl(\int_B|\varphi|^p\Bigr)^{1/p}\]\[\le 2^{(p-1)/p}\,\|\varphi\|_{1,p}\]The average of \(\varphi\) on \(B\) is half of this integral. Consider real-valued \(\varphi\). By the Intermediate Value Theorem there exists \(y \in B\) where \(\varphi\) attains its average value on \(B\). So \[|\varphi(y)| \le 2^{-1/p}\,\|\varphi\|_{1,p}\]</span></li>
+        <li><span class="step">Supremum</span><span class="work">Since \(|x - y| &lt; 1\), the bound for increments yields \[|\varphi(x)| \le |\varphi(y)| + |\varphi(x) - \varphi(y)|\]\[\le 2^{-1/p}\,\|\varphi\|_{1,p} + \|\varphi\|_{1,p} = C\|\varphi\|_{1,p}\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">The \(W^{1,p}(\mathbb R)\) norm controls the \(C^{0,\alpha}\) norm. Since \(W^{1,p}\) Cauchy sequences are \(C^{0,\alpha}\) Cauchy sequences, it follows that \(W^{1,p}(\mathbb R)\) embeds into \(C^{0,\alpha}(\mathbb R)\).</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 92" role="img" aria-label="An interval centered at a point x, with another point y inside of it">
+      <path class="axis" d="M40 48L400 48"/>
+      <path class="curve" d="M134 34C124 42 124 54 134 62"/>
+      <path class="curve" d="M306 34C316 42 316 54 306 62"/>
+      <circle class="dot" cx="220" cy="48" r="4.2"/>
+      <circle class="dot" cx="266" cy="48" r="4.2"/>
+      <text class="label-key" x="220" y="74" style="text-anchor:middle">x</text>
+      <text class="label-key" x="266" y="74" style="text-anchor:middle">y</text>
+      <text class="label-soft" x="126" y="24" style="text-anchor:middle">x &#8722; 1</text>
+      <text class="label-soft" x="314" y="24" style="text-anchor:middle">x + 1</text>
+      <text class="label" x="220" y="24" style="text-anchor:middle">B</text>
+    </svg>
+    <figcaption>At the point \(y\) the function \(\varphi\) is equal to its average on \(B\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>For example, \(W^{1,2}(\mathbb R) \subset C^{0,1/2}(\mathbb R)\). Find a function that is in \(C^{0,1/2}(\mathbb R)\) but not in \(W^{1,2}(\mathbb R)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(f(x) = \sqrt{(1 - x^2)^+}\). It is a composition of the Lipschitz function \((1 - x^2)^+\) with the square root, which is \(\frac12\)-H&ouml;lder continuous. So \(f \in C^{0,1/2}(\mathbb R)\). But on the interval \((-1, 1)\) we have \[|f^{\prime}(x)|^2 = \frac{x^2}{1 - x^2}\]which is not integrable.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 154" role="img" aria-label="The graph of a function: it is zero outside of the interval from negative 1 to 1, and follows a half-circle on this interval">
+      <path class="axis" d="M50 122L390 122"/>
+      <path class="curve" d="M50 122L124 122L124 122L124.1 118.2L124.3 114.5L124.7 110.7L125.2 107L125.8 103.3L126.7 99.6L127.6 95.9L128.7 92.3L129.9 88.8L131.3 85.3L132.8 81.8L134.5 78.4L136.2 75.1L138.1 71.8L140.2 68.7L142.3 65.6L144.6 62.6L147 59.7L149.5 56.8L152.1 54.1L154.8 51.5L157.7 49L160.6 46.6L163.6 44.3L166.7 42.2L169.8 40.1L173.1 38.2L176.4 36.5L179.8 34.8L183.3 33.3L186.8 31.9L190.3 30.7L193.9 29.6L197.6 28.7L201.3 27.8L205 27.2L208.7 26.7L212.5 26.3L216.2 26.1L220 26L223.8 26.1L227.5 26.3L231.3 26.7L235 27.2L238.7 27.8L242.4 28.7L246.1 29.6L249.7 30.7L253.2 31.9L256.7 33.3L260.2 34.8L263.6 36.5L266.9 38.2L270.2 40.1L273.3 42.2L276.4 44.3L279.4 46.6L282.3 49L285.2 51.5L287.9 54.1L290.5 56.8L293 59.7L295.4 62.6L297.7 65.6L299.8 68.7L301.9 71.8L303.8 75.1L305.5 78.4L307.2 81.8L308.7 85.3L310.1 88.8L311.3 92.3L312.4 95.9L313.3 99.6L314.2 103.3L314.8 107L315.3 110.7L315.7 114.5L315.9 118.2L316 122L390 122"/>
+      <text class="label-soft" x="124" y="142" style="text-anchor:middle">&#8722;1</text>
+      <text class="label-soft" x="316" y="142" style="text-anchor:middle">1</text>
+    </svg>
+    <figcaption>This function is in \(C^{0,1/2}(\mathbb R)\) but not in \(W^{1,2}(\mathbb R)\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="higher-dimensions">
+  <h2><span class="marker">Beyond the textbook &middot; Theorem</span>Embedding theorems in higher dimensions</h2>
+
+  <p>The above result is a special case of the following theorem.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem (Morrey&ndash;Sobolev)</p>
+    <p>If \(n &lt; p &lt; \infty\), then \(W^{1,p}(\mathbb R^n)\) embeds into \(C^{0,\alpha}(\mathbb R^n)\) with \(\alpha = 1 - \frac np\).</p>
+  </div>
+
+  <p>To prove this, one has to integrate over a bunch of line segments and use Fubini&rsquo;s theorem.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 196" role="img" aria-label="Two points x and y connected by many paths. Each path consists of two line segments that meet somewhere in the middle between x and y">
+      <path class="helper" d="M96 96L214 18L344 96"/>
+      <path class="helper" d="M96 96L228 44L344 96"/>
+      <path class="helper" d="M96 96L211 70L344 96"/>
+      <path class="helper" d="M96 96L227 98L344 96"/>
+      <path class="helper" d="M96 96L215 126L344 96"/>
+      <path class="helper" d="M96 96L226 152L344 96"/>
+      <path class="helper" d="M96 96L216 176L344 96"/>
+      <circle class="dot" cx="214" cy="18" r="2.6"/>
+      <circle class="dot" cx="228" cy="44" r="2.6"/>
+      <circle class="dot" cx="211" cy="70" r="2.6"/>
+      <circle class="dot" cx="227" cy="98" r="2.6"/>
+      <circle class="dot" cx="215" cy="126" r="2.6"/>
+      <circle class="dot" cx="226" cy="152" r="2.6"/>
+      <circle class="dot" cx="216" cy="176" r="2.6"/>
+      <circle class="dot" cx="96" cy="96" r="4.2"/>
+      <circle class="dot" cx="344" cy="96" r="4.2"/>
+      <text class="label-key" x="84" y="101" style="text-anchor:end">x</text>
+      <text class="label-key" x="356" y="101">y</text>
+    </svg>
+    <figcaption>To estimate \(|\varphi(x) - \varphi(y)|\), average over many paths from \(x\) to \(y\).</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Theorem (Sobolev)</p>
+    <p>If \(1 \le p &lt; n\), then \(W^{1,p}(\mathbb R^n)\) embeds into \(L^{p^*}(\mathbb R^n)\) where \[\frac1{p^*} = \frac1p - \frac1n\]</p>
+  </div>
+
+  <p>This is not enough to control pointwise values, but enough to control an integral of \(|f|\) to some higher power.</p>
+
+  <div class="problem">
+    <p>Prove the special case: \(W^{1,1}(\mathbb R^2)\) embeds into \(L^2(\mathbb R^2)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Two lines</span><span class="work">For \(\varphi \in C_c^\infty(\mathbb R^2)\), start from a point where \(\varphi = 0\) and move along a horizontal or a vertical line: \[|\varphi(x, y)| \le \int_{-\infty}^\infty|\nabla\varphi(s, y)|\,ds\]\[|\varphi(x, y)| \le \int_{-\infty}^\infty|\nabla\varphi(x, t)|\,dt\]</span></li>
+        <li><span class="step">Multiply</span><span class="work">The product of these inequalities is \[|\varphi(x, y)|^2\]\[\le \iint|\nabla\varphi(s, y)|\,|\nabla\varphi(x, t)|\,ds\,dt\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">Integrate over \(x\) and \(y\). On the right we get a fourfold integral \[\iint\iint|\nabla\varphi(s, y)|\,|\nabla\varphi(x, t)|\]with respect to \(ds\,dt\,dx\,dy\). It is the product of two integrals, one over \(ds\,dy\) and another over \(dx\,dt\). Therefore, \[\int_{\mathbb R^2}|\varphi|^2 \le \Bigl(\int_{\mathbb R^2}|\nabla\varphi|\Bigr)^2\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Since \(|\nabla\varphi| \le |\varphi_x| + |\varphi_y|\), this implies \(\|\varphi\|_{L^2} \le \|\varphi\|_{1,1}\).</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 208" role="img" aria-label="An irregular region, the support of a function, with a point inside. A horizontal line and a vertical line through the point extend beyond the region">
+      <path class="box" d="M150 110C140 78 176 74 190 54C206 32 246 30 268 44C288 56 318 58 324 88C330 116 302 128 290 148C276 170 238 176 212 162C188 150 158 142 150 110z"/>
+      <path class="curve" d="M50 104L400 104"/>
+      <path class="curve" d="M236 12L236 198"/>
+      <circle class="dot" cx="236" cy="104" r="4.2"/>
+      <text class="label-key" x="246" y="94">(x, y)</text>
+      <text class="label" x="197" y="86" style="text-anchor:middle">supp &#966;</text>
+      <text class="label-soft" x="62" y="94" style="text-anchor:middle">&#966; = 0</text>
+      <text class="label-soft" x="384" y="94" style="text-anchor:middle">&#966; = 0</text>
+    </svg>
+    <figcaption>The value \(\varphi(x, y)\) is controlled by the integrals over two lines.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <h3>Other exponents</h3>
+
+  <p>Similar logic (with repeated use of H&ouml;lder&rsquo;s inequality when \(n &gt; 2\)) yields \[\Bigl(\int_{\mathbb R^n}|u|^{\frac n{n-1}}\Bigr)^{\frac{n-1}n} \le C\int_{\mathbb R^n}|\nabla u|\]So, \(W^{1,1}(\mathbb R^n)\) embeds into \(L^{n/(n-1)}(\mathbb R^n)\). For example, \(W^{1,1}(\mathbb R^3)\) embeds into \(L^{3/2}(\mathbb R^3)\), not into \(L^3(\mathbb R^3)\).</p>
+
+  <div class="problem">
+    <p>Use this inequality to prove that \(W^{1,p}(\mathbb R^n)\) embeds into \(L^{p^*}(\mathbb R^n)\) when \(1 &lt; p &lt; n\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Power</span><span class="work">Let \(u = |\varphi|^\alpha\), where \(\alpha &gt; 1\) will be chosen later. Then \[|\nabla u| = \alpha|\varphi|^{\alpha-1}|\nabla\varphi|\]</span></li>
+        <li><span class="step">H&ouml;lder&rsquo;s inequality</span><span class="work">Apply the above inequality to \(u\), and then use H&ouml;lder&rsquo;s inequality on the right: \[\Bigl(\int|\varphi|^{\frac{\alpha n}{n-1}}\Bigr)^{\frac{n-1}n}\]\[\le C\alpha\int|\varphi|^{\alpha-1}|\nabla\varphi|\]\[\le C\alpha\,\|\nabla\varphi\|_{L^p}\Bigl(\int|\varphi|^{\frac{(\alpha-1)p}{p-1}}\Bigr)^{1-\frac1p}\]</span></li>
+        <!-- ADDED: the formula for the power is not in the class notes. -->
+        <li><span class="step">Choice of power</span><span class="work">Choose \(\alpha\) so that \(|\varphi|\) has the same exponent on both sides: \[\alpha = \frac{p(n - 1)}{n - p}\]Then both exponents are equal to \(\frac{np}{n-p} = p^*\).</span></li>
+        <li><span class="step">Divide</span><span class="work">Divide both sides by the integral on the right. Since \[\Bigl(1 - \frac1n\Bigr) - \Bigl(1 - \frac1p\Bigr) = \frac1p - \frac1n = \frac1{p^*}\]the result is \[\Bigl(\int|\varphi|^{p^*}\Bigr)^{1/p^*} \le C\alpha\,\|\nabla\varphi\|_{L^p}\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Higher orders</h3>
+
+  <!-- CORRECTED: the class notes say that the space embeds into a Holder space in all other cases. This is not true when 1/p = m/n; see the example at the end of this page. -->
+  <p>For higher orders, \(W^{m,p}(\mathbb R^n)\) embeds into \(L^{p^*}(\mathbb R^n)\) with \[\frac1{p^*} = \frac1p - \frac mn\]provided that the right side is positive. In other words, each derivative subtracts \(\frac1n\) from \(\frac1p\). If the right side is negative, we land in some H&ouml;lder space \(C^{k,\alpha}\). If it is zero, the functions may be unbounded, as we will see below.</p>
+</section>
+
+<section id="absolute-continuity">
+  <h2><span class="marker">Beyond the textbook &middot; Criterion</span>Absolute continuity</h2>
+
+  <div class="problem">
+    <p>Suppose \(f\colon \mathbb R \to \mathbb R\) is differentiable a.e. and both \(f\) and \(f^{\prime}\) are in \(L^p(\mathbb R)\). Does it follow that \(f \in W^{1,p}(\mathbb R)\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: the class notes state this inequality without the proof. -->
+        <li><span class="step">Absolute continuity</span><span class="work">Not necessarily. Let \(f \in W^{1,p}(\mathbb R)\), and take smooth functions \(f_k \to f\). They satisfy \(|f_k(a) - f_k(b)| \le \int_a^b|f_k^{\prime}|\). A subsequence converges a.e., so in the limit \[|f(a) - f(b)| \le \int_a^b|f^{[1]}|\]for almost all \(a &lt; b\). This implies <strong>absolute continuity</strong> (for a representative of \(f\)).</span></li>
+        <!-- ADDED: these examples are not in the class notes. -->
+        <li><span class="step">Counterexample</span><span class="work">The function \(f = \chi_{[0,1]}\) has \(f^{\prime} = 0\) a.e., but it does not have an absolutely continuous representative. A continuous example can be made from the Cantor function.</span></li>
+        <li><span class="step">Converse</span><span class="work">If we do have absolute continuity, then the Fundamental Theorem of Calculus works, and so does integration by parts. So \(f^{\prime}\) qualifies as \(f^{[1]}\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>\(f \in W^{1,p}(\mathbb R)\) if and only if \(f\) is absolutely continuous (up to a change on a null set) and \(f, f^{\prime} \in L^p(\mathbb R)\).</p>
+  </div>
+
+  <ul>
+    <li>Lipschitz continuity implies absolute continuity.</li>
+    <li>H&ouml;lder continuity with exponent \(\alpha &lt; 1\) does <strong>not</strong> imply absolute continuity.</li>
+  </ul>
+
+  <h3>Higher dimensions</h3>
+
+  <p>In higher dimensions, Fubini&rsquo;s theorem enables this argument on almost every line parallel to a coordinate axis. A function is called <strong>ACL</strong> (absolutely continuous on lines) if it is absolutely continuous on almost every such line.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>\(f \in W^{1,p}(\mathbb R^n)\) if and only if \(f\) is ACL (up to a change on a null set) and \(f, |\nabla f| \in L^p(\mathbb R^n)\).</p>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>If \(f \in W^{1,p}(\mathbb R^n)\) is real-valued, then this space also contains \(f^+ = \max(f, 0)\) and \(|f|\). More generally, \(g \circ f \in W^{1,p}(\mathbb R^n)\) for any Lipschitz function \(g\colon \mathbb R \to \mathbb R\), assuming \(g \circ f \in L^p\).</p>
+  </div>
+
+  <p>Indeed, \(g \circ f\) is absolutely continuous on the same lines as \(f\), and \(|\nabla(g \circ f)| \le L|\nabla f|\) a.e., where \(L\) is the Lipschitz constant of \(g\).</p>
+</section>
+
+<section id="example">
+  <h2><span class="marker">Beyond the textbook &middot; Example</span>An unbounded Sobolev function</h2>
+
+  <!-- CORRECTED: the class notes have max(0, -log|x|) to the power 1/3. Its gradient is also singular at |x| = 1, like (1 - |x|) to the power -2/3, and for n > 1 this is not in L^n. The function below has no such singularity. -->
+  <div class="problem">
+    <p>Let \(n &gt; 1\). Show that the function \[f(x) = \bigl(\max(1, -\log|x|)\bigr)^{1/3} - 1\]is in \(W^{1,n}(\mathbb R^n)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Absolute continuity</span><span class="work">The function \(f\) is zero when \(|x| \ge 1/e\), and it is Lipschitz continuous in the complement of any neighborhood of \(0\). Almost every line parallel to a coordinate axis misses the point \(0\), so \(f\) is Lipschitz continuous on this line. The ACL property follows.</span></li>
+        <li><span class="step">Gradient</span><span class="work">It is clear that \(f \in L^n\), so we just need \(|\nabla f| \in L^n\). When \(0 &lt; |x| &lt; 1/e\), \[|\nabla f(x)| = \frac1{3|x|}\bigl(-\log|x|\bigr)^{-2/3}\]</span></li>
+        <li><span class="step">Singularity</span><span class="work">The singularity of \(|\nabla f|^n\) at \(0\) is like \[\frac1{|x|^n\bigl(-\log|x|\bigr)^{2n/3}}\]In polar coordinates, this leads to the integral \[\int_0^{1/e}\frac{dr}{r\,(-\log r)^{2n/3}}\]which converges since \(\frac{2n}3 &gt; 1\).</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 226" role="img" aria-label="The graph of a function of two variables: a flat plane with a round hill, which ends with an infinitely tall thin spike above the center">
+      <path class="axis" d="M58 214L112 138L392 138L338 214z"/>
+      <ellipse class="helper" cx="220" cy="156.3" rx="51.3" ry="13.3"/>
+      <ellipse class="helper" cx="220" cy="137.1" rx="16" ry="4.2"/>
+      <ellipse class="helper" cx="220" cy="119.6" rx="3.8" ry="1"/>
+      <ellipse class="curve-2" cx="220" cy="176" rx="118" ry="30.7"/>
+      <path class="curve" d="M102 176L120.7 171.2L136.5 166.9L149.7 162.9L160.9 159.2L170.2 155.7L178.1 152.5L184.8 149.4L190.4 146.5L195.1 143.7L199 141.1L202.3 138.5L205.1 136.1L207.5 133.7L209.5 131.4L211.2 129.2L212.6 127.1L213.7 125.1L214.7 123.1L215.6 121.1L216.3 119.2L216.9 117.4L217.4 115.6L217.8 113.8L218.1 112.1L218.4 110.4L218.7 108.8L218.9 107.1L219.1 105.6L219.2 104L219.3 102.5L219.4 101L219.5 99.5L219.6 98.1L219.7 96.7L219.7 95.3L219.8 93.9L219.8 92.6L219.8 91.3L219.9 90L219.9 88.7L219.9 87.4L219.9 86.2L219.9 84.9L219.9 83.7L220 82.5L220 81.3L220 80.2L220 79L220 77.9L220 76.7L220 75.6L220 74.5L220 73.4L220 72.4L220 71.3L220 70.3L220 69.2L220 68.2L220 67.2L220 66.2L220 65.2L220 64.2L220 63.2L220 62.2L220 61.3L220 60.3L220 59.4L220 58.5L220 57.5L220 56.6L220 55.7L220 54.8L220 53.9L220 53L220 52.1L220 51.3L220 50.4L220 49.6L220 48.7L220 47.9L220 47L220 46.2L220 45.4L220 44.6L220 43.7L220 42.9L220 42.1L220 41.3L220 40.6L220 39.8L220 39L220 38.2L220 37.5L220 36.7L220 35.9L220 35.2L220 34.4L220 33.7L220 33L220 32.2L220 31.5L220 30.8L220 30.1L220 29.3L220 28.6L220 27.9L220 27.2L220 26.5L220 25.8L220 25.1L220 24.5L220 23.8L220 23.1L220 22.4L220 21.8L220 21.1L220 20.4L220 19.8L220 19.1L220 18.5"/>
+      <path class="curve" d="M338 176L319.3 171.2L303.5 166.9L290.3 162.9L279.1 159.2L269.8 155.7L261.9 152.5L255.2 149.4L249.6 146.5L244.9 143.7L241 141.1L237.7 138.5L234.9 136.1L232.5 133.7L230.5 131.4L228.8 129.2L227.4 127.1L226.3 125.1L225.3 123.1L224.4 121.1L223.7 119.2L223.1 117.4L222.6 115.6L222.2 113.8L221.9 112.1L221.6 110.4L221.3 108.8L221.1 107.1L220.9 105.6L220.8 104L220.7 102.5L220.6 101L220.5 99.5L220.4 98.1L220.3 96.7L220.3 95.3L220.2 93.9L220.2 92.6L220.2 91.3L220.1 90L220.1 88.7L220.1 87.4L220.1 86.2L220.1 84.9L220.1 83.7L220 82.5L220 81.3L220 80.2L220 79L220 77.9L220 76.7L220 75.6L220 74.5L220 73.4L220 72.4L220 71.3L220 70.3L220 69.2L220 68.2L220 67.2L220 66.2L220 65.2L220 64.2L220 63.2L220 62.2L220 61.3L220 60.3L220 59.4L220 58.5L220 57.5L220 56.6L220 55.7L220 54.8L220 53.9L220 53L220 52.1L220 51.3L220 50.4L220 49.6L220 48.7L220 47.9L220 47L220 46.2L220 45.4L220 44.6L220 43.7L220 42.9L220 42.1L220 41.3L220 40.6L220 39.8L220 39L220 38.2L220 37.5L220 36.7L220 35.9L220 35.2L220 34.4L220 33.7L220 33L220 32.2L220 31.5L220 30.8L220 30.1L220 29.3L220 28.6L220 27.9L220 27.2L220 26.5L220 25.8L220 25.1L220 24.5L220 23.8L220 23.1L220 22.4L220 21.8L220 21.1L220 20.4L220 19.8L220 19.1L220 18.5"/>
+      <text class="label" x="250" y="64">f</text>
+    </svg>
+    <figcaption>The graph of \(f\) for \(n = 2\). The spike is infinitely tall.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>This function is unbounded near \(0\), so \(W^{1,n}(\mathbb R^n)\) does not embed into \(L^\infty\) when \(n &gt; 1\).</p>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">Beyond the textbook &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <h3>Sobolev norm without derivatives</h3>
+
+  <p>In <a href="https://arxiv.org/abs/2003.05216">A surprising formula for Sobolev norms</a> (2021), H. Brezis, J. Van Schaftingen, and P.-L. Yung found how to compute \(\|\nabla u\|_{L^p}\) from the differences \(u(x) - u(y)\). For \(\lambda &gt; 0\) let \(E_\lambda\) be the set of pairs \((x, y) \in \mathbb R^n \times \mathbb R^n\) such that \[|u(x) - u(y)| \ge \lambda|x - y|^{1+\frac np}\]Then for \(u \in C_c^\infty(\mathbb R^n)\) the quantity \(\sup_\lambda\lambda^p\mathcal L^{2n}(E_\lambda)\) is comparable to \(\|\nabla u\|_{L^p}^p\), where \(\mathcal L^{2n}\) is the Lebesgue measure.</p>
+
+  <h3>Stability of the Sobolev inequality</h3>
+
+  <p>The smallest constant \(C\) in the inequality \(\|u\|_{L^{p^*}} \le C\|\nabla u\|_{L^p}\), \(1 &lt; p &lt; n\), and the functions for which equality holds were found by Aubin and Talenti in 1976. Suppose that for some function \(u\) this inequality is almost an equality. Is \(u\) close to one of those functions? This question was raised by Brezis and Lieb in 1985. <a href="https://arxiv.org/abs/2003.04037">A. Figalli and Y. R.-Y. Zhang</a> (2022) proved that the answer is yes, and found the best possible estimate of the distance, measured by the \(L^p\) norm of the gradient.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Supplement</p>
+</footer>
+
+</div>
+</body>
+</html>

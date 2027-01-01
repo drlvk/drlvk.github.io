@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 1.5 &mdash; Isomorphic Hilbert spaces; Fourier series</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Isomorphic Hilbert spaces; Fourier series</h1>
+  <p class="standfirst">Section 1.5. All separable infinite-dimensional Hilbert spaces are isomorphic. Linear maps, isomorphisms, and unitary operators, with the Fourier series as the main example.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#intro">Motivation</a>
+  <a href="#maps">Linear maps</a>
+  <a href="#isomorphisms">Isomorphisms</a>
+  <a href="#construct">Construction</a>
+  <a href="#fourier">Fourier series</a>
+  <a href="#unitary">Unitary operators</a>
+  <a href="#hilbert-matrix">Hilbert matrix</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="intro">
+  <h2><span class="marker">1.5 &middot; Motivation</span>One separable Hilbert space</h2>
+
+  <p>The main result of this section is that there is essentially just one separable infinite-dimensional Hilbert space: all others are <strong>isomorphic</strong> to it.</p>
+
+  <p>Of particular interest is an explicit isomorphism between the function space \(L^2([0,1])\) and the sequence space \(\ell^2\): this isomorphism is provided by <strong>Fourier series</strong>.</p>
+
+  <h3>What about non-separable spaces?</h3>
+
+  <p>There are many of those, but we rarely encounter them in practice. The general statement is that a Hilbert space is determined, up to an isomorphism, by the <strong>cardinality</strong> of its orthonormal basis. Thus, any Hilbert space is isomorphic to \(\ell^2(I)\) for some index set \(I\).</p>
+
+  <div class="problem">
+    <p>Give an example of a non-separable Hilbert space.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">The space</span><span class="work">\(\ell^2(\mathbb R)\) consists of the functions \(f\colon \mathbb R \to \mathbb C\) such that \[\sum_{x \in \mathbb R}|f(x)|^2 &lt; \infty\]This implies that the set \(\{x : f(x) \ne 0\}\) is countable.</span></li>
+        <li><span class="step">Inner product</span><span class="work">\[\langle f, g\rangle = \sum_{x \in \mathbb R} f(x)\,\overline{g(x)}\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Why is it impossible to have two orthonormal bases of different cardinality?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Dense set</span><span class="work">Let \(I\) be an infinite orthonormal basis of \(\mathcal H\). Let \(D\) be the set of all finite sums \[\sum_{k=1}^n c_k e_k, \quad c_k \in \mathbb Q + i\mathbb Q,\ e_k \in I\]It has the same cardinality as \(I\), and is dense in \(\mathcal H\).</span></li>
+        <li><span class="step">Neighborhoods</span><span class="work">If \(J\) is another orthonormal basis, then the \(\frac12\)-neighborhoods of its elements are disjoint, and each of them contains points of \(D\). So \[|J| \le |D| = |I|\]</span></li>
+        <!-- ADDED: the class notes stop at the previous step. -->
+        <li><span class="step">Conclusion</span><span class="work">Exchange the roles of the two bases to get the reverse inequality. If one of the bases is finite, this is a fact from linear algebra.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="maps">
+  <h2><span class="marker">1.5 &middot; Definition</span>Linear maps between Hilbert spaces</h2>
+
+  <div class="card">
+    <p class="card-label">Linear map</p>
+    <p>Let \(\mathcal H\) and \(\mathcal K\) be Hilbert spaces. A map \(T\colon \mathcal H \to \mathcal K\) is <strong>linear</strong> if \[T(\alpha x + \beta y) = \alpha T(x) + \beta T(y)\]for all \(x, y \in \mathcal H\) and all \(\alpha, \beta \in \mathbb C\).</p>
+  </div>
+
+  <p>Often one writes simply \(Tx\) and \(Ty\).</p>
+
+  <p>Special cases: when \(\mathcal K = \mathbb C\), we have a <strong>linear functional</strong>. When \(\mathcal K = \mathcal H\), the map \(T\) is usually called a <strong>linear operator</strong>.</p>
+
+  <h3>Examples</h3>
+
+  <p><strong>Matrices.</strong> An \(m \times n\) matrix defines a linear map \(A\colon \mathbb C^n \to \mathbb C^m\).</p>
+
+  <p><strong>Forward shift</strong> on \(\ell^2\):</p>
+
+  \[Sx = (0, x_1, x_2, \dots)\]
+
+  <p>It maps \(e_1 \to e_2 \to e_3 \to e_4 \to \cdots\), as in &ldquo;Hilbert&rsquo;s Hotel&rdquo;.</p>
+
+  <p><strong>Backward shift</strong> on \(\ell^2\):</p>
+
+  \[Bx = (x_2, x_3, x_4, \dots)\]
+
+  <p>It maps \(\cdots \to e_4 \to e_3 \to e_2 \to e_1 \to 0\). A Jordan block in linear algebra is a finite version of \(\lambda I + B\):</p>
+
+  \[\begin{pmatrix}\lambda &amp; 1 &amp; 0 &amp; 0\\ 0 &amp; \lambda &amp; 1 &amp; 0\\ 0 &amp; 0 &amp; \lambda &amp; 1\\ 0 &amp; 0 &amp; 0 &amp; \lambda\end{pmatrix}\]
+
+  <div class="problem">
+    <p>What are the compositions \(SB\) and \(BS\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">One order</span><span class="work">\[BSx = x\]so \(BS = I\), the identity operator.</span></li>
+        <li><span class="step">The other order</span><span class="work">\[SBx = (0, x_2, x_3, x_4, \dots)\]This is the orthogonal projection onto \(\{e_1\}^\perp\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p><strong>Multiplication operator</strong> \(M_\varphi\colon L^2([a,b]) \to L^2([a,b])\), defined by</p>
+
+  \[M_\varphi(f) = \varphi f\]
+
+  <p>It is linear: \(\varphi(\alpha f + \beta g) = \alpha\varphi f + \beta\varphi g\).</p>
+
+  <div class="problem">
+    <p>What do we need from \(\varphi\) for this to be well-defined?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First attempt</span><span class="work">If \(\varphi \in L^2\) and \(f \in L^2\), then \(\int|\varphi f| &lt; \infty\), so \(\varphi f \in L^1([a,b])\). But we need \(\int|\varphi f|^2 &lt; \infty\).</span></li>
+        <li><span class="step">Counterexample</span><span class="work">In \(L^2([0,1])\), \[x^{-1/3} \in L^2\]\[x^{-1/3}\cdot x^{-1/3} = x^{-2/3} \notin L^2\]</span></li>
+        <li><span class="step">H&ouml;lder</span><span class="work">The generalized H&ouml;lder inequality: if \(\frac1p + \frac1q = \frac1r\), then for \(f \in L^p\) and \(g \in L^q\) \[\|fg\|_{L^r} \le \|f\|_{L^p}\|g\|_{L^q}\]To have \(p = r = 2\), we need \(q = \infty\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">\(\varphi \in L^\infty([a,b])\) is needed.</span></li>
+        <!-- ADDED: the class notes state the conclusion without this argument. -->
+        <li><span class="step">Why needed</span><span class="work">If \(\varphi \notin L^\infty\), there are disjoint sets \(E_k\) of positive measure such that \(|\varphi| \ge k\) on \(E_k\). Let \[f = \sum_{k=1}^\infty \frac{1}{k\sqrt{|E_k|}}\,\chi_{E_k}\]Then \(\|f\|^2 = \sum \frac{1}{k^2} &lt; \infty\), but \[\int|\varphi f|^2 \ge \sum_{k=1}^\infty \frac{k^2}{k^2} = \infty\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="isomorphisms">
+  <h2><span class="marker">1.5 &middot; Definition</span>Isomorphisms</h2>
+
+  <div class="card">
+    <p class="card-label">Isomorphism</p>
+    <p>An <strong>isomorphism</strong> between Hilbert spaces \(\mathcal H\) and \(\mathcal K\) is a <strong>linear surjection</strong> \(U\colon \mathcal H \to \mathcal K\) that preserves the inner product: \[\langle Ux, Uy\rangle = \langle x, y\rangle \quad \text{for all } x, y \in \mathcal H\]</p>
+  </div>
+
+  <p>Preservation of inner product implies preservation of norm: \(\|Ux\| = \|x\|\) for all \(x \in \mathcal H\), hence \(U\) is injective. But surjectivity has to be assumed in addition.</p>
+
+  <div class="problem">
+    <p>Give an example of a linear operator that preserves the inner product but is not surjective.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Forward shift</span><span class="work">In \(\ell^2\), \[\langle Sx, Sy\rangle = 0 + \sum_{k=1}^\infty x_k\,\overline{y_k} = \langle x, y\rangle\]</span></li>
+        <li><span class="step">Range</span><span class="work">\(\operatorname{ran} S = \{e_1\}^\perp\), which is not all of \(\ell^2\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Here the range is closed. Is this always so? Show that if a linear map \(A\colon \mathcal H \to \mathcal K\) satisfies \(\langle Ax, Ay\rangle = \langle x, y\rangle\) for all \(x, y\), then \(\operatorname{ran} A\) is a linear subspace (that is, closed).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Suppose</span><span class="work">A sequence \(\{y_k\}\) in \(\operatorname{ran} A\) converges to \(y \in \mathcal K\).</span></li>
+        <li><span class="step">Go back</span><span class="work">Let \(x_k = A^{-1}y_k\). Then \[\|x_k - x_j\| = \|y_k - y_j\|\]so \(\{x_k\}\) is a Cauchy sequence. Let \(x = \lim x_k\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">By continuity, \(Ax = y\), so \(y \in \operatorname{ran} A\).</span></li>
+      </ol>
+  <p>Compare: \(\ker A = A^{-1}(\{0\})\) is closed whenever \(A\) is continuous. The range of a continuous linear map need not be closed.</p>
+
+    </div>
+  </details>
+
+  <p>An isomorphism preserves the properties of a Hilbert space that are expressed in terms of vector space structure and inner product, which is&hellip; all of them.</p>
+
+  <h3>Norm instead of inner product</h3>
+
+  <p>Instead of preserving the inner product, we could assume \(\|Ux\| = \|x\|\) for all \(x \in \mathcal H\). Indeed, preserving the norm implies preserving the inner product, by the polarization identity.</p>
+
+  <div class="card">
+    <p class="card-label">Polarization identity</p>
+    <ul class="keys">
+      <li>Over \(\mathbb C\): \[\langle x, y\rangle = \frac14\sum_{k=0}^3 i^k\,\|x + i^k y\|^2\]</li>
+      <li>Over \(\mathbb R\): \[4\langle x, y\rangle = \|x+y\|^2 - \|x-y\|^2\]</li>
+    </ul>
+  </div>
+</section>
+
+<section id="construct">
+  <h2><span class="marker">1.5 &middot; Theorem</span>Constructing an isomorphism</h2>
+
+  <p>One way to get an isomorphism is to pick an orthonormal basis (ONB) in each space, and map one onto the other.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 156" role="img" aria-label="Left: a rectangle labeled H with two perpendicular unit vectors e sub 1 and e sub 2. An arrow labeled U points to the right rectangle, labeled K, with two perpendicular unit vectors f sub 1 and f sub 2, turned by some angle">
+      <path class="axis" d="M24 20H190V140H24z"/>
+      <path class="axis" d="M288 20H454V140H288z"/>
+      <path class="axis" d="M84 108L136 108"/>
+      <path class="mark" d="M142 108L133 112L133 104z"/>
+      <path class="axis" d="M84 108L84 56"/>
+      <path class="mark" d="M84 50L88 59L80 59z"/>
+      <path class="axis" d="M372 108L419.1 86"/>
+      <path class="mark" d="M424.6 83.5L418.1 90.9L414.7 83.7z"/>
+      <path class="axis" d="M372 108L350 60.9"/>
+      <path class="mark" d="M347.5 55.4L354.9 61.9L347.7 65.3z"/>
+      <path class="axis" d="M208 80L264 80"/>
+      <path class="mark" d="M270 80L261 84L261 76z"/>
+      <text class="label-key" x="148" y="113">e</text>
+      <text class="label-key sub" x="155.5" y="117">1</text>
+      <text class="label-key" x="92" y="54">e</text>
+      <text class="label-key sub" x="99.5" y="58">2</text>
+      <text class="label-key" x="429.6" y="87.5">f</text>
+      <text class="label-key sub" x="434.6" y="91.5">1</text>
+      <text class="label-key" x="331.5" y="53.4">f</text>
+      <text class="label-key sub" x="336.5" y="57.4">2</text>
+      <text class="label" x="34" y="38">H</text>
+      <text class="label" x="298" y="38">K</text>
+      <text class="label" x="239" y="70" style="text-anchor:middle">U</text>
+    </svg>
+    <figcaption>Mapping one orthonormal basis onto another.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">From bases to isomorphisms</p>
+    <p>If \(\{e_n\}\) is an ONB in \(\mathcal H\) and \(\{f_n\}\) is an ONB in \(\mathcal K\), then the map \[U\Bigl(\sum c_n e_n\Bigr) = \sum c_n f_n\]is an isomorphism between \(\mathcal H\) and \(\mathcal K\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Coefficients</span><span class="work">For every \(x \in \mathcal H\) there are \(c_n\) such that \(x = \sum c_n e_n\), and then \[\sum |c_n|^2 = \|x\|^2\]</span></li>
+        <li><span class="step">Convergence</span><span class="work">Why does \(y = \sum c_n f_n\) also converge? Its partial sums are Cauchy: \[\left\|\sum_{n=m}^M c_n f_n\right\|^2 = \sum_{n=m}^M |c_n|^2 &lt; \epsilon\]if \(m\) is large.</span></li>
+        <!-- ADDED: the class notes stop after the convergence. -->
+        <li><span class="step">Isomorphism</span><span class="work">\(U\) is linear, and \(\|Ux\|^2 = \sum|c_n|^2 = \|x\|^2\). It is surjective because every \(y \in \mathcal K\) has an expansion \(\sum c_n f_n\), and \(\sum c_n e_n\) converges for the same reason.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>Thus, if there is a bijection between the two ONBs, we have an isomorphism.</p>
+
+  <p>Every separable infinite-dimensional Hilbert space has a countably infinite ONB, hence is isomorphic to \(\ell^2\).</p>
+</section>
+
+<section id="fourier">
+  <h2><span class="marker">1.5 &middot; Example</span>Fourier series and Fourier coefficients</h2>
+
+  <p>Recall the Fourier basis in \(L^2([0,1])\):</p>
+
+  \[f_n(t) = \exp(2\pi i n t), \quad n \in \mathbb Z\]
+
+  <p>The isomorphism that maps \(f_n\) to \(e_n \in \ell^2(\mathbb Z)\) is known as <strong>Fourier series expansion</strong>. It could also be called the Fourier transform on the circle \(\mathbb T\).</p>
+
+  <!-- CORRECTED: the class notes have c_n = <f, e_n>; it should be f_n, the element of the Fourier basis. -->
+  <p>Explicitly, \(Uf = \{c_n\}_{n=-\infty}^\infty\), where \(c_n = \langle f, f_n\rangle\). So,</p>
+
+  <div class="card">
+    <p class="card-label">Fourier transform on the circle</p>
+    <p>The transform of \(f \in L^2([0,1])\) is \(\widehat f \in \ell^2(\mathbb Z)\), defined by \[\widehat f(n) = \int_0^1 f(t)\,\exp(-2\pi i n t)\,dt\]</p>
+  </div>
+
+  <div class="problem">
+    <p>What changes if we use the Walsh basis instead?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Coefficients</span><span class="work">For the Walsh basis \(\{W_n\}_{n=1}^\infty\) we get \[c_n = \int_0^1 f(t)\,W_n(t)\,dt\]There is no conjugation because \(W_n\) is real-valued.</span></li>
+        <li><span class="step">Target</span><span class="work">This is an isomorphism onto \(\ell^2(\mathbb N)\) instead of \(\ell^2(\mathbb Z)\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="unitary">
+  <h2><span class="marker">1.5 &middot; Definition</span>Unitary operators</h2>
+
+  <div class="card">
+    <p class="card-label">Unitary operator</p>
+    <p>A linear operator is a linear map from a space into itself. A <strong>unitary operator</strong> is an isomorphism of a space onto itself.</p>
+  </div>
+
+  <p>Unitary operators on a given space form a group: if \(U_1, U_2\) are unitary, then so are \(U_1U_2\) and \(U_1^{-1}\).</p>
+
+  <div class="problem">
+    <p>What are the unitary operators in \(\mathbb R^n\)? In \(\mathbb C^n\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>They are given by the matrices \[U = \begin{pmatrix} v_1 &amp; v_2 &amp; \cdots &amp; v_n\end{pmatrix}\]whose columns \(v_1, \dots, v_n\) form an orthonormal basis.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>When is the multiplication operator \(M_\varphi(f) = \varphi f\) on \(L^2([a,b])\) unitary?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>We need \[\|\varphi f\|^2 = \int|\varphi f|^2 = \int|f|^2 \quad \forall f \in L^2\]So, \(|\varphi| = 1\) a.e. Then \(M_\varphi\) is also surjective, with the inverse \(M_{1/\varphi}\).</p>
+
+    </div>
+  </details>
+
+  <h3>The Fourier transform on the line</h3>
+
+  <p>The Fourier transform on \(L^2(\mathbb R)\) is unitary, at least if it is defined as</p>
+
+  \[\widehat f(\xi) = \int_{-\infty}^\infty f(t)\,\exp(-2\pi i \xi t)\,dt\]
+
+  <p>(There are other definitions that may or may not be unitary.) This is not easy to prove or even to define rigorously, because the integral above does not need to converge. See Folland&rsquo;s <em>Real Analysis</em>, for example.</p>
+
+  <h3>The discrete Fourier transform</h3>
+
+  <!-- CORRECTED: the class notes have exp(2 pi i k j), without division by n. All these numbers are equal to 1. -->
+  <p>This is the operator on \(\mathbb C^n\) that maps the standard basis \(e_1, \dots, e_n\) to the vectors</p>
+
+  \[f_k = \frac{1}{\sqrt n}\left(e^{2\pi i k j/n} : j = 1, \dots, n\right)\]
+
+  <!-- ADDED: the reason why this operator is unitary. -->
+  <p>It is unitary because \(f_1, \dots, f_n\) form an orthonormal basis: for \(k \ne l\), the inner product \(\langle f_k, f_l\rangle = \frac1n\sum_{j=1}^n e^{2\pi i(k-l)j/n}\) is a geometric sum equal to 0.</p>
+</section>
+
+<section id="hilbert-matrix">
+  <h2><span class="marker">1.5 &middot; Preview</span>The Hilbert matrix</h2>
+
+  <p>Here is an operator to think about:</p>
+
+  \[\begin{pmatrix}1 &amp; 1/2 &amp; 1/3 &amp; 1/4 &amp; \cdots\\ 1/2 &amp; 1/3 &amp; 1/4 &amp; 1/5 &amp; \cdots\\ 1/3 &amp; 1/4 &amp; 1/5 &amp; 1/6 &amp; \cdots\\ \vdots &amp; \vdots &amp; \vdots &amp; \vdots &amp; \ddots\end{pmatrix}\]
+
+  <p>This is the <strong>Hilbert matrix</strong>, with entries \(A_{ij} = \dfrac{1}{i+j-1}\).</p>
+
+  <div class="problem">
+    <p>Does it define an operator \(A\colon \ell^2 \to \ell^2\)? Try proving that \(Ax \in \ell^2\) for every \(x \in \ell^2\).</p>
+  </div>
+
+  <p>We will return to this question in Section 2.1.</p>
+
+  <p><strong>Where this matrix comes from:</strong> it is the Gram matrix \(\langle x^i, x^j\rangle\) of the functions \(x^0, x^1, x^2, \dots\) in \(L^2([0,1])\), because</p>
+
+  \[\int_0^1 x^i x^j\,dx = \frac{1}{i+j+1}\]
+
+  <p>(Here the indices \(i, j\) start with 0.)</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 1.5</p>
+</footer>
+
+</div>
+</body>
+</html>

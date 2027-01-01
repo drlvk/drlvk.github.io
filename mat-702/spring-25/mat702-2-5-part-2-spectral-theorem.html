@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 2.5, part 2 &mdash; Spectral theorem: proof and functional calculus</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Spectral theorem: proof and functional calculus</h1>
+  <p class="standfirst">Section 2.5, part 2. We finish the proof of the spectral theorem for self-adjoint compact operators, and use it to define functions of an operator.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#recap">Recap</a>
+  <a href="#proof">Proof</a>
+  <a href="#remarks">Remarks</a>
+  <a href="#functional-calculus">Functional calculus</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="recap">
+  <h2><span class="marker">2.5 &middot; Recall</span>What we know so far</h2>
+
+  <div class="card">
+    <p class="card-label">Spectral theorem</p>
+    <p>Suppose \(T \in \mathcal B(\mathcal H)\) is a self-adjoint compact operator. Then \[T = \sum_n \lambda_nP_n\]where \(\lambda_n\) are the distinct nonzero eigenvalues of \(T\), and \(P_n\) is the projection onto the eigenspace \(\ker(T - \lambda_nI)\). The series converges in the norm of \(\mathcal B(\mathcal H)\).</p>
+  </div>
+
+  <p>In particular, there are countably many eigenvalues, and if there are infinitely many of them, they converge to zero. Also, the eigenvalues are real, and the eigenspaces for nonzero eigenvalues are mutually orthogonal and finite-dimensional.</p>
+
+  <p>Progress so far:</p>
+
+  <ul>
+    <li><strong>Lemma 1:</strong> eigenvalues are real, eigenspaces are mutually orthogonal.</li>
+    <li><strong>Lemma 2:</strong> eigenspaces are reducing (even for normal operators).</li>
+    <li><strong>Lemma 3:</strong> eigenvalues exist: they include one of \(\pm\|T\|\).</li>
+  </ul>
+
+  <div class="problem">
+    <p>Recall why the eigenspaces of a normal operator are reducing.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Adjoint</span><span class="work">Let \(\mathcal M = \ker(A - \lambda I)\). By Lemma 2, \[\mathcal M = \ker(A^* - \overline\lambda I)\]so \(\mathcal M\) is invariant under \(A^*\).</span></li>
+        <li><span class="step">Complement</span><span class="work">If \(x \in \mathcal M^\perp\), then for all \(y \in \mathcal M\) we have \(A^*y \in \mathcal M\), hence \[\langle Ax, y\rangle = \langle x, A^*y\rangle = 0\]So \(Ax \in \mathcal M^\perp\).</span></li>
+      </ol>
+  <p>In general, if \(A^*\mathcal M \subseteq \mathcal M\), then \(A\mathcal M^\perp \subseteq \mathcal M^\perp\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="proof">
+  <h2><span class="marker">2.5 &middot; Proof</span>Proof of the spectral theorem</h2>
+
+  <p>Let \(T \in \mathcal B(\mathcal H)\) be a self-adjoint compact operator, not identically zero. The idea is to split off one eigenspace at a time.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 210" role="img" aria-label="A plane labeled M perp, and a line labeled M orthogonal to it. A vector x is the sum of x prime on the line and x double prime in the plane">
+      <polygon class="box" points="60,182 130,104 410,104 340,182"/>
+      <path class="helper" d="M215 14L215 138"/>
+      <path class="helper" d="M215 138L215 204"/>
+      <path class="axis" d="M215 138L313 73.3"/>
+      <path class="mark" d="M318 70L312.7 78.3L308.3 71.6z"/>
+      <path class="axis" d="M215 138L215 64"/>
+      <path class="mark" d="M215 58L219 67L211 67z"/>
+      <path class="axis" d="M215 138L312 149.3"/>
+      <path class="mark" d="M318 150L308.6 152.9L309.5 145z"/>
+      <path class="helper" d="M318 70L215 58"/>
+      <path class="helper" d="M318 70L318 150"/>
+      <circle class="dot" cx="215" cy="138" r="3.2"/>
+      <text class="label" x="226" y="24">M</text>
+      <text class="label" x="364" y="122">M⊥</text>
+      <text class="label-key" x="327" y="74">x</text>
+      <text class="label-key" x="205" y="62" style="text-anchor:end">x′</text>
+      <text class="label-key" x="324" y="164">x″</text>
+    </svg>
+    <figcaption>\(T\) multiplies \(x'\) by \(\lambda\), and maps \(x''\) to a vector in \(\mathcal M^\perp\).</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First eigenvalue</span><span class="work">By Lemma 3, \(T\) has an eigenvalue \(\lambda_1 = \pm\|T\|\). Its eigenspace is a finite-dimensional reducing subspace. So, if \(P_1\) is the projection onto this eigenspace, then \[T = P_1TP_1 + P_1^\perp TP_1^\perp\]\[= \lambda_1P_1 + P_1^\perp TP_1^\perp\]</span></li>
+        <li><span class="step">Repeat</span><span class="work">The operator \(R_1 = P_1^\perp TP_1^\perp\) is also compact and self-adjoint. If \(R_1 = 0\), stop. Otherwise replace \(T\) with \(R_1\) and repeat.</span></li>
+        <!-- ADDED: the class notes do not discuss why the eigenspaces of the remainder are eigenspaces of T. -->
+        <li><span class="step">Same eigenspaces</span><span class="work">If \(R_1x = \mu x\) with \(\mu \ne 0\), then \(x \in \operatorname{ran}P_1^\perp\), hence \(Tx = R_1x = \mu x\). Conversely, if \(Tx = \mu x\) with \(\mu \ne \lambda_1\), then \(x \perp \operatorname{ran}P_1\), and again \(R_1x = Tx\). So the eigenspaces that we find later are also eigenspaces of \(T\).</span></li>
+        <li><span class="step">Finite case</span><span class="work">If the process stops, we get a finite sum \(T = \sum_n\lambda_nP_n\).</span></li>
+        <li><span class="step">Infinite case</span><span class="work">Otherwise we have an infinite sequence of eigenspaces, with \(|\lambda_1| \ge |\lambda_2| \ge \cdots\) because \(\|P_1^\perp TP_1^\perp\| \le \|T\|\). Pick an ONB for each of them: together they form an orthonormal sequence \(\{e_k\}\), where \(Te_k = \mu_ke_k\) and \(\mu_k\) is one of the eigenvalues.</span></li>
+        <li><span class="step">Limit is zero</span><span class="work">If the eigenvalues did not tend to 0, there would be \(\epsilon &gt; 0\) such that \(|\mu_k| \ge \epsilon\) for all \(k\). Then for every finite sum \(x = \sum c_ke_k\) \[\|Tx\|^2 = \sum|c_k\mu_k|^2\]\[\ge \epsilon^2\sum|c_k|^2 = \epsilon^2\|x\|^2\]This is a lower bound on an infinite-dimensional subspace, which is impossible for a compact operator.</span></li>
+        <li><span class="step">Remainder</span><span class="work">After \(n\) steps the remainder \(R_n = T - \sum_{k=1}^n\lambda_kP_k\) has the norm \[\|R_n\| = |\lambda_{n+1}| \to 0\]So the series converges to \(T\) in the operator norm.</span></li>
+        <!-- ADDED: the sum includes all nonzero eigenvalues. -->
+        <li><span class="step">Nothing is missed</span><span class="work">If \(T\) had another nonzero eigenvalue, its eigenvector \(x\) would be orthogonal to all the ranges of \(P_n\), and then \(Tx = \sum_n\lambda_nP_nx = 0\), a contradiction.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="remarks">
+  <h2><span class="marker">2.5 &middot; Remarks</span>Remarks on the spectral theorem</h2>
+
+  <p>By putting the ONBs of each eigenspace together into an orthonormal sequence \(\{e_k\}\), we can write</p>
+
+  \[Tx = \sum_k\mu_k\langle x, e_k\rangle e_k\]
+
+  <p>where the sequence \(\{\mu_k\}\) consists of nonzero eigenvalues repeated according to their multiplicity.</p>
+
+  <div class="problem">
+    <p>Describe \(\ker T\) and \(\operatorname{ran}T\) using this formula.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Kernel</span><span class="work">\[\ker T = \{e_k : k \in \mathbb N\}^\perp\]</span></li>
+        <li><span class="step">Range</span><span class="work">\(\operatorname{ran}T\) consists of all sums \[\sum_k c_ke_k \quad\text{with}\quad \sum_k\mu_k^{-2}|c_k|^2 &lt; \infty\]because \(c_k = \mu_k\langle x, e_k\rangle\), where \(\langle x, e_k\rangle\) can be any sequence in \(\ell^2\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Convergence</h3>
+
+  <!-- CORRECTED: the class notes say "any convergent sequence of orthogonal vectors". -->
+  <p>The convergence is not necessarily absolute (the eigenvalues can tend to zero very slowly) but it is unconditional. Indeed, any convergent series of orthogonal vectors converges unconditionally.</p>
+
+  <ul>
+    <li>One gets absolute convergence if \(\sum_k|\mu_k| &lt; \infty\). Such operators are called <strong>trace class</strong>, because for them we have a notion of \(\operatorname{trace}(T) = \sum_k\mu_k\).</li>
+    <li>For comparison, \(T\) is Hilbert&ndash;Schmidt if and only if \(\sum_k|\mu_k|^2 &lt; \infty\), a weaker condition.</li>
+  </ul>
+
+  <p>(These characterizations apply to self-adjoint operators; for general operators the conditions for being trace class or Hilbert&ndash;Schmidt are not as simple.)</p>
+
+  <h3>Anti-self-adjoint operators</h3>
+
+  <p>If \(T\) is compact and <strong>anti-self-adjoint</strong>, meaning \(T^* = -T\), then the same theorem holds except the eigenvalues are imaginary. Indeed, \(iT\) is self-adjoint.</p>
+
+  <!-- ADDED: the class notes do not say on which functions the operators act. -->
+  <p><strong>Example:</strong> integration by parts, for periodic functions, says that</p>
+
+  \[\int f'\,\overline g = -\int f\,\overline{g'}\]
+
+  <p>So \(\langle Df, g\rangle = -\langle f, Dg\rangle\), where \(D\) is the derivative. This operator is not bounded on \(L^2\). But consider its inverse \(J\), which sends a function with mean zero to its antiderivative with mean zero. The same identity says</p>
+
+  \[\langle f', Jg'\rangle = -\langle Jf', g'\rangle\]
+
+  <p>So \(J\) is an anti-self-adjoint compact operator. On \([0, 1]\) its eigenfunctions are \(e^{2\pi inx}\), \(n \ne 0\), with the eigenvalues \(\dfrac{1}{2\pi in}\).</p>
+</section>
+
+<section id="functional-calculus">
+  <h2><span class="marker">2.5 &middot; Application</span>Functional calculus</h2>
+
+  <p>This is a brief look at section 2.7 in the book.</p>
+
+  <div class="card">
+    <p class="card-label">Functions of an operator</p>
+    <p>Suppose \(f\colon \mathbb R \to \mathbb R\) is a continuous function and \(T \in \mathcal B(\mathcal H)\) is compact and self-adjoint. Having \(T = \sum_n\lambda_nP_n\), we can define \[f(T) = f(0)P_{\ker T} + \sum_n f(\lambda_n)P_n\]</p>
+  </div>
+
+  <!-- ADDED: the class notes do not discuss the convergence of this series. -->
+  <p>If \(f(0) \ne 0\) and there are infinitely many eigenvalues, this series converges only pointwise, because its terms do not tend to 0 in norm. But the equivalent formula</p>
+
+  \[f(T) = f(0)I + \sum_n\bigl(f(\lambda_n) - f(0)\bigr)P_n\]
+
+  <p>has a series that converges in the operator norm, since \(f(\lambda_n) \to f(0)\).</p>
+
+  <p>If \(f, g\) are two such functions, then</p>
+
+  \[(f + g)(T) = f(T) + g(T)\]
+
+  \[(fg)(T) = f(T)g(T) = g(T)f(T)\]
+
+  <p>That is, we get a commutative subalgebra of \(\mathcal B(\mathcal H)\). It is much larger than the subalgebra generated by \(T\) in the &ldquo;algebraic&rdquo; way: that one corresponds to \(f\) being a polynomial.</p>
+
+  <h3>Examples</h3>
+
+  <!-- CORRECTED: the class notes have min(-s, 0) for the negative part. ADDED: the condition on T and p for the power. -->
+  <ul>
+    <li>\(f \equiv c\) gives \(f(T) = cI\).</li>
+    <li>\(f(s) = s^p\) gives \(f(T) = T^p\), which is used to define \(T^p\) for general \(p &gt; 0\) when all eigenvalues of \(T\) are nonnegative.</li>
+    <li>\(f(s) = \max(s, 0)\) and \(f(s) = \max(-s, 0)\) give \(T^+\) and \(T^-\), the <strong>positive and negative parts</strong> of \(T\). Note that \(T = T^+ - T^-\).</li>
+    <li>\(f(s) = |s|\) gives \(|T|\), the <strong>absolute value</strong> of \(T\): \[|T| = \sum_n|\lambda_n|P_n\]This is the same as \(T^+ + T^-\), and the same as \(\sqrt{T^2}\).</li>
+  </ul>
+
+  <div class="card">
+    <p class="card-label">Positive operator</p>
+    <p>A self-adjoint operator such that \(\langle Tx, x\rangle \ge 0\) for all \(x\) is called <strong>positive</strong>.</p>
+  </div>
+
+  <p>For compact operators, this is equivalent to all eigenvalues being nonnegative. The above shows how to write any compact self-adjoint operator as a difference of positive ones.</p>
+
+  <!-- ADDED: the formula for U. The class notes only have T = U|T|. -->
+  <p>We also get the <strong>polar decomposition</strong> \(T = U|T|\), similar to \(z = e^{i\theta}|z|\) for complex numbers. Here \(U\) is unitary: it is equal to \(-I\) on the eigenspaces with \(\lambda_n &lt; 0\), and to \(I\) on their orthogonal complement.</p>
+
+  <h3>Without compactness</h3>
+
+  <p>The functional calculus can be developed without the assumption of compactness, using a more general form of the spectral theorem. This leads to constructions such as \(|A| = \sqrt{A^*A}\) for a general \(A \in \mathcal B(\mathcal H)\).</p>
+
+  <p>In the general form of the theorem, the sum \(\sum\lambda_nP_n\) is replaced by an integral \(\int\lambda\,dE(\lambda)\). To see the connection, let \(E_n = P_1 + \cdots + P_n\). Then \(P_n = E_n - E_{n-1}\) is the increment of \(E_n\), and the sum looks like \(\sum\lambda_n\,dE_n\).</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 2.5, part 2</p>
+</footer>
+
+</div>
+</body>
+</html>

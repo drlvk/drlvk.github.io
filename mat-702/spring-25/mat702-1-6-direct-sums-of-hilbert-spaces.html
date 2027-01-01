@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 1.6 &mdash; Direct sums of Hilbert spaces</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Direct sums of Hilbert spaces</h1>
+  <p class="standfirst">Section 1.6. How to form a new Hilbert space from two or more given spaces, in reverse to orthogonal decomposition. First, a warm-up about linear independence and infinite sums.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#warm-up">Warm-up</a>
+  <a href="#independent">Independence</a>
+  <a href="#two">Two spaces</a>
+  <a href="#decomposition">Orthogonal decomposition</a>
+  <a href="#infinite">Infinitely many spaces</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="warm-up">
+  <h2><span class="marker">1.6 &middot; Warm-up</span>Can a sum of linearly independent vectors be zero?</h2>
+
+  <p>This is a short section which describes how a new Hilbert space can be formed from two or more given spaces. The process is a reversal of orthogonal decomposition. We begin with a question that follows up on Section 1.4.</p>
+
+  <div class="problem">
+    <p>If \(\{x_n\}\) are linearly independent vectors in a Hilbert space, and the series \(\sum_{n=1}^\infty x_n\) converges, can its sum be \(0\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">If orthogonal</span><span class="work">No, because \[\Bigl\langle \sum_{n=1}^\infty x_n, x_m\Bigr\rangle = \|x_m\|^2 \ne 0\]</span></li>
+        <li><span class="step">In general</span><span class="work">Yes. Let \(x_1 = e_1\), and \[x_n = \frac{e_n}{n} - \frac{e_{n-1}}{n-1} \quad \text{when } n &gt; 1\]That is, \[x_1 = (1, 0, 0, 0, \dots)\]\[x_2 = (-1, \tfrac12, 0, 0, \dots)\]\[x_3 = (0, -\tfrac12, \tfrac13, 0, \dots)\]\[x_4 = (0, 0, -\tfrac13, \tfrac14, \dots)\]</span></li>
+        <!-- ADDED: the formula for the partial sums and the reason for linear independence. -->
+        <li><span class="step">Check</span><span class="work">\[x_1 + \dots + x_n = \frac{e_n}{n} \to 0\]The vectors are linearly independent, because \(x_n\) is the first one with a nonzero \(n\)-th entry.</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 390 140" role="img" aria-label="A chain of arrows x sub 1, x sub 2, x sub 3, x sub 4 and so on, that starts at 0 and gradually returns to 0">
+      <path class="axis" d="M70 34L314 34"/>
+      <path class="mark" d="M320 34L311 38L311 30z"/>
+      <path class="axis" d="M320 34L175.8 112.6"/>
+      <path class="mark" d="M170.6 115.4L176.6 107.6L180.4 114.6z"/>
+      <path class="axis" d="M170.6 115.4L130 104.9"/>
+      <path class="mark" d="M124.2 103.4L133.9 101.8L131.9 109.5z"/>
+      <path class="axis" d="M124.2 103.4L110.1 94.3"/>
+      <path class="mark" d="M105 91.1L114.7 92.6L110.4 99.3z"/>
+      <path class="helper" d="M105 91.1L95.1 82L89.3 75.3L85.5 70.2L82.8 66.2"/>
+      <path class="helper" d="M82.8 66.2L70 34"/>
+      <circle class="dot" cx="70" cy="34" r="3.6"/>
+      <text class="label-soft" x="56" y="30">0</text>
+      <text class="label-key" x="195" y="26">x</text>
+      <text class="label-key sub" x="201.5" y="30">1</text>
+      <text class="label-key" x="257.3" y="88.7">x</text>
+      <text class="label-key sub" x="263.8" y="92.7">2</text>
+      <text class="label-key" x="155.4" y="123.4">x</text>
+      <text class="label-key sub" x="161.9" y="127.4">3</text>
+      <text class="label-key" x="116.6" y="114.2">x</text>
+      <text class="label-key sub" x="123.1" y="118.2">4</text>
+    </svg>
+    <figcaption>The partial sums \(x_1 + \dots + x_n\) return to 0.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>So, &ldquo;linearly independent&rdquo; is not a very useful notion for an infinite sequence of vectors in analysis.</p>
+</section>
+
+<section id="independent">
+  <h2><span class="marker">1.6 &middot; Definition</span>Independence for infinite sums</h2>
+
+  <!-- CORRECTED: the class notes call this property "basic sequence". The standard meaning of that term is a Schauder basis of its closed linear span,
+       which is stronger: both non-orthogonal examples below have the property defined here, but they are not basic sequences. -->
+  <div class="card">
+    <p class="card-label">Replacement</p>
+    <p>A sequence \(\{x_n\}\) is called <strong>&omega;-independent</strong> if the only possible coefficients in \[\sum_{n=1}^\infty a_n x_n = 0\]are zeroes.</p>
+  </div>
+
+  <p>The notion makes sense in any space with a norm; it does not require an inner product.</p>
+
+  <p>For example, any sequence of mutually orthogonal nonzero vectors has this property.</p>
+
+  <div class="problem">
+    <p>The non-orthogonal sequence \(\{e_n + e_{n+1} : n = 1, 2, \dots\}\) in \(\ell^2\) is also &omega;-independent. Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose that \(\sum a_n(e_n + e_{n+1}) = 0\). The first coordinate of the sum is \(a_1\), so \(a_1 = 0\). The second one is \(a_1 + a_2\), so \(a_2 = 0\). And so on.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What about \(\{1, x, x^2, \dots\}\) in \(L^2([0,1])\)? Can we have \(\sum_{n=0}^\infty a_n x^n = 0\) when not all coefficients are zero?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Norms</span><span class="work">\[\|x^n\| = \sqrt{\int_0^1 x^{2n}\,dx} = \frac{1}{\sqrt{2n+1}}\]</span></li>
+        <li><span class="step">Coefficients</span><span class="work">The terms of a convergent series tend to 0, so \[\frac{|a_n|}{\sqrt{2n+1}} \to 0\]Hence \(\sum a_n z^n\) converges uniformly when \(|z| &lt; r &lt; 1\).</span></li>
+        <li><span class="step">First nonzero</span><span class="work">If \(a_k\) is the first nonzero coefficient, then \[\sum_{n=0}^\infty a_n z^n = a_k z^k\Bigl(1 + \sum_{n&gt;k}\frac{a_n}{a_k}z^{n-k}\Bigr)\]This is not 0 when \(z \ne 0\) is small. So the answer is no: the functions are &omega;-independent.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Is this enough for a basis?</h3>
+
+  <p>If an &omega;-independent sequence is maximal, then any vector not in the sequence can be written in the form \(\sum_{n=1}^\infty a_n x_n\), which is what we want a basis to do (this would be a Schauder basis).</p>
+
+  <div class="problem">
+    <p>Can we use Zorn&rsquo;s lemma to get a maximal sequence of this kind?</p>
+  </div>
+
+  <!-- ADDED: the class notes ask this question but do not answer it. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Obstacle</span><span class="work">Not directly. Zorn&rsquo;s lemma needs an upper bound for every chain, and the union of a chain may fail to be &omega;-independent.</span></li>
+        <li><span class="step">Example</span><span class="work">Take the vectors \(x_n\) from the warm-up. The finite sets \(\{x_1, \dots, x_n\}\) are linearly independent and form a chain. But their union is not &omega;-independent, because \(\sum x_n = 0\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ADDED: relation to the standard term. -->
+  <div class="note">
+    <p class="card-label">Terminology</p>
+    <p>A sequence is called <strong>basic</strong> if it is a Schauder basis of its closed linear span. This is a stronger property. For example, \(\{e_n + e_{n+1}\}\) has a dense span in \(\ell^2\), but \(e_1\) cannot be written as \(\sum a_n(e_n + e_{n+1})\): we would need \(a_n = (-1)^{n-1}\), and then the series diverges. The functions \(1, x, x^2, \dots\) give another example: see the end of Section 1.4.</p>
+  </div>
+</section>
+
+<section id="two">
+  <h2><span class="marker">1.6 &middot; Definition</span>Direct sum of two Hilbert spaces</h2>
+
+  <p>The definition of the <strong>direct sum</strong> \(\mathcal H \oplus \mathcal K\) of two Hilbert spaces is a four-step process:</p>
+
+  <ol>
+    <li>define it as a set;</li>
+    <li>define vector space structure;</li>
+    <li>define an inner product;</li>
+    <li>verify completeness.</li>
+  </ol>
+
+  <p>The steps are easy.</p>
+
+  <div class="card">
+    <p class="card-label">Direct sum</p>
+    <ul class="keys">
+      <li><strong>Set:</strong> the elements of \(\mathcal H \oplus \mathcal K\) are ordered pairs \((x, y)\) with \(x \in \mathcal H\) and \(y \in \mathcal K\).</li>
+      <li><strong>Vector space structure:</strong> addition and scalar multiplication are component-wise, for example \[(x, y) + (z, w) = (x + z, y + w)\]</li>
+      <li><strong>Inner product:</strong> the <strong>sum</strong> of inner products on \(\mathcal H\) and \(\mathcal K\), \[\langle (x, y), (z, w)\rangle = \langle x, z\rangle + \langle y, w\rangle\]</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Why do the Cauchy sequences in \(\mathcal H \oplus \mathcal K\) converge?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Norm</span><span class="work">\[\|(x, y)\| = \sqrt{\|x\|^2 + \|y\|^2}\]So being convergent, or being Cauchy, are properties that can be checked component-wise.</span></li>
+        <li><span class="step">Components</span><span class="work">If \((x_n, y_n)\) is Cauchy in \(\mathcal H \oplus \mathcal K\), then \((x_n)\) is Cauchy in \(\mathcal H\), and so \(x_n \to x\) in \(\mathcal H\). Also, \(y_n \to y\) in \(\mathcal K\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">\((x_n, y_n) \to (x, y)\) in \(\mathcal H \oplus \mathcal K\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="decomposition">
+  <h2><span class="marker">1.6 &middot; Theorem</span>Direct sum and orthogonal decomposition</h2>
+
+  <p>The direct sum \(\mathcal H \oplus \mathcal K\) has notable subspaces:</p>
+
+  <ul>
+    <li>\(\widetilde{\mathcal H} = \{(x, 0) : x \in \mathcal H\}\) is a subspace isomorphic to \(\mathcal H\);</li>
+    <li>\(\widetilde{\mathcal K} = \{(0, y) : y \in \mathcal K\}\) is a subspace isomorphic to \(\mathcal K\).</li>
+  </ul>
+
+  <p>They are orthogonal complements of each other. Indeed,</p>
+
+  \[\langle (u, v), (x, 0)\rangle = \langle u, x\rangle\]
+
+  <p>is zero for all \(x \in \mathcal H\) if and only if \(u = 0\). So \(\widetilde{\mathcal H}^\perp = \widetilde{\mathcal K}\).</p>
+
+  <div class="problem">
+    <p>If \(\mathcal M\) and \(\mathcal N\) are two subspaces of \(\mathcal H\), we have a natural map from \(\mathcal M \oplus \mathcal N\) to \(\mathcal H\) given by \((x, y) \mapsto x + y\). When is this map an isomorphism?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Answer</span><span class="work">If and only if the two subspaces are orthogonal and span \(\mathcal H\). In other words, \(\mathcal N = \mathcal M^\perp\).</span></li>
+        <li><span class="step">Necessary</span><span class="work">By the above, we must have \(\mathcal M \perp \mathcal N\). And \(\mathcal M + \mathcal N = \mathcal H\) is necessary for the map to be onto.</span></li>
+        <li><span class="step">Sufficient</span><span class="work">\[\langle (x_1, y_1), (x_2, y_2)\rangle\]\[= \langle x_1, x_2\rangle + \langle y_1, y_2\rangle\]\[= \langle x_1 + y_1, x_2 + y_2\rangle\]because \(\mathcal M \perp \mathcal N\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p><strong>Example:</strong> \(L^2([0,1])\) has subspaces formed by functions that vanish on the left or right half of the interval. Their direct sum is isomorphic to \(L^2([0,1])\). In general, if \(a &lt; b &lt; c\), then</p>
+
+  \[L^2([a,b]) \oplus L^2([b,c]) \cong L^2([a,c])\]
+</section>
+
+<section id="infinite">
+  <h2><span class="marker">1.6 &middot; Definition</span>Direct sum with infinitely many terms</h2>
+
+  <p>Direct sums of finitely many spaces are defined in the same way: \(\mathcal H_1 \oplus \mathcal H_2 \oplus \cdots \oplus \mathcal H_n\). One may write \(\bigoplus_{k=1}^n \mathcal H_k\) for such a sum.</p>
+
+  <p>How to define \(\mathcal H = \bigoplus_{n=1}^\infty \mathcal H_n\), the sum of an infinite sequence of Hilbert spaces? It is necessary to change the first step of the definition: not all elements of the Cartesian product of these sets qualify to be in the direct sum \(\mathcal H\).</p>
+
+  <div class="card">
+    <p class="card-label">Infinite direct sum</p>
+    <ul class="keys">
+      <li><strong>Set:</strong> the elements of \(\mathcal H\) are sequences \(\{x_n\}\) such that \(x_n \in \mathcal H_n\) for each \(n\), and \[\sum_{n=1}^\infty \|x_n\|^2 &lt; \infty\]</li>
+      <li><strong>Vector space structure:</strong> addition and scalar multiplication are component-wise, as for finite sums.</li>
+      <li><strong>Inner product:</strong> the (infinite) <strong>sum</strong> of inner products on \(\mathcal H_n\), \[\langle \{x_n\}, \{z_n\}\rangle = \sum_{n=1}^\infty \langle x_n, z_n\rangle\]</li>
+    </ul>
+  </div>
+
+  <p>This sum converges by the Cauchy&ndash;Schwarz inequality:</p>
+
+  \[|\langle x_n, z_n\rangle| \le \|x_n\|\,\|z_n\| \le \frac{\|x_n\|^2 + \|z_n\|^2}{2}\]
+
+  <h3>Examples</h3>
+
+  <ul>
+    <li>The space \(\ell^2\) is the direct sum of this kind with \(\mathcal H_n = \mathbb C\) for all \(n\).</li>
+    <li>The elements of \(\mathbb C \oplus \mathbb C^2 \oplus \mathbb C^3 \oplus \cdots\) are sequences of vectors \(x_n \in \mathbb C^n\) such that \(\sum \|x_n\|^2 &lt; \infty\).</li>
+    <li>\(\bigoplus_{n=1}^\infty L^2([n-1, n]) = L^2([0, \infty))\), because \[\sum_{n=1}^\infty \int_{n-1}^n |f|^2 = \int_0^\infty |f|^2\]</li>
+  </ul>
+
+  <h3>Completeness</h3>
+
+  <p>The proof of completeness is more difficult: it follows the same logic as the proof of completeness of \(L^2\) in Section 1.1. Summation over \(n\) replaces integration.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Setup</span><span class="work">Let \((x_k)\) be a Cauchy sequence in \(\mathcal H\). Write \(x_k(n) \in \mathcal H_n\) for the components of \(x_k\), so that \(\sum_n \|x_k(n)\|^2 &lt; \infty\). We can assume that \[\|x_k - x_{k+1}\| &lt; 2^{-k}\]</span></li>
+        <li><span class="step">Components</span><span class="work">For every \(n\), the sequence \(x_k(n)\) is Cauchy in \(\mathcal H_n\), so \(x_k(n) \to L_n \in \mathcal H_n\) as \(k \to \infty\).</span></li>
+        <li><span class="step">Goal</span><span class="work">We need \[\sum_{n=1}^\infty \|x_k(n) - L_n\|^2 \to 0 \quad \text{as } k \to \infty\]Then \(L = (L_1, L_2, \dots) \in \mathcal H\) is the limit of \(x_k\).</span></li>
+        <li><span class="step">Majorant</span><span class="work">Let \[g(n) = \|x_1(n)\|\]\[{}+ \sum_{k=1}^\infty \|x_k(n) - x_{k+1}(n)\|\]Then \(\|x_k(n)\| \le g(n)\) and \(\|L_n\| \le g(n)\), so \[\|x_k(n) - L_n\|^2 \le 4g(n)^2\]</span></li>
+        <!-- ADDED: why the majorant is summable. -->
+        <li><span class="step">Summable</span><span class="work">As in Section 1.1, the norm of \(g\) in \(\ell^2\) is at most \(\|x_1\| + \sum 2^{-k} = \|x_1\| + 1\). So \(\sum_n g(n)^2 &lt; \infty\), and \(\sum_n \|L_n\|^2 &lt; \infty\).</span></li>
+        <li><span class="step">Dominated convergence</span><span class="work">The goal follows from the Dominated Convergence Theorem for sums.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 1.6</p>
+</footer>
+
+</div>
+</body>
+</html>

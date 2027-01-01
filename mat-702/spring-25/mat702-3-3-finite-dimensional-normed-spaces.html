@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 3.3 &mdash; Finite-dimensional normed spaces</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Finite-dimensional normed spaces</h1>
+  <p class="standfirst">Section 3.3. All norms on a finite-dimensional space are equivalent. What follows from this, and how to measure the difference between norms.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#equivalence">Equivalence</a>
+  <a href="#proof">Proof</a>
+  <a href="#corollaries">Corollaries</a>
+  <a href="#banach-mazur">Banach&ndash;Mazur distance</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="equivalence">
+  <h2><span class="marker">3.3 &middot; Theorem</span>All norms are equivalent</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Any two norms on a finite-dimensional space \(X\) are <strong>equivalent</strong>, meaning that there exist constants \(0 &lt; c, C &lt; \infty\) such that \[c\|x\| \le \|x\|_* \le C\|x\| \quad \text{for all } x \in X\]</p>
+  </div>
+
+  <p>In other words, the identity map \(I\colon (X, \|\cdot\|) \to (X, \|\cdot\|_*)\) is an isomorphism. The best constants here are</p>
+
+  \[C = \sup_{\|x\| = 1}\|x\|_*, \quad c = \inf_{\|x\| = 1}\|x\|_*\]
+
+  <p><strong>Example</strong> of equivalent norms, on an infinite-dimensional space \(L^2[0, 1]\):</p>
+
+  \[\|f\|_* = \Bigl(\int_0^1|f(x)|^2e^x\,dx\Bigr)^{1/2}\]
+
+  <p>Since \(1 \le e^x \le e\), we have</p>
+
+  \[\|f\|_2 \le \|f\|_* \le \sqrt e\,\|f\|_2\]
+
+  <h3>Why is this not obvious?</h3>
+
+  <!-- CORRECTED: the class notes assume that the two norms define the same topology. To use compactness of the unit ball, we need this to be the usual topology. -->
+  <p>If we assume that these norms define the usual topology of \(\mathbb C^n\), the result follows easily: a norm attains its maximum on the closed unit ball of the other norm, which is compact.</p>
+
+  <p>But we do not make that assumption. (Of course, eventually it turns out that the norms indeed define the same topology.)</p>
+
+  <div class="problem">
+    <p>We can try to avoid the issue by using \(\|x\|_m = \|x\| + \|x\|_*\), which is also a norm. What goes wrong?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Continuity</span><span class="work">Both norms are continuous with respect to \(\|\cdot\|_m\), because \[\bigl|\|x\| - \|y\|\bigr| \le \|x - y\| \le \|x - y\|_m\]and the same holds for \(\|\cdot\|_*\).</span></li>
+        <li><span class="step">Extreme values</span><span class="work">So we would like to take the maximum and minimum of each norm on the set \[S = \{x : \|x\|_m = 1\}\]</span></li>
+        <li><span class="step">Compactness</span><span class="work">But is \(S\) compact with respect to \(\|\cdot\|_m\)? This is not clear.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="proof">
+  <h2><span class="marker">3.3 &middot; Proof</span>Proof of equivalence</h2>
+
+  <p>It suffices to prove that any norm on \(\mathbb C^n\) is equivalent to the \(\infty\)-norm</p>
+
+  \[\|x\|_\infty = \max(|x_1|, \dots, |x_n|)\]
+
+  <p>Indeed, by choosing a basis in \(X\) we can identify the elements of \(X\) with the vectors of their coefficients. (Scalars may be real as well.)</p>
+
+  <p>Let \(\{e_k\}\) be the standard basis of \(\mathbb C^n\), and let \(\|\cdot\|_u\) be any norm.</p>
+
+  <div class="card">
+    <p class="card-label">Upper bound</p>
+    <p>\[\|x\|_u \le C\|x\|_\infty, \quad C = \sum_{k=1}^n\|e_k\|_u\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Since \(x = \sum x_ke_k\), the triangle inequality implies \[\|x\|_u \le \sum_{k=1}^n|x_k|\,\|e_k\|_u \le C\|x\|_\infty\]</p>
+
+    </div>
+  </details>
+
+  <p>Therefore, any open set in the topology induced by the \(u\)-norm is also open in the topology of the \(\infty\)-norm:</p>
+
+  \[\{y : \|x - y\|_u &lt; r\}\]
+
+  \[\supset \{y : \|x - y\|_\infty &lt; r/C\}\]
+
+  <figure class="fig">
+    <svg viewBox="0 0 452 222" role="img" aria-label="A curved region labeled u-open. Inside it there is a round neighborhood of a point, and inside of that a smaller square neighborhood of the same point">
+      <path class="curve" d="M92 168C66 138 78 92 112 92C140 92 148 112 180 92C214 70 236 40 286 34C340 28 386 60 384 104C382 148 330 164 288 150C254 140 240 158 214 176C178 200 120 200 92 168z"/>
+      <circle class="curve-2" cx="300" cy="98" r="44"/>
+      <rect class="box" x="277" y="75" width="46" height="46"/>
+      <circle class="dot" cx="300" cy="98" r="3.2"/>
+      <text class="label" x="120" y="148">open in u-norm</text>
+      <path class="helper" d="M345 98L396 140"/>
+      <text class="label" x="384" y="156">u-ball</text>
+      <path class="helper" d="M312 76L372 24"/>
+      <text class="label" x="376" y="24">∞-ball</text>
+    </svg>
+    <figcaption>Every \(u\)-neighborhood of a point contains its \(\infty\)-neighborhood.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Lower bound</p>
+    <p>There is a constant \(M\) such that \[\|x\|_\infty \le M\|x\|_u\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Contradiction</span><span class="work">Suppose there is no such \(M\). Then there is a sequence \(v_j\) with \(\infty\)-norm equal to \(1\), which converges to \(0\) in the \(u\)-norm.</span></li>
+        <li><span class="step">Subsequence</span><span class="work">Let \(v_j(k)\) be the \(k\)th coefficient of \(v_j\). These are bounded by \(1\), so by passing to a subsequence we can make them converge: \[v_j(k) \to a(k), \quad k = 1, \dots, n\]Not all of the numbers \(a(k)\) are zero. Indeed, \(\max_k|a(k)| = 1\).</span></li>
+        <li><span class="step">Limit</span><span class="work">It follows that \(v_j \to \sum_ka(k)e_k\) in the \(\infty\)-norm, hence in the \(u\)-norm. But \(v_j \to 0\) in the \(u\)-norm. This means \[\sum_ka(k)e_k = 0\]which is a contradiction.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="corollaries">
+  <h2><span class="marker">3.3 &middot; Corollaries</span>Corollaries</h2>
+
+  <div class="card">
+    <p class="card-label">Corollaries</p>
+    <ol>
+<li>Every finite-dimensional normed space is complete.</li>
+<li>Every finite-dimensional linear manifold in a normed space is closed.</li>
+<li>Every linear operator with finite-dimensional domain is bounded and compact.</li>
+<li>Every <strong>bounded</strong> linear operator with finite-dimensional range is compact.</li>
+</ol>
+  </div>
+
+  <p>As before, an operator is compact if the closure of the image of the unit ball is compact.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Complete</span><span class="work">This is true for the \(\infty\)-norm on \(\mathbb C^n\), and equivalent norms have the same Cauchy sequences and the same convergent sequences.</span></li>
+        <li><span class="step">Closed</span><span class="work">If \(x_n \in \mathcal M\) and \(x_n \to x\), then \(\{x_n\}\) is a Cauchy sequence, so it has a limit in \(\mathcal M\). Hence \(x \in \mathcal M\).</span></li>
+        <li><span class="step">Finite domain</span><span class="work">If \(T\colon \mathbb C^n \to Y\), then the triangle inequality implies \[\|Tx\| \le \|x\|_\infty\sum_{k=1}^n\|Te_k\|\]So \(T\) is bounded. The closed unit ball in a finite-dimensional space is compact, hence its image is compact.</span></li>
+        <!-- CORRECTED: the class notes say that the image itself is closed. -->
+        <li><span class="step">Finite range</span><span class="work">The closure of the image of the unit ball is a closed and bounded set in a finite-dimensional space.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Are there unbounded linear operators with a finite-dimensional range?</p>
+  </div>
+
+  <!-- ADDED: a concrete example. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes, for example unbounded linear functionals \(X \to \mathbb C\). One of them is \(f(x) = \sum_kx_k\) on the space \(c_{00}\) with the \(\ell^2\) norm. Indeed, the vector with \(n\) coordinates equal to \(\frac1n\) has norm \(\frac{1}{\sqrt n}\), but \(f\) sends it to \(1\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="banach-mazur">
+  <h2><span class="marker">3.3 &middot; Definition</span>Banach&ndash;Mazur distance</h2>
+
+  <p>Even when norms are equivalent, it is still interesting to consider how different they are &ldquo;in shape&rdquo;.</p>
+
+  <div class="card">
+    <p class="card-label">Banach&ndash;Mazur distance</p>
+    <p>The <strong>Banach&ndash;Mazur distance</strong> between isomorphic normed spaces \(X, Y\) is \[d_{BM}(X, Y) = \inf\|T\|\,\|T^{-1}\|\]where the infimum is taken over all isomorphisms \(T\colon X \to Y\).</p>
+  </div>
+
+  <p>Note that \(\|T\|\,\|T^{-1}\|\) is the ratio of the norm of \(T\) to its (best) lower bound. By considering compositions \(X \to Y \to Z\), we get</p>
+
+  \[d_{BM}(X, Z) \le d_{BM}(X, Y)\,d_{BM}(Y, Z)\]
+
+  <p>(One can take the logarithm to make this a metric, but it&rsquo;s more of a distraction.)</p>
+
+  <p>Let \(\ell^p_n\) be the space \(\mathbb C^n\) with the \(\ell^p\) norm.</p>
+
+  <div class="problem">
+    <p>What can we say about the Banach&ndash;Mazur distance between \(\ell^p_n\) and \(\ell^q_n\) for various \(p\) and \(q\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- CORRECTED: the second case is written as p >= q in the class notes. -->
+        <li><span class="step">Try the identity</span><span class="work">Let \(T = I\). We will show that \[\|I\|_{\ell^p_n\to\ell^q_n} = \begin{cases}n^{1/q - 1/p} &amp; \text{if } p &gt; q\\ 1 &amp; \text{if } p \le q\end{cases}\]</span></li>
+        <li><span class="step">First case</span><span class="work">If \(p &gt; q\), then H&ouml;lder&rsquo;s inequality says \[\sum|x_k|^q\cdot 1 \le \Bigl(\sum|x_k|^p\Bigr)^{q/p}n^{1 - q/p}\]Hence \(\|x\|_q \le n^{1/q - 1/p}\|x\|_p\). Equality is attained by \((1, 1, \dots, 1)\).</span></li>
+        <li><span class="step">Second case</span><span class="work">If \(p \le q\), take \(x\) with \(\|x\|_p = 1\). Then \(|x_k| \le 1\) for all \(k\), and so \[\sum|x_k|^q \le \sum|x_k|^p = 1\]Hence \(\|x\|_q \le 1\). Equality is attained by \(e_1\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">The product of the norms of \(I\) and \(I^{-1}\) is \(n^{|1/p - 1/q|}\). Therefore, \[d_{BM}(\ell^p_n, \ell^q_n) \le n^{|1/p - 1/q|}\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ADDED: the case when p and q are on the same side of 2. -->
+  <p>This is an equality if one of \(p, q\) is \(2\), and more generally, if \(p, q\) are both in \([1, 2]\) or both in \([2, \infty]\). But it is not an equality in general.</p>
+
+  <div class="problem">
+    <p>Show that \(d_{BM}(\ell^1_2, \ell^\infty_2) = 1\) when the scalars are real. What about complex scalars?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Isometry</span><span class="work">Let \(T(x_1, x_2) = (x_1 + x_2, x_1 - x_2)\). For real numbers \[\max|x_1 \pm x_2| = |x_1| + |x_2|\]so \(T\) is an isometry from \(\ell^1_2\) onto \(\ell^\infty_2\). In the picture of unit balls, both are squares.</span></li>
+        <!-- CORRECTED: the class notes state that the distance is 1 for the spaces defined with complex scalars. -->
+        <li><span class="step">Complex scalars</span><span class="work">Now \(T\) is not an isometry: it sends \((1, i)\) to \((1 + i, 1 - i)\). But we still have \[\max|x_1 \pm x_2|^2 \ge |x_1|^2 + |x_2|^2\]\[\ge \tfrac12\bigl(|x_1| + |x_2|\bigr)^2\]Therefore, \(d_{BM}(\ell^1_2, \ell^\infty_2) \le \sqrt2\). This is less than \(2\), which we got from the identity map.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>For complex scalars, use the discrete Fourier transform to show that \(d_{BM}(\ell^1_n, \ell^\infty_n) \le \sqrt n\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: this exercise is not in the class notes. -->
+        <li><span class="step">Forward</span><span class="work">Let \(F\) be the matrix with the entries \(e^{2\pi ijk/n}\). Since their absolute value is \(1\), we have \(\|Fx\|_\infty \le \|x\|_1\).</span></li>
+        <li><span class="step">Inverse</span><span class="work">The matrix \(n^{-1/2}F\) is unitary, hence \(\|F^{-1}y\|_2 = n^{-1/2}\|y\|_2\). So \[\|F^{-1}y\|_1 \le \sqrt n\,\|F^{-1}y\|_2\]\[= \|y\|_2 \le \sqrt n\,\|y\|_\infty\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Recent results</h3>
+
+  <!-- ADDED: recent results, checked in January 2027. -->
+  <p>The exact values of these distances are still being studied.</p>
+
+  <ul>
+    <li>For complex scalars, it is conjectured that \(d_{BM}(\ell^1_n, \ell^\infty_n) = \sqrt n\) for all \(n\). In 2026 this was <a href="https://arxiv.org/abs/2602.12868">proved for</a> \(n = 2\) and \(n = 3\). So the value for \(n = 2\) is \(\sqrt2\).</li>
+    <li>For real scalars, the distance \(d_{BM}(\ell^1_n, \ell^\infty_n)\) also has the order of \(\sqrt n\), but its exact value is known only for \(n \le 4\). It is \(1\) when \(n = 2\), \(\frac95\) when \(n = 3\), and \(2\) when \(n = 4\). The last two values were <a href="https://arxiv.org/abs/2305.06427">found in 2023</a>.</li>
+    <li>How far can an \(n\)-dimensional real normed space be from \(\ell^\infty_n\)? Two preprints from 2026 give an <a href="https://arxiv.org/abs/2608.21112">upper bound</a> \(2n^{2/3}\) and a <a href="https://arxiv.org/abs/2610.36917">lower bound</a> \(cn^{2/3}/(\log n)^{5/6}\) for the largest distance, where \(c &gt; 0\) is a constant. So the power of \(n\) here is \(\frac23\).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 3.3</p>
+</footer>
+
+</div>
+</body>
+</html>

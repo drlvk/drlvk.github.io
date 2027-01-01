@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 4.3, part 2 &mdash; Separation theorems</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Separation theorems</h1>
+  <p class="standfirst">Section 4.3, part 2. When can two disjoint convex sets be separated by a hyperplane?</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#introduction">Introduction</a>
+  <a href="#examples">Examples</a>
+  <a href="#separated">Separated sets</a>
+  <a href="#minkowski">Minkowski functional</a>
+  <a href="#open-point">Open set and point</a>
+  <a href="#open-set">Open set and set</a>
+  <a href="#closed-compact">Closed and compact</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="introduction">
+  <h2><span class="marker">4.3 &middot; Introduction</span>Geometric consequences of the Hahn&ndash;Banach theorem</h2>
+
+  <p>Using the Hahn&ndash;Banach theorem in the context of LCS, we can obtain several <strong>separation theorems</strong>, which say that under some conditions, disjoint convex sets can be separated by an affine hyperplane. As in part 1, the scalars are real.</p>
+
+  <div class="card">
+    <p class="card-label">Affine hyperplane</p>
+    <p>A level set \(\{f = a\}\) of a nonconstant continuous linear functional \(f\). It separates the half-spaces \(\{f &lt; a\}\) and \(\{f &gt; a\}\).</p>
+  </div>
+
+  <p>This may sound like a minor observation but it is key for understanding weak topologies later in Chapter 5. For example: although open balls are <strong>not</strong> weakly open, closed balls are weakly closed. Separation theorems are necessary to prove such things.</p>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">4.3 &middot; Examples</span>Examples of convex sets</h2>
+
+  <div class="card">
+    <p class="card-label">Supporting hyperplane</p>
+    <p>Let \(x_0\) be a boundary point of a convex set \(K\). A <strong>supporting hyperplane</strong> of \(K\) at \(x_0\) is a level set \(\{f = f(x_0)\}\), where \(f\) is a nonconstant continuous linear functional such that \(f \ge f(x_0)\) on \(K\).</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 192" role="img" aria-label="A convex set with a round part and a corner. At a point of the round part there is one supporting line. At the corner there are several">
+      <path class="box" d="M213.9 47.6L210.6 46.1L207.2 44.8L203.7 43.8L200.1 43L196.5 42.4L192.8 42.1L189.2 42L185.5 42.2L181.9 42.6L178.3 43.3L174.8 44.2L171.3 45.3L167.9 46.7L164.7 48.3L161.5 50.1L158.5 52.2L155.6 54.4L152.8 56.8L150.3 59.4L147.9 62.2L145.7 65.1L143.7 68.2L141.9 71.4L140.4 74.7L139.1 78.1L138 81.6L137.1 85.1L136.5 88.7L136.1 92.4L136 96L136.1 99.6L136.5 103.3L137.1 106.9L138 110.4L139.1 113.9L140.4 117.3L141.9 120.6L143.7 123.8L145.7 126.9L147.9 129.8L150.3 132.6L152.8 135.2L155.6 137.6L158.5 139.8L161.5 141.9L164.7 143.7L167.9 145.3L171.3 146.7L174.8 147.8L178.3 148.7L181.9 149.4L185.5 149.8L189.2 150L192.8 149.9L196.5 149.6L200.1 149L203.7 148.2L207.2 147.2L210.6 145.9L213.9 144.4L312 96z"/>
+      <path class="curve" d="M108.8 108.8L188.5 13.8"/>
+      <path class="curve" d="M312 152L312 40"/>
+      <path class="curve" d="M292.8 148.6L331.2 43.4"/>
+      <path class="curve" d="M331.2 148.6L292.8 43.4"/>
+      <circle class="dot" cx="148.6" cy="61.3" r="3.6"/>
+      <circle class="dot" cx="312" cy="96" r="3.6"/>
+      <text class="label" x="196" y="101" style="text-anchor:middle">K</text>
+    </svg>
+    <figcaption>Supporting lines of a convex set in the plane. There is one at a smooth point, and many at a corner.</figcaption>
+  </figure>
+
+  <p>Any <strong>open</strong> convex set admits a supporting hyperplane at every boundary point. We will prove this below, as a separation theorem for an open set and a point. But this is not true for closed, or even for compact sets.</p>
+
+  <div class="problem">
+    <p>Consider the Hilbert cube \[K = \{x \in \ell^2 : |x_n| \le 1/n \text{ for all } n\}\]Show that \(K\) has no supporting hyperplane at \(0\), even though \(0\) is a boundary point.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: the class notes do not explain why 0 is a boundary point. -->
+        <li><span class="step">Boundary point</span><span class="work">\(K\) is compact, so it has empty interior (the space is infinite-dimensional). Hence all points of \(K\) are boundary points.</span></li>
+        <li><span class="step">Symmetry</span><span class="work">Suppose \(f \in X^*\) and \(f \ge 0\) on \(K\). Since \(K = -K\), it follows that \(f = 0\) on \(K\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">In particular, \(f(\frac1ne_n) = 0\) for all \(n\), so \(f(e_n) = 0\) for all \(n\). The vectors \(e_n\) have dense span, therefore \(f \equiv 0\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>Another counterintuitive observation: a closed convex set with empty interior need not be contained in a &ldquo;thin&rdquo; neighborhood of a hyperplane.</p>
+
+  <div class="problem">
+    <p>In the real space \(\ell^2\), let \[C = \{x \in \ell^2 : x_n \ge 0 \text{ for all } n\}\]Show that \(C\) has empty interior, but no nonconstant continuous linear functional is bounded on \(C\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Empty interior</span><span class="work">For every \(x \in C\) and every \(\epsilon &gt; 0\) there is \(n\) such that \(x_n &lt; \epsilon\). Then \(x - \epsilon e_n \notin C\).</span></li>
+        <li><span class="step">Unbounded</span><span class="work">Every \(x \in \ell^2\) is the difference of its positive and negative parts, so \(C - C = \ell^2\). If \(f\) is bounded on \(C\), then it is bounded on \(C - C = \ell^2\), which is possible only if \(f \equiv 0\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="separated">
+  <h2><span class="marker">4.3 &middot; Definition</span>Separated subsets</h2>
+
+  <p>There are several ways in which a continuous linear functional \(f \in X^*\) may separate two subsets of a topological vector space \(X\) over real scalars.</p>
+
+  <div class="card">
+    <p class="card-label">Definitions</p>
+    <p>Let \(A, B \subset X\). In each case \(f \in X^*\) must be nonconstant.</p>
+<ul class="keys">
+      <li>\(A\) and \(B\) are <strong>separated</strong> if there exist \(f\) and \(\alpha \in \mathbb R\) such that \(f \le \alpha\) on \(A\) and \(f \ge \alpha\) on \(B\).</li>
+      <li>They are <strong>strictly separated</strong> if there exist \(f\) and \(\alpha \in \mathbb R\) such that \(f &lt; \alpha\) on \(A\) and \(f &gt; \alpha\) on \(B\).</li>
+      <li>They are <strong>semi-strictly separated</strong> if one of the two inequalities is strict.</li>
+      <li>They are <strong>strongly separated</strong> if there exist \(f\) and constants \(\alpha &lt; \beta\) such that \(f \le \alpha\) on \(A\) and \(f \ge \beta\) on \(B\). Here the kind of inequalities does not matter.</li>
+    </ul>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 186" role="img" aria-label="Three pairs of convex sets with separating lines. In the first pair, a quadrilateral and a triangle touch the line from both sides. In the second pair, an open oval has a point on its boundary, and the line passes through this point. In the third pair, there is a gap between the sets, with two parallel lines in it">
+      <path class="box" d="M18 54L62 44L62 104L24 110z"/>
+      <path class="box" d="M62 76L112 50L108 104z"/>
+      <path class="curve" d="M62 20L62 134"/>
+      <path class="curve-2" d="M236 76L235.9 74.1L235.6 72.2L235 70.4L234.2 68.6L233.3 66.8L232.1 65.1L230.7 63.5L229.1 61.9L227.4 60.4L225.5 59L223.4 57.8L221.2 56.6L218.8 55.5L216.3 54.6L213.8 53.8L211.1 53.2L208.4 52.7L205.6 52.3L202.8 52.1L200 52L197.2 52.1L194.4 52.3L191.6 52.7L188.9 53.2L186.2 53.8L183.7 54.6L181.2 55.5L178.8 56.6L176.6 57.8L174.5 59L172.6 60.4L170.9 61.9L169.3 63.5L167.9 65.1L166.7 66.8L165.8 68.6L165 70.4L164.4 72.2L164.1 74.1L164 76L164.1 77.9L164.4 79.8L165 81.6L165.8 83.4L166.7 85.2L167.9 86.9L169.3 88.5L170.9 90.1L172.6 91.6L174.5 93L176.6 94.2L178.8 95.4L181.2 96.5L183.7 97.4L186.2 98.2L188.9 98.8L191.6 99.3L194.4 99.7L197.2 99.9L200 100L202.8 99.9L205.6 99.7L208.4 99.3L211.1 98.8L213.8 98.2L216.3 97.4L218.8 96.5L221.2 95.4L223.4 94.2L225.5 93L227.4 91.6L229.1 90.1L230.7 88.5L232.1 86.9L233.3 85.2L234.2 83.4L235 81.6L235.6 79.8L235.9 77.9z"/>
+      <circle class="dot" cx="236" cy="76" r="4"/>
+      <path class="curve" d="M236 20L236 134"/>
+      <path class="box" d="M352 76L351.9 73.2L351.6 70.4L351.2 67.6L350.5 64.9L349.7 62.2L348.7 59.7L347.6 57.2L346.3 54.8L344.8 52.6L343.2 50.5L341.5 48.6L339.6 46.9L337.7 45.3L335.6 43.9L333.5 42.7L331.3 41.8L329 41L326.7 40.4L324.4 40.1L322 40L319.6 40.1L317.3 40.4L315 41L312.7 41.8L310.5 42.7L308.4 43.9L306.3 45.3L304.4 46.9L302.5 48.6L300.8 50.5L299.2 52.6L297.7 54.8L296.4 57.2L295.3 59.7L294.3 62.2L293.5 64.9L292.8 67.6L292.4 70.4L292.1 73.2L292 76L292.1 78.8L292.4 81.6L292.8 84.4L293.5 87.1L294.3 89.8L295.3 92.3L296.4 94.8L297.7 97.2L299.2 99.4L300.8 101.5L302.5 103.4L304.4 105.1L306.3 106.7L308.4 108.1L310.5 109.3L312.7 110.2L315 111L317.3 111.6L319.6 111.9L322 112L324.4 111.9L326.7 111.6L329 111L331.3 110.2L333.5 109.3L335.6 108.1L337.7 106.7L339.6 105.1L341.5 103.4L343.2 101.5L344.8 99.4L346.3 97.2L347.6 94.8L348.7 92.3L349.7 89.8L350.5 87.1L351.2 84.4L351.6 81.6L351.9 78.8z"/>
+      <path class="box" d="M384 52L426 40L430 104L380 108z"/>
+      <path class="curve" d="M360 20L360 134"/>
+      <path class="curve" d="M371 20L371 134"/>
+      <text class="label-soft" x="64" y="160" style="text-anchor:middle">separated</text>
+      <text class="label-soft" x="212" y="160" style="text-anchor:middle">semi-strictly</text>
+      <text class="label-soft" x="212" y="176" style="text-anchor:middle">separated</text>
+      <text class="label-soft" x="366" y="160" style="text-anchor:middle">strongly</text>
+      <text class="label-soft" x="366" y="176" style="text-anchor:middle">separated</text>
+      <text class="label" x="40" y="82" style="text-anchor:middle">A</text>
+      <text class="label" x="94" y="82" style="text-anchor:middle">B</text>
+      <text class="label" x="200" y="81" style="text-anchor:middle">A</text>
+      <text class="label" x="246" y="72">B</text>
+      <text class="label" x="320" y="81" style="text-anchor:middle">A</text>
+      <text class="label" x="405" y="81" style="text-anchor:middle">B</text>
+    </svg>
+    <figcaption>Three ways to separate convex sets.</figcaption>
+  </figure>
+
+  <p>For example, two points (single-element sets) can be strongly separated in an LCS. This is an exercise.</p>
+
+  <p>It is natural to focus on convex sets in this context.</p>
+
+  <div class="problem">
+    <p>Can any two disjoint convex sets be separated somehow?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No, not even in a Hilbert space. In \(\ell^2\), consider \(c_{00}\) and \(c_{00} + v\) with \(v \notin c_{00}\). Both sets are convex and dense, and they are disjoint. If \(f \le \alpha\) on \(c_{00}\), then by density \(f \le \alpha\) on \(\ell^2\), which is impossible for a nonconstant linear functional.</p>
+
+    </div>
+  </details>
+
+  <p>We need some topological assumptions. Maybe assume \(A\) and \(B\) closed? This does not work either, and finding an example is an exercise.</p>
+</section>
+
+<section id="minkowski">
+  <h2><span class="marker">4.3 &middot; Tool</span>Minkowski functional again</h2>
+
+  <p>In Section 4.1, part 2, we used symmetric convex sets to define seminorms. Here we do not assume symmetry, so the result is a sublinear functional instead of a seminorm.</p>
+
+  <!-- CORRECTED: the class notes have t at least 0 in this definition, but t must be positive. -->
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>Suppose \(X\) is an LCS, and \(G\) is a convex open subset of \(X\) with \(0 \in G\). Then the Minkowski functional \[q(x) = \inf\{t &gt; 0 : t^{-1}x \in G\}\]satisfies \(G = \{q &lt; 1\}\). Also, \(q\) is a continuous nonnegative sublinear functional on \(X\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Homogeneity</span><span class="work">It is easy to see that \(q(cx) = cq(x)\) for \(c \ge 0\).</span></li>
+        <li><span class="step">Subadditivity</span><span class="work">If \(t^{-1}x\) and \(s^{-1}y\) are in \(G\), then so is \[\frac t{t + s}\,t^{-1}x + \frac s{t + s}\,s^{-1}y = \frac{x + y}{t + s}\]This implies \(q(x + y) \le q(x) + q(y)\).</span></li>
+        <li><span class="step">Upper bound</span><span class="work">The set \(G\) contains some neighborhood of the form \[\{x : p_\alpha(x) &lt; r \ \ \forall \alpha \in J\}\]where \(J\) is a finite subset of indices. Hence \[q \le \frac1r\max\{p_\alpha : \alpha \in J\}\]In particular, \(q\) is finite.</span></li>
+        <!-- ADDED: the class notes stop at the upper bound. -->
+        <li><span class="step">Continuity</span><span class="work">By subadditivity, \(q(y) - q(x) \le q(y - x)\) and \(q(x) - q(y) \le q(x - y)\). Therefore, \[|q(y) - q(x)| \le \frac1r\max_{\alpha \in J}p_\alpha(y - x)\]</span></li>
+        <!-- ADDED: the details of this step. -->
+        <li><span class="step">The set</span><span class="work">If \(q(x) &lt; 1\), then \(t^{-1}x \in G\) for some \(t &lt; 1\), and \(x = t(t^{-1}x) + (1 - t)0 \in G\) by convexity. Conversely, if \(x \in G\), then \((1 + \epsilon)x \in G\) for some \(\epsilon &gt; 0\), since \(G\) is open. So \(q(x) \le \frac1{1 + \epsilon} &lt; 1\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="open-point">
+  <h2><span class="marker">4.3 &middot; Lemma</span>An open set and a point</h2>
+
+  <div class="card">
+    <p class="card-label">Lemma</p>
+    <p>In an LCS, a nonempty convex open set can be semi-strictly separated from a point not contained in it.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Setup</span><span class="work">By translation, let the point be \(0\). So we have a convex open set \(G\) not containing \(0\). It suffices to find \(f \in X^*\) such that \(f &gt; 0\) on \(G\).</span></li>
+        <li><span class="step">Minkowski functional</span><span class="work">Pick \(x_0 \in G\). The set \(x_0 - G\) is convex, open, and contains \(0\). Let \(q\) be its Minkowski functional, so that \[G = \{x : q(x_0 - x) &lt; 1\}\]Note that \(q(x_0) \ge 1\) since \(0 \notin G\).</span></li>
+        <li><span class="step">On a line</span><span class="work">Define \(f(tx_0) = tq(x_0)\). So far it is a linear functional on the line through \(0\) and \(x_0\). We have \(f \le q\) on this line: if \(t \ge 0\), then \(q(tx_0) = tq(x_0) = f(tx_0)\). If \(t &lt; 0\), then \(q(tx_0) \ge 0 &gt; tq(x_0) = f(tx_0)\).</span></li>
+        <li><span class="step">Extension</span><span class="work">Extend \(f\) to \(X\) by the Hahn&ndash;Banach theorem, preserving \(f \le q\). Since \(q\) is majorized by finitely many seminorms, \(f\) is continuous. Recall that \(f(x_0) = q(x_0)\), so \(f\) is a &ldquo;\(q\)-norming&rdquo; functional for \(x_0\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">For every \(x \in G\) we have \[f(x_0 - x) \le q(x_0 - x) &lt; 1\]which implies \[f(x) &gt; f(x_0) - 1 = q(x_0) - 1 \ge 0\]</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 200" role="img" aria-label="An oval G does not contain the point 0, which is outside of it. A dashed line passes through 0 and a point of G. Another line through 0 does not meet G">
+      <path class="box" d="M325.5 140.4L326.4 136.6L326.8 132.6L326.7 128.5L326 124.3L324.7 120.1L323 115.7L320.7 111.4L317.9 107L314.6 102.7L310.8 98.5L306.6 94.3L301.9 90.2L296.9 86.3L291.5 82.5L285.8 78.9L279.7 75.6L273.4 72.4L266.9 69.5L260.3 66.8L253.5 64.4L246.5 62.4L239.6 60.6L232.6 59.1L225.7 58L218.8 57.2L212 56.7L205.5 56.6L199.1 56.8L192.9 57.4L187.1 58.3L181.5 59.5L176.3 61L171.5 62.9L167.1 65.1L163.1 67.5L159.6 70.3L156.5 73.3L154 76.5L152 79.9L150.5 83.6L149.6 87.4L149.2 91.4L149.3 95.5L150 99.7L151.3 103.9L153 108.3L155.3 112.6L158.1 117L161.4 121.3L165.2 125.5L169.4 129.7L174.1 133.8L179.1 137.7L184.5 141.5L190.2 145.1L196.3 148.4L202.6 151.6L209.1 154.5L215.7 157.2L222.5 159.6L229.5 161.6L236.4 163.4L243.4 164.9L250.3 166L257.2 166.8L264 167.3L270.5 167.4L276.9 167.2L283.1 166.6L288.9 165.7L294.5 164.5L299.7 163L304.5 161.1L308.9 158.9L312.9 156.5L316.4 153.7L319.5 150.7L322 147.5L324 144.1z"/>
+      <path class="helper" d="M106 31L330 168.5"/>
+      <circle class="dot" cx="150" cy="58" r="3.8"/>
+      <circle class="dot" cx="238" cy="112" r="3.8"/>
+      <path class="curve" d="M62 109.5L222 15.5"/>
+      <text class="label" x="154" y="46" style="text-anchor:middle">0</text>
+      <text class="label-key" x="244" y="104">x</text>
+      <text class="label-key sub" x="251" y="108">0</text>
+      <text class="label" x="296" y="120" style="text-anchor:middle">G</text>
+      <text class="label-key" x="56" y="136" style="text-anchor:middle">f = 0</text>
+      <text class="label-key" x="330" y="60" style="text-anchor:middle">f &gt; 0</text>
+    </svg>
+    <figcaption>The functional \(f\) is defined on the dashed line first, and then extended to \(X\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="open-set">
+  <h2><span class="marker">4.3 &middot; Theorem</span>An open set and another set</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem 1</p>
+    <p>In an LCS, two disjoint nonempty convex sets, one of which is open, can be semi-strictly separated. If both are open, they can be strictly separated.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Difference</span><span class="work">Let \(A\) and \(B\) be the two sets, with \(A\) open. The set \[A - B = \{a - b : a \in A, b \in B\}\]is convex. It is also open, because it is the union \(\bigcup_{b \in B}(A - b)\). Since \(A\) and \(B\) are disjoint, \(0 \notin A - B\).</span></li>
+        <li><span class="step">Lemma</span><span class="work">By the lemma, there is \(f \in X^*\) such that \(f &gt; 0\) on \(A - B\). So \(f(a) &gt; f(b)\) for all \(a \in A\) and \(b \in B\).</span></li>
+        <li><span class="step">Images</span><span class="work">The sets \(f(A)\) and \(f(B)\) are disjoint intervals in \(\mathbb R\), with \(f(B)\) on the left. Let \(\alpha = \inf f(A)\). Then \(f \ge \alpha\) on \(A\) and \(f \le \alpha\) on \(B\).</span></li>
+        <li><span class="step">Openness</span><span class="work">The image of an open set under a nonconstant linear functional is open. Indeed, pick \(v\) with \(f(v) &gt; 0\). For every \(x \in A\) there is \(\epsilon &gt; 0\) such that \(x + tv \in A\) when \(|t| &lt; \epsilon\). So \(f(A)\) contains the interval \[(f(x) - \epsilon f(v), \ f(x) + \epsilon f(v))\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Thus \(f(A)\) does not contain \(\alpha\), and we have \(f &gt; \alpha\) on \(A\). If \(B\) is also open, then \(f &lt; \alpha\) on \(B\).</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 72" role="img" aria-label="Two disjoint open intervals on the real line: the image of B on the left and the image of A on the right">
+      <path class="axis" d="M30 40L414 40"/>
+      <path class="mark" d="M420 40L411 44L411 36z"/>
+      <path class="curve" d="M80 40L196 40"/>
+      <path class="curve" d="M236 40L352 40"/>
+      <text class="label" x="80" y="46" style="text-anchor:middle">(</text>
+      <text class="label" x="196" y="46" style="text-anchor:middle">)</text>
+      <text class="label" x="236" y="46" style="text-anchor:middle">(</text>
+      <text class="label" x="352" y="46" style="text-anchor:middle">)</text>
+      <text class="label-key" x="138" y="26" style="text-anchor:middle">f(B)</text>
+      <text class="label-key" x="294" y="26" style="text-anchor:middle">f(A)</text>
+      <text class="label" x="236" y="66" style="text-anchor:middle">α</text>
+    </svg>
+    <figcaption>Separation of \(A\) and \(B\) by the values of \(f\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="closed-compact">
+  <h2><span class="marker">4.3 &middot; Theorem</span>A closed set and a compact set</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem 2</p>
+    <p>In an LCS, two disjoint nonempty convex sets, one closed and another compact, can be strongly separated.</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 184" role="img" aria-label="A compact convex set B on the left and an unbounded closed convex set A on the right. Small neighborhoods of both sets are disjoint, and a line separates them">
+      <path class="box" d="M174 92L173.8 89.3L173.3 86.7L172.5 84.1L171.4 81.5L169.9 79L168.1 76.6L166 74.2L163.7 72L161.1 69.9L158.2 68L155.1 66.1L151.7 64.5L148.2 63L144.5 61.7L140.7 60.6L136.7 59.7L132.6 58.9L128.4 58.4L124.2 58.1L120 58L115.8 58.1L111.6 58.4L107.4 58.9L103.3 59.7L99.3 60.6L95.5 61.7L91.8 63L88.3 64.5L84.9 66.1L81.8 68L78.9 69.9L76.3 72L74 74.2L71.9 76.6L70.1 79L68.6 81.5L67.5 84.1L66.7 86.7L66.2 89.3L66 92L66.2 94.7L66.7 97.3L67.5 99.9L68.6 102.5L70.1 105L71.9 107.4L74 109.8L76.3 112L78.9 114.1L81.8 116L84.9 117.9L88.3 119.5L91.8 121L95.5 122.3L99.3 123.4L103.3 124.3L107.4 125.1L111.6 125.6L115.8 125.9L120 126L124.2 125.9L128.4 125.6L132.6 125.1L136.7 124.3L140.7 123.4L144.5 122.3L148.2 121L151.7 119.5L155.1 117.9L158.2 116L161.1 114.1L163.7 112L166 109.8L168.1 107.4L169.9 105L171.4 102.5L172.5 99.9L173.3 97.3L173.8 94.7z"/>
+      <circle class="helper" cx="174" cy="92" r="13"/>
+      <circle class="helper" cx="168.7" cy="77.2" r="13"/>
+      <circle class="helper" cx="153.7" cy="65.4" r="13"/>
+      <circle class="helper" cx="132" cy="58.9" r="13"/>
+      <circle class="helper" cx="108" cy="58.9" r="13"/>
+      <circle class="helper" cx="86.3" cy="65.4" r="13"/>
+      <circle class="helper" cx="71.3" cy="77.2" r="13"/>
+      <circle class="helper" cx="66" cy="92" r="13"/>
+      <circle class="helper" cx="71.3" cy="106.8" r="13"/>
+      <circle class="helper" cx="86.3" cy="118.6" r="13"/>
+      <circle class="helper" cx="108" cy="125.1" r="13"/>
+      <circle class="helper" cx="132" cy="125.1" r="13"/>
+      <circle class="helper" cx="153.7" cy="118.6" r="13"/>
+      <circle class="helper" cx="168.7" cy="106.8" r="13"/>
+      <path class="box" d="M430 28L268 28C214 40 214 144 268 156L430 156"/>
+      <path class="helper" d="M430 15L268 15"/>
+      <path class="helper" d="M268 15C196 28 196 156 268 169"/>
+      <path class="helper" d="M268 169L430 169"/>
+      <path class="curve" d="M200 8L200 176"/>
+      <text class="label" x="120" y="97" style="text-anchor:middle">B</text>
+      <text class="label" x="330" y="97" style="text-anchor:middle">A</text>
+    </svg>
+    <figcaption>The sets \(A\) and \(B\) have disjoint neighborhoods \(A + U\) and \(B + U\).</figcaption>
+  </figure>
+
+  <p>Suppose \(A\) is closed and \(B\) is compact.</p>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>There exists a convex open set \(U\) containing \(0\) such that \(A + U\) and \(B + U\) are disjoint.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show why the claim implies the theorem</summary>
+    <div class="sol-body">
+  <p>The sets \(A + U\) and \(B + U\) are convex and open. Theorem 1 provides their strict separation by some \(f\) and \(\alpha\). We have \(f(A + U) = f(A) + f(U)\), where \(f(U)\) contains an interval \((-\delta, \delta)\). Therefore, the distance from \(\alpha\) to \(f(A)\) is at least \(\delta\), and the same holds for \(f(B)\). This is strong separation.</p>
+
+    </div>
+  </details>
+
+  <details class="sol" open>
+    <summary>Show proof of the claim</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Cover</span><span class="work">For each \(b \in B\) choose a base neighborhood \(U_b\) of \(0\) such that the set \(b + 2U_b\) is disjoint from \(A\). This is possible because \(A\) is closed. Cover \(B\) by the sets \(b + U_b\), and pick a finite subcover.</span></li>
+        <li><span class="step">One seminorm</span><span class="work">The intersection of the chosen \(U_b\) is open, so there exist a continuous seminorm \(q\) and \(c &gt; 0\) such that \[\{q &lt; c\} \subseteq \bigcap_{b \text{ chosen}}U_b\]</span></li>
+        <li><span class="step">Distance</span><span class="work">Each \(x \in B\) is contained in some \(b + U_b\) with &ldquo;chosen&rdquo; \(b\). Since \(U_b\) is convex, \(U_b + U_b = 2U_b\). So \(x + U_b\) is contained in \(b + 2U_b\), and is disjoint from \(A\). It follows that \(q(x - y) \ge c\) for all \(x \in B\) and \(y \in A\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Let \(U = \{q &lt; c/2\}\). If \(y + u = x + u^{\prime}\) with \(y \in A\), \(x \in B\), and \(u, u^{\prime} \in U\), then \(q(x - y) = q(u - u^{\prime}) &lt; c\), a contradiction. So \(A + U\) and \(B + U\) are disjoint.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Apply this theorem to a closed subspace \(\mathcal M\) of an LCS \(X\) and a point \(v \notin \mathcal M\).</p>
+  </div>
+
+  <!-- ADDED: the class notes only mention this example. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>There is \(f \in X^*\) which strongly separates \(\mathcal M\) from \(v\). Since \(f\) is bounded from one side on a linear space \(\mathcal M\), it is zero on \(\mathcal M\). And \(f(v) \ne 0\). So, we have a continuous linear functional that vanishes on \(\mathcal M\) but not at \(v\).</p>
+
+    </div>
+  </details>
+
+  <p>For normed spaces this is a familiar consequence of the Hahn&ndash;Banach theorem.</p>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">4.3 &middot; Remarks</span>Points without supporting hyperplanes</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>The example with the Hilbert cube is not an exception. In 1978 Rolewicz proved that every separable closed convex set \(C\) in a Banach space has a point \(x_0\) like this: if \(f \in X^*\) and \(f \ge f(x_0)\) on \(C\), then \(f\) is constant on \(C\).</p>
+
+  <p>He asked if every nonseparable Banach space contains a closed convex set without such points. The answer turned out to be independent of the axioms of set theory (ZFC): see <a href="https://arxiv.org/abs/0910.3091">CH, a problem of Rolewicz and bidiscrete systems</a> (2009) for the history of this problem. Compare this with the separable quotient problem in Section 3.4.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 4.3, part 2</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 3.14 &mdash; Uniform Boundedness Principle</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Uniform Boundedness Principle</h1>
+  <p class="standfirst">Section 3.14. If a family of operators on a Banach space is bounded at every point, then their norms are bounded.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#families">Families of functions</a>
+  <a href="#operators">Families of operators</a>
+  <a href="#theorem">Theorem</a>
+  <a href="#proof">Proof</a>
+  <a href="#applications">Applications</a>
+  <a href="#recent-results">Recent results</a>
+  <a href="#practice">Practice problems</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="families">
+  <h2><span class="marker">3.14 &middot; Recall</span>Pointwise bounded and uniformly bounded families</h2>
+
+  <p>First, recall these concepts from real analysis. Consider a family \(\mathcal F\) of functions \(E \to Y\). Here \(Y\) is a normed space and \(E\) can be an abstract set.</p>
+
+  <div class="card">
+    <p class="card-label">Definitions</p>
+    <ul class="keys">
+      <li>\(\mathcal F\) is <strong>pointwise bounded</strong> if for every \(x \in E\) the set \(\{f(x) : f \in \mathcal F\}\) is bounded. That is, \[\forall x \ \exists M_x \ \forall f \quad \|f(x)\| \le M_x\]</li>
+      <li>\(\mathcal F\) is <strong>uniformly bounded</strong> if there is \(M\) such that \(\sup_{x \in E}\|f(x)\| \le M\) for all \(f \in \mathcal F\). That is, \[\exists M \ \forall x \ \forall f \quad \|f(x)\| \le M\]</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Give an example of functions \(f_n\colon \mathbb R \to \mathbb R\) that are pointwise bounded but not uniformly bounded.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(f_n\) be zero except for a triangular peak on the interval \([0, 2/n]\), where its height is \(n\).</p>
+  <figure class="fig">
+    <svg viewBox="0 0 440 214" role="img" aria-label="Graphs of three functions, each with a triangular peak that starts at 0. The peaks become taller and narrower, and after the peak each function is zero">
+      <path class="helper" d="M40 182L400 182"/>
+      <path class="helper" d="M70 14L70 200"/>
+      <path class="curve-2" d="M70 182L220 132L370 182L370 182"/>
+      <path class="curve-2" d="M70 182L170 107L270 182L370 182"/>
+      <path class="curve" d="M70 182L120 32L170 182L370 182"/>
+      <circle class="dot" cx="120" cy="32" r="3.4"/>
+      <text class="label-key" x="130" y="36">(1/n, n)</text>
+      <text class="label-soft" x="170" y="202" style="text-anchor:middle">2/n</text>
+      <text class="label-soft" x="370" y="202" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="62" y="200" style="text-anchor:end">0</text>
+    </svg>
+    <figcaption>The functions \(f_n\): the peak is at the point \((1/n, n)\), and \(f_n(x) = 0\) for \(x \ge 2/n\).</figcaption>
+  </figure>
+
+  <p>They are not uniformly bounded since \(f_n(1/n) = n\). But for every \(x\) the sequence \(\{f_n(x)\}\) terminates with zeros, so it is bounded.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="operators">
+  <h2><span class="marker">3.14 &middot; Definition</span>Families of operators</h2>
+
+  <p>Given a family of operators \(\mathcal F \subseteq \mathcal B(X, Y)\), we have two notions of boundedness.</p>
+
+  <div class="card">
+    <p class="card-label">Definitions</p>
+    <ul class="keys">
+      <li>\(\mathcal F\) is <strong>uniformly bounded</strong> if \(\exists M\) such that \(\|T\| \le M\) for all \(T \in \mathcal F\). In other words, \(\mathcal F\) is a bounded subset of \(\mathcal B(X, Y)\).</li>
+      <li>\(\mathcal F\) is <strong>pointwise bounded</strong> if \(\forall x \in X\) \(\exists M_x\) such that \(\|Tx\| \le M_x\) for all \(T \in \mathcal F\).</li>
+    </ul>
+  </div>
+
+  <p>This matches the previous definitions if we consider operators as functions on the unit ball of \(X\).</p>
+
+  <div class="problem">
+    <p>Let \(S\) be the shift operator on \(\ell^p\). Are the families \(\{S^n\}\) and \(\{2^nS^n\}\) bounded in either sense?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Powers of the shift</span><span class="work">\(\|S^n\| = 1\) for all \(n\), so this family is uniformly bounded.</span></li>
+        <!-- CORRECTED: the class notes have e_n instead of e_{n+1}. -->
+        <li><span class="step">With coefficients</span><span class="work">The family \(\{2^nS^n\}\) is not even pointwise bounded, because \[2^nS^ne_1 = 2^ne_{n+1}\]and the norm of this vector is \(2^n\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Consider linear functionals \(\varphi_n(x) = n\,x(n)\) on \(c_{00}\), \(c_0\), or \(\ell^1\). Their norms are \(\|\varphi_n\| = n\), so they are not uniformly bounded. Are they pointwise bounded?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Finite sequences</span><span class="work">On \(c_{00}\), yes: for every \(x \in c_{00}\) we have \(\varphi_n(x) = 0\) for all large \(n\).</span></li>
+        <li><span class="step">Sequences with limit 0</span><span class="work">On \(c_0\), no: take \(x(n) = 1/\sqrt n\), then \(\varphi_n(x) = \sqrt n\).</span></li>
+        <li><span class="step">Summable sequences</span><span class="work">On \(\ell^1\), no, but this takes more effort. Let \(x(n) = 1/\sqrt n\) when \(n = 2^k\), \(k = 1, 2, \dots\), and \(x(n) = 0\) for other \(n\). Then \[\|x\|_1 = \sum_{k=1}^\infty 2^{-k/2} &lt; \infty\]but \(\varphi_n(x) = \sqrt n\) when \(n = 2^k\). The same \(x\) works for all \(\ell^p\) spaces.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>So, in this example the two concepts of boundedness are different on \(c_{00}\), which is not complete, and agree on Banach spaces.</p>
+</section>
+
+<section id="theorem">
+  <h2><span class="marker">3.14 &middot; Theorem</span>Uniform boundedness principle</h2>
+
+  <div class="card">
+    <p class="card-label">Uniform Boundedness Principle (UBP)</p>
+    <p>Suppose \(X\) is a Banach space and \(Y\) is a normed space. Then any pointwise bounded family \(\mathcal F \subseteq \mathcal B(X, Y)\) is uniformly bounded.</p>
+  </div>
+
+  <p>That \(Y\) is not assumed complete is not really important: we can always replace it by its completion. The important thing is that \(X\) is complete.</p>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>Let \(X\) be a Banach space. If a sequence of operators \(A_n \in \mathcal B(X, Y)\) converges pointwise, then its limit \(Ax = \lim_{n\to\infty}A_nx\) is a bounded operator.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>For every \(x\) the sequence \(\{A_nx\}\) converges, so it is bounded: take \(M_x = \sup_n\|A_nx\|\). Being pointwise bounded, the family \(\{A_n\}\) is uniformly bounded, so \(\exists M\) such that \(\|A_n\| \le M\) for all \(n\). This means \(\|A_nx\| \le M\|x\|\) for all \(n\), therefore \(\|Ax\| \le M\|x\|\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>In this corollary, does it follow that \(\|A_n - A\| \to 0\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>In general, no. For example, consider \(A_n = B^n\) where \(B\) is the backward shift on \(\ell^2\). For every \(x \in \ell^2\) we have \(B^nx \to 0\), since \[\|B^nx\|^2 = \sum_{k &gt; n}|x(k)|^2 \to 0\]But \(\|B^n\| = 1\) for all \(n\), as \(B^ne_{n+1} = e_1\).</p>
+
+  <p>So, the uniform boundedness principle is not a &ldquo;uniform convergence principle&rdquo;.</p>
+
+    </div>
+  </details>
+
+  <h3>Multiplication operators</h3>
+
+  <p>Recall the functions \(f_n\) with a triangular peak at \((1/n, n)\), and restrict them to \([0, 1]\). Let \(A_nf = ff_n\).</p>
+
+  <div class="problem">
+    <p>Consider \(A_n\) as operators on \(C[0, 1]\). We have \(\|A_n\| = n\). Find \(f\) for which \(\{A_nf\}\) is unbounded.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Take \(f \equiv 1\), then \(A_nf = f_n\) and \(\|f_n\| = n\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>This is more interesting on \(L^1[0, 1]\). We still have \(\|A_n\| = n\), but the function \(f \equiv 1\) no longer works, since \(\|f_n\|_1 = 1\) for \(n \ge 2\). Find another one.</p>
+  </div>
+
+  <!-- ADDED: the class notes suggest this function, without the estimate. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Try \(f(x) = x^{-p}\) with \(0 &lt; p &lt; 1\). On the interval \((0, 2/n)\), where \(f_n\) is supported, \(f \ge (n/2)^p\). So, for \(n \ge 2\), \[\|ff_n\|_1 \ge \Bigl(\frac n2\Bigr)^p\int_0^1f_n = \Bigl(\frac n2\Bigr)^p \to \infty\]</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="proof">
+  <h2><span class="marker">3.14 &middot; Proof</span>A short proof of UBP</h2>
+
+  <p>UBP is often derived from the Baire category theorem. Here is an elementary proof from <a href="https://www.jstor.org/stable/10.4169/amer.math.monthly.118.05.450?seq=1">A. Sokal, A really simple elementary proof of the uniform boundedness theorem</a> (American Mathematical Monthly, 2011).</p>
+
+  <div class="card">
+    <p class="card-label">Lemma</p>
+    <p>Let \(T \in \mathcal B(X, Y)\). For any \(x \in X\) and \(r &gt; 0\), \[\sup\{\|Tx^{\prime}\| : \|x^{\prime} - x\| \le r\} \ge \|T\|\,r\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(s\) be the supremum on the left. If \(\|z\| \le r\), then \[z = \tfrac12\bigl((x + z) - (x - z)\bigr)\]so the triangle inequality implies \[\|Tz\| \le \tfrac12\bigl(\|T(x + z)\| + \|T(x - z)\|\bigr)\]\[\le s\]Taking the supremum over \(z\) we get \(\|T\|\,r \le s\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 186" role="img" aria-label="Two disks of the same radius. The first is centered at 0 and contains a point z. The second is centered at x and contains the points x plus z and x minus z, which are symmetric about x">
+      <circle class="box" cx="110" cy="112" r="52"/>
+      <circle class="box" cx="310" cy="74" r="52"/>
+      <path class="helper" d="M280 96L340 52"/>
+      <path class="helper" d="M110 112L140 90"/>
+      <circle class="dot" cx="110" cy="112" r="3.2"/>
+      <circle class="dot" cx="310" cy="74" r="3.2"/>
+      <circle class="dot" cx="140" cy="90" r="3.2"/>
+      <circle class="dot" cx="340" cy="52" r="3.2"/>
+      <circle class="dot" cx="280" cy="96" r="3.2"/>
+      <text class="label" x="101" y="126" style="text-anchor:middle">0</text>
+      <text class="label-key" x="143" y="106" style="text-anchor:middle">z</text>
+      <text class="label" x="314" y="92">x</text>
+      <text class="label-key" x="372" y="56">x + z</text>
+      <text class="label-key" x="248" y="100" style="text-anchor:end">x − z</text>
+    </svg>
+    <figcaption>The vector \(z\) is half of the difference of \(x + z\) and \(x - z\), which are in the ball centered at \(x\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove the uniform boundedness principle.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Setup</span><span class="work">Suppose \(\mathcal F\) is not uniformly bounded. Then there are operators \(T_n \in \mathcal F\) such that \(\|T_n\| \ge 4^n\), \(n = 1, 2, \dots\)</span></li>
+        <li><span class="step">Sequence</span><span class="work">Let \(x_0 = 0\). Using the lemma, choose \(x_n\) inductively so that \[\|x_n - x_{n-1}\| \le 3^{-n}\]\[\|T_nx_n\| \ge \frac23\cdot3^{-n}\|T_n\|\]</span></li>
+        <li><span class="step">Limit</span><span class="work">This is a Cauchy sequence. Since \(X\) is complete, it has a limit \(x\), and \[\|x_n - x\| \le \sum_{k=n+1}^\infty3^{-k} = \frac12\cdot3^{-n}\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">By the triangle inequality, \[\|T_nx\| \ge \|T_nx_n\| - \|T_n\|\,\|x_n - x\|\]\[\ge \Bigl(\frac23 - \frac12\Bigr)3^{-n}\|T_n\|\]\[\ge \frac16\Bigl(\frac43\Bigr)^n \to \infty\]So the family is not pointwise bounded.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="applications">
+  <h2><span class="marker">3.14 &middot; Applications</span>How to use UBP</h2>
+
+  <div class="card">
+    <p class="card-label">Functionals</p>
+    <p>Let \(X\) be a Banach space. If a family \(\mathcal F \subset X^*\) is pointwise bounded, then it is bounded in the norm of \(X^*\).</p>
+  </div>
+
+  <!-- ADDED: the class notes have this idea in the solution of the last problem of this section. We will need the general form in Chapter 4. -->
+  <div class="card">
+    <p class="card-label">Sets of vectors</p>
+    <p>Let \(X\) be a normed space and \(E \subset X\). If for every \(f \in X^*\) the set \(\{f(x) : x \in E\}\) is bounded, then \(E\) is bounded.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Consider each \(x \in E\) as a functional on \(X^*\), namely \(f \mapsto f(x)\). By the Hahn&ndash;Banach theorem its norm is equal to \(\|x\|\). Apply UBP to these functionals, noting that \(X^*\) is always complete.</p>
+
+    </div>
+  </details>
+
+  <h3>Sequences and matrices</h3>
+
+  <div class="problem">
+    <p>Let \(1 \le p \le \infty\) and \(\frac1p + \frac1q = 1\). Suppose a sequence \(y\) is such that for every \(x \in \ell^p\) the partial sums of the series \(\sum x(k)y(k)\) are bounded. Prove that \(y \in \ell^q\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(y^{(n)}\) be the truncated sequence: \(y^{(n)}(k) = y(k)\) for \(k \le n\), and \(0\) for \(k &gt; n\). It defines a functional on \(\ell^p\), \[x \mapsto \sum_{k=1}^nx(k)y(k)\]with norm \(\|y^{(n)}\|_q\). These functionals are pointwise bounded by assumption. By UBP, there is \(M\) such that \(\|y^{(n)}\|_q \le M\) for all \(n\). Hence \(\|y\|_q \le M\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let \(A\) be an infinite matrix such that for every \(x \in \ell^p\) the product \(Ax\) is defined and is in \(\ell^p\). Prove that \(A\) is a bounded operator on \(\ell^p\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Upper rows</span><span class="work">Each row of \(A\) is in \(\ell^q\) by the previous problem. Let \(A_n\) be the matrix formed by the upper \(n\) rows of \(A\), with zeros in the other rows. Since each row defines a bounded functional, \(A_n\) is a bounded operator.</span></li>
+        <li><span class="step">Finite exponent</span><span class="work">If \(p &lt; \infty\), then \(A_nx \to Ax\) for every \(x \in \ell^p\). By the corollary of UBP, \(A\) is bounded.</span></li>
+        <li><span class="step">Infinite exponent</span><span class="work">If \(p = \infty\), then \(A_nx\) need not converge to \(Ax\) in norm. But \(\|A_nx\| \le \|Ax\|\), so the operators \(A_n\) are pointwise bounded. By UBP there is \(M\) such that \(\|A_n\| \le M\) for all \(n\). Hence \[\|Ax\| = \sup_n\|A_nx\| \le M\|x\|\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Operators on a Hilbert space</h3>
+
+  <div class="problem">
+    <p>Let \(H\) be a Hilbert space. Suppose \(T_\alpha \in \mathcal B(H)\) are such that for all \(x, y \in H\) the set \(\{\langle T_\alpha x, y\rangle\}\) is bounded. Prove that there is \(M\) such that \(\|T_\alpha\| \le M\) for all \(\alpha\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Fix a vector</span><span class="work">Fix \(x\) and consider the functionals \(\varphi_\alpha(y) = \langle y, T_\alpha x\rangle\). They are pointwise bounded, so by UBP their norms are bounded. And \(\|\varphi_\alpha\| = \|T_\alpha x\|\).</span></li>
+        <li><span class="step">Use UBP again</span><span class="work">We have shown that for every \(x\) the set \(\{\|T_\alpha x\|\}\) is bounded, meaning that the family \(\{T_\alpha\}\) is pointwise bounded. By UBP it is uniformly bounded.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">3.14 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <ul>
+    <li>Sokal&rsquo;s proof has been checked by a computer: see <a href="https://isa-afp.org/browser_info/current/AFP/Banach_Steinhaus/document.pdf">the formal proof in Isabelle</a> by D. Unruh and J. M. Rodr&iacute;guez Caballero.</li>
+    <li>Some spaces satisfy a form of UBP without being complete. By a theorem of Nikodym, if a sequence of finitely additive signed measures on a \(\sigma\)-algebra is bounded on every set, then it is uniformly bounded. This is UBP for functionals on the space of simple functions with the \(\sup\) norm, which is usually not complete. Which algebras of sets have this property, other than \(\sigma\)-algebras? This is a topic of current research, see <a href="https://arxiv.org/abs/2403.07484">T. &#379;uchowski, The Nikodym property and filters on &omega;</a> (2024).</li>
+  </ul>
+</section>
+
+<section id="practice">
+  <h2><span class="marker">Chapter 3 &middot; Review</span>Practice problems from past exams</h2>
+
+  <!-- From the last three pages of the class notes. No solutions on purpose. -->
+  <h3>Spring 2021</h3>
+
+  <ol>
+    <li>Define \(A \in \mathcal B(c_0)\) by \(Ax = z\) where \(z_k = x_k - x_{k+1}\). (a) Find the norm of \(A\). (b) Prove that \(A\) is not surjective.</li>
+    <li>Let \(X\) be the space of all real-valued continuous functions on \([0, 1]\) with the norm \(\|f\| = \sup|f|\), and let \(\mathcal M\) be the subspace of constant functions. Prove that the quotient norm in \(X/\mathcal M\) satisfies \[\|f + \mathcal M\| = \frac12\bigl(\sup f - \inf f\bigr)\]for all \(f \in X\).</li>
+    <li>Suppose \(\mathcal M\) and \(\mathcal N\) are linear subspaces of a Banach space \(X\). Prove that \(\mathcal M + \mathcal N\) is dense in \(X\) if and only if \(\mathcal M^\perp \cap \mathcal N^\perp = \{0\}\).</li>
+    <li>Suppose that \(X, Y\) are isomorphic Banach spaces: that is, there exists \(T \in \mathcal B(X, Y)\) such that \(T^{-1} \in \mathcal B(Y, X)\). Prove that if \(X\) is reflexive, then \(Y\) is also reflexive.</li>
+    <li>Suppose that \(T\colon \ell^\infty \to \ell^1\) is a bounded linear operator. Prove that \[\inf\{\|Tx\|_1 : \|x\|_\infty = 1\} = 0\]</li>
+    <li>Let \(X\) and \(Y\) be Banach spaces. Suppose that \(\mathcal M\) and \(\mathcal N\) are complementary subspaces of \(Y\), and that \(T\colon X \to Y\) is a surjective bounded linear operator. Prove that there exists a constant \(C\) such that every vector \(x \in X\) is the sum of two vectors \(x^{\prime}, x^{\prime\prime} \in X\) with the properties \(Tx^{\prime} \in \mathcal M\), \(Tx^{\prime\prime} \in \mathcal N\), and \[\|x^{\prime}\| + \|x^{\prime\prime}\| \le C\|x\|\]</li>
+  </ol>
+
+  <h3>Spring 2017</h3>
+
+  <ol>
+    <li>Let \(X\) be the space of continuously differentiable functions \(f\colon [0, 1] \to \mathbb C\) with the norm \(\|f\| = |f(0)| + \sup|f^{\prime}|\). Prove that the operator \(T\colon X \to X\), defined by \(Tf(x) = f(1 - x^2)\), is bounded.</li>
+    <li>For \(n = 1, 2, \dots\) define the linear functional \(\phi_n\colon C[0, 1] \to \mathbb C\) by \(\phi_n(f) = f(1/n)\). Prove that the sequence \(\{\phi_n\}\) does <strong>not</strong> converge with respect to the norm of \(C[0, 1]^*\).</li>
+    <li>Prove that the quotient space \(\ell^\infty/c_0\) is infinite-dimensional.</li>
+    <li>Let \(\rho\colon X \to X^{**}\) be the canonical embedding of a Banach space \(X\) into its second dual. Suppose the range of \(\rho\) is dense in \(X^{**}\). Prove that \(X\) is reflexive.</li>
+    <li>Let \(\mathcal M = \bigl\{x \in \ell^1 : \sum x_n = 0\bigr\}\). (a) Find an idempotent \(E \in \mathcal B(\ell^1)\) with \(\operatorname{ran}E = \mathcal M\). (b) Find \(\|E\|\).</li>
+    <li>Let \(\mathcal M\) be the subspace of \(\ell^\infty\) that consists of all \(x\) such that \(x(k) = x(2k)\) for all \(k \in \mathbb N\). Prove that \(\mathcal M\) is a complemented subspace of \(\ell^\infty\).</li>
+  </ol>
+
+  <h3>Spring 2014</h3>
+
+  <!-- CORRECTED: in the second problem the class notes have t instead of f in the description of the set. -->
+  <ol>
+    <li>Given \(f \in L^3[0, 1]\), define \(Tf(x) = f(x^2)\). Show that \(T\) is a bounded operator from \(L^3[0, 1]\) to \(L^1[0, 1]\).</li>
+    <li>Let \(X, Y\) be Banach spaces and \(T\colon X \to Y\) a bounded surjective linear operator. (a) Show that there exists a constant \(C\) such that \(\|f\| \le C\|f \circ T\|\) for all \(f \in Y^*\). (b) Conclude that the set \(\{f \circ T : f \in Y^*\}\) is closed in \(X^*\).</li>
+    <li>Show there is \(f \in (\ell^\infty)^*\) such that \(f\) is equal to \(1\) on the element \(x\) defined by \(x(j) = (-1)^j\), and \(f\) vanishes on \(c_0\).</li>
+    <li>Let \(p \in [1, \infty)\). Show that \(\ell^p\) is isometrically isomorphic to a subspace of \(L^p(\mathbb R)\).</li>
+  </ol>
+
+  <h3>Spring 2012</h3>
+
+  <ol>
+    <li>Let \(X = C[0, 1]\). Define \(T\colon X \to X\) by \(Tf(x) = f(x/2)\). Find the norm of \(T\). Does the sequence of operators \(T^n\) have a limit in \(\mathcal B(X)\) with respect to the operator norm?</li>
+    <li>Given a sequence \(x = \{x_n\} \in \ell^1\), define \(y_n = x_1 + \dots + x_n\) and \(Tx = \{y_n\}\). Show that \(T \in \mathcal B(\ell^1, \ell^\infty)\) and find its norm. Does \(T\) have a lower bound, that is, a positive number \(b\) such that \(\|Tx\|_\infty \ge b\|x\|_1\) for all \(x \in \ell^1\)? Prove your assertion.</li>
+    <li>Consider \(\mathcal M = \bigl\{x \in \ell^1 : \sum x_n = 0\bigr\}\), which is a subspace of \(\ell^1\). Prove that any projection \(E\colon \ell^1 \to \mathcal M\) has \(\|E\| \ge 2\). Give an example of \(E\) with \(\|E\| = 2\).</li>
+    <li>Suppose that \(T \in \mathcal B(X, Y)\) is such that every linear functional \(f \in X^*\) can be written as \(g \circ T\) for some \(g \in Y^*\). Prove that there exists a constant \(b &gt; 0\) such that \(\|Tx\| \ge b\|x\|\) for all \(x \in X\).</li>
+    <li>Let \(X\) be a Banach space. Consider \(X^*\) as a subspace of \(X^{***}\). Prove that \(X^*\) is a complemented subspace, that is, there exists a bounded linear surjection \(P\colon X^{***} \to X^*\) such that the restriction of \(P\) to \(X^*\) is the identity.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 3.14</p>
+</footer>
+
+</div>
+</body>
+</html>

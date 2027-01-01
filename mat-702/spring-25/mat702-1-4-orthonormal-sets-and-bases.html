@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 1.4 &mdash; Orthonormal sets and bases</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Orthonormal sets and bases</h1>
+  <p class="standfirst">Section 1.4. Orthonormal bases represent each vector as an infinite sum and compute its norm from the coefficients. The Walsh and Fourier bases, Bessel&rsquo;s inequality, and Parseval&rsquo;s identity.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#sets">Orthonormal sets</a>
+  <a href="#examples">Examples</a>
+  <a href="#bessel">Bessel&rsquo;s inequality</a>
+  <a href="#parseval">Parseval&rsquo;s identity</a>
+  <a href="#unconditional">Unconditional convergence</a>
+  <a href="#other-bases">Other bases</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="sets">
+  <h2><span class="marker">1.4 &middot; Definition</span>Orthonormal sets</h2>
+
+  <p>An <strong>orthonormal basis</strong> gives us a natural way to</p>
+
+  <ol>
+    <li>represent elements of a Hilbert space: as an infinite sum, not a finite one like for a Hamel basis;</li>
+    <li>compute the norm of vectors from their coefficients in the basis.</li>
+  </ol>
+
+  <p>In order to develop the properties of orthonormal bases, we consider more general orthonormal sets first.</p>
+
+  <div class="card">
+    <p class="card-label">Two definitions</p>
+    <ul class="keys">
+      <li>An <strong>orthonormal set</strong> in an inner product space is a set \(\mathcal E\) such that any two distinct elements of \(\mathcal E\) are <strong>orthogonal</strong> to each other and each element has <strong>unit norm</strong>.</li>
+      <li>A maximal orthonormal set is called an <strong>orthonormal basis</strong>.</li>
+    </ul>
+  </div>
+
+  <p>For example, \(e_1 = (1, 0, 0, \dots)\), \(e_2 = (0, 1, 0, \dots)\), and so on, form an orthonormal set in \(\ell^2\).</p>
+
+  <div class="problem">
+    <p>Why does an orthonormal basis exist?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Order</span><span class="work">Consider orthonormal sets, ordered by containment.</span></li>
+        <li><span class="step">Chains</span><span class="work">Check: every chain has an upper bound, namely the union.</span></li>
+        <li><span class="step">Zorn&rsquo;s lemma</span><span class="work">Conclusion: there is a maximal element.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Properties of an orthonormal set</h3>
+
+  <ul>
+    <li>It is linearly independent, because for finite sums \[\Bigl\|\sum_k c_k e_k\Bigr\|^2 = \sum_k |c_k|^2\]</li>
+    <li>If the space is separable (has a countable dense subset), then any orthonormal set is countable. (Let&rsquo;s say finite sets are countable.)</li>
+    <li>In a Hilbert space, an orthonormal set is an orthonormal basis if and only if its linear span is dense.</li>
+  </ul>
+
+  <!-- CORRECTED: "In a Hilbert space" is added to the last property. In an incomplete inner product space, a maximal orthonormal set need not have a dense span. -->
+  <div class="problem">
+    <p>Why is every orthonormal set in a separable space countable?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Distance</span><span class="work">For any two distinct elements \(e, e' \in \mathcal E\), \[\|e - e'\| = \sqrt2\]</span></li>
+        <li><span class="step">Balls</span><span class="work">So the balls of radius \(\frac12\) centered at the elements of \(\mathcal E\) are disjoint.</span></li>
+        <li><span class="step">Count</span><span class="work">Each ball contains an element of the countable dense set, and these elements are different for different balls.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>Both \(\ell^2\) and \(L^2([a,b])\) are separable. Non-separable Hilbert spaces exist but they do not arise often, so for now we focus on countable orthonormal sets.</p>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">1.4 &middot; Examples</span>Examples of orthonormal bases</h2>
+
+  <p>In \(\ell^2\) we have a &ldquo;canonical&rdquo; choice of orthonormal basis: \(\{e_n\}\). It is maximal: if \(x \perp e_n\) for all \(n\), then \(x = 0\).</p>
+
+  <p>In \(L^2([0,1])\) this is more complicated.</p>
+
+  <h3>The Rademacher functions</h3>
+
+  <p>Recall the Rademacher functions</p>
+
+  \[R_n(x) = \operatorname{sign}\sin(2^n\pi x), \quad n = 0, 1, 2, \dots\]
+
+  <p>They form an orthonormal set, but its linear span is not dense: for example, \(R_1R_2\) is a function orthogonal to all \(R_n\).</p>
+
+  <table>
+    <caption>Signs on the four dyadic intervals of length 1/4</caption>
+    <thead><tr><th scope="col">Function</th><th scope="col">1st</th><th scope="col">2nd</th><th scope="col">3rd</th><th scope="col">4th</th></tr></thead>
+    <tbody>
+      <tr><td>\(R_0\)</td><td>+</td><td>+</td><td>+</td><td>+</td></tr>
+      <tr><td>\(R_1\)</td><td>+</td><td>+</td><td>&minus;</td><td>&minus;</td></tr>
+      <tr><td>\(R_2\)</td><td>+</td><td>&minus;</td><td>+</td><td>&minus;</td></tr>
+      <tr><td>\(R_1R_2\)</td><td>+</td><td>&minus;</td><td>&minus;</td><td>+</td></tr>
+    </tbody>
+  </table>
+
+  <p>The next function, \(R_3\), has the signs \(+\,-\) on each of these intervals, and so it is orthogonal to \(R_1R_2\). The same applies to \(R_4, R_5\), and so on.</p>
+
+  <h3>The Walsh basis</h3>
+
+  <p>Let&rsquo;s write \(R_{1,2} = R_1R_2\) and so on: \(R_{2,4,5} = R_2R_4R_5\). These functions take only \(\pm1\) values and are mutually orthogonal. The <strong>Walsh basis</strong> consists of all such products, including \(R_0\).</p>
+
+  <div class="problem">
+    <p>Why are these products mutually orthogonal?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integral</span><span class="work">\(\int_0^1 R_{a,b,c,\dots} = 0\), except for \(\int_0^1 R_0 = 1\).</span></li>
+        <!-- ADDED: the class notes state this without the reason. -->
+        <li><span class="step">Why zero</span><span class="work">Let \(d\) be the largest index. The other factors are constant on dyadic intervals of length \(2^{-(d-1)}\), and the integral of \(R_d\) over each of these intervals is zero.</span></li>
+        <li><span class="step">Products</span><span class="work">A product of two such functions is another one, because \(R_n^2 = 1\). For example, \[\langle R_{2,4,5}, R_{3,4,5,6}\rangle = \int_0^1 R_{2,4,5}\,R_{3,4,5,6}\]\[= \int_0^1 R_{2,3,6} = 0\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Why is the linear span of the Walsh basis dense?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Dyadic level</span><span class="work">If we only use indices \(\le n\), the resulting Walsh functions are constant on dyadic intervals of size \(2^{-n}\).</span></li>
+        <li><span class="step">Count</span><span class="work">How many such functions do we have? There are \(2^n\) products of \(R_1, \dots, R_n\), out of \(2^{2^n}\) possible sign patterns on \(2^n\) intervals.</span></li>
+        <li><span class="step">Dimension</span><span class="work">These \(2^n\) functions are linearly independent, and functions that are constant on the \(2^n\) dyadic intervals form a space of dimension \(2^n\). So the Walsh functions span it.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Thus, the linear span of Walsh functions contains all characteristic functions of dyadic intervals, which have a dense span, by the same argument as for the density of simple functions.</span></li>
+      </ol>
+  <p>The signs of the Walsh functions of level \(n\) form a <strong>Hadamard matrix</strong>, a square matrix of \(\pm1\) with orthogonal rows. The table above is the case \(n = 2\).</p>
+
+    </div>
+  </details>
+
+  <h3>The Fourier basis</h3>
+
+  <p>Another (and more familiar) example is the <strong>Fourier basis</strong></p>
+
+  \[\varphi_n(x) = \exp(2\pi i n x), \quad n \in \mathbb Z\]
+
+  <p>(notice we need all integer indices here). Orthogonality is easy:</p>
+
+  \[\int_0^1 \varphi_n\,\overline{\varphi_m} = \int_0^1 e^{2\pi i(n-m)x}\,dx\]
+
+  <p>is 0 if \(n \ne m\), and 1 if \(n = m\). The density of the linear span follows from the Stone&ndash;Weierstrass theorem. (For complex-valued functions it also requires the algebra to be closed under conjugation.)</p>
+
+  <div class="problem">
+    <p>How similar are these two orthonormal bases?</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 152" role="img" aria-label="Left: the Rademacher function R sub 1, equal to 1 and then negative 1, drawn over one period of a sine wave. Right: R sub 2, alternating signs on four quarters, drawn over two periods of a sine wave">
+      <path class="axis" d="M14 74L218 74"/>
+      <path class="axis" d="M20 126L20 20"/>
+      <path class="curve" d="M20 32L114 32"/>
+      <path class="curve" d="M114 116L208 116"/>
+      <path class="curve-2" d="M20 74L21.6 71.8L23.1 69.6L24.7 67.4L26.3 65.3L27.8 63.1L29.4 61L31 58.9L32.5 56.9L34.1 54.9L35.7 53L37.2 51.1L38.8 49.3L40.4 47.6L41.9 45.9L43.5 44.3L45.1 42.8L46.6 41.4L48.2 40L49.8 38.8L51.3 37.6L52.9 36.6L54.5 35.6L56 34.8L57.6 34.1L59.2 33.4L60.7 32.9L62.3 32.5L63.9 32.2L65.4 32.1L67 32L68.6 32.1L70.1 32.2L71.7 32.5L73.3 32.9L74.8 33.4L76.4 34.1L78 34.8L79.5 35.6L81.1 36.6L82.7 37.6L84.2 38.8L85.8 40L87.4 41.4L88.9 42.8L90.5 44.3L92.1 45.9L93.6 47.6L95.2 49.3L96.8 51.1L98.3 53L99.9 54.9L101.5 56.9L103 58.9L104.6 61L106.2 63.1L107.7 65.3L109.3 67.4L110.9 69.6L112.4 71.8L114 74L115.6 76.2L117.1 78.4L118.7 80.6L120.3 82.7L121.8 84.9L123.4 87L125 89.1L126.5 91.1L128.1 93.1L129.7 95L131.2 96.9L132.8 98.7L134.4 100.4L135.9 102.1L137.5 103.7L139.1 105.2L140.6 106.6L142.2 108L143.8 109.2L145.3 110.4L146.9 111.4L148.5 112.4L150 113.2L151.6 113.9L153.2 114.6L154.7 115.1L156.3 115.5L157.9 115.8L159.4 115.9L161 116L162.6 115.9L164.1 115.8L165.7 115.5L167.3 115.1L168.8 114.6L170.4 113.9L172 113.2L173.5 112.4L175.1 111.4L176.7 110.4L178.2 109.2L179.8 108L181.4 106.6L182.9 105.2L184.5 103.7L186.1 102.1L187.6 100.4L189.2 98.7L190.8 96.9L192.3 95L193.9 93.1L195.5 91.1L197 89.1L198.6 87L200.2 84.9L201.7 82.7L203.3 80.6L204.9 78.4L206.4 76.2L208 74"/>
+      <text class="label-soft" x="211" y="90" style="text-anchor:middle">1</text>
+      <text class="label" x="92" y="146">R</text>
+      <text class="label sub" x="100" y="150">1</text>
+      <text class="label" x="110" y="146">and sin(2πx)</text>
+      <path class="axis" d="M256 74L460 74"/>
+      <path class="axis" d="M262 126L262 20"/>
+      <path class="curve" d="M262 32L309 32"/>
+      <path class="curve" d="M309 116L356 116"/>
+      <path class="curve" d="M356 32L403 32"/>
+      <path class="curve" d="M403 116L450 116"/>
+      <path class="curve-2" d="M262 74L263.6 69.6L265.1 65.3L266.7 61L268.3 56.9L269.8 53L271.4 49.3L273 45.9L274.5 42.8L276.1 40L277.7 37.6L279.2 35.6L280.8 34.1L282.4 32.9L283.9 32.2L285.5 32L287.1 32.2L288.6 32.9L290.2 34.1L291.8 35.6L293.3 37.6L294.9 40L296.5 42.8L298 45.9L299.6 49.3L301.2 53L302.7 56.9L304.3 61L305.9 65.3L307.4 69.6L309 74L310.6 78.4L312.1 82.7L313.7 87L315.3 91.1L316.8 95L318.4 98.7L320 102.1L321.5 105.2L323.1 108L324.7 110.4L326.2 112.4L327.8 113.9L329.4 115.1L330.9 115.8L332.5 116L334.1 115.8L335.6 115.1L337.2 113.9L338.8 112.4L340.3 110.4L341.9 108L343.5 105.2L345 102.1L346.6 98.7L348.2 95L349.7 91.1L351.3 87L352.9 82.7L354.4 78.4L356 74L357.6 69.6L359.1 65.3L360.7 61L362.3 56.9L363.8 53L365.4 49.3L367 45.9L368.5 42.8L370.1 40L371.7 37.6L373.2 35.6L374.8 34.1L376.4 32.9L377.9 32.2L379.5 32L381.1 32.2L382.6 32.9L384.2 34.1L385.8 35.6L387.3 37.6L388.9 40L390.5 42.8L392 45.9L393.6 49.3L395.2 53L396.7 56.9L398.3 61L399.9 65.3L401.4 69.6L403 74L404.6 78.4L406.1 82.7L407.7 87L409.3 91.1L410.8 95L412.4 98.7L414 102.1L415.5 105.2L417.1 108L418.7 110.4L420.2 112.4L421.8 113.9L423.4 115.1L424.9 115.8L426.5 116L428.1 115.8L429.6 115.1L431.2 113.9L432.8 112.4L434.3 110.4L435.9 108L437.5 105.2L439 102.1L440.6 98.7L442.2 95L443.7 91.1L445.3 87L446.9 82.7L448.4 78.4L450 74"/>
+      <text class="label-soft" x="453" y="90" style="text-anchor:middle">1</text>
+      <text class="label" x="334" y="146">R</text>
+      <text class="label sub" x="342" y="150">2</text>
+      <text class="label" x="352" y="146">and sin(4πx)</text>
+    </svg>
+    <figcaption>Solid: the Rademacher functions \(R_1\) and \(R_2\). Dashed: the imaginary parts of \(e^{2\pi i x}\) and \(e^{2\pi i\cdot 2x}\), two elements of the Fourier basis.</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Binary</span><span class="work">For \(n \ge 1\), write \(n\) in binary: \(n = \sum_j 2^{k_j}\). Then \[e^{2\pi i n x} = \prod_j \exp(2\pi i\,2^{k_j}x)\]So, the Fourier basis also consists of products.</span></li>
+        <!-- ADDED: the class notes only have a sketch of two waves here. -->
+        <li><span class="step">Compare</span><span class="work">\(R_{k+1}\) is the sign of the imaginary part of \(\exp(2\pi i\,2^k x)\).</span></li>
+        <li><span class="step">Lacunary series</span><span class="work">Linear combinations of these factors are the analog of linear combinations of Rademacher functions. With \(z = e^{2\pi i x}\), they are <strong>lacunary series</strong> \[\sum_j c_j\,z^{(2^j)}\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="bessel">
+  <h2><span class="marker">1.4 &middot; Theorem</span>Bessel&rsquo;s inequality</h2>
+
+  <div class="card">
+    <p class="card-label">Bessel&rsquo;s inequality</p>
+    <p>If \(\{e_k : k = 1, 2, \dots\}\) is an orthonormal set in a Hilbert space \(\mathcal H\), then for all \(h \in \mathcal H\) \[\sum_{k=1}^\infty |\langle h, e_k\rangle|^2 \le \|h\|^2\]</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 180" role="img" aria-label="A plane labeled span of e sub 1 through e sub n, containing the origin and the point h sub n. The vector h is directly above h sub n, and the vertical segment between them meets the plane at a right angle">
+      <path class="axis" d="M56 166H342L414 102H128z"/>
+      <path class="helper" d="M266 130L266 34"/>
+      <path class="axis" d="M150 138L260 130.4"/>
+      <path class="mark" d="M266 130L257.3 134.6L256.7 126.6z"/>
+      <path class="axis" d="M150 138L261.5 38"/>
+      <path class="mark" d="M266 34L262 43L256.6 37z"/>
+      <path class="helper" d="M254 131L254 119L266 118"/>
+      <circle class="dot" cx="150" cy="138" r="3.2"/>
+      <text class="label-key" x="275" y="38">h</text>
+      <text class="label-key" x="274" y="140">h</text>
+      <text class="label-key sub" x="281.5" y="144">n</text>
+      <text class="label-soft" x="136" y="142">0</text>
+      <text class="label" x="424" y="110">span of</text>
+      <text class="label" x="424" y="128">e</text>
+      <text class="label sub" x="431" y="132">1</text>
+      <text class="label" x="437" y="128">, …, e</text>
+      <text class="label sub" x="467" y="132">n</text>
+    </svg>
+    <figcaption>\(h_n\) is the orthogonal projection of \(h\) onto the span of \(e_1, \dots, e_n\).</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Partial sum</span><span class="work">Consider the difference between \(h\) and a partial sum \[h_n = \sum_{k=1}^n \langle h, e_k\rangle e_k\]</span></li>
+        <li><span class="step">Orthogonality</span><span class="work">Since \(\langle h - h_n, e_k\rangle = 0\) for \(k = 1, \dots, n\), we have \((h - h_n) \perp h_n\).</span></li>
+        <li><span class="step">Pythagoras</span><span class="work">\[\|h\|^2 = \|h_n\|^2 + \|h - h_n\|^2\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">\[\sum_{k=1}^n |\langle h, e_k\rangle|^2 = \|h_n\|^2 \le \|h\|^2\]Let \(n \to \infty\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>Note that \(\|h - h_n\|\) is the distance from \(h\) to the span of \(\{e_1, \dots, e_n\}\), because \(h_n\) is its projection onto this span. So, \(\|h - h_n\| \to 0\) for every \(h \in \mathcal H\) if and only if \(\overline{\operatorname{span}\{e_k\}} = \mathcal H\).</p>
+</section>
+
+<section id="parseval">
+  <h2><span class="marker">1.4 &middot; Theorem</span>Orthonormal bases and Parseval&rsquo;s identity</h2>
+
+  <p>Suppose that \(\mathcal E = \{e_k : k \in \mathbb N\}\) is an orthonormal set in a Hilbert space \(\mathcal H\). The following are equivalent:</p>
+
+  <ol>
+    <li>\(\mathcal E\) is an orthonormal basis in \(\mathcal H\);</li>
+    <li>\(\mathcal E^\perp = \{0\}\);</li>
+    <li>the linear span of \(\mathcal E\) is dense in \(\mathcal H\);</li>
+    <li>for every \(h \in \mathcal H\) we have \(\sum_{k=1}^\infty \langle h, e_k\rangle e_k = h\);</li>
+    <li><strong>Parseval&rsquo;s identity</strong> holds: \(\sum_{k=1}^\infty |\langle h, e_k\rangle|^2 = \|h\|^2\) for every \(h \in \mathcal H\).</li>
+  </ol>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">(1) &hArr; (2)</span><span class="work">Property (2) expresses the maximality of \(\mathcal E\) among orthonormal sets: there is no element that could be added to it.</span></li>
+        <li><span class="step">(2) &hArr; (3)</span><span class="work">This was proved in Section 1.2, part 2.</span></li>
+        <li><span class="step">(3) &rArr; (4)</span><span class="work">If (3) holds, then the distance from \(h\) to the span of \(e_1, \dots, e_n\) tends to zero as \(n \to \infty\). Hence the projection \(h_n = \sum_{k=1}^n \langle h, e_k\rangle e_k\) satisfies \(\|h_n - h\| \to 0\), which is (4).</span></li>
+        <li><span class="step">(4) &rArr; (3)</span><span class="work">Every element is a limit of elements of the linear span.</span></li>
+        <li><span class="step">(4) &hArr; (5)</span><span class="work">This follows from \[\|h\|^2 = \|h_n\|^2 + \|h - h_n\|^2\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="unconditional">
+  <h2><span class="marker">1.4 &middot; Convergence</span>Unconditional convergence</h2>
+
+  <p>A series converges <strong>unconditionally</strong> if for every permutation of its terms the sum remains the same. We have \(\sum \langle h, e_k\rangle e_k = h\) unconditionally for any orthonormal basis \(\{e_k\}\), because any permutation of its elements results in an orthonormal basis.</p>
+
+  <p><strong>Absolute</strong> convergence of a series \(\sum v_k\) in a Hilbert space means that \(\sum \|v_k\|\) converges. This property implies unconditional convergence (an exercise) but not conversely.</p>
+
+  <div class="problem">
+    <p>Give an example of a series that converges unconditionally but not absolutely.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Example</span><span class="work">In \(\ell^2\), the series \(\sum_{k=1}^\infty \frac1k e_k\) converges to \[h = \left(1, \tfrac12, \tfrac13, \dots\right) \in \ell^2\]</span></li>
+        <li><span class="step">Unconditional</span><span class="work">The convergence is unconditional, since this is the series \(\sum \langle h, e_k\rangle e_k\).</span></li>
+        <li><span class="step">Not absolute</span><span class="work">\[\sum_{k=1}^\infty \left\|\tfrac1k e_k\right\| = \sum_{k=1}^\infty \tfrac1k = \infty\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Series without a natural order</h3>
+
+  <p>In general, there may not be any &ldquo;natural&rdquo; order of the elements of an orthonormal basis. For example:</p>
+
+  <ul>
+    <li>the Fourier basis \(\{e^{2\pi i n x}\}_{n \in \mathbb Z}\) can be ordered as \(n = 0, 1, -1, 2, -2, 3, -3, \dots\);</li>
+    <li>the Walsh basis \(\{R_aR_bR_c\cdots\}\) can be ordered by the size of \(2^a + 2^b + 2^c + \cdots\).</li>
+  </ul>
+
+  <p>But unconditional convergence can be defined even for a series indexed by an abstract set.</p>
+
+  <div class="card">
+    <p class="card-label">Unconditional sum</p>
+    <p>The <strong>unconditional sum</strong> of a series indexed by a set \(\mathcal I\) is \(S\) if for every neighborhood \(N\) of \(S\) there is a finite set \(A \subset \mathcal I\) such that for every finite set \(B\) with \(A \subset B \subset \mathcal I\), the sum over \(B\) is in \(N\).</p>
+  </div>
+</section>
+
+<section id="other-bases">
+  <h2><span class="marker">1.4 &middot; Question</span>What is a basis that is not orthonormal?</h2>
+
+  <p>The functions \(\{1, x, x^2, x^3, \dots\}\) in \(L^2([0,1])\) are not orthogonal. Are they a basis in some sense?</p>
+
+  <p>We need a dense linear span. Sure, they have it. But given \(f \in L^2([0,1])\), do we get \(c_0, c_1, c_2, \dots\) so that</p>
+
+  \[f(x) = \sum_{k=0}^\infty c_k x^k \quad \text{in } L^2\,?\]
+
+  <div class="card">
+    <p class="card-label">Schauder basis</p>
+    <p>We need that every \(h \in \mathcal H\) can be written as \[h = \sum_{k=1}^\infty c_k e_k\] in a unique way. Then \(\{e_k\}\) is called a <strong>Schauder basis</strong>.</p>
+  </div>
+
+  <div class="problem">
+    <p>Are the functions \(\{1, x, x^2, x^3, \dots\}\) a Schauder basis in \(L^2([0,1])\)? Consider a function \(f\) whose graph is a triangle, for example \(f(x) = \min(x, 1-x)\).</p>
+  </div>
+
+  <!-- ADDED: the class notes sketch a triangle-shaped graph and ask the question, but do not answer it. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Terms</span><span class="work">No. If the series \(\sum c_k x^k\) converges in \(L^2([0,1])\), then its terms tend to zero: \[\|c_k x^k\| = \frac{|c_k|}{\sqrt{2k+1}} \to 0\]</span></li>
+        <li><span class="step">Power series</span><span class="work">So \(|c_k| \le C\sqrt{2k+1}\), and the power series \(\sum c_k x^k\) converges for \(|x| &lt; 1\), locally uniformly.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Hence the sum is real-analytic on \([0, 1)\), and \(f\) is not: its graph has a corner at \(\frac12\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 1.4</p>
+</footer>
+
+</div>
+</body>
+</html>

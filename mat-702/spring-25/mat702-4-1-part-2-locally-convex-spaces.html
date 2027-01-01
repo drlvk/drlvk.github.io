@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 4.1&ndash;4.2 &mdash; Locally convex spaces</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Locally convex spaces</h1>
+  <p class="standfirst">Sections 4.1 (part 2) and 4.2. Spaces with a topology defined by seminorms. When can it be defined by a metric?</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#properties">Properties</a>
+  <a href="#weak">Weak topologies</a>
+  <a href="#countable">Countable collections</a>
+  <a href="#gauge">Minkowski gauge</a>
+  <a href="#metrizable">Metrizable LCS</a>
+  <a href="#metrizability-proof">Proof</a>
+  <a href="#recent-results">Recent result</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="properties">
+  <h2><span class="marker">4.1 &middot; Properties</span>First properties of LCS</h2>
+
+  <p>Recall that an LCS is a vector space with a collection of seminorms \(\{p_\alpha\}\) such that \(\bigcap_\alpha\{p_\alpha = 0\} = \{0\}\). The sets \[U_{r, \alpha}(x) = \{y : p_\alpha(y - x) &lt; r\}\]form a subbase of topology. A base of topology is formed by \[U_{r, \alpha_1, \dots, \alpha_n}(x) = \{y : p_{\alpha_k}(y - x) &lt; r,\]\[k = 1, \dots, n\}\]</p>
+
+  <p>Here are a few observations with brief proofs.</p>
+
+  <div class="card">
+    <p class="card-label">Separation</p>
+    <p>An LCS is a Hausdorff topological space.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>For any \(x \ne 0\) there is \(U_{r, \alpha}(0)\) that does not contain \(x\). Then \(U_{r/2, \alpha}(0)\) and \(U_{r/2, \alpha}(x)\) are disjoint. Indeed, if \(y\) is in both, then \(p_\alpha(y) &lt; r/2\) and \(p_\alpha(x - y) &lt; r/2\), hence \(p_\alpha(x) &lt; r\), a contradiction. By translation, any two distinct points have disjoint neighborhoods.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 198" role="img" aria-label="Two parallel tilted strips which do not intersect. The first is centered at 0, the second at x">
+      <path class="box" d="M85.1 41.3L242.4 151.4L214.9 190.7L57.6 80.6z"/>
+      <path class="box" d="M197.1 7.3L354.4 117.4L326.9 156.7L169.6 46.6z"/>
+      <circle class="dot" cx="150" cy="116" r="3.4"/>
+      <circle class="dot" cx="262" cy="82" r="3.4"/>
+      <text class="label" x="163" y="130" style="text-anchor:middle">0</text>
+      <text class="label-key" x="275" y="96" style="text-anchor:middle">x</text>
+    </svg>
+    <figcaption>The neighborhoods \(U_{r/2, \alpha}(0)\) and \(U_{r/2, \alpha}(x)\) are disjoint.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Continuity of seminorms</p>
+    <p>Every seminorm \(p_\alpha\) is continuous in the topology of the LCS.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>For every \(x\) and every \(\epsilon &gt; 0\) there is a neighborhood, namely \(U_{\epsilon, \alpha}(x)\), in which \[|p_\alpha(y) - p_\alpha(x)| \le p_\alpha(y - x) &lt; \epsilon\]</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Comparison</p>
+    <p>If \(p, q\) are seminorms, \(p\) is continuous, and \(q \le Cp\), then \(q\) is also continuous.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>For every \(\epsilon &gt; 0\) there is a neighborhood \(U\) of \(0\) in which \(p &lt; \epsilon/C\). Hence \(q &lt; \epsilon\) in \(U\). By the triangle inequality, \(|q(y) - q(x)| \le q(y - x) &lt; \epsilon\) for \(y \in x + U\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Inclusion and inequality</p>
+    <p>Let \(p, q\) be seminorms. If \[\{x : p(x) &lt; r\} \subseteq \{x : q(x) &lt; R\}\]then \(q \le Cp\) where \(C = R/r\).</p>
+  </div>
+
+  <!-- ADDED: the class notes say that this follows by a scaling argument and that any C &gt; R/r works. In fact, C = R/r works too. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Take any \(x\) and any \(t &gt; p(x)\). Then \(p\bigl(\frac rtx\bigr) &lt; r\), so \(q\bigl(\frac rtx\bigr) &lt; R\), which means \(q(x) &lt; \frac Rr\,t\). Let \(t \to p(x)\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Convergence</p>
+    <p>\(x_n \to x\) in the topology of the LCS \(\iff\) \(p_\alpha(x_n - x) \to 0\) for every \(\alpha\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Neighborhoods of 0</span><span class="work">\(x_n \to x\) means that every neighborhood of \(x\) contains a tail of the sequence \(\{x_n\}\). Equivalently, every neighborhood of \(0\) contains a tail of the sequence \(\{x_n - x\}\).</span></li>
+        <!-- ADDED: the class notes ask why it suffices to consider a subbase. -->
+        <li><span class="step">Subbase is enough</span><span class="work">It suffices to check this for the sets \(\{p_\alpha &lt; r\}\), which form a subbase at \(0\): every neighborhood of \(0\) contains the intersection of finitely many such sets, and the intersection of finitely many tails is a tail.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">For every \(r &gt; 0\) and every \(\alpha\) we have \(p_\alpha(x_n - x) &lt; r\) for all large \(n\). This means \(p_\alpha(x_n - x) \to 0\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="weak">
+  <h2><span class="marker">4.1 &middot; Examples</span>Pointwise, weak, and weak* topologies</h2>
+
+  <div class="card">
+    <p class="card-label">Topology of pointwise convergence</p>
+    <p>Let \(X\) be the space of <strong>all</strong> functions \(f\colon \mathbb R \to \mathbb C\) with the seminorms \(p_\alpha(f) = |f(\alpha)|\), where \(\alpha \in \mathbb R\) (an uncountable family of seminorms).</p>
+  </div>
+
+  <p>Convergence of sequences in this topology is pointwise convergence: \(f_n \to f\) if and only if \(f_n(\alpha) \to f(\alpha)\) for all \(\alpha \in \mathbb R\).</p>
+
+  <div class="card">
+    <p class="card-label">Weak topology</p>
+    <p>On any normed space \(X\) we define its <strong>weak topology</strong> by the seminorms \(p_f(x) = |f(x)|\) where \(f \in X^*\).</p>
+  </div>
+
+  <p>If \(X\) is finite-dimensional, this is the same topology as the norm induces. But in the infinite-dimensional case it is very different:</p>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>In an infinite-dimensional normed space, every nonempty weakly open set is unbounded.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Such a set contains, for some \(x\) and \(r &gt; 0\), \[U_{r, f_1, \dots, f_n}(x) = \{y : |f_k(y - x)| &lt; r,\]\[k = 1, \dots, n\}\]Here \(F = (f_1, \dots, f_n)\) is a linear map \(X \to \mathbb F^n\), so \(\ker F\) is nontrivial. And \(x + \ker F\) is contained in this neighborhood.</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Weak* topology</p>
+    <p>Similarly, on \(X^*\) we define the <strong>weak* topology</strong> by the seminorms \(p_x(f) = |f(x)|\) where \(x \in X\). This is the topology of pointwise convergence on \(X\).</p>
+  </div>
+
+  <p>General notation: if \(Y\) is a set of linear functionals on \(X\), then \(\sigma(X, Y)\) is the topology induced on \(X\) by the seminorms \(\{|f| : f \in Y\}\). In this notation, \(\sigma(X, X^*)\) is the weak topology and \(\sigma(X^*, X)\) is the weak* topology.</p>
+
+  <p>Later we will see that the dual of \(X^*\) with the weak* topology is just \(X\).</p>
+
+  <div class="problem">
+    <p>The space \(\ell^\infty = (\ell^1)^*\) is not separable in its norm. Show that it is separable in the weak* topology.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Countable set</span><span class="work">Consider \(c_{00}\) with rational coordinates, meaning the elements of \(c_{00}\) with coordinates in \(\mathbb Q\) or in \(\mathbb Q + i\mathbb Q\). This is a countable set.</span></li>
+        <li><span class="step">Neighborhood</span><span class="work">Given \(y \in \ell^\infty\), its weak* neighborhood is determined by \(x_1, \dots, x_n \in \ell^1\) and \(r &gt; 0\). It consists of all \(z \in \ell^\infty\) such that \[\Bigl|\sum_kx_j(k)\bigl(z(k) - y(k)\bigr)\Bigr| &lt; r\]for \(j = 1, \dots, n\).</span></li>
+        <!-- ADDED: the last two steps. The class notes only name the set. -->
+        <li><span class="step">Dense</span><span class="work">Choose \(N\) so that \(\|y\|\sum_{k &gt; N}|x_j(k)| &lt; r/2\) for all \(j\). Let \(z(k) = 0\) for \(k &gt; N\). For \(k \le N\) choose rational \(z(k)\) so close to \(y(k)\) that \[\|x_j\|_1\max_{k \le N}|z(k) - y(k)| &lt; \frac r2\]for all \(j\). Then \(z\) is in the neighborhood.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>This is the other topology mentioned in part 1, in which linear combinations of the vectors \(e_k\) are dense in \(\ell^\infty\).</p>
+</section>
+
+<section id="countable">
+  <h2><span class="marker">4.1 &middot; Seminorms</span>Countable collections of seminorms</h2>
+
+  <p>Let \(X\) be an LCS with seminorms \(\{p_\alpha\}\). Any two seminorms \(p_\beta, p_\gamma\) from this collection can be replaced by \(q = \max(p_\beta, p_\gamma)\) without changing the topology. Indeed, \(q &lt; r\) if and only if \(p_\beta &lt; r\) and \(p_\gamma &lt; r\).</p>
+
+  <p>Applying this repeatedly, we can replace any finite set of seminorms by their maximum. In particular, a finite set of seminorms that defines an LCS is equivalent to one <strong>norm</strong>. So, LCS with finitely many seminorms are not interesting.</p>
+
+  <div class="card">
+    <p class="card-label">Ordered seminorms</p>
+    <p>When an LCS is defined by countably many seminorms \(\{p_n\}\), we can replace \(p_2\) by \(\max(p_1, p_2)\), then \(p_3\) by \(\max(p_1, p_2, p_3)\), and so on. The new collection of seminorms defines the same topology and is <strong>ordered</strong>: \(q_1 \le q_2 \le q_3 \le \cdots\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">One direction</span><span class="work">A neighborhood \(\{p_{k_1} &lt; r, \dots, p_{k_n} &lt; r\}\) contains \(\{q_m &lt; r\}\), where \(m = \max(k_1, \dots, k_n)\).</span></li>
+        <li><span class="step">The other direction</span><span class="work">For the same \(m\), \[\{q_{k_1} &lt; r, \dots, q_{k_n} &lt; r\} = \{q_m &lt; r\}\]\[= \{p_1 &lt; r, \dots, p_m &lt; r\}\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>The ordering simplifies the description of the topology: its base (not just a subbase) is formed by \[U_{r, n}(x) = \{y : q_n(y - x) &lt; r\}\]</p>
+
+  <p>Some countable collections of seminorms are naturally ordered. For example, on \(C(\mathbb R)\) we would use \(p_n(f) = \sup_{[-n, n]}|f|\).</p>
+</section>
+
+<section id="gauge">
+  <h2><span class="marker">4.1 &middot; Theorem</span>Minkowski gauge</h2>
+
+  <p>If \(p\) is a seminorm, the set \(V = \{x : p(x) &lt; 1\}\) is <strong>convex</strong> and <strong>nonempty</strong>. In addition,</p>
+
+  <ul>
+    <li>\(V\) is <strong>symmetric</strong>, meaning \(cV \subseteq V\) whenever \(|c| \le 1\);</li>
+    <li>\(V\) is <strong>absorbing at every point</strong>: if \(a \in V\) and \(x \in X\), then \(a + tx \in V\) for some \(t &gt; 0\). Indeed, \(p(a + tx) \le p(a) + tp(x)\), and \(p(a) &lt; 1\).</li>
+  </ul>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If a set \(V\) in a vector space \(X\) is convex, nonempty, symmetric, and absorbing at every point, then \(V = \{x : p(x) &lt; 1\}\) for some seminorm \(p\).</p>
+  </div>
+
+  <p>This seminorm, called the <strong>Minkowski gauge</strong> of \(V\), is defined by \[p(x) = \inf\{t &gt; 0 : t^{-1}x \in V\}\]</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 180" role="img" aria-label="An ellipse V centered at 0. A ray from 0 passes through a point x inside of the ellipse, then a point on its boundary, then a point y outside">
+      <path class="box" d="M297.4 67.1L296.2 63.1L294.2 59.4L291.6 55.9L288.3 52.6L284.3 49.5L279.7 46.7L274.4 44.2L268.6 41.9L262.2 40L255.4 38.4L248 37.1L240.2 36.2L232.1 35.6L223.7 35.4L214.9 35.5L206 35.9L196.9 36.7L187.7 37.9L178.4 39.3L169.2 41.1L160 43.3L151 45.7L142.1 48.4L133.4 51.3L125.1 54.6L117.1 58L109.5 61.7L102.3 65.5L95.5 69.5L89.4 73.7L83.7 77.9L78.7 82.3L74.3 86.7L70.5 91.1L67.4 95.6L65 100L63.3 104.4L62.4 108.7L62.1 112.9L62.6 116.9L63.8 120.9L65.8 124.6L68.4 128.1L71.7 131.4L75.7 134.5L80.3 137.3L85.6 139.8L91.4 142.1L97.8 144L104.6 145.6L112 146.9L119.8 147.8L127.9 148.4L136.3 148.6L145.1 148.5L154 148.1L163.1 147.3L172.3 146.1L181.6 144.7L190.8 142.9L200 140.7L209 138.3L217.9 135.6L226.6 132.7L234.9 129.4L242.9 126L250.5 122.3L257.7 118.5L264.5 114.5L270.6 110.3L276.3 106.1L281.3 101.7L285.7 97.3L289.5 92.9L292.6 88.4L295 84L296.7 79.6L297.6 75.3L297.9 71.1z"/>
+      <path class="helper" d="M180 92L364.1 25"/>
+      <circle class="dot" cx="180" cy="92" r="3.2"/>
+      <circle class="dot" cx="247.2" cy="67.6" r="3.4"/>
+      <circle class="dot" cx="288.3" cy="52.6" r="3.4"/>
+      <circle class="dot" cx="364.1" cy="25" r="3.4"/>
+      <text class="label" x="172" y="107" style="text-anchor:end">0</text>
+      <text class="label-key" x="249.2" y="87.6" style="text-anchor:middle">p < 1</text>
+      <text class="label-key" x="308.3" y="69.6">p = 1</text>
+      <text class="label-key" x="362.1" y="46" style="text-anchor:middle">p > 1</text>
+      <text class="label" x="110" y="86" style="text-anchor:middle">V</text>
+    </svg>
+    <figcaption>The gauge of \(V\) compares the vector \(x\) with the boundary of \(V\) in the same direction.</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Finite</span><span class="work">\(V\) is nonempty and symmetric, so \(0 \in V\). Since \(V\) is absorbing at \(0\), we have \(tx \in V\) for some \(t &gt; 0\). Hence \(p(x) &lt; \infty\).</span></li>
+        <li><span class="step">Homogeneous</span><span class="work">\(p(cx) = |c|\,p(x)\) because \(V\) is symmetric.</span></li>
+        <li><span class="step">Triangle inequality</span><span class="work">If \(t^{-1}x \in V\) and \(s^{-1}y \in V\), then by convexity \[\frac{x + y}{t + s} = \frac t{t + s}\cdot\frac xt + \frac s{t + s}\cdot\frac ys \in V\]so \(p(x + y) \le t + s\). Take the infimum over \(t\) and \(s\).</span></li>
+        <li><span class="step">Outside</span><span class="work">If \(p(x) &lt; 1\), then there is \(t &lt; 1\) such that \(t^{-1}x \in V\). By symmetry, \(x = t(t^{-1}x) \in V\). So, \(p(x) \ge 1\) when \(x \notin V\).</span></li>
+        <li><span class="step">Inside</span><span class="work">The definition of \(p\) directly gives only \(p \le 1\) on \(V\). To get a strict inequality, use the fact that \(V\) is absorbing at every point. If \(x \in V\), then \(x + \epsilon x \in V\) for some \(\epsilon &gt; 0\). So we can take \(t = \frac1{1 + \epsilon}\) in the definition, which shows \(p(x) &lt; 1\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>In \(\ell^2\), consider the &ldquo;open Hilbert cube&rdquo; \[V = \{x : |x_n| &lt; 1/n \text{ for all } n\}\]Is it absorbing?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. Let \(a \in V\) and \(x = \{n^{-2/3}\}\), which is in \(\ell^2\). For any \(t &gt; 0\), the \(n\)th coordinate of \(a + tx\) is at least \(tn^{-2/3} - n^{-1}\) in absolute value, and this is greater than \(1/n\) when \(n\) is large. So \(a + tx \notin V\). The other assumptions of the theorem hold for this set.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="metrizable">
+  <h2><span class="marker">4.2 &middot; Theorem</span>Metrizable LCS</h2>
+
+  <div class="card">
+    <p class="card-label">Definitions</p>
+    <ul class="keys">
+      <li>An LCS is <strong>metrizable</strong> if its topology can be induced by a metric.</li>
+      <li>An LCS is <strong>normable</strong> if its topology can be induced by a norm.</li>
+    </ul>
+  </div>
+
+  <p>We skip the characterization of normable LCS because they are not very interesting: they are just normed spaces, poorly described.</p>
+
+  <p>On the other hand, many LCS are metrizable. And even if we do not want to use a metric directly, there are concepts and theorems that apply to metrizable topological spaces and not to general ones: notably, completeness, as well as sequential characterizations of continuity and compactness.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>An LCS is metrizable if and only if its topology can be defined by a countable collection of seminorms.</p>
+  </div>
+
+  <h3>Examples</h3>
+
+  <ul>
+    <li>\(C(\mathbb R)\), \(C^k(\mathbb R)\), \(C^\infty(\mathbb R)\) are metrizable. Same with an open set \(\Omega \subseteq \mathbb R^n\) instead of \(\mathbb R\).</li>
+    <li>\(\mathbb R^\infty\) and \(\mathbb C^\infty\) are metrizable.</li>
+    <li>The space \(\mathbb C^{\mathbb R}\) of all functions \(f\colon \mathbb R \to \mathbb C\) with the seminorms \(p_\alpha(f) = |f(\alpha)|\), \(\alpha \in \mathbb R\), is <strong>not metrizable</strong>. This is not obvious: what if there is some countable set of seminorms that defines the same topology?</li>
+  </ul>
+
+  <p>About the notation: \(Y^X\) is the set of all functions \(X \to Y\). For example, \(\mathbb R^3\) can be thought of as the set of functions \(\{1, 2, 3\} \to \mathbb R\), while \(3^{\mathbb R}\) would be the set of functions \(\mathbb R \to \{1, 2, 3\}\).</p>
+
+  <h3>First-countable spaces</h3>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>A topological space \(X\) is <strong>first-countable</strong> if for every point \(x \in X\) one can find a countable collection of neighborhoods \(U_k\), \(k \in \mathbb N\), such that every open set containing \(x\) also contains some \(U_k\). (So, the topology has a countable local base at \(x\).)</p>
+  </div>
+
+  <p>Any metrizable space is first-countable: indeed, if \(d\) is a metric that induces its topology, then let \(U_k = \{y : d(y, x) &lt; 1/k\}\), \(k = 1, 2, 3, \dots\)</p>
+
+  <div class="problem">
+    <p>Prove that \(\mathbb C^{\mathbb R}\) is not first-countable, hence not metrizable.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Any neighborhood of \(0\) contains a base neighborhood, which only constrains the values of \(f\) at finitely many points. So, given any countable collection of neighborhoods \(U_k\), there is a countable set \(A \subset \mathbb R\) such that all these constraints are at the points of \(A\). Take \(\alpha \notin A\). The function that is equal to \(1\) at \(\alpha\) and to \(0\) elsewhere is in every \(U_k\). So, the open set \(\{f : |f(\alpha)| &lt; 1\}\) does not contain any \(U_k\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let \(X\) be an infinite-dimensional normed space. Prove that its weak topology is not first-countable, hence not metrizable.</p>
+  </div>
+
+  <!-- ADDED: this problem is not in the class notes. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(\{U_k\}\) is a countable local base at \(0\). The set \(U_1 \cap \dots \cap U_k\) is weakly open, hence unbounded. So it contains some \(x_k\) with \(\|x_k\| \ge k\). By construction, \(x_k \to 0\) in the weak topology, which means \(f(x_k) \to 0\) for every \(f \in X^*\). By the uniform boundedness principle (Section 3.14) the sequence \(\{x_k\}\) is bounded, a contradiction.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="metrizability-proof">
+  <h2><span class="marker">4.2 &middot; Proof</span>Proof of the metrizability theorem</h2>
+
+  <p>We need to recognize when two collections of seminorms define the same topology.</p>
+
+  <!-- CORRECTED: the class notes do not say that the base elements are neighborhoods of the same point. Without this, the criterion fails: every interval (a, b) contains some [c, d), and every [a, b) contains some (c, d), but these collections define different topologies on R. -->
+  <div class="card">
+    <p class="card-label">Comparing topologies</p>
+    <ul class="keys">
+      <li>Two LCS topologies on the same space are the same if every base neighborhood of \(0\) in topology 1 contains a base neighborhood of \(0\) in topology 2, and vice versa.</li>
+      <li>We cannot replace &ldquo;base&rdquo; by &ldquo;subbase&rdquo; here. If the topologies are the same, this does not mean that a subbase element of one contains a subbase element of the other.</li>
+    </ul>
+  </div>
+
+  <p>For example, on \(\mathbb R^2\) the seminorms \(|x_1|, |x_2|\) define the same topology as \(|x_1 + x_2|, |x_1 - x_2|\). The sets in the first subbase are horizontal and vertical strips, and in the second they are diagonal strips. None of them contains a strip in another direction.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 196" role="img" aria-label="On the left, a horizontal and a vertical strip, their intersection is a square, and a smaller diamond is inside of the square. On the right, two diagonal strips, their intersection is a diamond, and a smaller square is inside of the diamond">
+      <path class="helper" d="M30 62L194 62"/>
+      <path class="helper" d="M30 122L194 122"/>
+      <path class="helper" d="M82 174L82 10"/>
+      <path class="helper" d="M142 174L142 10"/>
+      <path class="box" d="M82 62L142 62L142 122L82 122z"/>
+      <path class="curve" d="M82 92L112 62L142 92L112 122z"/>
+      <circle class="dot" cx="112" cy="92" r="3"/>
+      <path class="helper" d="M248.8 128.8L364.8 12.8"/>
+      <path class="helper" d="M291.2 171.2L407.2 55.2"/>
+      <path class="helper" d="M291.2 12.8L407.2 128.8"/>
+      <path class="helper" d="M248.8 55.2L364.8 171.2"/>
+      <path class="box" d="M285.6 92L328 49.6L370.4 92L328 134.4z"/>
+      <path class="curve" d="M307 71L349 71L349 113L307 113z"/>
+      <circle class="dot" cx="328" cy="92" r="3"/>
+    </svg>
+    <figcaption>Two collections of strips define the same topology on the plane: every square contains a diamond, and every diamond contains a square.</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show proof of the theorem: from metric to seminorms</summary>
+    <div class="sol-body">
+  <p>Suppose \(d\) is a compatible metric. For each \(k \in \mathbb N\) the set \(\{y : d(0, y) &lt; 1/k\}\) contains some neighborhood \[U_{r, \alpha_1, \dots, \alpha_n}(0) = \{y : p_{\alpha_j}(y) &lt; r,\]\[j = 1, \dots, n\}\]Over all values of \(k\), only countably many seminorms are involved, and they are enough to form a local base of topology at \(0\).</p>
+
+    </div>
+  </details>
+
+  <details class="sol" open>
+    <summary>Show proof of the theorem: from seminorms to metric</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Metric</span><span class="work">Given a countable collection of seminorms, we can order them: \(p_1 \le p_2 \le \cdots\) Define \[d(x, y) = \sum_{n=1}^\infty2^{-n}\frac{p_n(x - y)}{1 + p_n(x - y)}\]</span></li>
+        <li><span class="step">Triangle inequality</span><span class="work">It follows from the subadditivity of the increasing function \(h(t) = t/(1 + t)\), which is \(h(t + s) \le h(t) + h(s)\). To prove it, divide by \(t + s\) and note that \(h(t)/t\) is decreasing. Also, \(d(x, y) = 0\) only if all \(p_n(x - y) = 0\), which means \(x = y\).</span></li>
+        <!-- ADDED: the class notes leave this and the next step to be checked. -->
+        <li><span class="step">Small seminorm</span><span class="work">It remains to check that \(d\) defines the same topology. Given \(\epsilon &gt; 0\), choose \(n\) such that \(2^{-n} &lt; \epsilon/2\). If \(p_n(x) &lt; \epsilon/2\), then \[d(x, 0) \le \sum_{k=1}^n2^{-k}p_k(x) + \sum_{k=n+1}^\infty2^{-k}\]\[\le p_n(x) + 2^{-n} &lt; \epsilon\]So, the set \(\{d(x, 0) &lt; \epsilon\}\) contains the set \(\{p_n &lt; \epsilon/2\}\).</span></li>
+        <li><span class="step">Small distance</span><span class="work">Conversely, given \(n\) and \(r &gt; 0\), let \(\epsilon = 2^{-n}h(r)\). If \(d(x, 0) &lt; \epsilon\), then \[2^{-n}h(p_n(x)) &lt; 2^{-n}h(r)\]hence \(p_n(x) &lt; r\). So, the set \(\{p_n &lt; r\}\) contains the set \(\{d(x, 0) &lt; \epsilon\}\).</span></li>
+        <li><span class="step">Other points</span><span class="work">Both topologies are translation-invariant, so it is enough to compare the neighborhoods of \(0\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">4.2 &middot; Remarks</span>Recent result: metrizable subsets in the weak topology</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>We proved that the weak topology of \(X\) is not metrizable if \(X\) is infinite-dimensional. The same is true for its infinite-dimensional linear manifolds. On the other hand, some large subsets of \(X\) can be metrizable in the weak topology. For example, we will see later that the unit ball of \(\ell^2\) is such a set.</p>
+
+  <p>What about sets that are closed under addition and subtraction (subgroups), such as all linear combinations of some vectors with integer coefficients? According to <a href="https://arxiv.org/abs/2610.10329">a preprint by A. Leiderman, E. Reznichenko, and O. Sipacheva</a> (October 2026), if a subgroup of \(X\) is metrizable in the weak topology, then it is <strong>locally finite-dimensional</strong>, meaning that it has an open subgroup contained in a finite-dimensional subspace.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 4.1&ndash;4.2</p>
+</footer>
+
+</div>
+</body>
+</html>

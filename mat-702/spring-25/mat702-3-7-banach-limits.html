@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 3.7 &mdash; Banach limits</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Banach limits</h1>
+  <p class="standfirst">Section 3.7. Using the Hahn&ndash;Banach theorem, we extend the concept of limit to all bounded sequences in a shift-invariant way.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#quotient-norms">Quotient norms</a>
+  <a href="#examples">Examples</a>
+  <a href="#banach-limits">Banach limits</a>
+  <a href="#existence">Existence</a>
+  <a href="#properties">Properties</a>
+  <a href="#doubly-infinite">Doubly infinite sequences</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="quotient-norms">
+  <h2><span class="marker">3.7 &middot; Recall</span>Another look at quotient norms</h2>
+
+  <p>The topic of Banach limits is a brief detour to real analysis, featuring an application of the Hahn&ndash;Banach theorem to limits of sequences. But before going there, let&rsquo;s take another look at quotient norms.</p>
+
+  <p>Let \(X\) be a Banach space, with dual \(X^*\). Recall that</p>
+
+  <ul>
+    <li>\(\|f\|_{X^*} = \sup\{|f(x)| : \|x\|_X \le 1\}\), and the supremum need not be attained;</li>
+    <li>\(\|x\|_X = \sup\{|f(x)| : \|f\|_{X^*} \le 1\}\), and the supremum is attained.</li>
+  </ul>
+
+  <p>Here is another statement of this kind, which is an exercise on the Hahn&ndash;Banach theorem.</p>
+
+  <div class="card">
+    <p class="card-label">Quotient norm via functionals</p>
+    <p>For any subspace \(\mathcal M\), the quotient norm in \(X/\mathcal M\) can be expressed as \[\|x + \mathcal M\| = \sup|f(x)|\]where the supremum is over all \(f \in X^*\) such that \(\|f\| \le 1\) and \(\mathcal M \subseteq \ker f\). This supremum is attained.</p>
+  </div>
+
+  <p>This is useful because the quotient norm was defined as an infimum (easy to bound from above), and here we have a supremum (easy to bound from below).</p>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">3.7 &middot; Examples</span>Two quotients of the space of bounded sequences</h2>
+
+  <div class="problem">
+    <p>Show that in \(\ell^\infty/c_0\) the quotient norm is \(\|x + c_0\| = \limsup|x_n|\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Lower bound</span><span class="work">If \(y \in c_0\), then \(y_n \to 0\), and \[\|x + y\|_\infty \ge \limsup|x_n + y_n|\]\[= \limsup|x_n|\]</span></li>
+        <li><span class="step">Upper bound</span><span class="work">What should we use as \(y\) to make \(\|x + y\|_\infty\) small? Let \(y_n = -x_n\) for \(n \le N\), and \(y_n = 0\) for \(n &gt; N\). Then \[\|x + y\|_\infty = \sup_{n&gt;N}|x_n|\]\[&lt; \limsup|x_n| + \epsilon\]if \(N\) is large enough.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let \(c\) be the space of convergent sequences. Show that in real \(\ell^\infty/c\) \[\|x + c\| = \frac{\limsup x_n - \liminf x_n}{2}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Decompose</span><span class="work">The elements of \(c\) are \(\alpha + z\), where \(\alpha\) is a constant sequence and \(z \in c_0\). By the previous example, \[\|x + c\| = \inf_\alpha\inf_{z \in c_0}\|x + \alpha + z\|_\infty\]\[= \inf_\alpha\limsup|x_n + \alpha|\]</span></li>
+        <li><span class="step">Subsequential limits</span><span class="work">Let \(S\) be the set of all limits of convergent subsequences of \(x_n\). Then \[\|x + c\| = \inf_\alpha\sup_{s\in S}|s + \alpha|\]</span></li>
+        <li><span class="step">Real scalars</span><span class="work">The set \(S\) is contained in \([\liminf x_n, \limsup x_n]\) and contains its endpoints. The best choice of \(-\alpha\) is the midpoint of this interval.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>Over complex scalars, \(\|x + c\|\) is the <strong>Chebyshev radius</strong> of the set \(S\): the radius of the smallest disk that contains it.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 212" role="img" aria-label="A region S with an irregular boundary, enclosed in the smallest circle that contains it. The center of the circle is marked">
+      <path class="curve" d="M294.7 100L295.7 97.1L295.6 94.2L294 91.5L291.3 89L287.5 86.7L283.4 84.8L279.3 83.1L275.7 81.4L272.7 79.7L270.3 77.9L268.2 76.1L266.1 74.3L263.5 72.7L260.4 71.5L256.6 70.8L252.4 70.6L248 70.9L243.7 71.4L239.7 72L236.2 72.6L233.1 72.9L230.3 73.1L227.7 73.3L225.2 73.4L222.8 73.6L220.5 73.8L218.3 73.8L216.2 73.5L214.2 72.7L212 71.4L209.6 69.5L206.8 67.3L203.6 65.1L200 63.2L196.4 61.8L192.8 61.2L189.3 61.3L186 61.8L182.9 62.6L179.6 63.3L176.1 63.8L172 64L167.5 64L162.5 64L157.5 64.3L152.6 65L148.3 66.2L144.7 68L141.8 70.2L139.7 72.7L138.1 75.3L136.8 78.1L135.8 80.8L135.2 83.7L135.1 86.5L135.6 89.4L137 92.2L139.1 95L141.8 97.6L144.7 100L147.3 102.2L149.4 104.3L150.7 106.4L151.3 108.5L151.5 110.6L151.7 112.8L152.3 115L153.8 117L156.1 118.6L159.3 119.9L163 120.9L166.7 121.6L170 122.3L172.8 123.1L175 124.2L176.7 125.7L178.1 127.4L179.6 129.2L181.3 131L183.3 132.6L185.6 133.9L188.1 135.1L190.8 136.1L193.6 137.2L196.4 138.2L199.3 139.3L202.3 140.2L205.5 140.7L208.7 140.8L212 140.3L215.1 139.2L218.1 137.8L220.8 136.3L223.4 135L226 134.2L228.8 133.9L232 134.1L235.5 134.6L239.3 135.1L243.1 135.3L246.7 135L249.8 134.1L252.4 132.7L254.5 130.9L256.3 129.1L258.2 127.3L260.4 125.7L262.9 124.2L265.9 122.9L269.1 121.6L272.3 120.1L275.4 118.5L278.1 116.6L280.6 114.6L283 112.5L285.3 110.2L287.8 107.9L290.3 105.4L292.7 102.8z"/>
+      <circle class="curve-2" cx="215.5" cy="90.4" r="80.5"/>
+      <path class="helper" d="M70 192L390 192"/>
+      <path class="helper" d="M90 20L90 204"/>
+      <circle class="dot" cx="215.5" cy="90.4" r="4.2"/>
+      <text class="label" x="181.5" y="112.4">S</text>
+    </svg>
+    <figcaption>The set \(S\) of subsequential limits, and the smallest disk that contains it.</figcaption>
+  </figure>
+</section>
+
+<section id="banach-limits">
+  <h2><span class="marker">3.7 &middot; Definition</span>Banach limits</h2>
+
+  <div class="card">
+    <p class="card-label">Banach limit</p>
+    <p>A <strong>Banach limit</strong> is a <strong>linear</strong> functional \(L\) on \(\ell^\infty\) with several special properties. It must:</p>
+<ul class="keys">
+      <li>extend the concept of limit: \(Lx = \lim x_n\) when the limit exists;</li>
+      <li>preserve positivity: \(Lx \ge 0\) when \(x_n \ge 0\) for all \(n\);</li>
+      <li>be shift-invariant: \(LB = L\) (recall \(B\) is the backward shift operator);</li>
+      <li>have unit norm: \(\|L\| = 1\).</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Show that \(|Lx| \le \limsup|x_n|\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Since \(\|L\| = 1\), we have \(|Lx| \le \sup|x_n|\). Using shift-invariance, \[|Lx| = |LB^Nx| \le \sup_{n&gt;N}|x_n|\]Let \(N \to \infty\).</p>
+
+    </div>
+  </details>
+
+  <h3>What a Banach limit is not</h3>
+
+  <ul>
+    <li>\(Lx\) is not always equal to the limit of some subsequence \(\{x_{n_k}\}\).</li>
+    <li>\(L\) is not multiplicative (an exercise).</li>
+    <li>\(L\) is not unique, and not given by an explicit formula. However, there is a class of non-convergent sequences for which \(Lx\) is unique and can be explicitly determined. For example, the sequence \(x_n = \sin^2n\) has \(Lx = \frac12\).</li>
+  </ul>
+
+  <div class="problem">
+    <p>Find \(Lx\) for the sequence \(x = (0, 1, 0, 1, 0, 1, \dots)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Since \(Bx = (1, 0, 1, 0, 1, 0, \dots)\), we have \[2Lx = Lx + LBx = L(x + Bx)\]\[= L(1, 1, 1, \dots) = 1\]So \(Lx = \frac12\), which is not a subsequential limit.</p>
+
+    </div>
+  </details>
+
+  <h3>Aside: ultrafilters</h3>
+
+  <p>If you are familiar with the concept of &ldquo;limit along an ultrafilter&rdquo; from topology, compare the above to the \(\mathcal F\)-limit where \(\mathcal F\) is a non-principal ultrafilter on \(\mathbb N\). For \(x \in \ell^\infty\), such a limit</p>
+
+  <ul>
+    <li>is equal to the limit of some subsequence \(\{x_{n_k}\}\);</li>
+    <li>is multiplicative;</li>
+    <li>is not shift-invariant;</li>
+    <li>is highly non-unique: unless \(\lim x_n\) exists, the value of \(\mathcal F\)-\(\lim x_n\) depends on \(\mathcal F\).</li>
+  </ul>
+
+  <p>One can use it to construct a Banach limit. Let \(I_n\) be intervals of integers with \(|I_n| \to \infty\), and consider the average of \(x\) over each interval. For example, if \(I = [3, 10]\), then</p>
+
+  \[\operatorname{avg}_I x = \frac18(x_3 + \cdots + x_{10})\]
+
+  <p>Such averages are almost shift-invariant:</p>
+
+  \[|\operatorname{avg}_I Bx - \operatorname{avg}_I x| \le \frac{2\|x\|_\infty}{|I|}\]
+
+  <p>So the ultrafilter limit of \(\operatorname{avg}_{I_n}x\) is a Banach limit.</p>
+</section>
+
+<section id="existence">
+  <h2><span class="marker">3.7 &middot; Theorem</span>Existence of Banach limits</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Banach limits exist.</p>
+  </div>
+
+  <p>The proof is based on the linear manifold \(\mathcal M = \operatorname{ran}(I - B)\).</p>
+
+  <div class="problem">
+    <p>Show that \(\mathcal M\) consists of the sequences with bounded partial sums.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Telescoping</span><span class="work">If \(y = (I - B)x\), then \(y_n = x_n - x_{n+1}\), and \[y_1 + \cdots + y_n = x_1 - x_{n+1}\]is bounded.</span></li>
+        <li><span class="step">Converse</span><span class="work">If the partial sums of \(y\) are bounded, let \(x_1 = 0\) and \(x_{n+1} = -(y_1 + \cdots + y_n)\). Then \(x \in \ell^\infty\) and \((I - B)x = y\).</span></li>
+      </ol>
+<!-- ADDED: the example showing that this manifold is not closed. -->
+    <p>Note that \(\mathcal M\) is not closed: the sequence \((1, \frac12, \frac13, \dots)\) is not in \(\mathcal M\), but it is the limit of its truncations, which are in \(\mathcal M\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>\(\operatorname{dist}(\mathbf 1, \mathcal M) = 1\), where \(\mathbf 1\) is the constant sequence \(x_n \equiv 1\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Upper bound</span><span class="work">The distance is at most \(\|\mathbf 1\|_\infty = 1\).</span></li>
+        <li><span class="step">Lower bound</span><span class="work">We need \(\|y + \mathbf 1\|_\infty \ge 1\) for all \(y \in \mathcal M\). Suppose there is \(y \in \mathcal M\) such that \(|y_n + 1| \le r &lt; 1\) for all \(n\). Then \[\Bigl|\sum_{n=1}^Ny_n + N\Bigr| \le \sum_{n=1}^N|y_n + 1| \le rN\]</span></li>
+        <li><span class="step">Contradiction</span><span class="work">By the reverse triangle inequality, \[\Bigl|\sum_{n=1}^Ny_n\Bigr| \ge N - rN = (1 - r)N\]which is not bounded.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>From the formula for the quotient norm (applied to the closure of \(\mathcal M\)) we get \(L \in (\ell^\infty)^*\) such that \(\mathcal M \subseteq \ker L\), \(\|L\| = 1\), and \(L(\mathbf 1) = 1\).</p>
+
+  <div class="problem">
+    <p>Show that \(L\) is a Banach limit.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Shift-invariant</span><span class="work">This is built-in: \(L(I - B) = 0\), which means \(L = LB\).</span></li>
+        <li><span class="step">Extends limits</span><span class="work">If \(\lim x_n = A\), then for every \(\epsilon &gt; 0\) there is \(N\) such that \(\|B^Nx - A\mathbf 1\|_\infty &lt; \epsilon\). Hence \[|Lx - A| = |L(B^Nx - A\mathbf 1)| &lt; \epsilon\]</span></li>
+        <li><span class="step">Positive</span><span class="work">Given \(x\) with \(x_n \ge 0\), let \(y = \|x\|\mathbf 1\). Then \(Ly = \|x\|\), and since \(0 \le x_n \le \|x\|\), \[|Ly - Lx| \le \|y - x\| \le \|x\| = Ly\]Hence \(Lx \ge 0\), if \(Lx\) is real.</span></li>
+        <li><span class="step">Complex scalars</span><span class="work">We can replace \(L\) with \[L_1x = \frac{Lx + \overline{L\overline x}}{2}\]which ensures that \(L_1x\) is real when all elements of \(x\) are real. All other properties continue to hold.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Is the last step really necessary?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: the class notes have a question mark next to the words "if Lx is real". -->
+        <li><span class="step">Not necessary</span><span class="work">No. Let \(x\) be a real sequence, and \(Lx = a + ib\). For every \(t \in \mathbb R\) \[|L(x + it\mathbf 1)|^2 = a^2 + (b + t)^2\]\[\le \|x + it\mathbf 1\|^2 = \|x\|^2 + t^2\]</span></li>
+        <li><span class="step">Compare</span><span class="work">Thus \(a^2 + b^2 + 2bt \le \|x\|^2\) for all \(t \in \mathbb R\), which is possible only if \(b = 0\). So \(L\) is automatically real on real sequences.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="properties">
+  <h2><span class="marker">3.7 &middot; Theorem</span>Additional properties of Banach limits</h2>
+
+  <div class="card">
+    <p class="card-label">Bounds</p>
+    <p>For real sequences, \[\liminf x_n \le Lx \le \limsup x_n\]for any Banach limit \(L\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: the details. The class notes have an outline of the proof. -->
+        <li><span class="step">Weaker bounds</span><span class="work">The sequence \(x - (\inf x_n)\mathbf 1\) is nonnegative. By positivity, \(Lx \ge \inf x_n\). Similarly, \(Lx \le \sup x_n\).</span></li>
+        <li><span class="step">Shift</span><span class="work">Apply this to \(B^Nx\): \[\inf_{n&gt;N}x_n \le Lx \le \sup_{n&gt;N}x_n\]and let \(N \to \infty\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>What can we say for complex sequences? \(Lx\) is in the convex hull of the set of subsequential limits.</p>
+
+  <h3>Almost convergent sequences</h3>
+
+  <p><a href="https://artsandsciences.syracuse.edu/mathematics/history/george-lorentz/">George G. Lorentz</a> proved (1948) that the following are equivalent properties of a sequence \(x \in \ell^\infty\):</p>
+
+  <ol>
+    <li>\(Lx = s\) for every Banach limit \(L\);</li>
+    <li>for every \(\epsilon &gt; 0\) there is \(N\) such that for all \(m \ge N\), the average of any \(m\) consecutive elements is within \(\epsilon\) of \(s\).</li>
+  </ol>
+
+  <p>To put it another way, the average of shifted sequences</p>
+
+  \[\frac1m\bigl(x + Bx + B^2x + \cdots + B^{m-1}x\bigr)\]
+
+  <p>is almost constant. Such sequences are called <strong>almost convergent</strong>.</p>
+</section>
+
+<section id="doubly-infinite">
+  <h2><span class="marker">3.7 &middot; Application</span>Doubly infinite sequences</h2>
+
+  <p>The &ldquo;averaging&rdquo; flavor of Banach limits becomes stronger on \(\ell^\infty(\mathbb Z)\).</p>
+
+  <!-- CORRECTED: the class notes say "with all the same properties", but on doubly infinite sequences L does not have to agree with the limit at infinity. -->
+  <p>The proof of existence works just as well: we get a linear functional \(L\) which is positive, shift-invariant, and satisfies \(\|L\| = L(\mathbf 1) = 1\). But since \(B\) no longer truncates sequences, \(L\) has a different meaning: not a limit, but some sort of translation-invariant averaging of sequences.</p>
+
+  <p>For example, applying it to the sequence \(\chi_A\), where \(A \subseteq \mathbb Z\), we get a number</p>
+
+  \[\mu(A) = L(\chi_A)\]
+
+  <p>which is between \(0\) and \(1\). Note that \(\mu(A \cup B) = \mu(A) + \mu(B)\) when \(A, B\) are disjoint.</p>
+
+  <div class="card">
+    <p class="card-label">Conclusion</p>
+    <p>\(\mu\) is a <strong>translation-invariant finitely additive measure</strong> on \(\mathbb Z\), with \(\mu(\mathbb Z) = 1\).</p>
+  </div>
+
+  <div class="problem">
+    <p>Show that \(\mu(A) = 0\) for any finite set \(A\), and that \(\mu(2\mathbb Z) = \frac12\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: the class notes state these facts without an explanation. -->
+        <li><span class="step">Finite sets</span><span class="work">All one-point sets have the same measure, because they are translates of each other. If it was positive, then a large finite set would have measure greater than \(1\).</span></li>
+        <li><span class="step">Even numbers</span><span class="work">\(2\mathbb Z\) and \(2\mathbb Z + 1\) are translates of each other, they are disjoint, and their union is \(\mathbb Z\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 3.7</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 3.12, part 1 &mdash; Open Mapping Theorem</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Open Mapping Theorem</h1>
+  <p class="standfirst">Section 3.12, part 1. A surjective bounded operator between Banach spaces maps open sets to open sets. The proof is based on the Baire category theorem.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#theorem">Theorem</a>
+  <a href="#baire">Baire category</a>
+  <a href="#part-1">Proof, step 1</a>
+  <a href="#part-2">Proof, step 2</a>
+  <a href="#consequences">Consequences</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="theorem">
+  <h2><span class="marker">3.12 &middot; Theorem</span>The statement and its consequences</h2>
+
+  <p>The main results left in Chapter 3 are three fundamental theorems about operators in Banach spaces:</p>
+
+  <ul>
+    <li>Open Mapping Theorem</li>
+    <li>Closed Graph Theorem</li>
+    <li>Uniform Boundedness Principle</li>
+  </ul>
+
+  <p>Notation: \(B_X(r) = \{x \in X : \|x\| &lt; r\}\), the open ball of radius \(r\).</p>
+
+  <div class="card">
+    <p class="card-label">Open Mapping Theorem (OMT)</p>
+    <p>Every surjective bounded operator \(T\) between Banach spaces \(X\) and \(Y\) is an open mapping (images of open sets are open).</p>
+  </div>
+
+  <p>In particular, there is \(c &gt; 0\) (depending on \(T\)) such that \(B_Y(c) \subset T(B_X(1))\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 452 190" role="img" aria-label="On the left, the unit ball of X. An arrow labeled T leads to its image on the right, a tilted ellipse, which contains a small ball centered at 0">
+      <circle class="curve" cx="86" cy="98" r="48"/>
+      <circle class="dot" cx="86" cy="98" r="3"/>
+      <path class="axis" d="M156 98L220 98"/>
+      <path class="mark" d="M226 98L217 102L217 94z"/>
+      <path class="curve" d="M422.8 52.9L421.2 50.7L419.2 48.8L416.7 47.2L413.7 45.9L410.2 44.9L406.3 44.2L401.9 43.9L397.2 43.9L392.1 44.2L386.6 44.9L380.9 45.9L374.9 47.2L368.7 48.9L362.3 50.8L355.7 53L349 55.5L342.3 58.3L335.5 61.3L328.7 64.5L322 68L315.4 71.6L309 75.4L302.7 79.3L296.6 83.4L290.8 87.5L285.3 91.7L280.1 96L275.3 100.2L270.8 104.4L266.8 108.6L263.2 112.8L260 116.8L257.4 120.7L255.2 124.5L253.6 128.2L252.5 131.6L251.9 134.8L251.8 137.8L252.2 140.6L253.2 143.1L254.8 145.3L256.8 147.2L259.3 148.8L262.3 150.1L265.8 151.1L269.7 151.8L274.1 152.1L278.8 152.1L283.9 151.8L289.4 151.1L295.1 150.1L301.1 148.8L307.3 147.1L313.7 145.2L320.3 143L327 140.5L333.7 137.7L340.5 134.7L347.3 131.5L354 128L360.6 124.4L367 120.6L373.3 116.7L379.4 112.6L385.2 108.5L390.7 104.3L395.9 100L400.7 95.8L405.2 91.6L409.2 87.4L412.8 83.2L416 79.2L418.6 75.3L420.8 71.5L422.4 67.8L423.5 64.4L424.1 61.2L424.2 58.2L423.8 55.4z"/>
+      <circle class="box" cx="338" cy="98" r="27"/>
+      <circle class="dot" cx="338" cy="98" r="3"/>
+      <text class="label-key" x="191" y="88" style="text-anchor:middle">T</text>
+      <text class="label-soft" x="86" y="168" style="text-anchor:middle">unit ball of X</text>
+      <text class="label-soft" x="350" y="182" style="text-anchor:middle">its image contains a ball</text>
+      <text class="label-soft" x="78" y="116" style="text-anchor:end">0</text>
+      <text class="label-soft" x="330" y="115" style="text-anchor:end">0</text>
+    </svg>
+    <figcaption>The image of the unit ball under a surjective operator contains a ball centered at \(0\).</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Show that there is \(C\) such that every \(y \in Y\) has a preimage \(x \in X\) with \(\|x\| \le C\|y\|\).</p>
+  </div>
+
+  <!-- CORRECTED: the class notes have C = 1/c. The argument works for any C > 1/c. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>By scaling, \(B_Y(cr) \subset T(B_X(r))\) for all \(r &gt; 0\). If \(y \ne 0\), use this with \(r = 2\|y\|/c\). Since \(\|y\| &lt; cr\), there is \(x\) with \(Tx = y\) and \(\|x\| &lt; r\). So, we can take \(C = 2/c\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>The inverse of a bijective bounded linear operator between Banach spaces is also bounded.</p>
+  </div>
+
+  <p>Indeed, \(x = T^{-1}y\) is the only preimage of \(y\), so \(\|T^{-1}y\| \le C\|y\|\). Thus, for bounded linear operators between Banach spaces, bijective \(\iff\) invertible.</p>
+
+  <h3>For comparison</h3>
+
+  <div class="problem">
+    <p>Show that \(f(x) = x^3 - x\) is a surjective continuous function \(\mathbb R \to \mathbb R\) which is not open.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Consider the image of a small open interval around the point of local maximum \(-1/\sqrt3\). It contains its largest element.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 452 216" role="img" aria-label="The graph of the cubic function. A small interval on the horizontal axis around the point of local maximum is mapped to an interval on the vertical axis that contains its top endpoint">
+      <path class="helper" d="M70 112L390 112"/>
+      <path class="helper" d="M226 12L226 206"/>
+      <path class="curve" d="M100.9 218.3L103.7 206L106.4 194.4L109.2 183.4L112 173L114.8 163.3L117.6 154.2L120.3 145.7L123.1 137.8L125.9 130.4L128.7 123.6L131.5 117.3L134.2 111.5L137 106.2L139.8 101.5L142.6 97.2L145.4 93.3L148.1 89.9L150.9 86.9L153.7 84.3L156.5 82.2L159.3 80.4L162 78.9L164.8 77.9L167.6 77.1L170.4 76.7L173.2 76.6L176 76.8L178.7 77.2L181.5 77.9L184.3 78.9L187.1 80L189.9 81.4L192.6 83L195.4 84.8L198.2 86.7L201 88.8L203.8 91.1L206.5 93.4L209.3 95.9L212.1 98.4L214.9 101L217.7 103.7L220.4 106.5L223.2 109.2L226 112L228.8 114.8L231.6 117.5L234.3 120.3L237.1 123L239.9 125.6L242.7 128.1L245.5 130.6L248.2 132.9L251 135.2L253.8 137.3L256.6 139.2L259.4 141L262.1 142.6L264.9 144L267.7 145.1L270.5 146.1L273.3 146.8L276 147.2L278.8 147.4L281.6 147.3L284.4 146.9L287.2 146.1L290 145.1L292.7 143.6L295.5 141.8L298.3 139.7L301.1 137.1L303.9 134.1L306.6 130.7L309.4 126.8L312.2 122.5L315 117.8L317.8 112.5L320.5 106.7L323.3 100.4L326.1 93.6L328.9 86.2L331.7 78.3L334.4 69.8L337.2 60.7L340 51L342.8 40.6L345.6 29.6L348.3 18L351.1 5.7"/>
+      <path class="helper" d="M147.1 112L147.1 91.1"/>
+      <path class="helper" d="M198.6 112L198.6 87.1"/>
+      <path class="helper" d="M172.9 76.6L226 76.6"/>
+      <path class="curve" d="M147.1 112L198.6 112"/>
+      <path class="curve" d="M226 91.1L226 76.6"/>
+      <circle class="dot" cx="172.9" cy="76.6" r="3.4"/>
+      <circle class="dot" cx="226" cy="76.6" r="3.4"/>
+      <text class="label-soft" x="172.9" y="132" style="text-anchor:middle">interval</text>
+      <text class="label-soft" x="236" y="73.6">its image</text>
+    </svg>
+    <figcaption>The image of an open interval around the point of local maximum is not open.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that \(Tx = \{x_n/n\}\) is a bijective bounded operator \(c_{00} \to c_{00}\) which is not open, and not invertible.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Not open</span><span class="work">For every \(r &gt; 0\) there is \(N\) such that \(\frac1N &lt; r\). The vector \(\frac1Ne_N\) is in the ball of radius \(r\). Its only preimage is \(e_N\), so it is not in \(T(B_X(1))\).</span></li>
+        <li><span class="step">Not invertible</span><span class="work">\(T^{-1}x = \{nx_n\}\) is not a bounded operator.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="baire">
+  <h2><span class="marker">3.12 &middot; Recall</span>Baire category theorem</h2>
+
+  <div class="card">
+    <p class="card-label">Baire category theorem</p>
+    <p>In any (nonempty) <strong>complete metric space</strong>, the intersection of countably many <strong>open dense subsets</strong> is nonempty.</p>
+  </div>
+
+  <p>It is an exercise in Rudin&rsquo;s book (MAT 601). The idea of the proof is to construct a nested sequence of closed balls which are contained in \(G_1, G_2, \dots\)</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 452 190" role="img" aria-label="Two overlapping regions, G1 and G2. A disk is contained in G1. A smaller disk inside of it is contained in both regions">
+      <path class="curve" d="M62 96C60 58 112 40 166 46C220 52 262 60 288 84C312 108 282 142 226 146C160 150 64 140 62 96z"/>
+      <path class="curve-2" d="M170 84C176 36 262 14 320 34C378 54 398 104 372 142C346 178 262 182 222 156C190 136 166 116 170 84z"/>
+      <circle class="box" cx="208" cy="96" r="32"/>
+      <circle class="box" cx="216" cy="102" r="15"/>
+      <text class="label" x="56" y="46">G</text>
+      <text class="label sub" x="66" y="50">1</text>
+      <text class="label" x="388" y="44">G</text>
+      <text class="label sub" x="398" y="48">2</text>
+    </svg>
+    <figcaption>Nested balls: each ball is contained in the previous one and in the next set \(G_n\).</figcaption>
+  </figure>
+
+  <p>A set is dense if and only if its complement has empty interior. So, by taking complements we can rephrase the Baire category theorem as:</p>
+
+  <div class="card">
+    <p class="card-label">Equivalent form</p>
+    <p>A nonempty complete metric space <strong>cannot</strong> be written as a countable union of <strong>closed sets with empty interior</strong>.</p>
+  </div>
+
+  <div class="problem">
+    <p>Show that any nonempty countable closed subset of \(\mathbb R\) has an isolated point.</p>
+  </div>
+
+  <!-- ADDED: the class notes state this fact without a proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Such a set is a complete metric space, and it is the union of countably many one-point sets, which are closed. One of them must have nonempty interior, which means this point is isolated.</p>
+
+    </div>
+  </details>
+
+  <p>Here is an interesting consequence (unrelated to OMT).</p>
+
+  <div class="card">
+    <p class="card-label">Hamel bases</p>
+    <p>An infinite-dimensional Banach space cannot have a countable Hamel basis. In particular, there is no norm on \(c_{00}\) that would make it a complete space.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Union</span><span class="work">Suppose \(X\) is a Banach space with Hamel basis \(\{v_k : k \in \mathbb N\}\). Let \(W_n\) be the span of \(\{v_1, \dots, v_n\}\). Then \(X = \bigcup_{n=1}^\infty W_n\).</span></li>
+        <li><span class="step">Closed</span><span class="work">\(W_n\) is a finite-dimensional manifold, therefore it&rsquo;s closed.</span></li>
+        <li><span class="step">Empty interior</span><span class="work">For any \(w \in W_n\) and \(\epsilon &gt; 0\), the vector \(w + \epsilon v_{n+1}\) is not in \(W_n\). So \(W_n\) has empty interior, which contradicts the Baire category theorem.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="part-1">
+  <h2><span class="marker">3.12 &middot; Proof</span>Proof of OMT: closure of the image</h2>
+
+  <div class="card">
+    <p class="card-label">Goal of step 1</p>
+    <p>There is \(c &gt; 0\) such that for all \(r &gt; 0\) \[B_Y(cr) \subseteq \overline{T(B_X(r))}\]</p>
+  </div>
+
+  <p>Here is another way to think about this property: there is \(M\) such that for every \(y \in Y\) and \(\epsilon &gt; 0\) there is \(x \in X\) such that \(\|y - Tx\| &lt; \epsilon\) and \(\|x\| \le M\|y\|\). One might call such \(T\) &ldquo;quasi-surjective&rdquo; but we will see this property is equivalent to surjectivity.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Baire</span><span class="work">Since \(Y = \bigcup_{n=1}^\infty\overline{T(B_X(n))}\), the Baire category theorem shows there is \(n\) such that \(\overline{T(B_X(n))}\) has nonempty interior. To make this concrete: there are \(y_0 \in Y\) and \(r &gt; 0\) such that \[y_0 + B_Y(r) \subseteq \overline{T(B_X(n))}\]</span></li>
+        <li><span class="step">Symmetry</span><span class="work">This set is symmetric, so for every \(y\) with \(\|y\| &lt; r\) it contains both \(y_0 + y\) and \(-y_0 + y\). It is also convex, so it contains their midpoint \(y\). Thus \[B_Y(r) \subseteq \overline{T(B_X(n))}\]</span></li>
+        <li><span class="step">Scaling</span><span class="work">Let \(c = r/n\). By scaling, \(B_Y(cR) \subseteq \overline{T(B_X(R))}\) for all \(R &gt; 0\).</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 452 190" role="img" aria-label="A tilted ellipse centered at 0. It contains two small balls of equal size centered at opposite points, and also the ball of the same size centered at 0">
+      <path class="curve" d="M354 46.3L352.2 43.1L349.7 40.3L346.4 37.8L342.4 35.7L337.6 33.9L332.2 32.6L326.1 31.6L319.4 31.1L312.1 31L304.3 31.3L296 32L287.3 33.1L278.2 34.6L268.7 36.5L259 38.8L249.2 41.5L239.1 44.5L229 47.8L218.9 51.4L208.8 55.3L198.8 59.5L189 64L179.4 68.6L170.1 73.4L161.1 78.4L152.6 83.5L144.5 88.6L136.9 93.9L129.8 99.1L123.3 104.4L117.5 109.6L112.4 114.8L107.9 119.8L104.2 124.7L101.2 129.4L99 134L97.6 138.3L96.9 142.4L97.1 146.2L98 149.7L99.8 152.9L102.3 155.7L105.6 158.2L109.6 160.3L114.4 162.1L119.8 163.4L125.9 164.4L132.6 164.9L139.9 165L147.7 164.7L156 164L164.7 162.9L173.8 161.4L183.3 159.5L193 157.2L202.8 154.5L212.9 151.5L223 148.2L233.1 144.6L243.2 140.7L253.2 136.5L263 132L272.6 127.4L281.9 122.6L290.9 117.6L299.4 112.5L307.5 107.4L315.1 102.1L322.2 96.9L328.7 91.6L334.5 86.4L339.6 81.2L344.1 76.2L347.8 71.3L350.8 66.6L353 62L354.4 57.7L355.1 53.6L354.9 49.8z"/>
+      <path class="helper" d="M316.9 61.3L135.1 134.7"/>
+      <circle class="box" cx="316.9" cy="61.3" r="20"/>
+      <circle class="box" cx="135.1" cy="134.7" r="20"/>
+      <circle class="curve-2" cx="226" cy="98" r="20"/>
+      <circle class="dot" cx="316.9" cy="61.3" r="3"/>
+      <circle class="dot" cx="135.1" cy="134.7" r="3"/>
+      <circle class="dot" cx="226" cy="98" r="3"/>
+      <text class="label-key" x="369" y="44">y</text>
+      <text class="label-key sub" x="376" y="48">0</text>
+      <text class="label-key" x="56" y="162">−y</text>
+      <text class="label-key sub" x="71" y="166">0</text>
+      <text class="label-soft" x="228" y="136" style="text-anchor:middle">0</text>
+    </svg>
+    <figcaption>\(\overline{T(B_X(n))}\) is symmetric and convex. If it contains a ball centered at \(y_0\), then it contains the ball of the same radius centered at \(0\).</figcaption>
+  </figure>
+
+    <p>Another way to get the second step: write \(y_0 = Tx_0\), so that \(B_Y(r)\) is contained in \[\overline{T(B_X(n))} - Tx_0 = \overline{T(B_X(n) - x_0)}\]\[\subseteq \overline{T(B_X(n + \|x_0\|))}\]</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="part-2">
+  <h2><span class="marker">3.12 &middot; Proof</span>Proof of OMT: closure vs image of a larger ball</h2>
+
+  <div class="card">
+    <p class="card-label">Goal of step 2</p>
+    <p>For all \(r &gt; 0\) \[\overline{T(B_X(r))} \subseteq T(B_X(2r))\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Approximate</span><span class="work">Take \(y_1 \in \overline{T(B_X(r))}\). Approximate it by \(Tx_1\), with \(x_1 \in B_X(r)\), so that \(\|y_1 - Tx_1\| &lt; cr/2\). By step 1, \[y_1 - Tx_1 \in B_Y\Bigl(\frac{cr}{2}\Bigr)\]\[\subseteq \overline{T(B_X(r/2))}\]</span></li>
+        <li><span class="step">Repeat</span><span class="work">Let \(y_2 = y_1 - Tx_1\) and repeat: get \(x_2 \in B_X(r/2)\) such that \(\|y_2 - Tx_2\| &lt; cr/4\). Then \[y_3 = y_2 - Tx_2 \in B_Y\Bigl(\frac{cr}{4}\Bigr)\]\[\subseteq \overline{T(B_X(r/4))}\]so we will get \(x_3 \in B_X(r/4)\), etc.</span></li>
+        <li><span class="step">Sequences</span><span class="work">This process produces sequences \(\{x_n\}\) and \(\{y_n\}\) such that \(y_{n+1} = y_n - Tx_n\), \(y_n \to 0\), and \(\|x_n\| &lt; 2^{1-n}r\).</span></li>
+        <li><span class="step">Sum</span><span class="work">Let \(x = \sum_{n=1}^\infty x_n\). Then \(\|x\| &lt; 2r\), and \[Tx = \sum_{n=1}^\infty Tx_n = \sum_{n=1}^\infty(y_n - y_{n+1}) = y_1\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Combine both steps to prove the theorem.</p>
+  </div>
+
+  <!-- ADDED: the class notes only say that OMT follows. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We have \(B_Y(cr) \subseteq T(B_X(2r))\) for all \(r &gt; 0\). If \(G \subseteq X\) is open and \(x \in G\), then \(x + B_X(2r) \subseteq G\) for some \(r &gt; 0\). Hence \(T(G)\) contains \(Tx + B_Y(cr)\), which proves that \(T(G)\) is open.</p>
+
+    </div>
+  </details>
+
+  <p><strong>Remark:</strong> Step 1 used the completeness of \(Y\), Step 2 used the completeness of \(X\).</p>
+
+  <div class="problem">
+    <p>The inclusion \(\overline{T(B_X(r))} \subseteq T(B_X(2r))\) is not true for a general bounded operator \(T\). Give an example.</p>
+  </div>
+
+  <!-- ADDED: the explanation. The class notes have this example with a question mark. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(T\) be the identity map from \(C[0, 1]\) to \(L^1[0, 1]\). The closure of \(T(B_X(1))\) in \(L^1\) contains \(\chi_{[0, 1/2]}\), which is not in the range of \(T\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="consequences">
+  <h2><span class="marker">3.12 &middot; Corollaries</span>Other consequences of OMT</h2>
+
+  <div class="card">
+    <p class="card-label">Corollary 1</p>
+    <p>If each of two norms on the same vector space makes it complete, then they are either equivalent, or not comparable (neither is bounded by a multiple of the other).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(\|x\|_2 \le C\|x\|_1\) for all \(x\), then the identity map from \(\|\cdot\|_1\) to \(\|\cdot\|_2\) is bounded. OMT says its inverse is also bounded: \(\|x\|_1 \le M\|x\|_2\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary 2</p>
+    <p>If \(T \in \mathcal B(X, Y)\) is surjective, then \(T^* \in \mathcal B(Y^*, X^*)\) has a lower bound (hence, \(T^*\) is injective and its range is closed, although it need not be all of \(X^*\)).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(c &gt; 0\) be such that \(B_Y(c) \subseteq T(B_X(1))\). Then \[\|T^*f\| = \sup\{|f(Tx)| : \|x\| &lt; 1\}\]\[\ge \sup\{|f(y)| : \|y\| &lt; c\} = c\|f\|\]</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary 3</p>
+    <p>If \(T \in \mathcal B(X, Y)\) has closed range, then so does \(T^*\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Factor</span><span class="work">We have \(T = \iota \circ \widehat T\), where \(\widehat T\colon X \to \operatorname{ran}T\) is surjective, and \(\iota\colon \operatorname{ran}T \to Y\) is the inclusion map.</span></li>
+        <li><span class="step">Adjoint</span><span class="work">So \(T^* = (\widehat T)^* \circ \iota^*\), where \(\iota^*\) is surjective by the Hahn&ndash;Banach theorem. Hence \(\operatorname{ran}T^* = \operatorname{ran}(\widehat T)^*\).</span></li>
+        <li><span class="step">Lower bound</span><span class="work">Since \(\operatorname{ran}T\) is a Banach space, \((\widehat T)^*\) has a lower bound by Corollary 2, so its range is closed.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Additional practice</h3>
+
+  <p>Here are 8 statements about \(T \in \mathcal B(X, Y)\) where \(X, Y\) are Banach spaces. Of them, 7 are true and one is false. Which one?</p>
+
+  <ol>
+    <li>If \(T\) is surjective, then \(T^*\) has a lower bound. (Proved above.)</li>
+    <li>If \(T^*\) has a lower bound, then \(T\) is surjective. (The proof involves a fact from Chapter 4.)</li>
+    <li>If \(T^*\) is surjective, then \(T\) has a lower bound.</li>
+    <li>If \(T\) has a lower bound, then \(T^*\) is surjective.</li>
+    <li>If \(T\) is injective, then the range of \(T^*\) is dense.</li>
+    <li>If the range of \(T^*\) is dense, then \(T\) is injective.</li>
+    <li>If \(T^*\) is injective, then the range of \(T\) is dense.</li>
+    <li>If the range of \(T\) is dense, then \(T^*\) is injective.</li>
+  </ol>
+
+  <div class="problem">
+    <p>Prove the last statement.</p>
+  </div>
+
+  <!-- CORRECTED: the class notes have T instead of f in the conclusion. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(T^*f = f \circ T = 0\), then \(f = 0\) on \(\operatorname{ran}T\). Since this is a dense set, \(f = 0\).</p>
+
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 3.12, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 5.4, supplement &mdash; Variational problems</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Variational problems</h1>
+  <p class="standfirst">An application of semicontinuity and compactness: the existence of curves of shortest length, including the brachistochrone.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#brachistochrone">Brachistochrone</a>
+  <a href="#length">Length</a>
+  <a href="#weighted">Weighted length</a>
+  <a href="#curvature">Shape of geodesics</a>
+  <a href="#remarks">Remarks</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="brachistochrone">
+  <h2><span class="marker">Application &middot; Problem</span>Brachistochrone problem</h2>
+
+  <div class="card">
+    <p class="card-label">Problem</p>
+    <p>Find a curve along which an object slides from \((0, 0)\) to some point \((x_1, y_1)\) with \(y_1 &lt; 0\) in the least amount of time.</p>
+  </div>
+
+  <p>No friction or air resistance. Also, it is important that the object slides rather than rolls down, because we assume that all its potential energy is converted into translational kinetic energy (not rotational): \[mg(-y) = \frac{mv^2}2\]Let&rsquo;s just take the gravity constant \(g = 1/2\), so \(v = \sqrt{-y}\). The minus sign is annoying, so flip the picture to make gravity pull upward.</p>
+
+  <p>We arrive at a geometric problem: connect two points in the closed upper half-plane \(\{y \ge 0\}\) by a curve \(\gamma\) for which the &ldquo;weighted length&rdquo; \[T(\gamma) = \int_\gamma\frac{ds}{\sqrt y}\]is minimized. (Time of travel is distance divided by speed.) In parametric form, with \(\gamma = (x(t), y(t))\), this is \[T(\gamma) = \int_0^1\frac{\sqrt{\dot x^2 + \dot y^2}}{\sqrt y}\,dt\]</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 182" role="img" aria-label="The upper half-plane with a curve that starts at a point p on the boundary, goes up vertically, and then bends to the right toward a point q. A dashed continuation of the curve returns to the boundary">
+      <path class="axis" d="M36 150L436 150"/>
+      <path class="helper" d="M394.3 80.1L395.7 81.2L397 82.3L398.3 83.5L399.6 84.6L400.9 85.8L402.1 86.9L403.3 88.1L404.5 89.2L405.7 90.4L406.9 91.5L408 92.7L409.1 93.8L410.2 95L411.3 96.1L412.3 97.3L413.3 98.4L414.3 99.5L415.3 100.7L416.3 101.8L417.2 102.9L418.1 104.1L419 105.2L419.8 106.3L420.7 107.4L421.5 108.5L422.3 109.6L423.1 110.7L423.8 111.8L424.6 112.9L425.3 113.9L426 115L426.7 116L427.3 117.1L428 118.1L428.6 119.1L429.2 120.1L429.7 121.1L430.3 122.1L430.8 123.1L431.3 124L431.8 125L432.3 125.9L432.8 126.8L433.2 127.8L433.7 128.6L434.1 129.5L434.5 130.4L434.8 131.2L435.2 132.1L435.5 132.9L435.9 133.7L436.2 134.5L436.5 135.3L436.7 136L437 136.7L437.3 137.5L437.5 138.2L437.7 138.8L437.9 139.5L438.1 140.2L438.3 140.8L438.5 141.4L438.7 142L438.8 142.6L438.9 143.1L439.1 143.6L439.2 144.1L439.3 144.6L439.4 145.1L439.5 145.6L439.6 146L439.7 146.4L439.7 146.8L439.8 147.1L439.8 147.5L439.9 147.8L439.9 148.1L440 148.4L440 148.6L440 148.9L440 149.1L440 149.3L440.1 149.4L440.1 149.6L440.1 149.7L440.1 149.8L440.1 149.9L440.1 150L440.1 150L440.1 150"/>
+      <path class="curve" d="M70 150L70 149.9L70 149.7L70 149.3L70.1 148.8L70.2 148.1L70.3 147.3L70.4 146.4L70.6 145.3L70.9 144.1L71.2 142.7L71.6 141.2L72.1 139.6L72.7 137.9L73.3 136L74.1 134L74.9 132L75.9 129.8L77 127.5L78.2 125.1L79.5 122.7L80.9 120.1L82.5 117.5L84.2 114.8L86 112.1L88 109.3L90.1 106.5L92.4 103.6L94.8 100.7L97.3 97.7L100 94.8L102.9 91.8L105.9 88.9L109 85.9L112.3 83L115.8 80.1L119.4 77.2L123.1 74.3L127 71.5L131 68.7L135.1 66L139.4 63.4L143.8 60.8L148.4 58.3L153.1 55.9L157.8 53.6L162.7 51.3L167.8 49.2L172.9 47.2L178.1 45.2L183.4 43.4L188.8 41.8L194.3 40.2L199.8 38.8L205.5 37.5L211.2 36.3L216.9 35.3L222.7 34.4L228.5 33.7L234.4 33.1L240.3 32.7L246.2 32.4L252.1 32.2L258 32.2L263.9 32.4L269.8 32.7L275.7 33.1L281.6 33.7L287.4 34.4L293.2 35.3L298.9 36.3L304.6 37.5L310.2 38.8L315.8 40.2L321.3 41.8L326.7 43.4L332 45.2L337.2 47.2L342.3 49.2L347.3 51.3L352.2 53.6L357 55.9L361.7 58.3L366.2 60.8L370.7 63.4L374.9 66L379.1 68.7L383.1 71.5L387 74.3L390.7 77.2L394.3 80.1"/>
+      <circle class="dot" cx="70" cy="150" r="4"/>
+      <circle class="dot" cx="394.3" cy="80.1" r="4"/>
+      <text class="label-key" x="58" y="142" style="text-anchor:end">p</text>
+      <text class="label-key" x="406.3" y="76.1">q</text>
+      <text class="label-soft" x="404" y="170" style="text-anchor:end">y = 0</text>
+    </svg>
+    <figcaption>After the flip, gravity pulls the object upward. The fastest path from \(p\) to \(q\) is an arc of a cycloid.</figcaption>
+  </figure>
+
+  <h3>In terms of geometry</h3>
+
+  <p>In terms of Riemannian geometry, we are looking for geodesics in the metric \[ds^2 = \frac{dx^2 + dy^2}y\]Compare with the hyperbolic metric (the half-plane model of the hyperbolic plane): \[ds^2 = \frac{dx^2 + dy^2}{y^2}\]For the hyperbolic metric, geodesics are arcs of circles orthogonal to \(y = 0\).</p>
+
+  <p>One difference is that in the hyperbolic metric, the line \(y = 0\) is an &ldquo;ideal boundary&rdquo; at infinite distance; it is not reachable by curves of finite length. In the brachistochrone metric curves of finite length can reach \(y = 0\), since \(\int_0\frac{dy}{\sqrt y}\) converges.</p>
+
+  <p>Does a curve of the smallest length exist? We will use the generalized Extreme Value Theorem from Section 5.4: a lower semicontinuous function attains its infimum on a compact set.</p>
+</section>
+
+<section id="length">
+  <h2><span class="marker">Application &middot; Tool</span>Length functional</h2>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>The ordinary Euclidean length of a parametric curve \(\gamma\colon [0, 1] \to \mathbb R^d\) is \[L(\gamma) = \sup L(\gamma; t_0, \dots, t_n)\]where the supremum is taken over all partitions \(0 = t_0 &lt; t_1 &lt; \dots &lt; t_n = 1\) with any \(n\), and \[L(\gamma; t_0, \dots, t_n)\]\[= \sum_{k=1}^n|\gamma(t_k) - \gamma(t_{k-1})|\]</p>
+  </div>
+
+  <div class="problem">
+    <p>Consider \(L\) as a function on the space \(C([0, 1]; \mathbb R^d)\) with the norm topology. Is it continuous? Is it lower semicontinuous?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Not continuous</span><span class="work">The functional \(L\) is nonlinear and it is not continuous. For example, the diagonal of a unit square is a uniform limit of curves of length \(2\).</span></li>
+        <li><span class="step">Partitions</span><span class="work">However, each function \(\gamma \mapsto L(\gamma; t_0, \dots, t_n)\) is continuous, with Lipschitz constant \(2n\).</span></li>
+        <li><span class="step">Lower semicontinuous</span><span class="work">The supremum of a family of continuous functions is lower semicontinuous, because the set \[\{\sup_\alpha f_\alpha &gt; t\} = \bigcup_\alpha\{f_\alpha &gt; t\}\]is open for every \(t\).</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 164" role="img" aria-label="Three staircases with 2, 5, and 12 steps, which follow the same diagonal of a square">
+      <path class="helper" d="M40 136L140 36"/>
+      <path class="curve" d="M40 136L40 86L90 86L90 36L140 36"/>
+      <path class="helper" d="M180 136L280 36"/>
+      <path class="curve" d="M180 136L180 116L200 116L200 96L220 96L220 76L240 76L240 56L260 56L260 36L280 36"/>
+      <path class="helper" d="M320 136L420 36"/>
+      <path class="curve" d="M320 136L320 127.7L328.3 127.7L328.3 119.3L336.7 119.3L336.7 111L345 111L345 102.7L353.3 102.7L353.3 94.3L361.7 94.3L361.7 86L370 86L370 77.7L378.3 77.7L378.3 69.3L386.7 69.3L386.7 61L395 61L395 52.7L403.3 52.7L403.3 44.3L411.7 44.3L411.7 36L420 36"/>
+    </svg>
+    <figcaption>The staircases converge to the diagonal uniformly, but their length is always \(2\), while the length of the diagonal is \(\sqrt2\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <h3>Compactness</h3>
+
+  <p>We also need compactness. And for that we need to be careful with how the curves are parametrized. Any curve of finite length can be reparametrized so that it becomes Lipschitz continuous: namely, for \(s \in [0, 1]\) choose \(t_s \in [0, 1]\) so that the restriction of \(\gamma\) to \([0, t_s]\) has length equal to \(sL(\gamma)\), and let \[\widetilde\gamma(s) = \gamma(t_s)\]The Lipschitz constant of such a (constant speed) parametrization is \(L(\gamma)\).</p>
+
+  <div class="problem">
+    <p>Use this to prove that there exists a curve of shortest length between two given points \(p, q \in \mathbb R^d\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Of course, we know that the shortest curve is a line segment. But this argument will work in other cases too. Take a large enough \(M\), for example \(M = 2|p - q|\), and restrict attention to \(M\)-Lipschitz functions \(\gamma\) in \(C([0, 1]; \mathbb R^d)\) such that \(\gamma(0) = p\) and \(\gamma(1) = q\). Curves of length greater than \(M\) are of no interest, and all others have such a parametrization. This is a compact subset of \(C([0, 1]; \mathbb R^d)\) in the norm topology (Arzel&agrave;&ndash;Ascoli). Thus, the infimum of \(L\) is attained on it.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="weighted">
+  <h2><span class="marker">Application &middot; Theorem</span>Weighted length functional</h2>
+
+  <p>Let&rsquo;s try to include a weight (scaling factor) in the definition of length. Given a continuous nonnegative function \(\rho\colon \mathbb R^d \to [0, \infty)\), we can define \[L_\rho(\gamma) = \sup L_\rho(\gamma; t_0, \dots, t_n)\]where the supremum is taken over all partitions, and \[L_\rho(\gamma; t_0, \dots, t_n)\]\[= \sum_{k=1}^n\Bigl(\inf_{[t_{k-1}, t_k]}\rho \circ \gamma\Bigr)\,|\gamma(t_k) - \gamma(t_{k-1})|\]is a <a href="https://en.wikipedia.org/wiki/Darboux_integral#Darboux_sums">lower Darboux sum</a>.</p>
+
+  <!-- From the original version of these notes (before the update): -->
+  <p>Why the infimum? If we used \(\rho(\gamma(t_k))\) instead, there would be a problem: the supremum does not necessarily force the partitions to become finer. For example, if \(\rho\) is large at the endpoint of \(\gamma\) and small elsewhere, then the coarsest partition gives the largest sum. So the supremum would not be equal to the integral of \(\rho\) over \(\gamma\).</p>
+
+  <p>Each map \(\gamma \mapsto L_\rho(\gamma; t_0, \dots, t_n)\) is continuous in the norm of \(C([0, 1]; \mathbb R^d)\). Therefore, \(\gamma \mapsto L_\rho(\gamma)\) is <strong>lower semicontinuous</strong>. When \(\gamma\) is absolutely continuous, we have \[L_\rho(\gamma) = \int_0^1\rho(\gamma(t))\,|\gamma^{\prime}(t)|\,dt\]</p>
+
+  <p>We focus on the set of \(M\)-Lipschitz curves, with large enough \(M\) and fixed boundary values. This is a compact subset of \(C([0, 1]; \mathbb R^d)\), and therefore <strong>contains a curve of shortest weighted length</strong>.</p>
+
+  <div class="problem">
+    <p>Suppose \(\rho \ge c\) where \(c &gt; 0\) is a constant. Show that for large enough \(M\) this curve is the shortest among all curves with the same endpoints.</p>
+  </div>
+
+  <!-- ADDED: the class notes do not discuss why M-Lipschitz curves are enough in the weighted case. Some assumption is needed here, because a very long curve may have small weighted length if the weight is small. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(\ell\) be the weighted length of the line segment from \(p\) to \(q\). If \(L_\rho(\gamma) \le \ell\), then \(L(\gamma) \le \ell/c\), because \(L_\rho(\gamma) \ge cL(\gamma)\). Such a curve has an \(M\)-Lipschitz parametrization with \(M = \ell/c\). Longer curves are of no interest.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that the weight \(\rho = y^{-\alpha}\), \(0 &lt; \alpha \le 1\), has a shortest curve between any two points of the half-plane \(\{y &gt; 0\}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: this solution is not in the class notes, which mention that the result applies to these weights. -->
+        <li><span class="step">Not too low</span><span class="work">Let \(m\) be the smaller of the \(y\)-coordinates of the two points. If a curve goes below the line \(y = m\), project that part onto this line. The projection onto the half-plane \(\{y \ge m\}\) does not increase distances, and the weight on the new curve is smaller. So the weighted length decreases, and we can consider only the curves with \(y \ge m\).</span></li>
+        <li><span class="step">Not too high</span><span class="work">Since \(\int^\infty y^{-\alpha}\,dy\) diverges, there is \(H\) such that the curves that reach the line \(y = H\) are longer than the line segment between the given points. So we can consider only the curves with \(m \le y \le H\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">The weight does not matter outside of this strip. Replace it by the function \(\rho\) which is equal to \(m^{-\alpha}\) for \(y &lt; m\) and to \(H^{-\alpha}\) for \(y &gt; H\), and apply the previous result. As above, we can find a shortest curve for the new weight that stays in the strip.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>Additional approximations are needed to deal with an endpoint on \(y = 0\).</p>
+</section>
+
+<section id="curvature">
+  <h2><span class="marker">Application &middot; Geometry</span>What do the shortest curves look like?</h2>
+
+  <p>In Riemannian geometry these are <strong>conformally flat</strong> metrics: the first fundamental form is diagonal, \(ds^2 = \rho^2(dx^2 + dy^2)\). The Gaussian curvature of such a metric is easy to compute: \[K = -\rho^{-2}\Delta\log\rho\]For the hyperbolic metric, \(\rho = y^{-1}\), \[K = -y^2(-\log y)^{\prime\prime} = -1\]For the brachistochrone metric, \(\rho = y^{-1/2}\), \[K = -y\cdot\tfrac12(-\log y)^{\prime\prime} = -\frac1{2y}\]</p>
+
+  <p>More relevant to us is the Euclidean curvature of \(\rho\)-geodesics: it is \[\kappa = \frac{\partial\log\rho}{\partial n}\]meaning the derivative of \(\log\rho\) in the normal direction. In terms of the unit tangent vector \(T\) this means \[T^{\prime} = \frac{\partial\log\rho}{\partial\vec n}\,\vec n\]where \(\vec n\) can be either of two unit vectors orthogonal to \(T\), and the derivative \(T^{\prime}\) is with respect to arclength.</p>
+
+  <!-- ADDED: the class notes do not derive this formula. -->
+  <details class="sol" open>
+    <summary>Show why</summary>
+    <div class="sol-body">
+  <p>Move each point of \(\gamma\) by \(\varphi\vec n\), where \(\varphi\) is a small function that is zero at the endpoints. To the first order, this changes the weight \(\rho\) by \(\varphi\,\partial\rho/\partial\vec n\), and the length element \(ds\) by \(-\kappa\varphi\,ds\). So the change of the weighted length is \[\int_\gamma\varphi\Bigl(\frac{\partial\rho}{\partial\vec n} - \kappa\rho\Bigr)\,ds\]If \(\gamma\) is the shortest curve, this must be zero for every \(\varphi\). Hence \[\kappa = \frac1\rho\frac{\partial\rho}{\partial\vec n} = \frac{\partial\log\rho}{\partial\vec n}\]</p>
+
+    </div>
+  </details>
+
+  <!-- CORRECTED: the class notes have these formulas without absolute values. With the above formula the curvature is negative when the normal vector points up. -->
+  <p>If \(\vec n = (\cos\theta, \sin\theta)\), then the curvature and the radius of curvature are as follows.</p>
+
+  <ul>
+    <li>For the hyperbolic metric, \(|\kappa| = \frac1y|\sin\theta|\) and \(R_c = \frac y{|\sin\theta|}\). So, the center of curvature is on the line \(y = 0\).</li>
+    <li>For the brachistochrone metric, \(|\kappa| = \frac1{2y}|\sin\theta|\) and \(R_c = \frac{2y}{|\sin\theta|}\). The center of curvature is below the line \(y = 0\), at the same distance from it.</li>
+    <li>More generally, for \(\rho = y^{-\alpha}\) we have \(|\kappa| = \frac\alpha y|\sin\theta|\) and \(R_c = \frac y{\alpha|\sin\theta|}\).</li>
+  </ul>
+
+  <h3>Differential equations</h3>
+
+  <!-- CORRECTED: the class notes have the gradient of rho in this computation, it should be the gradient of log rho. -->
+  <p>To visualize a geodesic, let&rsquo;s use the arclength parametrization, so that \(|\gamma^{\prime}| = 1\). Consider \(T\) as an unknown function of its own, so that we have a first-order ODE system \[\gamma^{\prime} = T, \qquad T^{\prime} = \frac{\partial\log\rho}{\partial\vec n}\,\vec n\]Here we can take \[\vec n = \begin{pmatrix}0 &amp; -1\\1 &amp; 0\end{pmatrix}T = \begin{pmatrix}-T_y\\T_x\end{pmatrix}\]where subscripts on \(T\) indicate coordinates. Since \[\nabla\log\rho = -\alpha\nabla\log y = \begin{pmatrix}0\\-\alpha/y\end{pmatrix}\]it follows that \(\frac{\partial\log\rho}{\partial\vec n} = -\frac\alpha yT_x\), and thus \[T^{\prime} = \frac\alpha y\,T_x\begin{pmatrix}T_y\\-T_x\end{pmatrix}\]Recall that \(\alpha = 1\) for the hyperbolic metric and \(\alpha = 1/2\) for the brachistochrone.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 170" role="img" aria-label="Three families of curves in the half-plane, passing through one point in different directions. For the exponent one half the curves are arcs of cycloids, for the exponent 1 they are arcs of circles orthogonal to the boundary, and for the exponent 2 they are taller and narrower arcs">
+      <path class="axis" d="M16 136L144 136"/>
+      <path class="curve" d="M80 102L81.5 101.6L83.5 101.2L85.5 100.8L87.5 100.4L89.5 100.1L91.5 99.9L93.5 99.7L95.6 99.6L97.6 99.6L99.7 99.6L101.7 99.6L103.7 99.7L105.8 99.9L107.8 100.1L109.8 100.4L111.8 100.8L113.8 101.2L115.8 101.6L117.8 102.1L119.8 102.7L121.7 103.3L123.6 104L125.5 104.8L127.4 105.6L129.2 106.4L131.1 107.3L132.9 108.3L134.6 109.3L136.4 110.4L138 111.6L139.7 112.8L141.3 114L142.9 115.3L142.9 115.3"/>
+      <path class="curve" d="M80 102L81.1 100.9L82.6 99.5L84.1 98.2L85.6 96.8L87.2 95.5L88.8 94.2L90.4 93L92 91.7L93.7 90.6L95.3 89.4L97 88.3L98.8 87.2L100.5 86.1L102.3 85.1L104 84.1L105.8 83.1L107.6 82.1L109.5 81.2L111.3 80.3L113.1 79.5L115 78.7L116.9 77.9L118.8 77.1L120.7 76.4L122.6 75.7L124.5 75L126.5 74.4L128.4 73.8L130.4 73.2L132.3 72.6L134.3 72.1L136.3 71.6L138.3 71.2L140.3 70.7L142.3 70.3L142.9 70.2"/>
+      <path class="curve" d="M80 102L80.4 100.5L81 98.5L81.5 96.6L82.1 94.6L82.7 92.7L83.3 90.7L83.9 88.8L84.5 86.8L85.2 84.9L85.8 83L86.5 81L87.2 79.1L87.9 77.2L88.6 75.3L89.3 73.3L90 71.4L90.7 69.5L91.5 67.6L92.2 65.7L93 63.9L93.8 62L94.5 60.1L95.3 58.2L96.1 56.3L97 54.5L97.8 52.6L98.6 50.7L99.4 48.9L100.3 47L101.2 45.2L102 43.3L102.9 41.5L103.8 39.6L104.7 37.8L105.6 36L106.5 34.1L107.3 32.5L107.3 32.5"/>
+      <path class="curve" d="M80 102L79.6 100.5L79 98.5L78.5 96.6L77.9 94.6L77.3 92.7L76.7 90.7L76.1 88.8L75.5 86.8L74.8 84.9L74.2 83L73.5 81L72.8 79.1L72.1 77.2L71.4 75.3L70.7 73.3L70 71.4L69.3 69.5L68.5 67.6L67.8 65.7L67 63.9L66.2 62L65.5 60.1L64.7 58.2L63.9 56.3L63 54.5L62.2 52.6L61.4 50.7L60.6 48.9L59.7 47L58.8 45.2L58 43.3L57.1 41.5L56.2 39.6L55.3 37.8L54.4 36L53.5 34.1L52.7 32.5L52.7 32.5"/>
+      <path class="curve" d="M80 102L78.9 100.9L77.4 99.5L75.9 98.2L74.4 96.8L72.8 95.5L71.2 94.2L69.6 93L68 91.7L66.3 90.6L64.7 89.4L63 88.3L61.2 87.2L59.5 86.1L57.7 85.1L56 84.1L54.2 83.1L52.4 82.1L50.5 81.2L48.7 80.3L46.9 79.5L45 78.7L43.1 77.9L41.2 77.1L39.3 76.4L37.4 75.7L35.5 75L33.5 74.4L31.6 73.8L29.6 73.2L27.7 72.6L25.7 72.1L23.7 71.6L21.7 71.2L19.7 70.7L17.7 70.3L17.1 70.2"/>
+      <path class="curve" d="M80 102L78.5 101.6L76.5 101.2L74.5 100.8L72.5 100.4L70.5 100.1L68.5 99.9L66.5 99.7L64.4 99.6L62.4 99.6L60.3 99.6L58.3 99.6L56.3 99.7L54.2 99.9L52.2 100.1L50.2 100.4L48.2 100.8L46.2 101.2L44.2 101.6L42.2 102.1L40.2 102.7L38.3 103.3L36.4 104L34.5 104.8L32.6 105.6L30.8 106.4L28.9 107.3L27.1 108.3L25.4 109.3L23.6 110.4L22 111.6L20.3 112.8L18.7 114L17.1 115.3L17.1 115.3"/>
+      <path class="curve" d="M80 102L78.5 102.4L76.6 103L74.7 103.7L72.7 104.4L70.9 105.1L69 106L67.2 106.9L65.3 107.8L63.6 108.8L61.8 109.9L60.1 111L58.4 112.1L56.8 113.4L55.2 114.6L53.7 116L52.2 117.4L50.8 118.8L49.4 120.4L48.1 121.9L46.9 123.6L45.7 125.2L44.7 127L43.7 128.8L42.8 130.6L42.2 132.5L41.8 133.7L41.6 134.5L41.5 135L41.5 135.4L41.4 135.6L41.4 135.7L41.4 135.8L41.4 135.9"/>
+      <path class="curve" d="M80 102L78.9 103.1L77.5 104.6L76.2 106.1L74.8 107.6L73.5 109.2L72.3 110.8L71 112.4L69.9 114.1L68.7 115.8L67.6 117.5L66.6 119.3L65.6 121.1L64.7 122.9L63.8 124.7L63 126.6L62.3 128.5L61.7 130.5L61.2 132.3L60.9 133.6L60.7 134.5L60.7 135L60.6 135.4L60.6 135.6L60.6 135.7L60.6 135.8L60.6 135.9"/>
+      <path class="curve" d="M80 102L79.6 103.5L79.1 105.5L78.6 107.5L78.1 109.5L77.7 111.4L77.2 113.4L76.8 115.4L76.4 117.4L76 119.4L75.7 121.4L75.3 123.5L75 125.5L74.7 127.5L74.5 129.5L74.3 131.5L74.2 133.2L74.1 134.2L74 134.9L74 135.3L74 135.5L74 135.7L74 135.8L74 135.9"/>
+      <path class="curve" d="M80 102L80.4 103.5L80.9 105.5L81.4 107.5L81.9 109.5L82.3 111.4L82.8 113.4L83.2 115.4L83.6 117.4L84 119.4L84.3 121.4L84.7 123.5L85 125.5L85.3 127.5L85.5 129.5L85.7 131.5L85.8 133.2L85.9 134.2L86 134.9L86 135.3L86 135.5L86 135.7L86 135.8L86 135.9"/>
+      <path class="curve" d="M80 102L81.1 103.1L82.5 104.6L83.8 106.1L85.2 107.6L86.5 109.2L87.7 110.8L89 112.4L90.1 114.1L91.3 115.8L92.4 117.5L93.4 119.3L94.4 121.1L95.3 122.9L96.2 124.7L97 126.6L97.7 128.5L98.3 130.5L98.8 132.3L99.1 133.6L99.3 134.5L99.3 135L99.4 135.4L99.4 135.6L99.4 135.7L99.4 135.8L99.4 135.9"/>
+      <path class="curve" d="M80 102L81.5 102.4L83.4 103L85.3 103.7L87.3 104.4L89.1 105.1L91 106L92.8 106.9L94.7 107.8L96.4 108.8L98.2 109.9L99.9 111L101.6 112.1L103.2 113.4L104.8 114.6L106.3 116L107.8 117.4L109.2 118.8L110.6 120.4L111.9 121.9L113.1 123.6L114.3 125.2L115.3 127L116.3 128.8L117.2 130.6L117.8 132.5L118.2 133.7L118.4 134.5L118.5 135L118.5 135.4L118.6 135.6L118.6 135.7L118.6 135.8L118.6 135.9"/>
+      <circle class="dot" cx="80" cy="102" r="3.4"/>
+      <text class="label" x="80" y="158" style="text-anchor:middle">α = 1/2</text>
+      <path class="axis" d="M156 136L284 136"/>
+      <path class="curve" d="M220 102L221.5 101.6L223.5 101.3L225.5 101L227.5 100.8L229.6 100.8L231.6 100.9L233.6 101.1L235.7 101.4L237.6 101.9L239.6 102.4L241.5 103.1L243.4 103.8L245.3 104.7L247 105.7L248.8 106.8L250.4 108L252 109.3L253.5 110.6L255 112.1L256.3 113.6L257.5 115.3L258.7 116.9L259.8 118.7L260.7 120.5L261.6 122.3L262.3 124.2L262.9 126.2L263.4 128.2L263.8 130.2L264.1 132.2L264.3 134.2L264.3 135.9L264.3 135.9"/>
+      <path class="curve" d="M220 102L221.1 100.9L222.6 99.6L224.2 98.3L225.8 97L227.5 95.9L229.2 94.8L231 93.8L232.8 92.8L234.6 92L236.5 91.2L238.4 90.5L240.4 89.9L242.4 89.3L244.3 88.9L246.4 88.5L248.4 88.2L250.4 88.1L252.4 87.9L254.5 87.9L256.5 88L258.6 88.1L260.6 88.4L262.6 88.7L264.6 89.1L266.6 89.6L268.5 90.2L270.5 90.8L272.4 91.6L274.2 92.4L276.1 93.3L277.9 94.3L279.6 95.3L281.3 96.4L283 97.6L283 97.6"/>
+      <path class="curve" d="M220 102L220.4 100.5L221 98.5L221.6 96.6L222.2 94.6L222.9 92.7L223.5 90.8L224.3 88.9L225 87L225.8 85.1L226.6 83.2L227.4 81.4L228.3 79.5L229.2 77.7L230.1 75.9L231.1 74L232 72.3L233 70.5L234.1 68.7L235.1 67L236.2 65.2L237.3 63.5L238.5 61.8L239.6 60.2L240.8 58.5L242 56.9L243.3 55.3L244.5 53.7L245.8 52.1L247.1 50.5L248.5 49L249.8 47.5L251.2 46L252.6 44.5L254.1 43L255.5 41.6L257 40.2L258.4 39L258.4 39"/>
+      <path class="curve" d="M220 102L219.6 100.5L219 98.5L218.4 96.6L217.8 94.6L217.1 92.7L216.5 90.8L215.7 88.9L215 87L214.2 85.1L213.4 83.2L212.6 81.4L211.7 79.5L210.8 77.7L209.9 75.9L208.9 74L208 72.3L207 70.5L205.9 68.7L204.9 67L203.8 65.2L202.7 63.5L201.5 61.8L200.4 60.2L199.2 58.5L198 56.9L196.7 55.3L195.5 53.7L194.2 52.1L192.9 50.5L191.5 49L190.2 47.5L188.8 46L187.4 44.5L185.9 43L184.5 41.6L183 40.2L181.6 39L181.6 39"/>
+      <path class="curve" d="M220 102L218.9 100.9L217.4 99.6L215.8 98.3L214.2 97L212.5 95.9L210.8 94.8L209 93.8L207.2 92.8L205.4 92L203.5 91.2L201.6 90.5L199.6 89.9L197.6 89.3L195.7 88.9L193.6 88.5L191.6 88.2L189.6 88.1L187.6 87.9L185.5 87.9L183.5 88L181.4 88.1L179.4 88.4L177.4 88.7L175.4 89.1L173.4 89.6L171.5 90.2L169.5 90.8L167.6 91.6L165.8 92.4L163.9 93.3L162.1 94.3L160.4 95.3L158.7 96.4L157 97.6L157 97.6"/>
+      <path class="curve" d="M220 102L218.5 101.6L216.5 101.3L214.5 101L212.5 100.8L210.4 100.8L208.4 100.9L206.4 101.1L204.3 101.4L202.4 101.9L200.4 102.4L198.5 103.1L196.6 103.8L194.7 104.7L193 105.7L191.2 106.8L189.6 108L188 109.3L186.5 110.6L185 112.1L183.7 113.6L182.5 115.3L181.3 116.9L180.2 118.7L179.3 120.5L178.4 122.3L177.7 124.2L177.1 126.2L176.6 128.2L176.2 130.2L175.9 132.2L175.7 134.2L175.7 135.9L175.7 135.9"/>
+      <path class="curve" d="M220 102L218.5 102.4L216.6 103.1L214.7 103.9L212.9 104.8L211.1 105.7L209.4 106.8L207.7 108L206.2 109.3L204.6 110.7L203.2 112.2L201.9 113.7L200.6 115.3L199.5 117L198.4 118.7L197.5 120.5L196.6 122.4L195.9 124.3L195.3 126.2L194.8 128.2L194.4 130.2L194.1 132.2L194 134.3L193.9 135.9L193.9 135.9"/>
+      <path class="curve" d="M220 102L218.9 103.1L217.6 104.6L216.3 106.2L215 107.8L213.9 109.5L212.8 111.2L211.8 113L210.8 114.8L210 116.6L209.2 118.5L208.5 120.4L207.9 122.4L207.3 124.4L206.9 126.3L206.5 128.4L206.2 130.4L206.1 132.4L205.9 134.4L205.9 135.9L205.9 135.9"/>
+      <path class="curve" d="M220 102L219.6 103.5L219.1 105.5L218.7 107.5L218.2 109.5L217.8 111.5L217.5 113.5L217.1 115.5L216.8 117.5L216.6 119.5L216.3 121.6L216.1 123.6L215.9 125.6L215.8 127.7L215.7 129.7L215.6 131.7L215.5 133.8L215.5 135.8L215.5 135.9"/>
+      <path class="curve" d="M220 102L220.4 103.5L220.9 105.5L221.3 107.5L221.8 109.5L222.2 111.5L222.5 113.5L222.9 115.5L223.2 117.5L223.4 119.5L223.7 121.6L223.9 123.6L224.1 125.6L224.2 127.7L224.3 129.7L224.4 131.7L224.5 133.8L224.5 135.8L224.5 135.9"/>
+      <path class="curve" d="M220 102L221.1 103.1L222.4 104.6L223.7 106.2L225 107.8L226.1 109.5L227.2 111.2L228.2 113L229.2 114.8L230 116.6L230.8 118.5L231.5 120.4L232.1 122.4L232.7 124.4L233.1 126.3L233.5 128.4L233.8 130.4L233.9 132.4L234.1 134.4L234.1 135.9L234.1 135.9"/>
+      <path class="curve" d="M220 102L221.5 102.4L223.4 103.1L225.3 103.9L227.1 104.8L228.9 105.7L230.6 106.8L232.3 108L233.8 109.3L235.4 110.7L236.8 112.2L238.1 113.7L239.4 115.3L240.5 117L241.6 118.7L242.5 120.5L243.4 122.4L244.1 124.3L244.7 126.2L245.2 128.2L245.6 130.2L245.9 132.2L246 134.3L246.1 135.9L246.1 135.9"/>
+      <circle class="dot" cx="220" cy="102" r="3.4"/>
+      <text class="label" x="220" y="158" style="text-anchor:middle">α = 1</text>
+      <path class="axis" d="M296 136L424 136"/>
+      <path class="curve" d="M360 102L361.5 101.7L363.5 101.4L365.5 101.4L367.6 101.7L369.6 102.2L371.5 102.9L373.3 103.8L375 104.9L376.6 106.2L378 107.6L379.3 109.2L380.5 110.8L381.5 112.6L382.4 114.5L383.1 116.4L383.7 118.3L384.1 120.3L384.5 122.3L384.8 124.3L385 126.3L385.1 128L385.1 129.4L385.2 130.6L385.2 131.6L385.2 132.4L385.2 133.1L385.2 133.7L385.2 134.2L385.2 134.6L385.2 134.9L385.2 135.2L385.2 135.4L385.2 135.6L385.2 135.8L385.2 135.9L385.2 135.9"/>
+      <path class="curve" d="M360 102L361.1 101L362.7 99.7L364.4 98.6L366.2 97.6L368.1 96.8L370 96.2L372 95.8L374 95.6L376.1 95.6L378.1 95.8L380.1 96.2L382.1 96.8L383.9 97.6L385.7 98.6L387.4 99.7L389 101L390.5 102.4L391.8 103.9L393.1 105.6L394.1 107.3L395.1 109.1L396 110.9L396.7 112.8L397.3 114.8L397.8 116.8L398.2 118.8L398.5 120.8L398.8 122.8L399 124.8L399.1 126.8L399.2 128.4L399.2 129.7L399.2 130.9L399.3 131.8L399.3 132.6L399.3 133.3L399.3 133.9L399.3 134.4L399.3 134.8L399.3 135.1L399.3 135.4L399.3 135.6L399.3 135.7L399.3 135.9L399.3 135.9"/>
+      <path class="curve" d="M360 102L360.4 100.5L361 98.6L361.7 96.6L362.4 94.7L363.3 92.9L364.1 91L365.1 89.2L366.1 87.5L367.2 85.8L368.4 84.1L369.7 82.5L371.1 81L372.5 79.5L374 78.1L375.5 76.8L377.2 75.6L378.9 74.5L380.6 73.4L382.4 72.5L384.3 71.7L386.2 71L388.2 70.4L390.1 69.9L392.2 69.5L394.2 69.3L396.2 69.2L398.3 69.2L400.3 69.3L402.3 69.6L404.3 70L406.3 70.5L408.2 71.1L410.1 71.8L412 72.7L413.8 73.6L415.6 74.7L417.1 75.7L417.1 75.7"/>
+      <path class="curve" d="M360 102L359.6 100.5L359 98.6L358.3 96.6L357.6 94.7L356.7 92.9L355.9 91L354.9 89.2L353.9 87.5L352.8 85.8L351.6 84.1L350.3 82.5L348.9 81L347.5 79.5L346 78.1L344.5 76.8L342.8 75.6L341.1 74.5L339.4 73.4L337.6 72.5L335.7 71.7L333.8 71L331.8 70.4L329.9 69.9L327.8 69.5L325.8 69.3L323.8 69.2L321.7 69.2L319.7 69.3L317.7 69.6L315.7 70L313.7 70.5L311.8 71.1L309.9 71.8L308 72.7L306.2 73.6L304.4 74.7L302.9 75.7L302.9 75.7"/>
+      <path class="curve" d="M360 102L358.9 101L357.3 99.7L355.6 98.6L353.8 97.6L351.9 96.8L350 96.2L348 95.8L346 95.6L343.9 95.6L341.9 95.8L339.9 96.2L337.9 96.8L336.1 97.6L334.3 98.6L332.6 99.7L331 101L329.5 102.4L328.2 103.9L326.9 105.6L325.9 107.3L324.9 109.1L324 110.9L323.3 112.8L322.7 114.8L322.2 116.8L321.8 118.8L321.5 120.8L321.2 122.8L321 124.8L320.9 126.8L320.8 128.4L320.8 129.7L320.8 130.9L320.7 131.8L320.7 132.6L320.7 133.3L320.7 133.9L320.7 134.4L320.7 134.8L320.7 135.1L320.7 135.4L320.7 135.6L320.7 135.7L320.7 135.9L320.7 135.9"/>
+      <path class="curve" d="M360 102L358.5 101.7L356.5 101.4L354.5 101.4L352.4 101.7L350.4 102.2L348.5 102.9L346.7 103.8L345 104.9L343.4 106.2L342 107.6L340.7 109.2L339.5 110.8L338.5 112.6L337.6 114.5L336.9 116.4L336.3 118.3L335.9 120.3L335.5 122.3L335.2 124.3L335 126.3L334.9 128L334.9 129.4L334.8 130.6L334.8 131.6L334.8 132.4L334.8 133.1L334.8 133.7L334.8 134.2L334.8 134.6L334.8 134.9L334.8 135.2L334.8 135.4L334.8 135.6L334.8 135.8L334.8 135.9L334.8 135.9"/>
+      <path class="curve" d="M360 102L358.6 102.5L356.7 103.3L354.9 104.3L353.3 105.5L351.7 106.8L350.3 108.3L349.1 109.9L348 111.7L347.1 113.5L346.3 115.4L345.6 117.3L345.1 119.3L344.7 121.2L344.4 123.3L344.1 125.3L344 127.1L343.9 128.7L343.8 130L343.8 131.1L343.8 132L343.8 132.7L343.8 133.4L343.8 133.9L343.8 134.4L343.8 134.7L343.8 135.1L343.8 135.3L343.8 135.5L343.8 135.7L343.8 135.8L343.8 135.9"/>
+      <path class="curve" d="M360 102L359 103.1L357.7 104.7L356.5 106.4L355.5 108.1L354.6 109.9L353.8 111.8L353.1 113.8L352.6 115.7L352.1 117.7L351.7 119.7L351.4 121.7L351.2 123.8L351 125.8L350.9 127.6L350.9 129.1L350.9 130.3L350.8 131.3L350.8 132.2L350.8 133L350.8 133.6L350.8 134.1L350.8 134.6L350.8 134.9L350.8 135.2L350.8 135.5L350.8 135.7L350.8 135.8L350.8 135.9"/>
+      <path class="curve" d="M360 102L359.6 103.5L359.2 105.5L358.8 107.5L358.4 109.5L358.1 111.5L357.9 113.5L357.7 115.6L357.5 117.6L357.4 119.6L357.2 121.7L357.2 123.7L357.1 125.7L357.1 127.6L357 129.2L357 130.5L357 131.6L357 132.5L357 133.3L357 134L357 134.5L357 135L357 135.3L357 135.6L357 135.8L357 135.9L357 135.9"/>
+      <path class="curve" d="M360 102L360.4 103.5L360.8 105.5L361.2 107.5L361.6 109.5L361.9 111.5L362.1 113.5L362.3 115.6L362.5 117.6L362.6 119.6L362.8 121.7L362.8 123.7L362.9 125.7L362.9 127.6L363 129.2L363 130.5L363 131.6L363 132.5L363 133.3L363 134L363 134.5L363 135L363 135.3L363 135.6L363 135.8L363 135.9L363 135.9"/>
+      <path class="curve" d="M360 102L361 103.1L362.3 104.7L363.5 106.4L364.5 108.1L365.4 109.9L366.2 111.8L366.9 113.8L367.4 115.7L367.9 117.7L368.3 119.7L368.6 121.7L368.8 123.8L369 125.8L369.1 127.6L369.1 129.1L369.1 130.3L369.2 131.3L369.2 132.2L369.2 133L369.2 133.6L369.2 134.1L369.2 134.6L369.2 134.9L369.2 135.2L369.2 135.5L369.2 135.7L369.2 135.8L369.2 135.9"/>
+      <path class="curve" d="M360 102L361.4 102.5L363.3 103.3L365.1 104.3L366.7 105.5L368.3 106.8L369.7 108.3L370.9 109.9L372 111.7L372.9 113.5L373.7 115.4L374.4 117.3L374.9 119.3L375.3 121.2L375.6 123.3L375.9 125.3L376 127.1L376.1 128.7L376.2 130L376.2 131.1L376.2 132L376.2 132.7L376.2 133.4L376.2 133.9L376.2 134.4L376.2 134.7L376.2 135.1L376.2 135.3L376.2 135.5L376.2 135.7L376.2 135.8L376.2 135.9"/>
+      <circle class="dot" cx="360" cy="102" r="3.4"/>
+      <text class="label" x="360" y="158" style="text-anchor:middle">α = 2</text>
+    </svg>
+    <figcaption>Geodesics through the point \((0, 1)\) for the weight \(\rho = y^{-\alpha}\): cycloids, circles, and narrower arcs for \(\alpha = 2\).</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show Python code</summary>
+    <div class="sol-body">
+      <pre style="overflow-x:auto"><code>import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import solve_ivp
+
+def rhs(t, z, alpha):
+  # z = (gamma_x, gamma_y, T_x, T_y)
+  c = alpha/z[1]
+  return np.array([z[2], z[3],
+    c*z[2]*z[3], -c*z[2]*z[2]])
+
+alpha = 1/2
+plt.axes().set_aspect('equal')
+# if the upper bound for t is too large,
+# solutions may blow up
+t = np.linspace(0, 2, 500)
+for k in range(10):
+  theta = k*2*np.pi/10
+  z0 = np.array([0, 1,
+    np.cos(theta), np.sin(theta)])
+  sol = solve_ivp(rhs, [t.min(), t.max()],
+    z0, args=(alpha, ), dense_output=True)
+  z = sol.sol(t)
+  # truncate to the upper half-plane
+  z = z[:, z[1, :] &gt; 0]
+  plt.plot(z[0, :], z[1, :], 'b')
+plt.show()</code></pre>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that \(y^{-\alpha}T_x\) is constant on every geodesic. Use this to identify the geodesics for \(\alpha = 1\) and \(\alpha = 1/2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: this problem is not in the class notes, which describe the shape of geodesics without a proof. -->
+        <li><span class="step">Constant</span><span class="work">Since \(y^{\prime} = T_y\) and \(T_x^{\prime} = \frac\alpha yT_xT_y\), \[(y^{-\alpha}T_x)^{\prime} = -\alpha y^{-\alpha - 1}T_yT_x\]\[+ y^{-\alpha}\cdot\frac\alpha yT_xT_y = 0\]Conversely, if \(T_x = cy^\alpha\) where \(c\) is constant, then \(T_x^{\prime} = \frac\alpha yT_xT_y\). And since \(T_x^2 + T_y^2 = 1\), the equation for \(T_y^{\prime}\) follows.</span></li>
+        <li><span class="step">Circles</span><span class="work">If a circle of radius \(R\) has its center on the line \(y = 0\), then \(|T_x| = y/R\). So \(y^{-1}T_x\) is constant on the upper half of this circle. These are the geodesics for \(\alpha = 1\), together with vertical lines, where \(T_x = 0\).</span></li>
+        <li><span class="step">Cycloids</span><span class="work">Consider the cycloid \[x = R(\varphi - \sin\varphi)\]\[y = R(1 - \cos\varphi) = 2R\sin^2\frac\varphi2\]Its tangent vector is proportional to \[(1 - \cos\varphi, \sin\varphi)\]\[= 2\sin\frac\varphi2\Bigl(\sin\frac\varphi2, \cos\frac\varphi2\Bigr)\]so \(T_x = \sin\frac\varphi2 = \sqrt{y/(2R)}\), and \(y^{-1/2}T_x\) is constant. These are the geodesics for \(\alpha = 1/2\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="remarks">
+  <h2><span class="marker">Application &middot; Remarks</span>Other metrics</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>The same method gives the existence of short curves for all continuous Riemannian metrics, not only the conformally flat ones (Hilbert). But if the metric is not smooth enough, these curves are not the same as solutions of the geodesic equation. See <a href="https://arxiv.org/abs/1710.10887">On geodesics in low regularity</a> by C. S&auml;mann and R. Steinbauer for an overview of this topic.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 5.4, supplement</p>
+</footer>
+
+</div>
+</body>
+</html>

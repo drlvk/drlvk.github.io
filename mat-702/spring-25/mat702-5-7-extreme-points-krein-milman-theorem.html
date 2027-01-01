@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 5.7 &mdash; Extreme points: Krein&ndash;Milman theorem</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Extreme points: Krein&ndash;Milman theorem</h1>
+  <p class="standfirst">Section 5.7. A compact convex set is determined by its extreme points. This gives a way to show that some spaces are not dual spaces.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#extreme">Extreme points</a>
+  <a href="#exposed">Exposed points</a>
+  <a href="#unit-balls">Unit balls</a>
+  <a href="#krein-milman">Theorem</a>
+  <a href="#proof">Proof</a>
+  <a href="#recent-results">Recent result</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="extreme">
+  <h2><span class="marker">5.7 &middot; Definition</span>Extreme points</h2>
+
+  <p>In this section we again focus on spaces over real scalars, which is often convenient when considering the geometry of convex sets.</p>
+
+  <p>Recall that a set \(K\) is convex if for every \(a, b \in K\) and every \(t \in [0, 1]\) the <strong>convex combination</strong> \((1 - t)a + tb\) belongs to \(K\).</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>A point \(x\) of a convex set \(K\) is called <strong>extreme</strong> if any of the following equivalent conditions hold:</p>
+<ul class="keys">
+      <li>\(x\) cannot be written as \((a + b)/2\) with distinct \(a, b \in K\);</li>
+      <li>there is no vector \(v \ne 0\) such that \(x + v \in K\) and \(x - v \in K\);</li>
+      <li>the set \(K \setminus \{x\}\) is convex.</li>
+    </ul>
+    <p>The set of all extreme points of \(K\) is denoted \(\operatorname{ext}K\).</p>
+  </div>
+
+  <!-- ADDED: the class notes do not have an explanation. -->
+  <details class="sol" open>
+    <summary>Show why these are equivalent</summary>
+    <div class="sol-body">
+  <p>In the first condition, let \(v = (b - a)/2\). So, the first two conditions are equivalent. The third one implies the first. Finally, if \(K \setminus \{x\}\) is not convex, then \(x = (1 - t)a + tb\) where \(0 &lt; t &lt; 1\) and \(a, b \in K\) are distinct. Let \(v = \epsilon(b - a)\) where \(\epsilon &gt; 0\) is small. Then \(x \pm v\) are on the line segment from \(a\) to \(b\), hence are in \(K\).</p>
+
+    </div>
+  </details>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 186" role="img" aria-label="A convex set bounded by an arc on top and by two line segments that meet at a corner. The arc and the corner are marked as extreme points">
+      <path class="box" d="M120 52C180 22 268 30 318 82L150 150z"/>
+      <path class="curve" d="M120 52C180 22 268 30 318 82"/>
+      <circle class="dot" cx="120" cy="52" r="4"/>
+      <circle class="dot" cx="318" cy="82" r="4"/>
+      <circle class="dot" cx="150" cy="150" r="4"/>
+      <text class="label" x="200" y="92" style="text-anchor:middle">K</text>
+      <text class="label-key" x="246" y="24">ext K</text>
+      <text class="label-key" x="150" y="174" style="text-anchor:middle">ext K</text>
+    </svg>
+    <figcaption>The extreme points of this set are the points of the arc and the corner. Interior points of the line segments are not extreme.</figcaption>
+  </figure>
+
+  <p>Another example: the extreme points of a polygon or a polyhedron are its vertices.</p>
+
+  <div class="problem">
+    <p>If \(K\) is closed, is \(\operatorname{ext}K\) closed?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Not in general. This is shown by the only figure in our textbook (redrawn here). Let \(K\) be the convex hull of a circle in a vertical plane and a horizontal line segment that passes through a point on the circle. The set \(\operatorname{ext}K\) contains all points of the circle except the one on the segment. It also contains the endpoints of the segment.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 176" role="img" aria-label="A solid that looks like a tent: the convex hull of a circle in a vertical plane and a horizontal segment which passes through the lowest point of the circle">
+      <path class="helper" d="M50 138L215.4 31.5"/>
+      <path class="helper" d="M390 138L224.6 31.5"/>
+      <path class="curve" d="M220 138L221 137.9L222.1 137.7L223.1 137.3L224.2 136.8L225.2 136.2L226.2 135.4L227.2 134.4L228.1 133.3L229.1 132.1L230 130.8L230.9 129.3L231.8 127.7L232.6 126L233.4 124.1L234.1 122.2L234.9 120.1L235.5 118L236.2 115.7L236.8 113.4L237.3 111L237.8 108.5L238.3 106L238.7 103.4L239 100.7L239.3 98L239.6 95.2L239.8 92.4L239.9 89.6L240 86.8L240 84L240 81.2L239.9 78.4L239.8 75.6L239.6 72.8L239.3 70L239 67.3L238.7 64.6L238.3 62L237.8 59.5L237.3 57L236.8 54.6L236.2 52.3L235.5 50L234.9 47.9L234.1 45.8L233.4 43.9L232.6 42L231.8 40.3L230.9 38.7L230 37.2L229.1 35.9L228.1 34.7L227.2 33.6L226.2 32.6L225.2 31.8L224.2 31.2L223.1 30.7L222.1 30.3L221 30.1L220 30"/>
+      <path class="curve-2" d="M220 30L219 30.1L217.9 30.3L216.9 30.7L215.8 31.2L214.8 31.8L213.8 32.6L212.8 33.6L211.9 34.7L210.9 35.9L210 37.2L209.1 38.7L208.2 40.3L207.4 42L206.6 43.9L205.9 45.8L205.1 47.9L204.5 50L203.8 52.3L203.2 54.6L202.7 57L202.2 59.5L201.7 62L201.3 64.6L201 67.3L200.7 70L200.4 72.8L200.2 75.6L200.1 78.4L200 81.2L200 84L200 86.8L200.1 89.6L200.2 92.4L200.4 95.2L200.7 98L201 100.7L201.3 103.4L201.7 106L202.2 108.5L202.7 111L203.2 113.4L203.8 115.7L204.5 118L205.1 120.1L205.9 122.2L206.6 124.1L207.4 126L208.2 127.7L209.1 129.3L210 130.8L210.9 132.1L211.9 133.3L212.8 134.4L213.8 135.4L214.8 136.2L215.8 136.8L216.9 137.3L217.9 137.7L219 137.9L220 138"/>
+      <path class="curve" d="M50 138L390 138"/>
+      <circle class="dot" cx="50" cy="138" r="4"/>
+      <circle class="dot" cx="390" cy="138" r="4"/>
+      <circle class="box" cx="220" cy="138" r="4.4"/>
+      <text class="label-soft" x="220" y="163" style="text-anchor:middle">not extreme</text>
+      <text class="label-key" x="50" y="162" style="text-anchor:middle">extreme</text>
+      <text class="label-key" x="390" y="162" style="text-anchor:middle">extreme</text>
+      <text class="label-key" x="254" y="44">extreme</text>
+    </svg>
+    <figcaption>The set \(\operatorname{ext}K\) is not closed.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="exposed">
+  <h2><span class="marker">5.7 &middot; Definition</span>Linear functionals and exposed points</h2>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>A point \(x\) of a convex set \(K\) is called <strong>exposed</strong> if there exists a continuous linear functional \(f\) such that \(f(y) &lt; f(x)\) for all \(y \in K \setminus \{x\}\).</p>
+  </div>
+
+  <!-- CORRECTED: the class notes say &quot;some hyperplane&quot;. It must be a supporting hyperplane. For example, if K is a line segment in the plane, then every point of K is the intersection of K with some line. -->
+  <p>Equivalently, \(x\) is the point of strict maximum of some linear functional. Equivalently, \(\{x\}\) is the intersection of \(K\) with some <strong>supporting</strong> hyperplane.</p>
+
+  <div class="card">
+    <p class="card-label">Comparison</p>
+    <p>Exposed point \(\implies\) extreme point \(\implies\) boundary point</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(x\) is not extreme, then there is \(v \ne 0\) such that \(x \pm v \in K\). For every linear functional \(f\) \[f(x) = \frac{f(x + v) + f(x - v)}2\]so \(f\) cannot have a strict maximum at \(x\). If \(x\) is an interior point, then \(x \pm v \in K\) for every sufficiently small \(v\), so \(x\) is not extreme.</p>
+
+    </div>
+  </details>
+
+  <p>The converse implications are false, as the following examples show.</p>
+
+  <div class="problem">
+    <p>Find a convex set in the plane with extreme points that are not exposed.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Consider a &ldquo;stadium&rdquo;. At each of the four marked points there is only one supporting line, and it contains a line segment from the boundary.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 168" role="img" aria-label="A stadium: two parallel segments of equal length connected by two semicircles. The four points where the segments meet the semicircles are marked">
+      <path class="box" d="M164.0 40L276.0 40A44.0 44.0 0 0 1 276.0 128L164.0 128A44.0 44.0 0 0 1 164.0 40z"/>
+      <circle class="dot" cx="164" cy="40" r="4"/>
+      <circle class="dot" cx="164" cy="128" r="4"/>
+      <circle class="dot" cx="276" cy="40" r="4"/>
+      <circle class="dot" cx="276" cy="128" r="4"/>
+      <text class="label-key" x="164" y="28">extreme, not exposed</text>
+    </svg>
+    <figcaption>Four extreme points which are not exposed.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let \(X = \mathbb R^\infty\), the space of all sequences with the product topology. Find the extreme points and the exposed points of \(K = [-1, 1]^\infty\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Extreme points</span><span class="work">\(\operatorname{ext}K = \{-1, 1\}^\infty\). Indeed, if \(|x_n| &lt; 1\) for some \(n\), then \(x \pm \epsilon e_n \in K\) for small \(\epsilon\). If all coordinates of \(x\) are \(\pm1\), then there is no such vector \(v\).</span></li>
+        <li><span class="step">Exposed points</span><span class="work">The set \(K\) is compact, but it has no exposed points. Recall that \(X^* = c_{00}\), so every \(f \in X^*\) depends on finitely many coordinates. If \(f\) attains its maximum on \(K\) at \(x\), then there is \(n\) such that \(f(x + te_n) = f(x)\) for all \(t \in \mathbb R\). And \(x + te_n \in K\) for some \(t \ne 0\). So the maximum is not strict.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>If \(K \subseteq X\) and \(T\colon X \to Y\) is an invertible linear operator, then the exposed, extreme, or boundary points of \(T(K)\) are precisely the images of such points of the set \(K\) under \(T\). Note that the notion of extreme points does not involve the topology of \(X\), so for them we only need \(T\) to be a linear bijection.</p>
+</section>
+
+<section id="unit-balls">
+  <h2><span class="marker">5.7 &middot; Examples</span>Extreme points of unit balls</h2>
+
+  <p>Interesting question: given a Banach space \(X\), find all extreme (or exposed) points of its closed unit ball.</p>
+
+  <!-- CORRECTED: the class notes have the norm at most 1 in the definition of the unit sphere. -->
+  <p>The set \(\operatorname{ext}(\operatorname{ball}X)\) is a subset of the unit sphere \(\{x : \|x\| = 1\}\). In a Hilbert space it is equal to the unit sphere. More generally, this happens whenever the space is <strong>strictly convex</strong> (the unit sphere does not contain any line segments). Other examples are \(\ell^p\) and \(L^p\) with \(1 &lt; p &lt; \infty\).</p>
+
+  <div class="problem">
+    <p>Find \(\operatorname{ext}(\operatorname{ball}X)\) for \(X = \ell^\infty\), \(c_0\), and \(c\) (the space of convergent sequences).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Bounded sequences</span><span class="work">\(\operatorname{ext}(\operatorname{ball}\ell^\infty)\) consists of unimodular sequences. If \(|x_k| &lt; 1\) for some \(k\), then \(x \pm \epsilon e_k\) are in the unit ball when \(\epsilon = 1 - |x_k|\). If \(|x_k| = 1\) for all \(k\), then for any \(v \ne 0\) either \(x + v\) or \(x - v\) has a coordinate of absolute value greater than \(1\).</span></li>
+        <li><span class="step">Sequences with limit 0</span><span class="work">By the same logic, an extreme point of \(\operatorname{ball}c_0\) would have to be unimodular, which is impossible. So \(\operatorname{ext}(\operatorname{ball}c_0)\) is empty.</span></li>
+        <li><span class="step">Convergent sequences</span><span class="work">\(\operatorname{ext}(\operatorname{ball}c)\) consists of convergent unimodular sequences.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>As a consequence, the spaces \(c\) and \(c_0\) are not isometrically isomorphic: there is no invertible linear operator that maps \(\operatorname{ball}c\) onto \(\operatorname{ball}c_0\).</p>
+
+  <p>It is an exercise to find the extreme points of the unit balls of \(\ell^1\) and \(L^1[0, 1]\) (the latter has none).</p>
+
+  <p>What is common between \(c_0\) and \(L^1[0, 1]\)?</p>
+
+  <ol>
+    <li>The unit ball has no extreme points.</li>
+    <li>They are not the dual space of anything.</li>
+  </ol>
+
+  <p>We will see that (1) implies (2).</p>
+</section>
+
+<section id="krein-milman">
+  <h2><span class="marker">5.7 &middot; Theorem</span>Krein&ndash;Milman theorem</h2>
+
+  <div class="card">
+    <p class="card-label">Krein&ndash;Milman theorem</p>
+    <p>Suppose \(K\) is a convex compact subset of an LCS \(X\). Then \(K\) is the closed convex hull of \(\operatorname{ext}K\), that is, the smallest closed convex set containing \(\operatorname{ext}K\).</p>
+  </div>
+
+  <p>Recall that the closed convex hull of a set \(E\) is the intersection of all closed convex sets that contain \(E\). It is also the closure of the set of all convex combinations of points of \(E\).</p>
+
+  <p>The theorem is not true for closed bounded convex sets, such as \(\operatorname{ball}c_0\).</p>
+
+  <div class="card">
+    <p class="card-label">Corollary 1</p>
+    <p>Let \(X\) be a normed space. Any nonempty bounded convex weak* closed subset of \(X^*\) has extreme points. In particular, \(\operatorname{ball}X^*\) has extreme points.</p>
+  </div>
+
+  <p>This is because such a set is weak* compact, by the Alaoglu theorem.</p>
+
+  <!-- CORRECTED: the class notes say that there is no X such that X* is either of these spaces. This proof shows that X* is not isometrically isomorphic to them. ADDED: the remark about isomorphisms. -->
+  <div class="card">
+    <p class="card-label">Corollary 2</p>
+    <p>There is no normed space \(X\) such that \(X^*\) is isometrically isomorphic to \(c_0\) or to \(L^1[0, 1]\).</p>
+  </div>
+
+  <p>In fact, \(c_0\) and \(L^1[0, 1]\) are not even isomorphic to dual spaces, but this needs other arguments. If \(c_0\) was isomorphic to a dual space, then it would be complemented in its second dual \(\ell^\infty\), and we know from Section 3.13 that it is not. For \(L^1[0, 1]\) one can use a theorem of Bessaga and Pe&lstrok;czy&nacute;ski: if a dual space is separable, then <strong>every</strong> nonempty closed bounded convex subset of it has an extreme point.</p>
+
+  <div class="card">
+    <p class="card-label">Corollary 3</p>
+    <p>The supremum of any continuous linear functional \(f\) on a nonempty convex compact set \(K\) is attained at an extreme point of \(K\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Maximum set</span><span class="work">Let \[S = \{x \in K : f(x) = \sup\nolimits_Kf\}\]This set is nonempty, convex, and closed. Since \(S \subseteq K\), it is compact. Therefore, there exists some \(y \in \operatorname{ext}S\).</span></li>
+        <li><span class="step">Extreme in both sets</span><span class="work">Let us show that \(y \in \operatorname{ext}K\). If \(y \pm v \in K\), then \(f(y \pm v) \le f(y)\), which implies \(f(y \pm v) = f(y)\). So \(y \pm v \in S\) by the definition of \(S\). Hence \(v = 0\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="proof">
+  <h2><span class="marker">5.7 &middot; Proof</span>Proof of the Krein&ndash;Milman theorem</h2>
+
+  <p>Exclude the trivial case when \(K\) has at most one point. First we will show the existence of extreme points of \(K\) by finding a convex subset \(U\) of \(K\) such that \(K \setminus U\) consists of exactly one point (which is therefore extreme).</p>
+
+  <details class="sol" open>
+    <summary>Show proof: existence of extreme points</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 1</span><span class="work">Consider the family of all nonempty proper relatively open convex subsets of \(K\). It is not empty: separate two points of \(K\) by a hyperplane. By Zorn&rsquo;s lemma this family has a maximal element \(U\). To check the assumption of Zorn&rsquo;s lemma, note that the union of a chain of such sets is open and convex. It is also proper: otherwise the chain is an open cover of \(K\), and by compactness one of its elements is equal to \(K\).</span></li>
+        <li><span class="step">Step 2</span><span class="work">For any \(x \in U\) and \(0 &lt; \alpha &lt; 1\), the contraction (homothety) \(Tz = x + \alpha(z - x)\) maps \(K\) into \(U\). Indeed, the set \[T^{-1}(U) = \{z \in K : Tz \in U\}\]is relatively open and convex, and it contains \(U\). It is larger than \(U\), as shown below. Since \(U\) is maximal, \(T^{-1}(U) = K\).</span></li>
+        <!-- ADDED: the class notes say that the preimage is larger without an explanation. -->
+        <li><span class="step">Step 2, why larger</span><span class="work">Take \(w \in K \setminus U\). The intersection of \(U\) with the line segment from \(x\) to \(w\) is relatively open and convex, so it is an interval from \(x\) to some point \(z \ne x\), with \(z \notin U\). Then \(Tz\) is between \(x\) and \(z\), hence \(Tz \in U\).</span></li>
+        <li><span class="step">Step 3</span><span class="work">The union of \(U\) with any other convex subset \(V \subset K\) is again convex. Indeed, if \(u \in U\), \(v \in V\), and \(0 &lt; t \le 1\), then \(tu + (1 - t)v\) is the image of \(v\) under a contraction toward \(u\). By step 2, it is in \(U\).</span></li>
+        <li><span class="step">Step 4</span><span class="work">The maximality of \(U\) implies that \(K \setminus U\) consists of one point. Otherwise, take two points of \(K \setminus U\), and let \(V\) be the intersection of \(K\) with a small convex neighborhood of one of them, which does not contain the other. Then \(U \cup V\) is a proper open convex subset of \(K\), larger than \(U\), a contradiction.</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 188" role="img" aria-label="A parallelogram K, and a region U which covers most of it. A point x is in U, a point z is on the other side of K, and the image of z is on the segment from z to x">
+      <path class="box" d="M70 40L330 40L382 150L122 150z"/>
+      <path class="curve-2" d="M329 42C250 40 132 46 128 90C126 130 190 148 380 148"/>
+      <path class="helper" d="M104 80L300 112"/>
+      <circle class="dot" cx="300" cy="112" r="4"/>
+      <circle class="dot" cx="104" cy="80" r="4"/>
+      <circle class="dot" cx="170.6" cy="90.9" r="4"/>
+      <text class="label-key" x="309" y="117">x</text>
+      <text class="label-key" x="105" y="70" style="text-anchor:middle">z</text>
+      <text class="label-key" x="173.6" y="81.9" style="text-anchor:middle">Tz</text>
+      <text class="label" x="250" y="70" style="text-anchor:middle">U</text>
+      <text class="label" x="60" y="34" style="text-anchor:end">K</text>
+    </svg>
+    <figcaption>The contraction \(T\) moves every point of \(K\) toward \(x \in U\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <details class="sol" open>
+    <summary>Show proof: closed convex hull</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Step 5</span><span class="work">Suppose the closed convex hull of \(\operatorname{ext}K\) is not \(K\). Then we can strictly separate it from some point \(x \in K\). The intersection of \(K\) with an open half-space is an open convex subset of \(K\) that contains \(\operatorname{ext}K\) but does not contain \(x\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">By Zorn&rsquo;s lemma, there is a maximal element \(U\) that contains this open set. According to step 4, \(K \setminus U\) consists of one point, which is an extreme point of \(K\). But \(\operatorname{ext}K \subset U\), a contradiction.</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 190" role="img" aria-label="A convex set K drawn as a dashed oval. Inside there is a smaller oval, the closed convex hull of the extreme points. A line separates it from a point x of K">
+      <path class="curve-2" d="M70 100C70 48 140 22 220 22C310 22 372 52 372 98C372 146 306 170 222 170C138 170 70 150 70 100z"/>
+      <path class="box" d="M92 106C92 72 130 52 180 52C230 52 262 74 262 104C262 134 226 148 178 148C130 148 92 138 92 106z"/>
+      <path class="curve" d="M266 8L330 182"/>
+      <circle class="dot" cx="338" cy="86" r="4"/>
+      <text class="label-key" x="349" y="91">x</text>
+      <text class="label-soft" x="176" y="98" style="text-anchor:middle">hull of</text>
+      <text class="label-soft" x="176" y="114" style="text-anchor:middle">ext K</text>
+      <text class="label" x="60" y="44" style="text-anchor:end">K</text>
+    </svg>
+    <figcaption>The part of \(K\) on the left of the line is an open convex subset of \(K\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">5.7 &middot; Remarks</span>Recent result: Krein&ndash;Milman property</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>A Banach space has the <strong>Krein&ndash;Milman property</strong> (KMP) if every closed bounded convex subset of it is the closed convex hull of its extreme points.</p>
+  </div>
+
+  <p>All reflexive spaces have this property, by the Krein&ndash;Milman theorem for the weak topology. The spaces \(c_0\) and \(L^1[0, 1]\) do not have it.</p>
+
+  <p>KMP is related to the <strong>Radon&ndash;Nikodym property</strong> (RNP). One of its many equivalent definitions is that every Lipschitz function \([0, 1] \to X\) is differentiable almost everywhere. Lindenstrauss proved that RNP implies KMP. Are these properties equivalent? This question was open for about 50 years. The answer is positive for dual spaces. But according to <a href="https://arxiv.org/abs/2612.46936">a preprint by L. Sun and Y. Sun</a> posted on December 29, 2026, it is negative in general: there is a separable Banach space with KMP and without RNP.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 5.7</p>
+</footer>
+
+</div>
+</body>
+</html>

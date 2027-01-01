@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 2.4, part 2 &mdash; Compact operators and their eigenvalues</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Compact operators and their eigenvalues</h1>
+  <p class="standfirst">Section 2.4, part 2. Hilbert&ndash;Schmidt operators and integral operators are compact. Eigenvalues, spectrum, and what compactness says about them.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#ideal">Ideal</a>
+  <a href="#hilbert-schmidt">Hilbert&ndash;Schmidt</a>
+  <a href="#integral">Integral operators</a>
+  <a href="#eigenvalues">Eigenvalues</a>
+  <a href="#invertibility">Invertibility and spectrum</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="ideal">
+  <h2><span class="marker">2.4 &middot; Aside</span>The ideal of compact operators</h2>
+
+  <p>Briefly, here are some topics we will not get to (Chapter XI in our book).</p>
+
+  <p>In algebraic terms, the set of compact operators \(\mathcal B_0(\mathcal H)\) is a <strong>two-sided ideal</strong> in the <strong>algebra</strong> \(\mathcal B(\mathcal H)\). So is the set of finite-rank operators \(\mathcal B_{00}(\mathcal H)\), but it is not closed; its closure is \(\mathcal B_0(\mathcal H)\).</p>
+
+  <p>(An algebra is a vector space with binary multiplication, such as the set of all \(n \times n\) matrices. An ideal is a linear manifold that is invariant under multiplication by any element of the algebra.)</p>
+
+  <p>The quotient \(\mathcal B(\mathcal H)/\mathcal B_0(\mathcal H)\) is also an algebra, known as the Calkin algebra. And since \(\mathcal B_0(\mathcal H)\) is closed, it can be given the quotient norm: the norm of a coset is the infimum of norms of the operators that it contains.</p>
+
+  <p>Some problems become more tractable when considered &ldquo;up to a compact operator&rdquo;. Like computing the norm, or the spectrum, of an operator.</p>
+
+  <p><strong>Example:</strong> the norm of a multiplication operator \(M_b\) on \(\ell^2\) is \(\sup|b_n|\), but its &ldquo;essential norm&rdquo; (the quotient norm modulo \(\mathcal B_0(\mathcal H)\)) is \(\limsup|b_n|\).</p>
+</section>
+
+<section id="hilbert-schmidt">
+  <h2><span class="marker">2.4 &middot; Theorem</span>A sufficient condition for compactness</h2>
+
+  <div class="card">
+    <p class="card-label">Hilbert&ndash;Schmidt operator</p>
+    <p>Let \(\{e_i\}\) be an ONB in a Hilbert space \(\mathcal H\). An operator \(T \in \mathcal B(\mathcal H)\) has an &ldquo;infinite matrix&rdquo; \(T_{ij} = \langle Te_j, e_i\rangle\). If \[\sum_{i,j}|T_{ij}|^2 &lt; \infty\]then \(T\) is a <strong>Hilbert&ndash;Schmidt operator</strong>.</p>
+  </div>
+
+  <p>These operators form an inner product space, with the inner product</p>
+
+  \[\langle T, U\rangle = \sum_{i,j}T_{ij}\,\overline{U_{ij}}\]
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Every Hilbert&ndash;Schmidt operator is compact.</p>
+  </div>
+
+  <p>The relations between these classes of operators</p>
+
+  \[\text{finite rank} \Rightarrow \text{Hilbert--Schmidt}\]
+
+  \[\Rightarrow \text{compact} \Rightarrow \text{bounded}\]
+
+  <p>are like the inclusions of sequence spaces</p>
+
+  \[c_{00} \subset \ell^2 \subset c_0 \subset \ell^\infty\]
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Approximate</span><span class="work">Let \(P_n\) be the projection onto the span of \(e_1, \dots, e_n\), and consider finite-rank approximations \[T_n = P_nT + P_n^\perp TP_n\]\[= T - P_n^\perp TP_n^\perp\]The goal is to show \(\|T - T_n\| \to 0\), that is, \(\|P_n^\perp TP_n^\perp\| \to 0\).</span></li>
+        <li><span class="step">Lower right block</span><span class="work">\(P_n^\perp TP_n^\perp\) keeps only the entries \(T_{ij}\) with \(i, j &gt; n\): \[\left(\begin{array}{c|c} P_nTP_n &amp; P_nTP_n^\perp\\ \hline P_n^\perp TP_n &amp; P_n^\perp TP_n^\perp\end{array}\right)\]</span></li>
+        <li><span class="step">Unit vector</span><span class="work">Let \(x = \sum_j x_je_j\) be a unit vector. Then \[P_n^\perp TP_n^\perp x = \sum_{i&gt;n}\Bigl(\sum_{j&gt;n}T_{ij}x_j\Bigr)e_i\]</span></li>
+        <!-- CORRECTED: the class notes say "the norm" instead of "the square of the norm". -->
+        <li><span class="step">Its norm</span><span class="work">The square of the norm of this vector is \[\sum_{i&gt;n}\Bigl|\sum_{j&gt;n}T_{ij}x_j\Bigr|^2\]\[\le \sum_{i&gt;n}\Bigl(\sum_{j&gt;n}|T_{ij}|^2\sum_{j&gt;n}|x_j|^2\Bigr)\]\[\le \sum_{i&gt;n}\sum_{j&gt;n}|T_{ij}|^2\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">\[\|P_n^\perp TP_n^\perp\|^2 \le \sum_{i&gt;n}\sum_{j&gt;n}|T_{ij}|^2 \to 0\]</span></li>
+      </ol>
+  <p>With \(n = 0\), this estimate says that the operator norm is at most the Frobenius (Hilbert&ndash;Schmidt) norm.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that the converse is false: give an example of a compact operator which is not Hilbert&ndash;Schmidt.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The diagonal operator with the entries \(1, \frac{1}{\sqrt2}, \frac{1}{\sqrt3}, \dots\) is compact because they tend to 0. But the sum of their squares is \(\sum\frac1n = \infty\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Is the Hilbert matrix \(A_{ij} = \dfrac{1}{i+j-1}\) a Hilbert&ndash;Schmidt operator?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. The entry \(\frac1n\) appears \(n\) times in this matrix, and \(\sum_n n\cdot\frac{1}{n^2}\) diverges.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="integral">
+  <h2><span class="marker">2.4 &middot; Example</span>Integral operators</h2>
+
+  <p>Recall that an <strong>integral operator</strong> \(K\colon L^2([a,b]) \to L^2([a,b])\) is defined by</p>
+
+  \[Kf(x) = \int_a^b k(x, y)f(y)\,dy\]
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>If \[\int_a^b\!\int_a^b|k(x, y)|^2\,dx\,dy &lt; \infty\]then \(K\) is Hilbert&ndash;Schmidt, hence compact.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- CORRECTED: the complex conjugation is missing in the class notes. -->
+        <li><span class="step">Matrix entries</span><span class="work">Let \(\{\varphi_i\}\) be some ONB in \(L^2([a,b])\). Then \[\langle K\varphi_j, \varphi_i\rangle\]\[= \int_a^b \overline{\varphi_i(x)}\int_a^b k(x,y)\varphi_j(y)\,dy\,dx\]This is the inner product of \(k\) with the function \[\varphi_{ij}(x, y) = \varphi_i(x)\,\overline{\varphi_j(y)}\]</span></li>
+        <li><span class="step">Orthonormal</span><span class="work">The functions \(\varphi_{ij}\) are orthonormal in \(L^2([a,b]\times[a,b])\), because \(\langle \varphi_{ij}, \varphi_{kl}\rangle\) is equal to \[\int_a^b\varphi_i\,\overline{\varphi_k}\,dx\int_a^b\overline{\varphi_j}\,\varphi_l\,dy\]which is \(0\) unless \(i = k\) and \(j = l\).</span></li>
+        <li><span class="step">Bessel</span><span class="work">Bessel&rsquo;s inequality implies the claim: \[\sum_{i,j}|\langle K\varphi_j, \varphi_i\rangle|^2 \le \int_a^b\!\int_a^b|k|^2\,dx\,dy\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p><strong>Example:</strong> the Volterra operator \(Vf(x) = \int_a^x f(y)\,dy\) is compact, because its kernel \(\chi_{\{x &gt; y\}}\) is in \(L^2([a,b]\times[a,b])\).</p>
+
+  <p>Generally, the operators that make functions smoother are compact, because they make Fourier coefficients with large indices smaller. Consider the action of \(V\) on the exponential basis of \(L^2([0,1])\), for example: if \(n \ne 0\), then</p>
+
+  \[V(e^{2\pi i n x}) = \frac{1}{2\pi i n}\bigl(e^{2\pi i n x} - 1\bigr)\]
+
+  <p>which is small when \(|n|\) is large.</p>
+</section>
+
+<section id="eigenvalues">
+  <h2><span class="marker">2.4 &middot; Definition</span>Eigenvalues</h2>
+
+  <div class="card">
+    <p class="card-label">Eigenvalues and eigenvectors</p>
+    <ul class="keys">
+      <li>An operator \(A \in \mathcal B(\mathcal H)\) has an <strong>eigenvalue</strong> \(\lambda \in \mathbb C\) if \(\ker(A - \lambda I) \ne \{0\}\).</li>
+      <li>The subspace \(\ker(A - \lambda I)\) is its <strong>eigenspace</strong>, and nonzero elements of the eigenspace are <strong>eigenvectors</strong>: they satisfy \(Av = \lambda v\).</li>
+      <li>The set of all eigenvalues is the <strong>point spectrum</strong> \(\sigma_p(A)\).</li>
+    </ul>
+  </div>
+
+  <ul>
+    <li>\(\sigma_p(A)\) may be empty: for example, for the shift \(S\). Another example is the Volterra operator (an exercise).</li>
+    <li>\(\sigma_p(A)\) is always bounded: if \(Av = \lambda v\), then \(|\lambda| \le \|A\|\).</li>
+    <li>\(\sigma_p(A)\) need not be closed. Consider the multiplication operator \(M_b\) on \(\ell^2\): since \(M_b - \lambda I\) multiplies the coordinates by \(b_n - \lambda\), we get \(\sigma_p(M_b) = \{b_1, b_2, \dots\}\).</li>
+  </ul>
+
+  <p>We focus on the eigenvalues of compact operators.</p>
+
+  <div class="problem">
+    <p>The eigenspaces of a compact operator are finite-dimensional, except possibly for \(\lambda = 0\). Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(\lambda \ne 0\), then \(\|Ax\| = |\lambda|\,\|x\|\) on the eigenspace, which is a lower bound. If the eigenspace is infinite-dimensional, then \(A\) is not compact, as we saw in part 1.</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>If \(T\) is compact, and \(\lambda \ne 0\) is such that \(T - \lambda I\) does <strong>not</strong> have a lower bound, then \(\lambda \in \sigma_p(T)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Unit vectors</span><span class="work">Since there is no lower bound, there are unit vectors \(v_k\) such that \(Tv_k - \lambda v_k \to 0\).</span></li>
+        <!-- ADDED: the remark that w is not zero. -->
+        <li><span class="step">Compactness</span><span class="work">Using compactness and passing to a subsequence, we may assume \(Tv_k \to w\). Then \(\lambda v_k \to w\), hence \(v_k \to \lambda^{-1}w\). In particular, \(w \ne 0\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">By continuity, \(Tv_k \to \lambda^{-1}Tw\). But \(Tv_k \to w\), and so \(Tw = \lambda w\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="invertibility">
+  <h2><span class="marker">2.4 &middot; Theorem</span>Invertibility and spectrum</h2>
+
+  <div class="card">
+    <p class="card-label">Spectrum</p>
+    <p>The <strong>spectrum</strong> \(\sigma(A)\) is the set of all \(\lambda \in \mathbb C\) such that \(A - \lambda I\) is not invertible (does not have an inverse in \(\mathcal B(\mathcal H)\)).</p>
+  </div>
+
+  <p>The point spectrum is only a part of the spectrum.</p>
+
+  <p>Note that an operator is invertible if and only if it is surjective and has a lower bound. Indeed, \(\|Tx\| \ge c\|x\|\) for all \(x\) is the same as \(\|T^{-1}y\| \le c^{-1}\|y\|\) for all \(y\).</p>
+
+  <div class="problem">
+    <p><strong>Useful observation:</strong> an operator with a lower bound has closed range (and trivial kernel, of course). Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(Tx_n\) converge, then \(\{Tx_n\}\) is a Cauchy sequence. The lower bound implies that \(\{x_n\}\) is also Cauchy, so \(x_n \to x\) for some \(x\), and \(Tx_n \to Tx\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Criterion</p>
+    <p>An operator is invertible if and only if its range is dense and it has a lower bound.</p>
+  </div>
+
+  <div class="problem">
+    <p>Show that \(\sigma(M_b)\) contains the closure of \(\{b_1, b_2, \dots\}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(\lambda\) is in the closure, then \(M_b - \lambda I\), which is the multiplication by \(b_n - \lambda\), has no lower bound. So \(\lambda \in \sigma(M_b)\).</p>
+
+    </div>
+  </details>
+
+  <p>In fact, \(\sigma(M_b)\) is equal to this closure, as we will see in Section 2.5. So it can be any nonempty compact set.</p>
+
+  <h3>Spectrum of a compact operator</h3>
+
+  <p>Since a compact operator does not have a lower bound (assuming \(\mathcal H\) is infinite-dimensional), its spectrum always contains \(0\), even though it need not be an eigenvalue.</p>
+
+  <p>But \(0\) turns out to be the only exception: apart from it, \(\sigma_p\) and \(\sigma\) coincide for any compact operator. We cannot prove this yet, but here is a weaker statement.</p>
+
+  <div class="card">
+    <p class="card-label">Lemma</p>
+    <p>Suppose \(T\) is compact, \(\lambda \ne 0\), \(\lambda \notin \sigma_p(T)\), <strong>and</strong> \(\overline\lambda \notin \sigma_p(T^*)\). Then \(T - \lambda I\) is invertible.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Adjoint</span><span class="work">The kernel of \((T - \lambda I)^* = T^* - \overline\lambda I\) is trivial.</span></li>
+        <li><span class="step">Dense range</span><span class="work">\[\ker(T - \lambda I)^* = \bigl(\operatorname{ran}(T - \lambda I)\bigr)^\perp\]Hence \(\operatorname{ran}(T - \lambda I)\) is dense.</span></li>
+        <li><span class="step">Lower bound</span><span class="work">\(T - \lambda I\) has a lower bound, by the claim in the previous section.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">It has a lower bound and its range is dense, so it is invertible.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 2.4, part 2</p>
+</footer>
+
+</div>
+</body>
+</html>

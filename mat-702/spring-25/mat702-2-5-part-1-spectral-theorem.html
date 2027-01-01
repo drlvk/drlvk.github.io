@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 2.5, part 1 &mdash; Spectral theorem for self-adjoint compact operators</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Spectral theorem for self-adjoint compact operators</h1>
+  <p class="standfirst">Section 2.5, part 1. The parts of the spectrum, the statement of the spectral theorem, and three lemmas: eigenvalues are real, eigenspaces are orthogonal, and eigenvalues exist.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#spectrum">Spectrum</a>
+  <a href="#theorem">Spectral theorem</a>
+  <a href="#lemma-1">Real eigenvalues</a>
+  <a href="#lemma-2">Adjoint</a>
+  <a href="#lemma-3">Existence of eigenvalues</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="spectrum">
+  <h2><span class="marker">2.5 &middot; Recall</span>The spectrum of an operator</h2>
+
+  <p>Recall the wider picture: the spectrum \(\sigma(T)\) consists of all \(\lambda \in \mathbb C\) such that \(T - \lambda I\) is not invertible.</p>
+
+  <div class="card">
+    <p class="card-label">Fact</p>
+    <p>\(\sigma(T)\) is a nonempty compact set.</p>
+  </div>
+
+  <div class="problem">
+    <p>Show that \(\sigma(T)\) is bounded and closed.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Neumann series</span><span class="work">If \(\|A\| &lt; 1\), then the series \[(I - A)^{-1} = I + A + A^2 + A^3 + \cdots\]converges. So \(I - A\) is invertible.</span></li>
+        <!-- CORRECTED: the class notes have lambda instead of its absolute value. -->
+        <li><span class="step">Bounded</span><span class="work">If \(|\lambda| &gt; \|T\|\), then \(I - \lambda^{-1}T\) is invertible, and so is \(T - \lambda I\). Hence \(\sigma(T)\) is contained in the disk \(|\lambda| \le \|T\|\).</span></li>
+        <li><span class="step">Perturbation</span><span class="work">If \(A\) is invertible, then \[A - B = A(I - A^{-1}B)\]is also invertible when \(\|A^{-1}\|\,\|B\| &lt; 1\). So the ball of radius \(1/\|A^{-1}\|\) with center \(A\) consists of invertible operators.</span></li>
+        <li><span class="step">Closed</span><span class="work">Hence, the set of \(\lambda\) for which \(T - \lambda I\) is invertible is open, and its complement \(\sigma(T)\) is closed.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Three parts of the spectrum</p>
+    <ul class="keys">
+      <li><strong>Point spectrum</strong> \(\sigma_p\): \(T - \lambda I\) is not injective, that is, \(\lambda\) is an eigenvalue.</li>
+      <li><strong>Continuous spectrum</strong> \(\sigma_c\): \(T - \lambda I\) is injective and has dense range, but is not invertible.</li>
+      <li><strong>Residual spectrum</strong> \(\sigma_r\): \(T - \lambda I\) is injective, but its range is not dense.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Find the spectrum of a multiplication operator \(M_b\colon (x_n) \mapsto (b_nx_n)\) on \(\ell^2\), and its three parts.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Point spectrum</span><span class="work">This is the set \(\{b_n\}\).</span></li>
+        <li><span class="step">In the spectrum</span><span class="work">\(\sigma(M_b)\) is closed, so it contains \(\overline{\{b_n\}}\).</span></li>
+        <li><span class="step">Nothing else</span><span class="work">If \(\lambda \notin \overline{\{b_n\}}\), then there is \(r &gt; 0\) such that \(|b_n - \lambda| \ge r\) for all \(n\). So \(M_b - \lambda I\) has an inverse: the multiplication by \((b_n - \lambda)^{-1}\).</span></li>
+        <li><span class="step">The rest</span><span class="work">If \(\lambda \notin \{b_n\}\), then the range of \(M_b - \lambda I\) contains all \(e_n\), so it is dense. Hence the rest of the spectrum is continuous spectrum.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find the spectrum of the forward shift \(S\) on \(\ell^2\), and its three parts.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Outside</span><span class="work">\(\|S\| = 1\), so \(S - \lambda I\) is invertible if \(|\lambda| &gt; 1\).</span></li>
+        <li><span class="step">No eigenvalues</span><span class="work">\(Sx = \lambda x\) means \[(0, x_1, x_2, \dots) = (\lambda x_1, \lambda x_2, \lambda x_3, \dots)\]which implies \(x = 0\). So \(\sigma_p(S) = \varnothing\).</span></li>
+        <!-- ADDED: the vector in the kernel. -->
+        <li><span class="step">Inside</span><span class="work">If \(|\lambda| &lt; 1\), then \[\bigl(\operatorname{ran}(S - \lambda I)\bigr)^\perp\]\[= \ker(B - \overline\lambda I) \ne \{0\}\]because this kernel contains \((1, \overline\lambda, \overline\lambda^2, \dots)\). So the range is not dense.</span></li>
+        <!-- ADDED: the explanation for the unit circle. -->
+        <li><span class="step">On the circle</span><span class="work">If \(|\lambda| = 1\), the vector \((1, \overline\lambda, \overline\lambda^2, \dots)\) is not in \(\ell^2\), so this kernel is \(\{0\}\) and the range is dense. But \(\lambda \in \sigma(S)\), because the spectrum is closed.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">\[\sigma_r(S) = \{\lambda : |\lambda| &lt; 1\}\]\[\sigma_c(S) = \{\lambda : |\lambda| = 1\}\]</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 210" role="img" aria-label="The closed unit disk in the complex plane. Its interior is shaded and labeled residual. Its boundary circle is labeled continuous. Outside is labeled invertible">
+      <circle class="box" cx="180" cy="106" r="80"/>
+      <circle class="curve" cx="180" cy="106" r="80"/>
+      <path class="helper" d="M70 106L300 106"/>
+      <path class="helper" d="M180 14L180 198"/>
+      <circle class="dot" cx="180" cy="106" r="3"/>
+      <text class="label-soft" x="188" y="122">0</text>
+      <text class="label-soft" x="266" y="122">1</text>
+      <text class="label" x="219" y="88" style="text-anchor:middle">residual</text>
+      <text class="label" x="252" y="42">continuous</text>
+      <text class="label-soft" x="318" y="160">S − λI is invertible</text>
+    </svg>
+    <figcaption>The spectrum of the forward shift \(S\) is the closed unit disk.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>Spectral theorems attempt to reconstruct an operator from its spectrum. We will do this for compact self-adjoint operators. It will turn out that they have empty residual spectrum, and their continuous spectrum is at most \(\{0\}\).</p>
+</section>
+
+<section id="theorem">
+  <h2><span class="marker">2.5 &middot; Theorem</span>The spectral theorem</h2>
+
+  <!-- CORRECTED: the class notes say "the eigenvalues" and "finite-dimensional eigenspace". This is true for nonzero eigenvalues; the kernel of T can be infinite-dimensional. -->
+  <div class="card">
+    <p class="card-label">Spectral theorem</p>
+    <p>Suppose \(T \in \mathcal B(\mathcal H)\) is a self-adjoint compact operator. Then \[T = \sum_n \lambda_nP_n\]where \(\lambda_n\) are the distinct nonzero eigenvalues of \(T\), and \(P_n\) is the projection onto the (finite-dimensional) eigenspace \(\ker(T - \lambda_nI)\). The series converges in the norm of \(\mathcal B(\mathcal H)\).</p>
+  </div>
+
+  <p>In particular, there are countably many eigenvalues, and if there are infinitely many of them, they converge to zero. Also, the eigenvalues are real and the eigenspaces are mutually orthogonal.</p>
+
+  <p>By choosing an ONB for each eigenspace we get an ONB for \(\mathcal H\) in which \(T\) is diagonal. Since the eigenspaces for nonzero eigenvalues are finite-dimensional, each nonzero eigenvalue appears finitely many times on the diagonal (and \(0\) can appear infinitely many times, depending on \(\ker T\)).</p>
+
+  <h3>A simple application</h3>
+
+  <p>If \(\lambda_n \ge 0\) for all \(n\), which is equivalent to \(\langle Tx, x\rangle \ge 0\) for all \(x\), then we can get</p>
+
+  \[A = \sum_n \sqrt{\lambda_n}\,P_n\]
+
+  <p>which satisfies \(A^2 = T\). That is, we can take the square root of an operator.</p>
+
+  <h3>More general forms of the spectral theorem (not covered)</h3>
+
+  <ul>
+    <li>If \(T\) is <strong>normal</strong> and compact, then \(\lambda_n\) need not be real, but otherwise the statement holds.</li>
+    <li>If \(T\) is <strong>normal</strong> but not assumed compact, then the sum has to be replaced by some kind of an operator-valued integral, so this form of the theorem takes more work to develop and prove.</li>
+  </ul>
+
+  <h3>What if the operator is not normal?</h3>
+
+  <p>If \(T\) is not normal, we do not get much out of its spectrum.</p>
+
+  <div class="problem">
+    <p>For example, any nilpotent operator (\(T^N = 0\) for some \(N\)) has spectrum \(\{0\}\). Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(\lambda \ne 0\), then \(I - \lambda^{-1}T\) has an inverse, given by a finite geometric sum: \[(I - \lambda^{-1}T)^{-1} = \sum_{k=0}^{N-1}\lambda^{-k}T^k\]And \(T\) itself is not invertible.</p>
+
+    </div>
+  </details>
+
+  <p>One has to look for other approaches. One approach is to represent \(T\) as a &ldquo;part&rdquo; of a normal operator on a larger Hilbert space. For example, the shift operators \(S\) and \(B\) on \(\ell^2\) are not normal, but the two-sided shift \(\widetilde S\colon \ell^2(\mathbb Z) \to \ell^2(\mathbb Z)\) is. In fact, it is unitary: \(\widetilde S^* = \widetilde S^{-1}\). If \(P\) is the projection onto the closed span of \(\{e_k : k \ge 1\}\), then on this subspace</p>
+
+  \[P\widetilde SP = S\]
+
+  <p>This is the subject of <strong>dilation theory</strong>.</p>
+</section>
+
+<section id="lemma-1">
+  <h2><span class="marker">2.5 &middot; Lemma 1</span>Real eigenvalues, orthogonal eigenspaces</h2>
+
+  <div class="card">
+    <p class="card-label">Lemma 1</p>
+    <p>All eigenvalues of a self-adjoint operator \(T\) are real, and its eigenspaces are mutually orthogonal.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Real</span><span class="work">If \(x\) is an eigenvector for \(\lambda\), then \[\lambda\langle x, x\rangle = \langle Tx, x\rangle\]\[= \langle x, Tx\rangle = \overline\lambda\langle x, x\rangle\]So \(\lambda \in \mathbb R\).</span></li>
+        <li><span class="step">Orthogonal</span><span class="work">If \(y\) is an eigenvector for \(\mu \ne \lambda\), then \[\lambda\langle x, y\rangle = \langle Tx, y\rangle\]\[= \langle x, Ty\rangle = \mu\langle x, y\rangle\]because \(\mu\) is real. So \(\langle x, y\rangle = 0\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>(If it is only normal, we still get orthogonality. See below.)</p>
+
+  <p>Note that every eigenspace is an invariant subspace. For a self-adjoint operator, every invariant subspace \(\mathcal M\) is reducing: with respect to \(\mathcal M\) and \(\mathcal M^\perp\),</p>
+
+  \[T = \left(\begin{array}{c|c} * &amp; 0\\ \hline 0 &amp; *\end{array}\right)\]
+
+  <p>So it looks like we can reduce \(T\) to block-diagonal form using these mutually orthogonal, finite-dimensional reducing subspaces.</p>
+
+  <p>That is&hellip; if they exist. The main difficulty is to prove that \(T\) <strong>has</strong> eigenvalues.</p>
+</section>
+
+<section id="lemma-2">
+  <h2><span class="marker">2.5 &middot; Lemma 2</span>Eigenvalues of the adjoint</h2>
+
+  <div class="card">
+    <p class="card-label">Lemma 2</p>
+    <p>If \(T\) is normal and \(\lambda\) is its eigenvalue, then \(\overline\lambda\) is an eigenvalue of \(T^*\), with the same eigenspace.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Recall</span><span class="work">For a normal operator \(A\) we have \(\|Ax\| = \|A^*x\|\) for all \(x\), and in particular \(\ker A = \ker A^*\).</span></li>
+        <li><span class="step">Apply</span><span class="work">\(T - \lambda I\) is normal, because it commutes with its adjoint \(T^* - \overline\lambda I\). So \[\ker(T - \lambda I) = \ker(T^* - \overline\lambda I)\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>We also see that eigenspaces are reducing for normal operators.</p>
+
+  <div class="problem">
+    <p>Prove that the eigenspaces of a normal operator are mutually orthogonal.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(Tx = \lambda x\) and \(Ty = \mu y\), then \[\lambda\langle x, y\rangle = \langle Tx, y\rangle = \langle x, T^*y\rangle\]\[= \langle x, \overline\mu y\rangle = \mu\langle x, y\rangle\]So \(\langle x, y\rangle = 0\) if \(\lambda \ne \mu\).</p>
+
+    </div>
+  </details>
+
+  <p>All of this is nice to know, but&hellip; do eigenvalues exist? This is where we need the compactness of \(T\), which has not been used yet.</p>
+</section>
+
+<section id="lemma-3">
+  <h2><span class="marker">2.5 &middot; Lemma 3</span>Eigenvalues exist</h2>
+
+  <div class="card">
+    <p class="card-label">Lemma 3</p>
+    <p>If \(T \in \mathcal B(\mathcal H)\) is a self-adjoint compact operator, then either \(\|T\|\) or \(-\|T\|\) is its eigenvalue.</p>
+  </div>
+
+  <p>Think of the multiplication operator \(M_b\) with real \(b_n \to 0\). If \(b_n = \frac1n\), then \(b_1 = \|M_b\|\). If \(b_n = -\frac1n\), then \(b_1 = -\|M_b\|\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 180" role="img" aria-label="A line through 0 in the direction of a unit vector x sub n. The vector T x sub n is close to this line. Its orthogonal projection onto the line is v sub n">
+      <path class="helper" d="M27.3 160.6L390.2 70.2"/>
+      <path class="axis" d="M70 150L276.9 28"/>
+      <path class="mark" d="M282.1 25L276.3 33L272.3 26.1z"/>
+      <path class="axis" d="M70 150L293.2 94.4"/>
+      <path class="mark" d="M299 92.9L291.2 99L289.3 91.2z"/>
+      <path class="axis" d="M70 150L178.7 122.9"/>
+      <path class="mark" d="M184.5 121.5L176.7 127.5L174.8 119.7z"/>
+      <path class="helper" d="M282.1 25L299 92.9"/>
+      <path class="helper" d="M289.3 95.3L286.9 85.6L296.6 83.2"/>
+      <circle class="dot" cx="70" cy="150" r="3.2"/>
+      <text class="label-soft" x="66" y="170" style="text-anchor:middle">0</text>
+      <text class="label-key" x="174.5" y="143.5">x</text>
+      <text class="label-key sub" x="181.5" y="147.5">n</text>
+      <text class="label-key" x="295" y="114.9">v</text>
+      <text class="label-key sub" x="302" y="118.9">n</text>
+      <text class="label-key" x="258.1" y="15">Tx</text>
+      <text class="label-key sub" x="272.1" y="19">n</text>
+    </svg>
+    <figcaption>The vector \(Tx_n\) and its projection \(v_n = \langle Tx_n, x_n\rangle x_n\).</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Trivial case</span><span class="work">The case \(\|T\| = 0\) is trivial, so assume \(\|T\| &gt; 0\).</span></li>
+        <li><span class="step">Sequence</span><span class="work">Take a sequence of unit vectors such that \(|\langle Tx_n, x_n\rangle| \to \|T\|\). Why can we do that? Because \(\|T\| = \sup_{\|x\|=1}|\langle Tx, x\rangle|\) when \(T\) is self-adjoint.</span></li>
+        <li><span class="step">Sign</span><span class="work">\(\langle Tx, x\rangle\) is real, since it is equal to \(\langle x, Tx\rangle = \overline{\langle Tx, x\rangle}\). So we can pick a subsequence with \(\langle Tx_n, x_n\rangle \to \|T\|\) or \(\langle Tx_n, x_n\rangle \to -\|T\|\). It suffices to consider the first case, otherwise replace \(T\) by \(-T\).</span></li>
+        <li><span class="step">Projection</span><span class="work">Let \(v_n = \langle Tx_n, x_n\rangle x_n\), the projection of \(Tx_n\) onto the line through \(x_n\). Its length is almost \(\|T\|\), and \(\|Tx_n\| \le \|T\|\). So the projection onto the orthogonal subspace is nearly zero: \[\|Tx_n - v_n\|^2 = \|Tx_n\|^2 - \|v_n\|^2 \to 0\]</span></li>
+        <li><span class="step">No lower bound</span><span class="work">Let \(\lambda = \|T\|\). Then \(\|v_n - \lambda x_n\| = |\langle Tx_n, x_n\rangle - \lambda| \to 0\). Hence \[\|Tx_n - \lambda x_n\| \to 0\]We have proved that \(T - \lambda I\) has no lower bound.</span></li>
+        <li><span class="step">Compactness</span><span class="work">And here we finally use compactness: \(\lambda\) is an eigenvalue, by the claim in Section 2.4, part 2.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>The proof of the spectral theorem will be completed in part 2.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 2.5, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

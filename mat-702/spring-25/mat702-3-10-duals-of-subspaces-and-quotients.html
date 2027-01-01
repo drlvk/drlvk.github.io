@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 3.10&ndash;3.11 &mdash; Duals of subspaces and quotients. Reflexivity</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Duals of subspaces and quotients. Reflexivity</h1>
+  <p class="standfirst">Sections 3.10 and 3.11. Adjoint operators and annihilators help us describe the duals of subspaces and quotients. Then we consider the second dual.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#adjoint">Adjoint</a>
+  <a href="#annihilators">Annihilators</a>
+  <a href="#dual-of-subspace">Dual of a subspace</a>
+  <a href="#dual-of-quotient">Dual of a quotient</a>
+  <a href="#reflexivity">Reflexivity</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="adjoint">
+  <h2><span class="marker">3.10 &middot; Definition</span>Adjoint operators</h2>
+
+  <p>The duality for subspaces and quotient spaces becomes more transparent in terms of <strong>adjoint operators</strong>, so we begin by introducing them. Like some other definitions (direct sum, isomorphism), it is similar in spirit but not identical to the definition of adjoint for Hilbert spaces.</p>
+
+  <div class="card">
+    <p class="card-label">Adjoint operator</p>
+    <p>The <strong>adjoint</strong> of \(A \in \mathcal B(X, Y)\) is the operator \(A^* \in \mathcal B(Y^*, X^*)\) defined by \[A^*f = f \circ A\]</p>
+  </div>
+
+  \[X \xrightarrow{\ A\ } Y \xrightarrow{\ f\ } \mathbb F\]
+
+  \[X^* \xleftarrow{\ A^*\ } Y^*\]
+
+  <p>Notes:</p>
+
+  <ul>
+    <li>The domain of \(A^*\) is \(Y^*\), not \(Y\).</li>
+    <li>\((cA)^* = cA^*\) with no conjugation.</li>
+    <li>\((AB)^* = B^*A^*\) if the composition makes sense.</li>
+    <li>\(A^{**}\) is not the same as \(A\): it acts from \(X^{**}\) to \(Y^{**}\).</li>
+  </ul>
+
+  <p>The &ldquo;space-dual pairing&rdquo; notation \(\langle x, f\rangle_{X,X^*} = f(x)\) may be helpful here: with it, the formula \(A^*f = f \circ A\) reads as</p>
+
+  \[\langle Ax, f\rangle_{Y,Y^*} = \langle x, A^*f\rangle_{X,X^*}\]
+
+  <p>matching the definition of Hilbert space adjoint. A recurring theme of this section: space-dual pairing appears where we had inner product when we studied Hilbert spaces. Note that space-dual pairing is linear in both variables (not conjugate-linear in the second).</p>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>\(\|A^*\| = \|A\|\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Upper bound</span><span class="work">\(\|A^*f\| = \|f \circ A\| \le \|f\|\,\|A\|\), so \(\|A^*\| \le \|A\|\).</span></li>
+        <li><span class="step">Lower bound</span><span class="work">For every \(\epsilon &gt; 0\) there is \(x\) such that \(\|x\| = 1\) and \(\|Ax\| \ge \|A\| - \epsilon\). Let \(f\) be a norming functional of \(Ax\): \[\|f\| = 1, \quad f(Ax) = \|Ax\|\]Then \(\|A^*f\| \ge |f(Ax)| \ge \|A\| - \epsilon\), so \(\|A^*\| \ge \|A\| - \epsilon\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Example: inclusion and restriction</h3>
+
+  <p>If \(\mathcal M\) is a linear subspace of \(X\), we have the <strong>inclusion map</strong> \(\iota\colon \mathcal M \to X\). Its adjoint \(\iota^*\colon X^* \to \mathcal M^*\) is the <strong>restriction map</strong>: \(f \circ \iota = f|_{\mathcal M}\).</p>
+
+  <div class="problem">
+    <p>This map is surjective. Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>By the Hahn&ndash;Banach theorem, every bounded linear functional on \(\mathcal M\) has an extension to \(X\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="annihilators">
+  <h2><span class="marker">3.10 &middot; Definition</span>Annihilators and pre-annihilators</h2>
+
+  <p>With space-dual pairing in place of inner product, we can reproduce the definition of orthogonal complement.</p>
+
+  <div class="card">
+    <p class="card-label">Annihilators</p>
+    <ul class="keys">
+      <li>If \(\mathcal M\) is a subspace of \(X\), let \(\mathcal M^\perp \subseteq X^*\) (the <strong>annihilator</strong> of \(\mathcal M\)) be the set of functionals that vanish on \(\mathcal M\): \[f \in \mathcal M^\perp \iff \langle x, f\rangle = 0 \ \ \forall x \in \mathcal M\]</li>
+      <li>If \(\mathcal N\) is a subspace of \(X^*\), let \({}^\perp\mathcal N \subseteq X\) (the <strong>pre-annihilator</strong> of \(\mathcal N\)) be the set of vectors on which all elements of \(\mathcal N\) vanish (the intersection of their kernels): \[x \in {}^\perp\mathcal N \iff \langle x, f\rangle = 0 \ \ \forall f \in \mathcal N\]</li>
+    </ul>
+  </div>
+
+  <p>Both are (closed) linear subspaces by the same reasoning as in Hilbert spaces.</p>
+
+  <p>In the following examples \(X = \ell^1\) and \(X^* = \ell^\infty\), with the pairing \(\langle x, y\rangle = \sum x_ny_n\).</p>
+
+  <div class="problem">
+    <p>Find the annihilator of \(\mathcal M = \{x \in \ell^1 : \sum_nx_n = 0\}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>\(\mathcal M^\perp\) consists of the constant sequences. Indeed, if \(y \in \ell^\infty\) has \(y_n \ne y_m\), then \(\langle e_n - e_m, y\rangle \ne 0\), where \(e_n - e_m \in \mathcal M\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find the pre-annihilator of \(\mathcal N = \{y \in \ell^\infty : y_1 = y_2\}\).</p>
+  </div>
+
+  <!-- ADDED: the class notes do not have the solution of this example. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>If \(x \in {}^\perp\mathcal N\), then \(x_k = \langle x, e_k\rangle = 0\) for \(k \ge 3\), because \(e_k \in \mathcal N\). Also, \(x_1 + x_2 = \langle x, e_1 + e_2\rangle = 0\). So, \({}^\perp\mathcal N\) consists of the multiples of \[e_1 - e_2 = (1, -1, 0, 0, \dots)\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find the pre-annihilator of \(c_0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>\({}^\perp c_0 = \{0\}\), because \(\langle x, e_k\rangle = 0\) for all \(k\) implies \(x = 0\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="dual-of-subspace">
+  <h2><span class="marker">3.10 &middot; Theorem</span>Dual of a subspace</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If \(\mathcal M\) is a linear subspace of \(X\), then \(\mathcal M^*\) is isometrically isomorphic to the quotient space \(X^*/\mathcal M^\perp\).</p>
+  </div>
+
+  <p>&ldquo;The dual of a subspace is a quotient of the dual.&rdquo;</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Bijection</span><span class="work">The restriction map \(\iota^*\colon X^* \to \mathcal M^*\) is surjective and has kernel \(\mathcal M^\perp\). Thus it defines a linear bijection \[\widehat{\iota^*}\colon X^*/\mathcal M^\perp \to \mathcal M^*\]</span></li>
+        <li><span class="step">Quotient norm</span><span class="work">Let \(F \in X^*\) and \(f = F|_{\mathcal M}\). The norm of the coset of \(F\) is \[\inf\{\|F + G\| : G \in \mathcal M^\perp\}\]\[= \inf\{\|H\| : H|_{\mathcal M} = f\}\]the infimum of norms of all extensions of \(f\).</span></li>
+        <li><span class="step">Same norm</span><span class="work">No extension of \(f\) can have norm smaller than \[\sup\{|f(x)| : x \in \mathcal M, \|x\| \le 1\}\]\[= \|f\|_{\mathcal M^*}\]and by the Hahn&ndash;Banach theorem there is an extension with exactly this norm. So the infimum is equal to \(\|f\|_{\mathcal M^*}\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="dual-of-quotient">
+  <h2><span class="marker">3.10 &middot; Theorem</span>Dual of a quotient</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If \(\mathcal M\) is a linear subspace of \(X\), then \((X/\mathcal M)^*\) is isometrically isomorphic to \(\mathcal M^\perp\).</p>
+  </div>
+
+  <p>&ldquo;The dual of a quotient is a subspace of the dual.&rdquo;</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Adjoint</span><span class="work">The quotient map \(Q\colon X \to X/\mathcal M\) has an adjoint \(Q^*\colon (X/\mathcal M)^* \to X^*\).</span></li>
+        <li><span class="step">Same norm</span><span class="work">\(Q\) maps the open unit ball of \(X\) onto the open unit ball of \(X/\mathcal M\). So \[\|f \circ Q\| = \sup\{|f(Qx)| : \|x\| &lt; 1\}\]\[= \sup\{|f(y)| : \|y\| &lt; 1\} = \|f\|\]which means \(Q^*\) preserves the norm.</span></li>
+        <!-- CORRECTED: the class notes have ran Q instead of ran Q*. -->
+        <li><span class="step">Range</span><span class="work">Why is \(\operatorname{ran}Q^* = \mathcal M^\perp\)? The range of \(Q^*\) consists of the functionals that &ldquo;factor through \(Q\)&rdquo;: \(f = g \circ Q\) for some \(g \in (X/\mathcal M)^*\). Then \(f = 0\) on \(\mathcal M\), so \(f \in \mathcal M^\perp\).</span></li>
+        <li><span class="step">Converse</span><span class="work">Conversely, if \(f = 0\) on \(\mathcal M\), then \(f\) induces a functional \(\hat f\) on \(X/\mathcal M\), and \(Q^*\hat f = f\).</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 178" role="img" aria-label="A triangle of maps. f goes from X to the scalars. Q goes from X down to the quotient X over M. The induced map f hat goes from the quotient to the scalars">
+      <path class="axis" d="M130 40L294 40"/>
+      <path class="mark" d="M300 40L291 44L291 36z"/>
+      <path class="axis" d="M110 58L110 120"/>
+      <path class="mark" d="M110 126L106 117L114 117z"/>
+      <path class="axis" d="M150 134L298.6 58.7"/>
+      <path class="mark" d="M304 56L297.8 63.6L294.2 56.5z"/>
+      <text class="label" x="110" y="45" style="text-anchor:middle">X</text>
+      <text class="label" x="320" y="45">scalars</text>
+      <text class="label" x="110" y="150" style="text-anchor:middle">X / M</text>
+      <text class="label-key" x="212" y="30" style="text-anchor:middle">f</text>
+      <text class="label-key" x="92" y="97" style="text-anchor:end">Q</text>
+      <text class="label-key" x="244" y="112">f̂</text>
+    </svg>
+    <figcaption>A functional that vanishes on \(\mathcal M\) factors through the quotient map \(Q\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p><strong>Example:</strong> \((\ell^\infty/c_0)^*\) is isometrically isomorphic to \(c_0^\perp \subset (\ell^\infty)^*\). This subspace contains all Banach limits and more.</p>
+</section>
+
+<section id="reflexivity">
+  <h2><span class="marker">3.11 &middot; Definition</span>Reflexivity</h2>
+
+  <p>Consider the dual space of the dual space, the <strong>second dual</strong> \(X^{**}\) (also called <strong>bidual</strong>).</p>
+
+  <div class="card">
+    <p class="card-label">Natural embedding</p>
+    <p>There is a <strong>natural isometric embedding</strong> \(\iota\colon X \to X^{**}\) given by \(\iota(x) = \varphi\), where \(\varphi(f) = f(x)\) for \(f \in X^*\), an evaluation functional. That is, \[\langle x, f\rangle_{X,X^*} = \langle f, \iota(x)\rangle_{X^*,X^{**}}\]</p>
+  </div>
+
+  <div class="problem">
+    <p>Why does this embedding preserve the norm?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We have \(|\varphi(f)| = |f(x)| \le \|f\|\,\|x\|\), with equality if \(f\) is a norming functional of \(x\). So \(\|\varphi\| = \|x\|\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Reflexive space</p>
+    <p>The space \(X\) is called <strong>reflexive</strong> if the embedding \(\iota\) is onto (surjective), hence is an isometric isomorphism.</p>
+  </div>
+
+  <p>Rule of thumb for infinite-dimensional spaces:</p>
+
+  <ul>
+    <li>Integral norms with exponent \(1 &lt; p &lt; \infty\) give reflexive spaces.</li>
+    <li>Supremum norms and integrals to power \(1\) give nonreflexive spaces.</li>
+  </ul>
+
+  <h3>Examples</h3>
+
+  <ul>
+    <li>\(X = c_0\), \(X^* = \ell^1\), \(X^{**} = \ell^\infty\). Clearly, \(\iota\) is not surjective.</li>
+    <li>\(X = \ell^p\), \(X^* = \ell^q\), \(X^{**} = \ell^p\) when \(1 &lt; p &lt; \infty\). But this statement is not enough: we must check that \(\iota\) is onto.</li>
+  </ul>
+
+  <!-- ADDED: the remark about the James space, and the proof for the sequence spaces. -->
+  <p>(Indeed, there is a nonreflexive space which is isometrically isomorphic to its second dual: the James space.)</p>
+
+  <div class="problem">
+    <p>Show that \(\ell^p\) is reflexive when \(1 &lt; p &lt; \infty\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(\varphi \in (\ell^p)^{**}\). By identifying \((\ell^p)^*\) with \(\ell^q\), we get a bounded linear functional on \(\ell^q\), which must be of the form \[\varphi(y) = \sum x_ky_k\]for some \(x \in \ell^p\). The sum is \(\langle x, y\rangle\), the value at \(x\) of the functional that corresponds to \(y\). So \(\varphi = \iota(x)\).</p>
+
+    </div>
+  </details>
+
+  <h3>Norm-attaining functionals</h3>
+
+  <div class="problem">
+    <p>Show that on a reflexive space, every bounded linear functional attains its norm on the closed unit ball.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(f \in X^*\), \(f \ne 0\). It has a norming functional \(\varphi \in X^{**}\), with \(\|\varphi\| = 1\) and \(\varphi(f) = \|f\|\). Since \(X\) is reflexive, \(\varphi\) is the evaluation at some \(x \in X\) with \(\|x\| = 1\). So \(f(x) = \|f\|\).</p>
+
+    </div>
+  </details>
+
+  <p>The converse is also true (James&rsquo; theorem) but its proof is beyond the scope of the course.</p>
+
+  <div class="card">
+    <p class="card-label">Facts</p>
+    <ul class="keys">
+      <li>If \(X\) is reflexive, then any (closed) subspace \(\mathcal M\) of \(X\) is reflexive, and so is \(X/\mathcal M\).</li>
+      <li>A Banach space \(X\) is reflexive if and only if \(X^*\) is reflexive.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 3.10&ndash;3.11</p>
+</footer>
+
+</div>
+</body>
+</html>

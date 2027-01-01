@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 3.1 &mdash; Banach spaces: definition and examples</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Banach spaces: definition and examples</h1>
+  <p class="standfirst">Section 3.1. Complete normed spaces: continuous functions, sequence spaces, Lebesgue spaces. What it means for two Banach spaces to be isomorphic.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#definition">Definition</a>
+  <a href="#continuous">Continuous functions</a>
+  <a href="#sequences">Sequence spaces</a>
+  <a href="#lebesgue">Lebesgue spaces</a>
+  <a href="#isomorphisms">Isomorphisms</a>
+  <a href="#separability">Separability</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="definition">
+  <h2><span class="marker">3.1 &middot; Definition</span>Normed spaces and Banach spaces</h2>
+
+  <div class="card">
+    <p class="card-label">Norm</p>
+    <p>A <strong>normed space</strong> is a vector space \(X\) (over real or complex scalars) with a <strong>norm</strong> which satisfies the following axioms:</p>
+<ul class="keys">
+      <li>positive: \(\|x\| \ge 0\), with equality only for \(x = 0\);</li>
+      <li>homogeneous: \(\|ax\| = |a|\,\|x\|\) for any scalar \(a\);</li>
+      <li>triangle inequality: \(\|x + y\| \le \|x\| + \|y\|\).</li>
+    </ul>
+  </div>
+
+  <p>(The textbook also discusses <strong>seminorms</strong>, which are allowed to be 0 for some \(x \ne 0\). We will deal with seminorms later.)</p>
+
+  <p>A norm defines a metric \(d(x, y) = \|x - y\|\), making \(X\) a metric space.</p>
+
+  <div class="card">
+    <p class="card-label">Banach space</p>
+    <p>A <strong>Banach space</strong> is a complete normed space: all Cauchy sequences converge.</p>
+  </div>
+
+  <p>Every Hilbert space is a Banach space, but there are many norms that do not arise from an inner product. The parallelogram identity</p>
+
+  \[\|x + y\|^2 + \|x - y\|^2\]
+
+  \[= 2\|x\|^2 + 2\|y\|^2\]
+
+  <p>is a property specific to Hilbert spaces: it can be used to find whether a given norm comes from an inner product.</p>
+</section>
+
+<section id="continuous">
+  <h2><span class="marker">3.1 &middot; Example</span>Space of continuous functions</h2>
+
+  <div class="card">
+    <p class="card-label">Continuous functions on an interval</p>
+    <p>\(C[0, 1]\) is the space of continuous functions \(f\colon [0, 1] \to \mathbb C\) with the supremum norm \[\|f\| = \sup_{[0, 1]}|f|\]</p>
+  </div>
+
+  <div class="problem">
+    <p>Check the properties of a norm.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Homogeneous</span><span class="work">\[\|\alpha f\| = \sup|\alpha f(x)|\]\[= |\alpha|\sup|f(x)| = |\alpha|\,\|f\|\]</span></li>
+        <li><span class="step">Triangle</span><span class="work">\[\|f + g\| = \sup|f(x) + g(x)|\]\[\le \sup\bigl(|f(x)| + |g(x)|\bigr)\]\[\le \sup|f(x)| + \sup|g(x)|\]\[= \|f\| + \|g\|\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Why don&rsquo;t we use the \(L^2\) norm for this space?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Not complete</span><span class="work">If we used the \(L^2\) norm, then the functions \[f_n(x) = \frac{x - \frac12}{|x - \frac12| + \frac1n}\]would converge to \(\operatorname{sign}(x - \frac12)\). So they form a Cauchy sequence with no limit in \(C[0, 1]\).</span></li>
+        <li><span class="step">Supremum norm</span><span class="work">With the supremum norm the space is complete, because \(\{f_n\}\) is Cauchy in this norm \(\iff\) it is uniformly Cauchy \(\iff\) it converges uniformly. And the uniform limit of continuous functions is continuous.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>More generally, \(C(K)\) is the space of continuous functions \(f\colon K \to \mathbb C\) on a compact set \(K\), with \(\|f\| = \sup_K|f|\).</p>
+</section>
+
+<section id="sequences">
+  <h2><span class="marker">3.1 &middot; Example</span>Sequence spaces</h2>
+
+  <div class="card">
+    <p class="card-label">Sequence spaces</p>
+    <ul class="keys">
+      <li>The space \(\ell^p\), \(1 \le p &lt; \infty\), consists of all (complex) sequences \(x\) such that \(\sum_{k=1}^\infty|x_k|^p &lt; \infty\). The norm is \[\|x\|_p = \Bigl(\sum_k|x_k|^p\Bigr)^{1/p}\]</li>
+      <li>The space \(\ell^\infty\) consists of bounded sequences, with \[\|x\|_\infty = \sup_k|x_k|\]</li>
+    </ul>
+  </div>
+
+  <p>\(c_0\) is a <strong>subspace</strong> of \(\ell^\infty\) (meaning it is a closed linear subspace with the same norm) which consists of the sequences that converge to \(0\). It is the closure of \(c_{00}\) in \(\ell^\infty\).</p>
+
+  <div class="problem">
+    <p>Why is \(c_0\) closed in \(\ell^\infty\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Not in the space</span><span class="work">Suppose \(x \in \ell^\infty \setminus c_0\). Then there is \(\epsilon &gt; 0\) such that for every \(N\) there is \(n \ge N\) with \(|x_n| \ge \epsilon\).</span></li>
+        <!-- CORRECTED: the class notes subtract epsilon instead of epsilon/2. -->
+        <li><span class="step">Nearby sequences</span><span class="work">If \(\|y - x\|_\infty &lt; \epsilon/2\), then for the same indices \[|y_n| \ge |x_n| - \frac\epsilon2 \ge \frac\epsilon2\]So \(y \notin c_0\). We proved that the complement of \(c_0\) is open.</span></li>
+        <!-- ADDED: why the closure is all of this space. -->
+        <li><span class="step">Density</span><span class="work">And \(c_{00}\) is dense in \(c_0\): if \(x_n \to 0\), then the truncated sequences \((x_1, \dots, x_n, 0, 0, \dots)\) converge to \(x\) in the supremum norm.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>The sequence spaces are nested: \(\ell^p \subset \ell^q\) when \(p &lt; q\). But these are just set containments, the norms are different. They are not subspaces of each other.</p>
+
+  <p>We can visualize two-dimensional &ldquo;slices&rdquo; of the unit balls of these spaces.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 452 300" role="img" aria-label="Four shapes: for p equal to 1, a square with vertices on the axes; for p equal to 2, a circle; for p equal to infinity, a square with sides parallel to the axes; for p equal to one half, a nonconvex star with four points">
+      <path class="helper" d="M38 76L182 76"/>
+      <path class="helper" d="M110 10L110 142"/>
+      <path class="helper" d="M258 76L402 76"/>
+      <path class="helper" d="M330 10L330 142"/>
+      <path class="helper" d="M38 226L182 226"/>
+      <path class="helper" d="M110 160L110 292"/>
+      <path class="helper" d="M258 226L402 226"/>
+      <path class="helper" d="M330 160L330 292"/>
+      <polygon class="curve" points="160,76 110,26 60,76 110,126"/>
+      <text class="label" x="154" y="30">p = 1</text>
+      <circle class="curve" cx="330" cy="76" r="50"/>
+      <text class="label" x="374" y="30">p = 2</text>
+      <rect class="curve" x="60" y="176" width="100" height="100"/>
+      <text class="label" x="168" y="180">p = ∞</text>
+      <path class="curve" d="M380 226Q330 226 330 176Q330 226 280 226Q330 226 330 276Q330 226 380 226z"/>
+      <text class="label" x="374" y="180">p = 1/2</text>
+      <text class="label-soft" x="374" y="282">not a norm</text>
+    </svg>
+    <figcaption>The sets \(|x_1|^p + |x_2|^p \le 1\), and \(\max(|x_1|, |x_2|) \le 1\) for \(p = \infty\).</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>How does the picture show that \(p = \frac12\) does not give a norm?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The unit ball of any norm is convex: if \(x, y\) are in the unit ball, then \[\Bigl\|\frac{x + y}{2}\Bigr\| \le \frac{\|x\| + \|y\|}{2} \le 1\]The set for \(p = \frac12\) is not convex.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="lebesgue">
+  <h2><span class="marker">3.1 &middot; Example</span>Lebesgue spaces</h2>
+
+  <div class="card">
+    <p class="card-label">Lebesgue spaces</p>
+    <p>The space \(L^p[a, b]\), \(1 \le p &lt; \infty\), contains the measurable functions on \([a, b]\) with finite integral norm \[\|f\|_p = \Bigl(\int_a^b|f(x)|^p\,dx\Bigr)^{1/p}\]In the case \(p = \infty\) the norm is \[\|f\|_\infty = \operatorname{ess\,sup}|f|\]\[= \inf\{M : |f| \le M \text{ a.e.}\}\]</p>
+  </div>
+
+  <ul>
+    <li>More generally, we have \(L^p(\Omega, \mu)\) on some measure space.</li>
+    <li>Sequence spaces are a special case: \(\ell^p = L^p(\mathbb N, \mu)\) with the counting measure \(\mu\).</li>
+    <li>\(C[a, b]\) is a subspace of \(L^\infty[a, b]\).</li>
+  </ul>
+</section>
+
+<section id="isomorphisms">
+  <h2><span class="marker">3.1 &middot; Definition</span>Bounded operators and isomorphisms</h2>
+
+  <p>The definition of a bounded operator between normed spaces is the same: a linear map \(T\colon X \to Y\) is <strong>bounded</strong> if there is \(C\) such that \(\|Tx\| \le C\|x\|\) for all \(x\). We will study such operators in Section 3.2.</p>
+
+  <div class="problem">
+    <p>Find the norm of the operator \(T\colon L^p(\mathbb R) \to L^p(\mathbb R)\) defined by \(Tf(x) = f(|x|)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Estimate</span><span class="work">If \(p &lt; \infty\), then \[\|Tf\|_p = \Bigl(2\int_0^\infty|f|^p\Bigr)^{1/p} \le 2^{1/p}\|f\|_p\]</span></li>
+        <li><span class="step">Equality</span><span class="work">For \(f = \chi_{[0, 1]}\) we have equality, so \(\|T\| = 2^{1/p}\).</span></li>
+        <li><span class="step">Other case</span><span class="work">If \(p = \infty\), then \(\|T\| = 1\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>But the definition of an isomorphism is different.</p>
+
+  <div class="card">
+    <p class="card-label">Isomorphism of Banach spaces</p>
+    <p>An <strong>isomorphism</strong> between Banach spaces is an invertible linear operator. It <strong>does not have to preserve the norm</strong>, it only quasi-preserves it in the sense \[c\|x\| \le \|Tx\| \le C\|x\|\]with some constants \(c, C &gt; 0\).</p>
+  </div>
+
+  <p>As before, an operator is invertible if and only if it is bounded, surjective, and has a lower bound.</p>
+
+  <p>This is different from Hilbert space isomorphism because a norm is a more flexible structure than an inner product (compare the shape of unit balls).</p>
+
+  <div class="card">
+    <p class="card-label">Equivalent norms</p>
+    <p>Two norms on the same space are <strong>equivalent</strong> if there are constants \(c, C &gt; 0\) such that for all \(x\) \[c\|x\| \le \|x\|_* \le C\|x\|\]</p>
+  </div>
+
+  <p>So, an isomorphism preserves the equivalence class of norms. Equivalent norms define the same topology on the space (and conversely).</p>
+
+  <p>On \(\mathbb C^m\), all norms are equivalent. We will prove this in Section 3.3.</p>
+
+  <p>An invertible linear operator that preserves the norm, \(\|Tx\| = \|x\|\), is called an <strong>isometric isomorphism</strong>.</p>
+</section>
+
+<section id="separability">
+  <h2><span class="marker">3.1 &middot; Examples</span>Separability</h2>
+
+  <p>It is not easy to prove that two Banach spaces, for example \(\ell^p\) and \(\ell^q\) with \(p \ne q\), are not isomorphic. One exception is the consideration of separability, because separability is preserved by isomorphisms. Indeed, if \(X\) is separable and \(T\colon X \to Y\) is bounded, then \(\operatorname{ran}T\) is separable.</p>
+
+  <div class="problem">
+    <p>Show that \(\ell^p\) is separable when \(1 \le p &lt; \infty\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>\(c_{00}\) is dense in \(\ell^p\). The elements of \(c_{00}\) with rational coordinates form a countable set, which is also dense. (A complex number is called rational here if its real and imaginary parts are rational.)</p>
+
+    </div>
+  </details>
+
+  <p>Here is a way to prove that a space is not separable.</p>
+
+  <div class="card">
+    <p class="card-label">Criterion</p>
+    <p>A space is not separable if and only if it contains an uncountable &ldquo;separated&rdquo; set: that is, an uncountable set \(E\) for which there is \(\epsilon &gt; 0\) such that \[\|x - y\| \ge \epsilon\]for all distinct \(x, y \in E\).</p>
+  </div>
+
+  <div class="problem">
+    <p>Show that \(\ell^\infty\) and \(L^\infty[0, 1]\) are not separable.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Sequences</span><span class="work">Let \(E\) be the set of all sequences of 0s and 1s, such as \[(1, 1, 1, 0, 0, 0, 0, \dots)\]\[(1, 0, 1, 0, 1, 0, 1, \dots)\]It is uncountable, and the distance between any two of them is 1.</span></li>
+        <li><span class="step">Functions</span><span class="work">Take the functions \(\chi_{[0, t]}\), \(0 \lt t \le 1\). Again, the distance between any two of them is 1.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Is \(C[0, 1]\) separable?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes. By the Weierstrass theorem, polynomials are dense in this space. Polynomials with rational coefficients form a countable dense set.</p>
+
+    </div>
+  </details>
+
+  <p>As an exercise, show that \(\mathcal B(\mathcal H)\) is not separable when \(\mathcal H\) is an infinite-dimensional Hilbert space.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 3.1</p>
+</footer>
+
+</div>
+</body>
+</html>

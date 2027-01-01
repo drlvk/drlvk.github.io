@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 1.3 &mdash; Riesz representation theorem</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Riesz representation theorem</h1>
+  <p class="standfirst">Section 1.3. Every bounded linear functional on a Hilbert space is the inner product with a fixed vector. What bounded means, why completeness matters, and an application to the Bergman kernel.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#intro">Motivation</a>
+  <a href="#functionals">Linear functionals</a>
+  <a href="#bounded">Boundedness</a>
+  <a href="#norm">Norm and kernel</a>
+  <a href="#unbounded">Unbounded functionals</a>
+  <a href="#riesz">The theorem</a>
+  <a href="#bergman">Bergman kernel</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="intro">
+  <h2><span class="marker">1.3 &middot; Motivation</span>What is a Riesz representation theorem?</h2>
+
+  <p>There are several theorems with &ldquo;Riesz Representation&rdquo; in the name. Their common theme is providing a concrete formula for linear functionals on a vector space. The specific form depends on the vector space in question and on the assumptions placed on the linear functional.</p>
+
+  <p>A &ldquo;linear functional&rdquo; is a linear map with scalar values.</p>
+
+  <div class="problem">
+    <p><strong>A simple example:</strong> every linear functional \(f\colon \mathbb R^n \to \mathbb R\) is of the form \(f(x) = \langle x, v\rangle\) for some vector \(v \in \mathbb R^n\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Choose</span><span class="work">Let \(e_1, \dots, e_n\) be the standard basis in \(\mathbb R^n\). Let \[c_k = f(e_k), \quad v = \sum_{k=1}^n c_k e_k\]</span></li>
+        <li><span class="step">Check</span><span class="work">For every \(x \in \mathbb R^n\) we have \(x = \sum_{k=1}^n x_k e_k\), so \[f(x) = \sum_{k=1}^n x_k f(e_k)\]\[= \sum_{k=1}^n x_k c_k = \langle x, v\rangle\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="functionals">
+  <h2><span class="marker">1.3 &middot; Definition</span>Linear functionals</h2>
+
+  <div class="card">
+    <p class="card-label">Linear functional</p>
+    <p>A <strong>linear functional</strong> on a vector space \(V\) is a function \(L\colon V \to \mathbb C\) such that \[L(\alpha x + \beta y) = \alpha L(x) + \beta L(y)\] for all \(x, y \in V\) and all \(\alpha, \beta \in \mathbb C\).</p>
+  </div>
+
+  <p>(In case of real scalars, replace \(\mathbb C\) with \(\mathbb R\) in both places.)</p>
+
+  <p>Examples:</p>
+
+  <ul>
+    <li>a coordinate functional on \(\ell^2\), that is \(L_k(x) = x(k)\);</li>
+    <li>the sum functional on \(c_{00}\), that is \(\Sigma(x) = \sum_{k=1}^\infty x(k)\);</li>
+    <li>the integral functional \(I(f) = \int_a^b f(x)\,dx\) on \(L^2([a,b])\).</li>
+  </ul>
+
+  <div class="problem">
+    <p>Two of these three functionals are continuous, and one is not. Which one?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Coordinate</span><span class="work">Continuous: \[|L_k(x)| = |x(k)|\]\[\le \sqrt{\sum_j |x(j)|^2} = \|x\|\]</span></li>
+        <li><span class="step">Sum</span><span class="work">Not continuous. Let \[x_n = \Bigl(\underbrace{\tfrac1n, \tfrac1n, \dots, \tfrac1n}_{n \text{ times}}, 0, 0, \dots\Bigr)\]Then \(\|x_n\| = \frac{1}{\sqrt n} \to 0\), but \(\Sigma(x_n) = 1\).</span></li>
+        <li><span class="step">Integral</span><span class="work">Continuous, by the Cauchy&ndash;Schwarz inequality: \[|I(f)| \le \int_a^b 1\cdot|f(x)|\,dx\]\[\le \sqrt{\int_a^b 1^2 \cdot \int_a^b |f|^2} = \sqrt{b-a}\;\|f\|\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="bounded">
+  <h2><span class="marker">1.3 &middot; Theorem</span>Continuity and boundedness</h2>
+
+  <p>The following properties of a linear functional \(L\) on an inner product space \(\mathcal H\) are equivalent:</p>
+
+  <ol>
+    <li>\(L\) is continuous on \(\mathcal H\);</li>
+    <li>\(L\) is continuous at \(0\);</li>
+    <li>\(L\) is <strong>bounded</strong>, meaning there exists a constant \(C\) such that \(|L(x)| \le C\|x\|\) for all \(x \in \mathcal H\).</li>
+  </ol>
+
+  <p>Note that (3) is not the same as being a bounded function in the usual sense.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">(1) &rArr; (2)</span><span class="work">Obvious.</span></li>
+        <li><span class="step">(3) &rArr; (1)</span><span class="work">Given \(\epsilon &gt; 0\), take \(\delta = \epsilon/C\). When \(\|x - a\| &lt; \delta\), \[|L(x) - L(a)| = |L(x - a)|\]\[\le C\|x - a\| &lt; C\delta = \epsilon\]</span></li>
+        <li><span class="step">(2) &rArr; (3)</span><span class="work">By contrapositive. If there is no such \(C\), then for every \(n\) there is \(x_n\) such that \(|L(x_n)| &gt; n\|x_n\|\). Let \[y_n = \frac{x_n}{\sqrt n\,\|x_n\|}\]Then \(\|y_n\| = \frac{1}{\sqrt n} \to 0\), but \[|L(y_n)| = \frac{|L(x_n)|}{\sqrt n\,\|x_n\|} &gt; \sqrt n \to \infty\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="norm">
+  <h2><span class="marker">1.3 &middot; Definition</span>Norm and kernel</h2>
+
+  <div class="card">
+    <p class="card-label">Norm of a functional</p>
+    <p>The <strong>norm</strong> of a bounded linear functional is the smallest \(C\) that works in the definition of boundedness: equivalently, \[\|L\| = \sup_{x \ne 0}\frac{|L(x)|}{\|x\|} = \sup_{\|x\| = 1}|L(x)|\]</p>
+  </div>
+
+  <div class="problem">
+    <p>What are the norms of coordinate functionals on \(\ell^2\) and of the integral functional on \(L^2([a,b])\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Coordinate</span><span class="work">\(|x(k)| \le \|x\|\), so \(\|L_k\| \le 1\). Let \(x = e_k\): then \(L_k(e_k) = 1 = \|e_k\|\), so 1 is attained. Hence \[\|L_k\| = 1\]</span></li>
+        <li><span class="step">Integral</span><span class="work">We saw earlier that \(\|I\| \le \sqrt{b-a}\). Let \(f \equiv 1\). Then \(I(f) = b - a\) and \(\|f\| = \sqrt{b-a}\), so \(I(f)/\|f\| = \sqrt{b-a}\). Hence \[\|I\| = \sqrt{b-a}\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Kernel</p>
+    <p>The <strong>kernel</strong> of \(L\) is \[\ker L = \{x : L(x) = 0\} = L^{-1}(\{0\})\]</p>
+  </div>
+
+  <p>If \(L\) is bounded, then \(\ker L\) is closed, as the preimage of a closed set under a continuous map. So \(\ker L\) is a linear subspace.</p>
+</section>
+
+<section id="unbounded">
+  <h2><span class="marker">1.3 &middot; Aside</span>Unbounded linear functionals on Hilbert spaces</h2>
+
+  <p>There are no explicit examples of unbounded linear functionals on Hilbert spaces: our example \(\Sigma\) was defined on \(c_{00}\), which is not complete.</p>
+
+  <p>More precisely, the statement &ldquo;every linear functional on a Hilbert space is bounded&rdquo; is consistent with the Zermelo&ndash;Fraenkel set theory axioms (ZF). But it is not consistent with ZFC, which also includes the Axiom of Choice. Here is why.</p>
+
+  <div class="card">
+    <p class="card-label">Hamel basis</p>
+    <p>A <strong>Hamel basis</strong> is a maximal linearly independent set in a vector space. Using Zorn&rsquo;s lemma one can show that every vector space has a Hamel basis.</p>
+  </div>
+
+  <p>Let \(B\) be a Hamel basis of \(\ell^2\) made of unit norm vectors. Arbitrarily choose \(L(v)\) for each \(v \in B\) so that the set \(\{L(v) : v \in B\}\) is unbounded. Extend \(L\) to a linear functional on \(\ell^2\): every \(x \in \ell^2\) is a <strong>finite</strong> sum</p>
+
+  \[x = \sum_\alpha c_\alpha v_\alpha, \quad v_\alpha \in B\]
+
+  <p>and so we let</p>
+
+  \[L(x) = \sum_\alpha c_\alpha L(v_\alpha)\]
+</section>
+
+<section id="riesz">
+  <h2><span class="marker">1.3 &middot; Theorem</span>The Riesz representation theorem</h2>
+
+  <div class="card">
+    <p class="card-label">Riesz representation theorem</p>
+    <p>For each bounded linear functional \(L\) on a Hilbert space \(\mathcal H\) there exists a unique \(h_0 \in \mathcal H\) such that \[L(x) = \langle x, h_0\rangle \quad \text{for all } x \in \mathcal H\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Uniqueness</span><span class="work">If \(\langle x, h_0\rangle = \langle x, h_1\rangle\) for all \(x\), then in particular \[\langle h_0 - h_1, h_0\rangle = \langle h_0 - h_1, h_1\rangle\]So \(\|h_0 - h_1\|^2 = 0\), and \(h_0 = h_1\).</span></li>
+        <li><span class="step">Zero</span><span class="work">The case \(L = 0\) is trivial: \(h_0 = 0\).</span></li>
+        <!-- CORRECTED: the class notes have L(h)/||h|| times h here, without the conjugate and the square. -->
+        <li><span class="step">Setup</span><span class="work">Let \(L\) be bounded and not identically zero. Let \(\mathcal M = \ker L\), a proper linear subspace. Pick a nonzero vector \(h \in \mathcal M^\perp\). Consider the functional \[f(x) = \frac{L(h)}{\|h\|^2}\,\langle x, h\rangle\]It is of the required form, with \[h_0 = \frac{\overline{L(h)}}{\|h\|^2}\,h\]</span></li>
+        <li><span class="step">On the kernel</span><span class="work">For all \(x \in \mathcal M\), \(f(x) = 0 = L(x)\).</span></li>
+        <li><span class="step">At one vector</span><span class="work">\[f(h) = \frac{L(h)}{\|h\|^2}\,\langle h, h\rangle = L(h)\]</span></li>
+        <li><span class="step">Decompose</span><span class="work">Every element of \(\mathcal H\) admits an orthogonal decomposition \(x = x' + th\), where \(x' \in \mathcal M\) and \(t \in \mathbb C\). Why? Let \[t = \frac{L(x)}{L(h)}\]Then \(L(th) = L(x)\), so \(L(x - th) = 0\), which means \(x - th \in \mathcal M\). In particular, \(\mathcal M^\perp\) is a line.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">For every \(x \in \mathcal H\), \[L(x) = tL(h) = tf(h)\]\[= f(x' + th) = f(x)\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>In addition, observe that \(\|L\| = \|h_0\|\).</p>
+
+  <!-- ADDED: the reason for the equality of norms. -->
+  <p>Indeed, \(|\langle x, h_0\rangle| \le \|x\|\,\|h_0\|\) by Cauchy&ndash;Schwarz, with equality when \(x = h_0\).</p>
+
+  <h3>Completeness is necessary</h3>
+
+  <div class="problem">
+    <p>The functional \[L(x) = \sum_{n=1}^\infty \frac{x(n)}{n}\] on \(c_{00}\) is bounded, but there is no \(h_0 \in c_{00}\) such that \(L(x) = \langle x, h_0\rangle\) for all \(x \in c_{00}\). Why?</p>
+  </div>
+
+  <!-- ADDED: the class notes state this example without the reasons. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Bounded</span><span class="work">By the Cauchy&ndash;Schwarz inequality, \[|L(x)| \le \|x\|\left(\sum_{n=1}^\infty \frac{1}{n^2}\right)^{1/2}\]</span></li>
+        <li><span class="step">No vector</span><span class="work">Letting \(x = e_n\), we would get \(h_0(n) = \frac1n\) for every \(n\). This sequence is not in \(c_{00}\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="bergman">
+  <h2><span class="marker">1.3 &middot; Application</span>An application in complex analysis</h2>
+
+  <p>The <strong>Bergman space</strong> \(A^2\) on some domain \(\Omega \subset \mathbb C\) consists of square-integrable holomorphic functions on \(\Omega\).</p>
+
+  <p>Fix \(w \in \Omega\) and consider the evaluation functional \(L(f) = f(w)\). One can show that \(L\) is bounded (Cauchy&rsquo;s integral formula and Fubini&rsquo;s theorem).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 176" role="img" aria-label="A domain Omega with a smooth boundary. Three concentric circles inside it are centered at a point w">
+      <path class="axis" d="M70 92C110 40 170 22 214 34C250 44 268 42 312 34C372 24 408 62 400 100C392 142 330 160 284 142C256 130 240 112 196 112C150 112 110 122 70 92z"/>
+      <circle class="helper" cx="318" cy="88" r="20"/>
+      <circle class="helper" cx="318" cy="88" r="31"/>
+      <circle class="helper" cx="318" cy="88" r="42"/>
+      <circle class="dot" cx="318" cy="88" r="3.6"/>
+      <text class="label-key" x="323" y="84">w</text>
+      <text class="label" x="120" y="86">Ω</text>
+    </svg>
+    <figcaption>The mean value property holds on every circle centered at \(w\) and contained in \(\Omega\) together with its interior.</figcaption>
+  </figure>
+
+  <!-- ADDED: the class notes say that one can show this, and name the two tools. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Circles</span><span class="work">By Cauchy&rsquo;s integral formula, for every circle of radius \(s\) as in the picture, \[2\pi f(w) = \int_0^{2\pi} f(w + se^{i\theta})\,d\theta\]</span></li>
+        <li><span class="step">Disk</span><span class="work">Multiply by \(s\), integrate over \(0 &lt; s &lt; r\), and use Fubini&rsquo;s theorem: \[\pi r^2 f(w) = \int_{D(w, r)} f\,dA\]</span></li>
+        <li><span class="step">Bound</span><span class="work">By the Cauchy&ndash;Schwarz inequality, \[\pi r^2\,|f(w)| \le \sqrt{\pi r^2}\;\|f\|\]so \(|f(w)| \le \dfrac{\|f\|}{r\sqrt\pi}\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ADDED: why the theorem applies to the Bergman space. -->
+  <p>The same bound holds uniformly on compact subsets of \(\Omega\). So convergence in \(A^2\) implies locally uniform convergence, which makes \(A^2\) a closed subspace of \(L^2(\Omega)\), hence a Hilbert space.</p>
+
+  <p>By the Riesz representation theorem there exists an element \(k \in A^2\) such that \(f(w) = \langle f, k\rangle\) for every \(f \in A^2\), that is,</p>
+
+  \[f(w) = \int_\Omega f\,\overline{k}\,dA\]
+
+  <p>This \(k\) is a holomorphic function, but it also depends on the choice of \(w\), so it is really a function of two complex arguments, \(k(z, w)\). This is the <strong>Bergman kernel</strong> on \(\Omega\). (This usage of &ldquo;kernel&rdquo; is unrelated to the earlier one in this section.) It is conjugate-symmetric:</p>
+
+  \[k(z, w) = \overline{k(w, z)}\]
+
+  <!-- ADDED: the value of the constant factor, 1/pi. The class notes say "up to a constant factor". -->
+  <p>When \(\Omega\) is the unit disk \(\mathbb D\), one can compute \(k(z, w) = (1 - z\overline{w})^{-2}\) up to a constant factor, which is \(\frac1\pi\) if we integrate with respect to area. So,</p>
+
+  \[f(w) = \frac1\pi\int_{\mathbb D} f(z)\,\overline{\frac{1}{(1 - z\overline{w})^2}}\,dA(z)\]
+
+  <p>In general, the properties of \(k\) are related to the geometry of \(\Omega\).</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 1.3</p>
+</footer>
+
+</div>
+</body>
+</html>

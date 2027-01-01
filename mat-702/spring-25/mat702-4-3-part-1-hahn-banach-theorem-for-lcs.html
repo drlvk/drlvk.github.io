@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 4.3, part 1 &mdash; Hahn&ndash;Banach theorem for LCS</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Hahn&ndash;Banach theorem for LCS</h1>
+  <p class="standfirst">Section 4.3, part 1. Some topological vector spaces have no continuous linear functionals, but locally convex spaces have plenty of them.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#real-scalars">Real scalars</a>
+  <a href="#no-functionals">No functionals</a>
+  <a href="#continuity">Continuity</a>
+  <a href="#hahn-banach">Hahn&ndash;Banach</a>
+  <a href="#completeness">Completeness</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="real-scalars">
+  <h2><span class="marker">4.3 &middot; Introduction</span>Real scalars and hyperplanes</h2>
+
+  <p>In this section (4.3) we consider <strong>real</strong> LCS. Although many facts can be stated for general TVS, the important ones do not translate well.</p>
+
+  <p>Any complex LCS is also a real LCS. The reason to focus on real scalars is that the level sets of linear functionals are hyperplanes, separating the space into \(\{f &lt; a\}\), \(\{f = a\}\), and \(\{f &gt; a\}\).</p>
+
+  <div class="problem">
+    <p>Let \(X\) be a complex TVS and \(f\colon X \to \mathbb C\) a nonzero linear functional. Show that \(\ker f\) does not separate \(X\), that is, \(X \setminus \ker f\) is connected.</p>
+  </div>
+
+  <!-- ADDED: the class notes state this fact without a proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>This set is \(f^{-1}(\mathbb C \setminus \{0\})\). Fix \(v\) with \(f(v) = 1\), and take any \(x\) with \(f(x) \ne 0\). The segment \[x_t = (1 - t)x + tf(x)v, \quad 0 \le t \le 1\]connects \(x\) to \(f(x)v\), and \(f(x_t) = f(x)\) on it. Since \(\mathbb C \setminus \{0\}\) is connected, \(f(x)v\) can be connected to \(v\) within the set \(\{cv : c \ne 0\}\).</p>
+
+    </div>
+  </details>
+
+  <p>We need a version of the Hahn&ndash;Banach theorem for LCS. It will be used to ensure the existence of sufficiently many <strong>continuous</strong> linear functionals on an LCS, hence of many affine hyperplanes (level sets). Without them there is not much functional analysis to be done.</p>
+</section>
+
+<section id="no-functionals">
+  <h2><span class="marker">4.3 &middot; Example</span>Lack of continuous linear functionals on some TVS</h2>
+
+  <p>Let \(X\) be the space \(L^p[0, 1]\) with \(0 &lt; p &lt; 1\), with the metric \(d(f, g) = \int_0^1|f - g|^p\).</p>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>\(X\) has no convex open sets except \(\varnothing\) and \(X\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Neighborhood</span><span class="work">Suppose \(U\) is a nonempty convex open set. By translation, we may assume \(0 \in U\). Then \(U\) contains some \(\epsilon\)-neighborhood of \(0\).</span></li>
+        <li><span class="step">Partition</span><span class="work">Given any \(f \in X\), partition the interval \([0, 1]\) into \(N\) subintervals \(I_k\) such that \[\int_{I_k}|f|^p = \frac1N\int_0^1|f|^p\]for each \(k\). This is possible because \(\varphi(t) = \int_0^t|f|^p\) is a continuous function.</span></li>
+        <li><span class="step">Average</span><span class="work">Let \(f_k = Nf\chi_{I_k}\). Then \[f = \frac{f_1 + \dots + f_N}N\]which is a convex combination. Also, \[d(f_k, 0) = N^p\cdot\frac1N\int_0^1|f|^p\]\[= N^{p-1}d(f, 0)\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Since \(p &lt; 1\), we have \(f_k \in U\) when \(N\) is large enough. By convexity, \(f \in U\). Thus \(U = X\).</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 208" role="img" aria-label="Graph of a nondecreasing function on an interval. Horizontal lines divide its range into four equal parts, and this determines a partition of the interval into four subintervals">
+      <path class="helper" d="M44 176L390 176"/>
+      <path class="helper" d="M70 16L70 196"/>
+      <path class="curve" d="M70 176L71.9 175.9L73.7 175.7L75.6 175.2L77.5 174.7L79.3 174L81.2 173.1L83.1 172.2L84.9 171.1L86.8 169.9L88.7 168.6L90.5 167.3L92.4 165.9L94.3 164.4L96.1 162.8L98 161.2L99.9 159.6L101.7 157.9L103.6 156.3L105.5 154.6L107.3 152.9L109.2 151.2L111.1 149.6L112.9 148L114.8 146.4L116.7 144.9L118.5 143.4L120.4 142L122.3 140.7L124.1 139.5L126 138.4L127.9 137.3L129.7 136.4L131.6 135.7L133.5 135L135.3 134.5L137.2 134.2L139.1 134L140.9 134L142.8 134L144.7 134L146.5 134L148.4 134L150.3 134L152.1 134L154 134L155.9 134L157.7 134L159.6 134L161.5 134L163.3 134L165.2 134L167.1 134L168.9 134L170.8 134L172.7 134L174.5 134L176.4 134L178.3 134L180.1 134L182 134L183.9 134L185.7 134L187.6 134L189.5 134L191.3 134L193.2 134L195.1 134L196.9 134L198.8 133.8L200.7 133.4L202.5 132.9L204.4 132.2L206.3 131.4L208.1 130.4L210 129.3L211.9 128.1L213.7 126.8L215.6 125.3L217.5 123.8L219.3 122.1L221.2 120.4L223.1 118.6L224.9 116.7L226.8 114.8L228.7 112.8L230.5 110.8L232.4 108.8L234.3 106.7L236.1 104.6L238 102.5L239.9 100.4L241.7 98.3L243.6 96.2L245.5 94.2L247.3 92.2L249.2 90.2L251.1 88.3L252.9 86.4L254.8 84.6L256.7 82.9L258.5 81.2L260.4 79.7L262.3 78.2L264.1 76.9L266 75.7L267.9 74.6L269.7 73.6L271.6 72.8L273.5 72.1L275.3 71.6L277.2 71.2L279.1 71L280.9 71L282.8 70.8L284.7 70.6L286.5 70.1L288.4 69.6L290.3 69L292.1 68.2L294 67.4L295.9 66.4L297.7 65.4L299.6 64.3L301.5 63.1L303.3 61.9L305.2 60.7L307.1 59.3L308.9 58L310.8 56.6L312.7 55.2L314.5 53.8L316.4 52.5L318.3 51.1L320.1 49.7L322 48.3L323.9 47L325.7 45.7L327.6 44.5L329.5 43.3L331.3 42.1L333.2 41.1L335.1 40.1L336.9 39.2L338.8 38.4L340.7 37.7L342.5 37.1L344.4 36.6L346.3 36.3L348.1 36.1L350 36"/>
+      <path class="helper" d="M70 141L121.9 141"/>
+      <path class="helper" d="M121.9 141L121.9 176"/>
+      <circle class="dot" cx="121.9" cy="141" r="3"/>
+      <path class="helper" d="M70 106L234.9 106"/>
+      <path class="helper" d="M234.9 106L234.9 176"/>
+      <circle class="dot" cx="234.9" cy="106" r="3"/>
+      <path class="helper" d="M70 71L280 71"/>
+      <path class="helper" d="M280 71L280 176"/>
+      <circle class="dot" cx="280" cy="71" r="3"/>
+      <path class="helper" d="M70 36L350 36"/>
+      <path class="helper" d="M350 36L350 176"/>
+      <circle class="dot" cx="350" cy="36" r="3"/>
+      <text class="label-key" x="92.9" y="193" style="text-anchor:middle">I</text>
+      <text class="label-key sub" x="97.9" y="197">1</text>
+      <text class="label-key" x="175.4" y="193" style="text-anchor:middle">I</text>
+      <text class="label-key sub" x="180.4" y="197">2</text>
+      <text class="label-key" x="254.4" y="193" style="text-anchor:middle">I</text>
+      <text class="label-key sub" x="259.4" y="197">3</text>
+      <text class="label-key" x="312" y="193" style="text-anchor:middle">I</text>
+      <text class="label-key sub" x="317" y="197">4</text>
+      <text class="label" x="360" y="41">y = φ(t)</text>
+    </svg>
+    <figcaption>Equal increments of \(\varphi\) determine the partition.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>The only continuous linear functional on \(X\) is identically zero.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(f\) is a continuous linear functional which is not identically zero, then the sets \(\{f &gt; 0\}\) and \(\{f &lt; 0\}\) are open, convex, nonempty, and disjoint. This contradicts the claim.</p>
+
+    </div>
+  </details>
+
+  <!-- ADDED: the class notes mention this space in Section 4.1, without a proof. -->
+  <p>The same proof works for the space of all measurable functions on \([0, 1]\) with the metric \(\int_0^1\frac{|f - g|}{1 + |f - g|}\). In this case use intervals of length \(1/N\), so that \(d(f_k, 0) \le 1/N\).</p>
+
+  <h3>Hardy spaces</h3>
+
+  <!-- CORRECTED: the class notes describe these spaces as holomorphic functions on the disk with boundary values in L^p. This is not enough: for example, exp((1+z)/(1-z)) has boundary values of absolute value 1 almost everywhere, but is not in any of these spaces. -->
+  <p>There are some interesting spaces based on \(p &lt; 1\), such as Hardy spaces \(H^p\): say, of holomorphic functions \(f\) on the unit disk such that \[\sup_{r &lt; 1}\int_0^{2\pi}|f(re^{i\theta})|^p\,d\theta &lt; \infty\]Such functions have boundary values on the unit circle, which are in \(L^p\), and the metric is \[d(f, g) = \int_{|z|=1}|f(z) - g(z)|^p\,|dz|\]</p>
+
+  <p>These spaces have many continuous linear functionals, such as evaluation at points of the unit disk, \(f \mapsto f(a)\).</p>
+
+  <!-- ADDED: the class notes do not have this estimate. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>For \(f \in H^p\) the function \(|f|^p\) is subharmonic, and \(|f(a)|^p\) is bounded by the Poisson integral of the boundary values of \(|f|^p\). The Poisson kernel at \(a\) is at most \(\frac{1 + |a|}{1 - |a|}\), hence \[|f(a)|^p \le \frac{1 + |a|}{1 - |a|}\cdot\frac{d(f, 0)}{2\pi}\]</p>
+
+    </div>
+  </details>
+
+  <p>See P. L. Duren&rsquo;s book <em>Theory of H<sup>p</sup> Spaces</em>.</p>
+</section>
+
+<section id="continuity">
+  <h2><span class="marker">4.3 &middot; Theorem</span>Continuity of linear functionals</h2>
+
+  <p>Let \(X\) be an LCS with a collection of seminorms \(\{p_\alpha : \alpha \in I\}\).</p>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>A linear functional \(f\colon X \to \mathbb F\) is continuous if and only if it is majorized by a finite collection of seminorms, meaning \[|f| \le M\max\{p_\alpha : \alpha \in J\}\]where \(J \subseteq I\) is finite and \(M\) is a constant.</p>
+  </div>
+
+  <p>For real scalars it is enough to have \(f \le M\max\{p_\alpha : \alpha \in J\}\). Indeed, replacing \(x\) by \(-x\) we get the same bound for \(-f\). For example, on \(\mathbb R^2\) with \(p_1(x) = |x_1|\) and \(p_2(x) = |x_2|\), the functional \(f(x) = 3x_1 - 2x_2\) is majorized by \(5\max(p_1, p_2)\).</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Necessity</span><span class="work">If \(f\) is continuous, then the set \(\{|f| &lt; 1\}\) is open and contains \(0\), so it contains a neighborhood of the form \(\max\{p_\alpha : \alpha \in J\} &lt; r\). Both \(|f|\) and the maximum are seminorms. By the property &ldquo;Inclusion and inequality&rdquo; from Section 4.1, part 2, \[|f| \le \frac1r\max\{p_\alpha : \alpha \in J\}\]</span></li>
+        <li><span class="step">Sufficiency</span><span class="work">Conversely, if \(|f| \le M\max\{p_\alpha : \alpha \in J\}\), then \[|f(y) - f(x)| = |f(y - x)|\]\[\le M\max\{p_\alpha(y - x) : \alpha \in J\}\]which shows that \(f\) is continuous.</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 166" role="img" aria-label="A tilted strip centered at 0, and an ellipse centered at 0 that is contained in the strip">
+      <path class="box" d="M60 86L360 18L360 80L60 148z"/>
+      <path class="curve" d="M299.6 62.3L299 60.8L297.8 59.5L296.1 58.3L293.9 57.3L291.1 56.4L287.8 55.7L284.1 55.2L279.9 54.8L275.2 54.6L270.2 54.6L264.8 54.7L259.1 55.1L253 55.6L246.7 56.2L240.1 57.1L233.4 58.1L226.6 59.2L219.6 60.5L212.5 61.9L205.5 63.5L198.5 65.2L191.5 67L184.7 68.9L178 70.9L171.5 72.9L165.3 75L159.3 77.2L153.7 79.4L148.4 81.6L143.4 83.9L138.9 86.1L134.8 88.3L131.2 90.5L128.1 92.6L125.5 94.7L123.4 96.7L121.8 98.6L120.8 100.4L120.3 102.1L120.4 103.7L121 105.2L122.2 106.5L123.9 107.7L126.1 108.7L128.9 109.6L132.2 110.3L135.9 110.8L140.1 111.2L144.8 111.4L149.8 111.4L155.2 111.3L160.9 110.9L167 110.4L173.3 109.8L179.9 108.9L186.6 107.9L193.4 106.8L200.4 105.5L207.5 104.1L214.5 102.5L221.5 100.8L228.5 99L235.3 97.1L242 95.1L248.5 93.1L254.7 91L260.7 88.8L266.3 86.6L271.6 84.4L276.6 82.1L281.1 79.9L285.2 77.7L288.8 75.5L291.9 73.4L294.5 71.3L296.6 69.3L298.2 67.4L299.2 65.6L299.7 63.9z"/>
+      <circle class="dot" cx="210" cy="83" r="3.2"/>
+      <text class="label" x="224" y="85" style="text-anchor:middle">0</text>
+      <text class="label" x="372" y="54">|f | &lt; 1</text>
+      <text class="label-key" x="300" y="112">max p &lt; r</text>
+    </svg>
+    <figcaption>The neighborhood \(\max p_\alpha &lt; r\) is contained in the strip \(|f| &lt; 1\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <h3>Examples</h3>
+
+  <div class="problem">
+    <p>What are the continuous linear functionals on \(\mathbb R^\infty\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Here \(p_n(x) = |x_n|\). If \(f\) is continuous, then \[|f(x)| \le M\max_{n \in J}|x_n|\]for some finite set \(J\). So \(f(x)\) depends only on the coordinates \(x_n\) with \(n \in J\): if they are zero, then \(f(x) = 0\). Therefore, \[f(x) = \sum_{n \in J}x_ny_n\]Or, letting \(y_n = 0\) for \(n \notin J\), \[f(x) = \sum_nx_ny_n, \quad y \in c_{00}\]Conversely, every \(y \in c_{00}\) defines a continuous functional.</p>
+
+  <p>One can describe this result by saying that the dual space of \(\mathbb R^\infty\) is \(c_{00}\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What are the continuous linear functionals on \(\mathbb R^{\mathbb R}\), the space of all functions \(f\colon \mathbb R \to \mathbb R\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Here \(p_x(f) = |f(x)|\), \(x \in \mathbb R\). By the same argument, a continuous linear functional \(\varphi\) depends only on the values of \(f\) at finitely many points \(x_1, \dots, x_N\), so \[\varphi(f) = \sum_{k=1}^Nc_kf(x_k)\]</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="hahn-banach">
+  <h2><span class="marker">4.3 &middot; Theorem</span>Hahn&ndash;Banach theorem, general form</h2>
+
+  <p>We originally proved the Hahn&ndash;Banach theorem in the following form. Let \(\mathcal M\) be a linear manifold in a normed space \(X\), and \(f\colon \mathcal M \to \mathbb F\) a bounded linear functional. Then there exists \(F \in X^*\) such that \(F|_{\mathcal M} = f\) and \(\|F\| = \|f\|\).</p>
+
+  <div class="card">
+    <p class="card-label">General form of the Hahn&ndash;Banach theorem</p>
+    <p>Let \(\mathcal M\) be a linear manifold in a real vector space \(X\), and \(f\colon \mathcal M \to \mathbb R\) a linear functional such that \(f \le q\) on \(\mathcal M\), where \(q\colon X \to \mathbb R\) is sublinear. Then there exists a linear functional \(F\colon X \to \mathbb R\) such that \(F|_{\mathcal M} = f\) and \(F \le q\) on \(X\).</p>
+  </div>
+
+  <p>So, the boundedness inequality \(|f(x)| \le L\|x\|\) is replaced by majorization \(f(x) \le q(x)\). Recall that <strong>sublinear</strong> means \(q(x + y) \le q(x) + q(y)\) and \(q(tx) = tq(x)\) for \(t \ge 0\). In this form we do not need a norm on the space \(X\), it can be any real vector space.</p>
+
+  <p>If \(\mathcal M\) is a linear manifold in an LCS \(X\), the restrictions of seminorms to \(\mathcal M\) give it its own LCS topology. If \(f\) is a continuous functional on \(\mathcal M\), it is majorized by seminorms, as noted above. We can extend \(f\) preserving this majorization:</p>
+
+  <div class="card">
+    <p class="card-label">Hahn&ndash;Banach theorem for LCS</p>
+    <p>Let \(\mathcal M\) be a linear manifold in an LCS \(X\). Every continuous linear functional on \(\mathcal M\) extends to a continuous linear functional on \(X\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Since \(f\) is continuous, \[f(x) \le M\max_{\alpha \in J}p_\alpha(x) \quad \forall x \in \mathcal M\]for some constant \(M\) and a finite set \(J\). The right side is a sublinear function on \(X\). By the general form of the theorem, there is a linear functional \(F\colon X \to \mathbb R\) such that \(F|_{\mathcal M} = f\) and \[F(x) \le M\max_{\alpha \in J}p_\alpha(x) \quad \forall x \in X\]Therefore, \(F\) is continuous.</p>
+
+    </div>
+  </details>
+
+  <p>This is how we get sufficiently many continuous linear functionals on an LCS. It is an exercise to show that for every nonzero vector \(v\) in an LCS \(X\) there is a continuous linear functional \(F\) on \(X\) such that \(F(v) \ne 0\).</p>
+</section>
+
+<section id="completeness">
+  <h2><span class="marker">4.3 &middot; Completeness</span>Completeness of LCS</h2>
+
+  <p>The Hahn&ndash;Banach theorem works fine in LCS because it was not about norms anyway. What about others: OMT, CGT, UBP? The statements of OMT and CGT make sense in general TVS, but completeness is important for these statements to be true.</p>
+
+  <p>With UBP one also has to change the formulation, e.g., from &ldquo;uniformly bounded&rdquo; to &ldquo;equicontinuous&rdquo;. There are many generalizations: see <a href="https://en.wikipedia.org/wiki/Open_mapping_theorem_(functional_analysis)#Generalizations">generalizations of OMT</a>, <a href="https://en.wikipedia.org/wiki/Uniform_boundedness_principle#Generalizations">generalizations of UBP</a>, and <a href="https://arxiv.org/abs/1411.5500">H. Bourl&egrave;s, On the Closed Graph Theorem and the Open Mapping Theorem</a>. But instead of going through statements like</p>
+
+  <ul>
+    <li><em>Let \(X\) be ultrabornological, \(Y\) be webbed, and the graph of \(T\colon X \to Y\) be sequentially closed. Then \(T\) is continuous</em></li>
+  </ul>
+
+  <p>let&rsquo;s just say things work fine in <strong>complete metrizable LCS</strong>, and discuss what completeness means. These spaces are also called <strong>Fr&eacute;chet spaces</strong>.</p>
+
+  <p>Generally, completeness is a property of a metric space, and it depends on the metric chosen. For example, \(\mathbb R\) is not complete with respect to the metric \[d(x, y) = |\tan^{-1}x - \tan^{-1}y|\]which induces the same topology as the standard metric: the sequence \(x_n = n\) is a Cauchy sequence in this metric.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 186" role="img" aria-label="The real line, with two points x and y on it. Segments from both of them lead to the point (0, 1) above the line, forming an angle">
+      <path class="axis" d="M40 150L400 150"/>
+      <path class="helper" d="M104 150L220 40"/>
+      <path class="helper" d="M300 150L220 40"/>
+      <path class="helper" d="M220 40L220 150"/>
+      <path class="curve" d="M198.2 60.6A30 30 0 0 0 237.6 64.3"/>
+      <circle class="dot" cx="220" cy="40" r="3.4"/>
+      <circle class="dot" cx="104" cy="150" r="3.4"/>
+      <circle class="dot" cx="300" cy="150" r="3.4"/>
+      <text class="label-soft" x="230" y="34">(0, 1)</text>
+      <text class="label-key" x="104" y="171" style="text-anchor:middle">x</text>
+      <text class="label-key" x="300" y="171" style="text-anchor:middle">y</text>
+      <text class="label-soft" x="220" y="171" style="text-anchor:middle">0</text>
+      <text class="label-key" x="254" y="74">d(x, y)</text>
+    </svg>
+    <figcaption>The distance \(|\tan^{-1}x - \tan^{-1}y|\) is the angle at which the interval is seen from the point \((0, 1)\).</figcaption>
+  </figure>
+
+  <p>However, in a TVS (and LCS in particular) one can define completeness without using a metric.</p>
+
+  <div class="card">
+    <p class="card-label">Definitions</p>
+    <ul class="keys">
+      <li>A sequence \(\{x_n\}\) in a TVS is a <strong>Cauchy sequence</strong> if for every neighborhood \(U\) of \(0\) there exists \(N\) such that \(x_k - x_j \in U\) whenever \(k, j \ge N\).</li>
+      <li>A space is <strong>complete</strong> if every Cauchy sequence converges. (In non-metrizable spaces this would be only &ldquo;sequentially complete&rdquo;.)</li>
+    </ul>
+  </div>
+
+  <p>In the case of LCS, the above definition simplifies to: a sequence \(\{x_n\}\) in an LCS with seminorms \(\{p_\alpha\}\) is a Cauchy sequence if \(\forall \alpha\) \(\forall \epsilon &gt; 0\) \(\exists N\) such that \[p_\alpha(x_k - x_j) &lt; \epsilon \quad \text{whenever } k, j \ge N\]</p>
+
+  <!-- ADDED: this remark about metrics is not in the class notes. -->
+  <p>If the topology is induced by a <strong>translation-invariant</strong> metric, such as \[d(x, y) = \sum_n2^{-n}\frac{p_n(x - y)}{1 + p_n(x - y)}\]then this is the same as being a Cauchy sequence with respect to \(d\), since \(d(x_k, x_j) = d(x_k - x_j, 0)\). The metric in the above example is not translation-invariant.</p>
+
+  <div class="problem">
+    <p>Check that \(C(\mathbb R)\) and \(\mathbb C^\infty\) are complete.</p>
+  </div>
+
+  <!-- ADDED: the class notes say that this is easy to check for the usual examples of metrizable LCS from real analysis. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Continuous functions</span><span class="work">If \(\{f_n\}\) is a Cauchy sequence in \(C(\mathbb R)\), then for every \(m\) it is a Cauchy sequence with respect to \(\sup_{[-m, m]}|f|\). So it converges uniformly on \([-m, m]\), and its limit is continuous there. This gives \(f \in C(\mathbb R)\) such that \(f_n \to f\) uniformly on every interval \([-m, m]\).</span></li>
+        <li><span class="step">Sequences</span><span class="work">If \(\{x_n\}\) is a Cauchy sequence in \(\mathbb C^\infty\), then each coordinate is a Cauchy sequence in \(\mathbb C\), so it converges. And coordinate-wise convergence is the convergence in \(\mathbb C^\infty\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Weak and weak* topology</h3>
+
+  <div class="problem">
+    <p>Some Banach spaces fail to be sequentially complete in the weak topology. Show this for \(c_0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Cauchy</span><span class="work">The weak topology on \(c_0\) is given by the seminorms \(p_y(x) = |\sum_kx(k)y(k)|\), where \(y \in \ell^1\). Let \[x_n = (\underbrace{1, \dots, 1}_n, 0, 0, \dots)\]For \(m &gt; n\) we have \[p_y(x_m - x_n) \le \sum_{k &gt; n}|y(k)|\]which tends to \(0\) as \(n \to \infty\), since \(y \in \ell^1\). So this is a weakly Cauchy sequence.</span></li>
+        <li><span class="step">No limit</span><span class="work">If \(x_n \to x\) weakly, then \(x_n\) converges to \(x\) coordinate-wise. Hence \(x(k) = 1\) for all \(k\), which is impossible for \(x \in c_0\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>For every Banach space \(X\) its dual \(X^*\) is sequentially complete in the weak* topology.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Pointwise limit</span><span class="work">If \(\{f_n\}\) is a weak* Cauchy sequence, then for every \(x \in X\) the sequence \(\{f_n(x)\}\) is Cauchy, so it converges. Let \(f(x)\) be its limit. This is a linear functional.</span></li>
+        <!-- ADDED: the class notes do not mention UBP here. -->
+        <li><span class="step">Bounded</span><span class="work">By the corollary of the uniform boundedness principle (Section 3.14), \(f\) is bounded, so \(f \in X^*\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Pointwise convergence \(f_n \to f\) means weak* convergence.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>In particular, every reflexive space is sequentially complete in the weak topology.</p>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">4.3 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <h3>Without local convexity</h3>
+
+  <p>By a theorem of Figiel (1968), if \(\varphi\colon X \to Y\) is an isometric embedding of real Banach spaces (not necessarily linear) with \(\varphi(0) = 0\), then \(\varphi\) has a left inverse which is a linear operator of norm \(1\) on the closed linear span of \(\varphi(X)\). The proof relies on duality. In October 2026, <a href="https://arxiv.org/abs/2610.07448">F. Albiac, J. L. Ansorena, and M. C&uacute;th</a> showed that local convexity is essential here: there is no such theorem for spaces without it.</p>
+
+  <h3>Weak sequential completeness</h3>
+
+  <p>To every metric space \(\mathcal M\) one can associate a Banach space \(\mathcal F(\mathcal M)\), called the Lipschitz-free space, such that its dual is the space of Lipschitz functions on \(\mathcal M\) which vanish at a chosen point. According to <a href="https://arxiv.org/abs/2612.20229">a preprint by Z. Silber</a> (December 2026), if \(\mathcal M\) is a reflexive Banach space, then \(\mathcal F(\mathcal M)\) is weakly sequentially complete. This is also true for \(\mathcal M = \ell^1\).</p>
+
+  <h3>Invariant subspaces</h3>
+
+  <p>Recall the invariant subspace problem from Section 2.3. It also makes sense for Fr&eacute;chet spaces, and for some of them a positive answer is easy to prove. One example is \(\mathbb C^\infty\).</p>
+
+  <div class="problem">
+    <p>Let \(T\) be a continuous linear operator on \(\mathbb C^\infty\). Prove that there is a closed subspace \(\mathcal N\), other than \(\{0\}\) and \(\mathbb C^\infty\), such that \(T\mathcal N \subseteq \mathcal N\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Duality</span><span class="work">As in the real case, the dual of \(\mathbb C^\infty\) is \(c_{00}\). Conversely, every linear functional on \(c_{00}\) has the form \(y \mapsto \sum_nx_ny_n\) for some \(x \in \mathbb C^\infty\), because it is determined by its values on the vectors \(e_n\). So, for every proper subspace \(W\) of \(c_{00}\) there is \(x \ne 0\) in \(\mathbb C^\infty\) such that all functionals in \(W\) are zero at \(x\).</span></li>
+        <li><span class="step">First attempt</span><span class="work">Pick a nonzero continuous functional \(\varphi\). Let \(\varphi_k = \varphi \circ T^k\), \(k = 0, 1, 2, \dots\), and \[\mathcal N = \bigcap_{k=0}^\infty\ker\varphi_k\]This is a closed subspace, \(T\mathcal N \subseteq \mathcal N\), and \(\mathcal N \ne \mathbb C^\infty\). If \(\mathcal N \ne \{0\}\), we are done.</span></li>
+        <li><span class="step">Second attempt</span><span class="work">If \(\mathcal N = \{0\}\), then the functionals \(\varphi_k\) span \(c_{00}\), by duality. Since \(c_{00}\) is infinite-dimensional, they are linearly independent. So the functionals \(\varphi_k\) with \(k \ge 1\) span a proper nonzero subspace of \(c_{00}\). Hence, \[\mathcal N = \bigcap_{k=1}^\infty\ker\varphi_k\]is a closed subspace, other than \(\{0\}\) and \(\mathbb C^\infty\), and \(T\mathcal N \subseteq \mathcal N\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>In 2020, <a href="https://arxiv.org/abs/2007.02672">Q. Menet</a> found which Fr&eacute;chet spaces have this property, among those that have a Schauder basis and do not have a continuous norm. The condition is stated in terms of seminorms \(p_1 \le p_2 \le \cdots\) that define the topology: for all large \(j\), the subspace \(\ker p_{j+1}\) must have finite codimension in \(\ker p_j\). For example, \(\mathbb C^\infty\) satisfies this condition, but \(C^\infty(\mathbb R)\) does not.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 4.3, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

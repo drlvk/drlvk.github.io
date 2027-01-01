@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 1.1 &mdash; Hilbert spaces: basic properties and examples</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Hilbert spaces: basic properties and examples</h1>
+  <p class="standfirst">Section 1.1. A Hilbert space is a complete inner product space. We unpack this definition step by step, and sketch why the space L&sup2; is complete.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#motivation">Why completeness</a>
+  <a href="#definition">Definition and examples</a>
+  <a href="#inner-product">Inner product</a>
+  <a href="#norm">Norm</a>
+  <a href="#convergence">Convergence and completeness</a>
+  <a href="#l2">Completeness of L&sup2;</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="motivation">
+  <h2><span class="marker">1.1 &middot; Motivation</span>Why completeness matters</h2>
+
+  <p>The goal of MAT 702 is to unleash the power of linear algebra and topology on spaces of functions. We will find that the <strong>completeness</strong> of such spaces is essential for our progress. The development of functional analysis was made possible by the advances in measure theory in the early 20th century, which allowed us to define <strong>complete spaces of functions</strong> in terms of integrals.</p>
+
+  <p>The Riemann integral is insufficient for this task, because a sequence of Riemann-integrable functions may satisfy the Cauchy condition: \(\forall \epsilon &gt; 0\) \(\exists N\) such that</p>
+
+  \[\int_a^b |f_m - f_n|\,dx &lt; \epsilon\]
+
+  <p>for all \(m, n \ge N\), without converging to a Riemann-integrable function.</p>
+
+  <p>Here is an example: a <strong>&ldquo;fat Cantor set&rdquo;</strong>.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 182" role="img" aria-label="Six rows of bars over the interval from 0 to 1, labeled f sub 1 through f sub 6. The first row is one solid bar. In each next row, a gap is removed from the middle of every bar of the previous row: first one wide gap, then two narrower gaps, then four, and so on">
+      <path class="mark" d="M14 14h416v11h-416z"/>
+      <text class="label" x="440" y="24">f</text>
+      <text class="label sub" x="445.5" y="28">1</text>
+      <path class="mark" d="M14 35h156v11h-156zM274 35h156v11h-156z"/>
+      <text class="label" x="440" y="45">f</text>
+      <text class="label sub" x="445.5" y="49">2</text>
+      <path class="mark" d="M14 56h65v11h-65zM105 56h65v11h-65zM274 56h65v11h-65zM365 56h65v11h-65z"/>
+      <text class="label" x="440" y="66">f</text>
+      <text class="label sub" x="445.5" y="70">3</text>
+      <path class="mark" d="M14 77h29.25v11h-29.25zM49.75 77h29.25v11h-29.25zM105 77h29.25v11h-29.25zM140.75 77h29.25v11h-29.25zM274 77h29.25v11h-29.25zM309.75 77h29.25v11h-29.25zM365 77h29.25v11h-29.25zM400.75 77h29.25v11h-29.25z"/>
+      <text class="label" x="440" y="87">f</text>
+      <text class="label sub" x="445.5" y="91">4</text>
+      <path class="mark" d="M14 98h13.81v11h-13.81zM29.44 98h13.81v11h-13.81zM49.75 98h13.81v11h-13.81zM65.19 98h13.81v11h-13.81zM105 98h13.81v11h-13.81zM120.44 98h13.81v11h-13.81zM140.75 98h13.81v11h-13.81zM156.19 98h13.81v11h-13.81zM274 98h13.81v11h-13.81zM289.44 98h13.81v11h-13.81zM309.75 98h13.81v11h-13.81zM325.19 98h13.81v11h-13.81zM365 98h13.81v11h-13.81zM380.44 98h13.81v11h-13.81zM400.75 98h13.81v11h-13.81zM416.19 98h13.81v11h-13.81z"/>
+      <text class="label" x="440" y="108">f</text>
+      <text class="label sub" x="445.5" y="112">5</text>
+      <path class="mark" d="M14 119h6.7v11h-6.7zM21.11 119h6.7v11h-6.7zM29.44 119h6.7v11h-6.7zM36.55 119h6.7v11h-6.7zM49.75 119h6.7v11h-6.7zM56.86 119h6.7v11h-6.7zM65.19 119h6.7v11h-6.7zM72.3 119h6.7v11h-6.7zM105 119h6.7v11h-6.7zM112.11 119h6.7v11h-6.7zM120.44 119h6.7v11h-6.7zM127.55 119h6.7v11h-6.7zM140.75 119h6.7v11h-6.7zM147.86 119h6.7v11h-6.7zM156.19 119h6.7v11h-6.7zM163.3 119h6.7v11h-6.7zM274 119h6.7v11h-6.7zM281.11 119h6.7v11h-6.7zM289.44 119h6.7v11h-6.7zM296.55 119h6.7v11h-6.7zM309.75 119h6.7v11h-6.7zM316.86 119h6.7v11h-6.7zM325.19 119h6.7v11h-6.7zM332.3 119h6.7v11h-6.7zM365 119h6.7v11h-6.7zM372.11 119h6.7v11h-6.7zM380.44 119h6.7v11h-6.7zM387.55 119h6.7v11h-6.7zM400.75 119h6.7v11h-6.7zM407.86 119h6.7v11h-6.7zM416.19 119h6.7v11h-6.7zM423.3 119h6.7v11h-6.7z"/>
+      <text class="label" x="440" y="129">f</text>
+      <text class="label sub" x="445.5" y="133">6</text>
+      <path class="axis" d="M14 152H430M14 147V157M430 147V157"/>
+      <text class="label-soft" x="14" y="173" style="text-anchor:middle">0</text>
+      <text class="label-soft" x="430" y="173" style="text-anchor:middle">1</text>
+    </svg>
+    <figcaption>The first six steps of the construction. Each function \(f_n\) is equal to 1 on the solid bars of its row, and to 0 in the gaps. Picture after Wikipedia, &ldquo;Smith&ndash;Volterra&ndash;Cantor set&rdquo;.</figcaption>
+  </figure>
+
+  <!-- ADDED: the class notes show the picture without working out the details. -->
+  <div class="problem">
+    <p>Why is this sequence Cauchy, and why is there no Riemann-integrable limit?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Construction</span><span class="work">To get row \(n+1\) from row \(n\), remove an open interval of length \(4^{-n}\) from the middle of each of the \(2^{n-1}\) bars.</span></li>
+        <li><span class="step">Total length</span><span class="work">The bars in row \(n\) have total length \[1 - \sum_{j=1}^{n-1} 2^{j-1}\,4^{-j} = \frac12 + 2^{-n}\]</span></li>
+        <li><span class="step">Cauchy</span><span class="work">The rows are nested, so \[\int_0^1 |f_m - f_n|\,dx = |2^{-m} - 2^{-n}|\]</span></li>
+        <li><span class="step">Limit</span><span class="work">\(f_n \to \chi_C\), where \(C\) is the intersection of all the rows. This is a closed set with empty interior, and its measure is \(\frac12\).</span></li>
+        <li><span class="step">Not Riemann</span><span class="work">The limit is determined up to a set of measure zero. If \(g = \chi_C\) a.e., then near every point of \(C\) there are intervals on which \(g = 0\) a.e. So \(g\) is discontinuous at almost every point of \(C\), a set of positive measure. By the Lebesgue criterion, \(g\) is not Riemann-integrable.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="definition">
+  <h2><span class="marker">1.1 &middot; Definition</span>Definition and examples</h2>
+
+  <div class="card">
+    <p class="card-label">Hilbert space</p>
+    <p>By definition, a Hilbert space is a <strong>complete inner product (vector) space</strong>.</p>
+  </div>
+
+  <p>We will unpack this statement step by step.</p>
+
+  <p>All our <strong>vector spaces</strong> are over \(\mathbb R\) or \(\mathbb C\); it will be \(\mathbb C\) unless stated otherwise. So, we can add &ldquo;vectors&rdquo; (whatever they may happen to be: sequences, functions, matrices) and multiply them by complex numbers.</p>
+
+  <p>Some examples of such spaces, in which \(f + g\) and \(\alpha f\) are defined:</p>
+
+  <ul>
+    <li>all functions \(f\colon \Omega \to \mathbb C\), where \(\Omega\) is some abstract set;</li>
+    <li>all continuous functions, if \(\Omega\) has some topology on it;</li>
+    <li>all integrable functions, if \(\Omega\) has some measure on it.</li>
+  </ul>
+
+  <p>If \(\Omega = \{1, 2, \dots, n\}\), we get the space \(\mathbb C^n\).</p>
+
+  <p>If \(\Omega = \{1, 2, \dots\} = \mathbb N\), we get the space \(\mathbb C^\infty\) of all complex sequences. Sequences are just <strong>functions with domain \(\mathbb N\)</strong>, and in this course it is often convenient to retain the functional notation by writing the \(n\)-th element of a sequence as \(x(n)\) instead of \(x_n\).</p>
+</section>
+
+<section id="inner-product">
+  <h2><span class="marker">1.1 &middot; Definition</span>Inner product</h2>
+
+  <p>An inner product gives the space geometry: we can talk about orthogonal vectors.</p>
+
+  <!-- CORRECTED: the class notes count conjugate symmetry as a part of "sesquilinear"; here it is a separate property, as is standard. -->
+  <p>By definition, an inner product \(\langle x, y\rangle\) is <strong>sesquilinear</strong>, <strong>conjugate-symmetric</strong>, and <strong>positive</strong>.</p>
+
+  <div class="card">
+    <p class="card-label">Inner product</p>
+    <ul class="keys">
+      <li><strong>Sesquilinear</strong> (&ldquo;sesqui&rdquo; means one and a half): linear in the first argument, \[\langle \alpha x + \beta y, z\rangle = \alpha\langle x, z\rangle + \beta\langle y, z\rangle\]and conjugate-linear in the second argument, \[\langle z, \alpha x + \beta y\rangle = \overline{\alpha}\,\langle z, x\rangle + \overline{\beta}\,\langle z, y\rangle\]</li>
+      <li><strong>Conjugate-symmetric:</strong> \[\langle x, y\rangle = \overline{\langle y, x\rangle}\]</li>
+      <li><strong>Positive:</strong> \(\langle x, x\rangle \ge 0\), with equality only if \(x = 0\).</li>
+    </ul>
+  </div>
+
+  <h3>Examples</h3>
+
+  <p>On \(\mathbb C^n\) there is a standard inner product:</p>
+
+  \[\langle x, y\rangle = \sum_{k=1}^n x_k\,\overline{y_k}\]
+
+  <p>Do we have one on \(\mathbb C^\infty\)? This looks unlikely: for arbitrary sequences \((x_1, x_2, \dots)\) and \((y_1, y_2, \dots)\) the infinite sum may diverge. We may have to restrict the set of functions or sequences involved.</p>
+
+  <p><strong>The space \(c_{00}\).</strong> Let \(c_{00}\) denote the space of sequences such that all but finitely many elements are \(0\). Then the formula</p>
+
+  \[\langle x, y\rangle = \sum_{k=1}^\infty x_k\,\overline{y_k}\]
+
+  <p>makes sense, because only finitely many terms are nonzero.</p>
+
+  <p><strong>The space \(\ell^2\).</strong> A more sophisticated approach is to consider all square-summable sequences: those for which \(\sum_{k=1}^\infty |x_k|^2 &lt; \infty\). This space is denoted \(\ell^2\). The series \(\langle x, y\rangle = \sum_{k=1}^\infty x_k\,\overline{y_k}\) converges, since</p>
+
+  \[2\,|x_k\,\overline{y_k}| \le |x_k|^2 + |y_k|^2\]
+
+  <!-- CORRECTED: the class notes identify functions that "agree on a set of measure zero"; it should be "differ on a set of measure zero". -->
+  <p><strong>The space \(L^2(\Omega, \mu)\).</strong> More generally, given a measure space \(\Omega\) with some measure \(\mu\), we can define the Lebesgue space \(L^2(\Omega, \mu)\) by requiring \(\int_\Omega |f|^2\,d\mu &lt; \infty\) and identifying the functions that differ only on a set of measure zero. The inner product of two &ldquo;functions&rdquo; (really, equivalence classes) is</p>
+
+  \[\langle f, g\rangle = \int_\Omega f\,\overline{g}\,d\mu\]
+
+  <p>The integral converges for the same reason: \(2\,|f\,\overline{g}| \le |f|^2 + |g|^2\).</p>
+</section>
+
+<section id="norm">
+  <h2><span class="marker">1.1 &middot; Definition</span>Norm</h2>
+
+  <p>A norm is <strong>homogeneous</strong>, <strong>positive</strong>, and satisfies the <strong>triangle inequality</strong>.</p>
+
+  <div class="card">
+    <p class="card-label">Norm</p>
+    <ul class="keys">
+      <li><strong>Homogeneous:</strong> \(\|\alpha x\| = |\alpha|\,\|x\|\)</li>
+      <li><strong>Positive:</strong> \(\|x\| \ge 0\), with equality if and only if \(x = 0\)</li>
+      <li><strong>Triangle inequality:</strong> \(\|x + y\| \le \|x\| + \|y\|\)</li>
+    </ul>
+  </div>
+
+  <p>Any inner product induces a norm by</p>
+
+  \[\|x\| = \sqrt{\langle x, x\rangle}\]
+
+  <p>It is positive because the inner product is. It is homogeneous because</p>
+
+  \[\sqrt{\langle \alpha x, \alpha x\rangle} = \sqrt{\alpha\,\overline{\alpha}\,\langle x, x\rangle} = |\alpha|\sqrt{\langle x, x\rangle}\]
+
+  <p>The triangle inequality is not obvious: it requires the Cauchy&ndash;Schwarz inequality in its abstract form. (You should have seen the concrete forms for sums and integrals.)</p>
+
+  <div class="card">
+    <p class="card-label">Cauchy&ndash;Schwarz inequality</p>
+    \[|\langle x, y\rangle| \le \|x\|\,\|y\|\]
+  </div>
+
+  <div class="problem">
+    <p>How does the triangle inequality follow from Cauchy&ndash;Schwarz?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Expand</span><span class="work">\[\|x+y\|^2 = \langle x+y, x+y\rangle\]\[= \langle x, x\rangle + \langle y, x\rangle + \langle x, y\rangle + \langle y, y\rangle\]</span></li>
+        <li><span class="step">Combine</span><span class="work">\[= \|x\|^2 + 2\operatorname{Re}\langle x, y\rangle + \|y\|^2\]</span></li>
+        <li><span class="step">Estimate</span><span class="work">\[\le \|x\|^2 + 2\,|\langle x, y\rangle| + \|y\|^2\]</span></li>
+        <li><span class="step">Cauchy&ndash;Schwarz</span><span class="work">\[\le \bigl(\|x\| + \|y\|\bigr)^2\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What is the idea of the proof of the Cauchy&ndash;Schwarz inequality?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <p>Expand \(0 \le \langle x + ty, x + ty\rangle\) as a polynomial of a real variable \(t\), conclude that \(\operatorname{Re}\langle x, y\rangle \le \|x\|\,\|y\|\), then apply a unimodular scalar.</p>
+      <ol class="ledger">
+        <li><span class="step">Expand</span><span class="work">For all \(t \in \mathbb R\), \[0 \le \|x\|^2 + 2t\operatorname{Re}\langle x, y\rangle + t^2\,\|y\|^2\]</span></li>
+        <li><span class="step">Discriminant</span><span class="work">A quadratic polynomial \(at^2 + bt + c\) that is nonnegative for all \(t\) has \(b^2 \le 4ac\). Hence \[\bigl(\operatorname{Re}\langle x, y\rangle\bigr)^2 \le \|x\|^2\,\|y\|^2\]</span></li>
+        <li><span class="step">Unimodular scalar</span><span class="work">There is \(\alpha \in \mathbb C\), \(|\alpha| = 1\), such that \(\alpha\langle x, y\rangle\) is real. Use the above with \(\alpha x\) instead of \(x\): \[|\langle x, y\rangle| = |\operatorname{Re}\langle \alpha x, y\rangle|\]\[\le \|\alpha x\|\,\|y\| = \|x\|\,\|y\|\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="convergence">
+  <h2><span class="marker">1.1 &middot; Topology</span>Convergence and completeness</h2>
+
+  <p>A norm gives us a metric \(d(x, y) = \|x - y\|\), which then defines a notion of convergence and all the topological concepts.</p>
+
+  <p>Thus we can ask whether an inner product space is <strong>complete</strong>: all Cauchy sequences converge. If yes, we have a Hilbert space.</p>
+
+  <div class="problem">
+    <p>The space \(c_{00}\) is not complete. Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <p>We need a Cauchy sequence without a limit.</p>
+      <ol class="ledger">
+        <li><span class="step">Sequence</span><span class="work">\[x_n = \left(1, \tfrac12, \tfrac13, \tfrac14, \dots, \tfrac1n, 0, 0, \dots\right)\]</span></li>
+        <li><span class="step">Cauchy</span><span class="work">Since \(\sum 1/k^2\) converges, for every \(\epsilon &gt; 0\) there is \(N\) such that \[\|x_n - x_m\|^2 = \sum_{k=n+1}^m \frac{1}{k^2} &lt; \epsilon\]whenever \(m &gt; n &gt; N\).</span></li>
+        <li><span class="step">No limit</span><span class="work">If \(x_n \to x\), meaning \(\|x_n - x\| \to 0\), then each coordinate of \(x_n - x\) tends to \(0\). Hence \(x(k) = \frac1k\) for all \(k\), and so \(x \notin c_{00}\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>The spaces \(\ell^2\) and \(L^2\) are complete. One can interpret \(\ell^2\) as the &ldquo;completion&rdquo; of \(c_{00}\).</p>
+</section>
+
+<section id="l2">
+  <h2><span class="marker">1.1 &middot; Theorem</span>The completeness of L&sup2; (sketch)</h2>
+
+  <div class="card">
+    <p class="card-label">Two general facts about a Cauchy sequence in a metric space</p>
+    <ul class="keys">
+      <li>If it has a convergent subsequence, then the whole sequence converges.</li>
+      <li>It has a <strong>&ldquo;geometric&rdquo; subsequence</strong> \(\{x_k\}\): that is, \(d(x_k, x_{k+1}) &lt; 2^{-k}\) for all \(k\).</li>
+    </ul>
+  </div>
+
+  <p>To prove completeness, it is enough to show that every geometric sequence converges.</p>
+
+  <p>Let&rsquo;s try this with \(L^2\). A fact from real analysis: if a sequence is Cauchy in \(L^2\) (more generally, Cauchy in measure), then it has a subsequence that converges almost everywhere.</p>
+
+  <p>So, after passing to a subsequence, we have \(f_n \to f\) a.e. and \(\|f_n - f_{n+1}\| &lt; 2^{-n}\) for all \(n\).</p>
+
+  <div class="problem">
+    <p>Show that \(f_n \to f\) in \(L^2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Majorant</span><span class="work">Let \[g = |f_1| + \sum_{n=1}^\infty |f_n - f_{n+1}|\]</span></li>
+        <li><span class="step">Triangle inequality</span><span class="work">\(|f_n| \le g\) for every \(n\), and therefore \(|f| \le g\) a.e. Hence \[|f_n - f|^2 \le 4g^2\]</span></li>
+        <!-- ADDED: the explicit bound on the norms of the partial sums. -->
+        <li><span class="step">Fatou&rsquo;s lemma</span><span class="work">The partial sums of \(g\) have norm at most \(\|f_1\| + \sum 2^{-n} = \|f_1\| + 1\). Fatou&rsquo;s lemma, applied to their squares, yields \[\int g^2 &lt; \infty\]In particular, \(f \in L^2\).</span></li>
+        <li><span class="step">Dominated convergence</span><span class="work">By the Dominated Convergence Theorem, \[\int |f_n - f|^2 \to 0\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Thus \(\|f_n - f\| \to 0\), which means convergence in \(L^2\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 1.1</p>
+</footer>
+
+</div>
+</body>
+</html>

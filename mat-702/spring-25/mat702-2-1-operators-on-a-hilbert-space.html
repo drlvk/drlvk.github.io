@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 2.1 &mdash; Operators on a Hilbert space</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Operators on a Hilbert space</h1>
+  <p class="standfirst">Section 2.1. Bounded linear operators and their norms, kernel and range. Multiplication operators, integral operators, and the Hilbert matrix.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#bounded">Bounded operators</a>
+  <a href="#kernel">Kernel and range</a>
+  <a href="#norm">Norm</a>
+  <a href="#integral">Integral operators</a>
+  <a href="#matrices">Hilbert matrix</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="bounded">
+  <h2><span class="marker">2.1 &middot; Definition</span>Bounded operators</h2>
+
+  <p>We already encountered linear maps between Hilbert spaces. As with linear functionals, our focus is on continuous (bounded) linear maps.</p>
+
+  <p>Given two Hilbert spaces \(\mathcal H, \mathcal K\) and a linear map \(A\colon \mathcal H \to \mathcal K\), the following are equivalent:</p>
+
+  <ol>
+    <li>\(A\) is continuous on \(\mathcal H\);</li>
+    <li>\(A\) is continuous at \(0\);</li>
+    <li>there exists a constant \(c\) such that \(\|Ax\| \le c\|x\|\) for all \(x \in \mathcal H\).</li>
+  </ol>
+
+  <p>Property (3) says that \(A\) is <strong>bounded</strong>. The proof is the same as for linear functionals in Section 1.3.</p>
+
+  <div class="card">
+    <p class="card-label">Norm of an operator</p>
+    <p>The smallest such \(c\) is called the <strong>norm</strong> of \(A\) (the <em>operator norm</em>, if the context involves other norms). It could be defined as \[\|A\| = \sup_{\|x\|=1}\|Ax\| = \sup_{x \ne 0}\frac{\|Ax\|}{\|x\|}\]</p>
+  </div>
+
+  <p>Unlike in the case of linear functionals on a Hilbert space, the supremum <strong>need not be attained</strong>.</p>
+
+  <div class="problem">
+    <p>Give an example where the supremum is not attained.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Idea</span><span class="work">Multiplication by an increasing sequence on \(\ell^2\). For example, let \(Ax = y\), where \[y_n = x_n\arctan n\]Then \(\|A\| = \frac\pi2\), for the following two reasons.</span></li>
+        <li><span class="step">Upper bound</span><span class="work">\(|y_n| \le \frac\pi2|x_n|\) implies \[\|Ax\| \le \tfrac\pi2\|x\|\]</span></li>
+        <li><span class="step">Lower bound</span><span class="work">For every \(c &lt; \frac\pi2\) there is \(n\) such that \(\arctan n &gt; c\), so \[\|Ae_n\| &gt; c\,\|e_n\|\]</span></li>
+        <!-- ADDED: why the supremum is not attained. -->
+        <li><span class="step">Not attained</span><span class="work">If \(x \ne 0\), then \(|y_n| &lt; \frac\pi2|x_n|\) whenever \(x_n \ne 0\), and so \(\|Ax\| &lt; \frac\pi2\|x\|\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">The space of operators</p>
+    <p>The set of all bounded operators is denoted \(\mathcal B(\mathcal H, \mathcal K)\), or \(\mathcal B(\mathcal H)\) when \(\mathcal K = \mathcal H\). It is a vector space and it has a norm, but it is <strong>not an inner product space</strong>.</p>
+  </div>
+
+  <p>The reason is that the parallelogram identity</p>
+
+  \[2\bigl(\|A\|^2 + \|B\|^2\bigr) = \|A+B\|^2 + \|A-B\|^2\]
+
+  <p>fails for operators. We will see an example below.</p>
+</section>
+
+<section id="kernel">
+  <h2><span class="marker">2.1 &middot; Definition</span>Kernel and range</h2>
+
+  <div class="card">
+    <p class="card-label">Kernel and range</p>
+    <ul class="keys">
+      <li>For \(A \in \mathcal B(\mathcal H, \mathcal K)\), the <strong>kernel</strong> \(\ker A = A^{-1}(\{0\})\) is a linear subspace of \(\mathcal H\).</li>
+      <li>The <strong>range</strong> \(\operatorname{ran} A = A(\mathcal H)\) is in general only a linear manifold in \(\mathcal K\), as it may fail to be closed.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Give an example of a bounded operator whose range is not closed.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Operator</span><span class="work">In \(\ell^2\), let \(Ax = y\), where \[y_n = \frac{x_n}{n}\]</span></li>
+        <li><span class="step">Dense range</span><span class="work">\(c_{00} \subset \operatorname{ran} A\), since the restriction of \(A\) to \(c_{00}\) is a bijection of \(c_{00}\) onto itself. So the range is dense in \(\ell^2\).</span></li>
+        <li><span class="step">Not everything</span><span class="work">The sequence \(y_n = \frac1n\) is in \(\ell^2\) but not in \(\operatorname{ran} A\): if \(Ax = y\), then \(x_n = 1\) for all \(n\), a contradiction.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What are the range and kernel of the forward shift \(S\) and of the backward shift \(B\) on \(\ell^2\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Forward shift</span><span class="work">\(Sx = (0, x_1, x_2, \dots)\), so \[\operatorname{ran} S = \{e_1\}^\perp, \quad \ker S = \{0\}\]</span></li>
+        <li><span class="step">Backward shift</span><span class="work">\(Bx = (x_2, x_3, x_4, \dots)\), so \[\operatorname{ran} B = \ell^2, \quad \ker B = \operatorname{span}\{e_1\}\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What is the kernel of the multiplication operator \(M_\varphi(f) = \varphi f\) on \(L^2([a,b])\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>\(\varphi f = 0\) a.e. means that \(f = 0\) a.e. on the set where \(\varphi \ne 0\). So, \[\ker M_\varphi = \{f : f = 0 \text{ a.e. on } \{\varphi \ne 0\}\}\]</p>
+
+    </div>
+  </details>
+
+  <p>The range of \(M_\varphi\) is left as an exercise.</p>
+</section>
+
+<section id="norm">
+  <h2><span class="marker">2.1 &middot; Examples</span>Norm of a linear operator</h2>
+
+  <p>The operator norm is difficult to compute in general: even for a generic \(5 \times 5\) matrix this requires numerical methods. But the norm of a <strong>diagonal</strong> matrix \(A\) is simply \(\max|A_{ii}|\).</p>
+
+  <div class="problem">
+    <p>This is already enough to see why the operator norm is not induced by an inner product. Show that the parallelogram identity fails for the matrices \[A = \begin{pmatrix}1 &amp; 0\\ 0 &amp; 0\end{pmatrix}, \quad B = \begin{pmatrix}0 &amp; 0\\ 0 &amp; 1\end{pmatrix}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">One side</span><span class="work">\[2\bigl(\|A\|^2 + \|B\|^2\bigr) = 4\]</span></li>
+        <li><span class="step">Other side</span><span class="work">\(\|A \pm B\| = 1\), so \[\|A+B\|^2 + \|A-B\|^2 = 2\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Diagonal matrices are a special case of multiplication operators. What are the norms of such operators on \(\ell^2\) and \(L^2\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Sequences</span><span class="work">\(M_b\,x = (b_1x_1, b_2x_2, \dots)\) has norm \[\|M_b\| = \sup_n|b_n|\]</span></li>
+        <!-- ADDED: the class notes answer only the question about sequences. -->
+        <li><span class="step">Functions</span><span class="work">\(M_\varphi f = \varphi f\) has norm \[\|M_\varphi\| = \|\varphi\|_{L^\infty}\]Indeed, \(\le\) is clear. If \(c &lt; \|\varphi\|_{L^\infty}\), then the set \(E = \{|\varphi| &gt; c\}\) has positive measure, and \(\|\varphi\chi_E\| \ge c\,\|\chi_E\|\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Composition</h3>
+
+  <p>Multiplication operators commute with each other, but in general the composition of operators is not commutative. For the shifts, \(BS = I\) but \(SB \ne I\).</p>
+
+  <div class="card">
+    <p class="card-label">Norm of composition</p>
+    \[\|AB\| \le \|A\|\,\|B\|\]
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>For \(x \ne 0\), \[\frac{\|ABx\|}{\|x\|} \le \frac{\|A\|\,\|Bx\|}{\|x\|} \le \|A\|\,\|B\|\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that this inequality can be strict.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Two projections</span><span class="work">\[\begin{pmatrix}1 &amp; 0\\ 0 &amp; 0\end{pmatrix}\begin{pmatrix}0 &amp; 0\\ 0 &amp; 1\end{pmatrix} = \begin{pmatrix}0 &amp; 0\\ 0 &amp; 0\end{pmatrix}\]Each factor is <strong>idempotent</strong>: \(A^2 = A\).</span></li>
+        <li><span class="step">A square</span><span class="work">\[\begin{pmatrix}0 &amp; 1\\ 0 &amp; 0\end{pmatrix}^2 = \begin{pmatrix}0 &amp; 0\\ 0 &amp; 0\end{pmatrix}\]This matrix is <strong>nilpotent</strong>: some power of it is zero.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="integral">
+  <h2><span class="marker">2.1 &middot; Theorem</span>Integral operators</h2>
+
+  <div class="card">
+    <p class="card-label">Integral operator</p>
+    <p>An <strong>integral operator</strong> \(K\colon L^2([a,b]) \to L^2([a,b])\) is defined by \[Kf(x) = \int_a^b k(x, y)f(y)\,dy\]Here \(k\) is a function on \([a,b]\times[a,b]\), called the <strong>kernel</strong> of this operator.</p>
+  </div>
+
+  <p>This meaning of &ldquo;kernel&rdquo; is unrelated to &ldquo;kernel and range&rdquo;. Compare the formula to the product of a matrix and a vector, \(y_i = \sum_j K_{ij}x_j\).</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If all &ldquo;slices&rdquo; of the kernel are uniformly bounded in \(L^1\) norm, then \(K\) is bounded on \(L^2\). Explicitly, suppose there exists a constant \(M\) such that</p>
+    <ul class="keys">
+      <li>\(\int_a^b |k(t, y)|\,dt \le M\) for all \(y \in [a,b]\);</li>
+      <li>\(\int_a^b |k(x, t)|\,dt \le M\) for all \(x \in [a,b]\).</li>
+    </ul>
+    <p>Then \(\|K\| \le M\).</p>
+  </div>
+
+  <p>This is also true for \(L^2(\Omega)\), where \(\Omega\) is a (\(\sigma\)-finite) measure space.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Split</span><span class="work">Writing \(k\) for \(k(x, y)\), begin with \[|Kf(x)| \le \int_a^b \sqrt{|k|}\,\sqrt{|k|}\,|f(y)|\,dy\]</span></li>
+        <li><span class="step">Cauchy&ndash;Schwarz</span><span class="work">This is at most \[\sqrt{\int_a^b |k|\,dy}\;\sqrt{\int_a^b |k|\,|f(y)|^2\,dy}\]\[\le \sqrt M\,\sqrt{\int_a^b |k|\,|f(y)|^2\,dy}\]</span></li>
+        <li><span class="step">Integrate</span><span class="work">Square this, integrate over \(x\), and change the order of integration: \[\int_a^b |Kf|^2 \le M\int_a^b\!\int_a^b |k|\,|f(y)|^2\,dx\,dy\]\[\le M^2\int_a^b |f(y)|^2\,dy\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">\(\|K\| \le M\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Example: the Volterra operator</h3>
+
+  <p>This is the operator</p>
+
+  \[Vf(x) = \int_a^x f(t)\,dt\]
+
+  <p>It inverts the derivative \(f^{\prime}\). <strong>Exercise:</strong> find an integral operator that inverts the second derivative \(f^{\prime\prime}\).</p>
+
+  <div class="problem">
+    <p>What is \(k(x, y)\) for the Volterra operator? What bound for the norm do we get?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Kernel</span><span class="work">\[k(x, y) = \chi_{\{x &gt; y\}}\]because then \(\int_a^b k(x,y)f(y)\,dy = \int_a^x f(y)\,dy\).</span></li>
+        <li><span class="step">Bound</span><span class="work">The integral over every slice is at most \(b - a\). So \(M = b - a\), and \[\|V\| \le b - a\]</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 182" role="img" aria-label="The square with sides from a to b, cut by its diagonal from the lower left to the upper right corner. Below the diagonal, where x is greater than y, k equals 1. Above the diagonal, k equals 0. A horizontal slice is marked">
+      <path class="box" d="M150 146H290V20z"/>
+      <path class="axis" d="M150 146H290V20H150z"/>
+      <path class="axis" d="M150 146L290 20"/>
+      <path class="curve" d="M150 118L290 118"/>
+      <text class="label-key" x="252" y="96" style="text-anchor:middle">1</text>
+      <text class="label-key" x="188" y="62" style="text-anchor:middle">0</text>
+      <text class="label-soft" x="150" y="164" style="text-anchor:middle">a</text>
+      <text class="label-soft" x="290" y="164" style="text-anchor:middle">b</text>
+      <text class="label-soft" x="140" y="148" style="text-anchor:end">a</text>
+      <text class="label-soft" x="140" y="26" style="text-anchor:end">b</text>
+      <text class="label" x="220" y="166" style="text-anchor:middle">x</text>
+      <text class="label" x="140" y="87" style="text-anchor:end">y</text>
+      <text class="label-soft" x="302" y="122">slice: y is fixed</text>
+    </svg>
+    <figcaption>The kernel of the Volterra operator: \(k(x, y) = 1\) when \(x &gt; y\), and 0 otherwise.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p><strong>Question:</strong> what is \(\|V\|\)? A finite-dimensional version: what is the norm of a triangular matrix of ones?</p>
+
+  \[\begin{pmatrix}1 &amp; 1 &amp; 1 &amp; 1\\ 0 &amp; 1 &amp; 1 &amp; 1\\ 0 &amp; 0 &amp; 1 &amp; 1\\ 0 &amp; 0 &amp; 0 &amp; 1\end{pmatrix}\]
+</section>
+
+<section id="matrices">
+  <h2><span class="marker">2.1 &middot; Example</span>Operators and matrices</h2>
+
+  <p>It is not very productive to think of general operators on an infinite-dimensional Hilbert space as matrices. We can write down an infinite matrix \(\langle Ae_n, e_m\rangle\), but it is not easy to get useful information from such a matrix. Does it even define a bounded operator?</p>
+
+  <p>The <strong>Hilbert matrix</strong> is an example of this:</p>
+
+  \[A_{mn} = \frac{1}{m+n-1}\]
+
+  <div class="problem">
+    <p>Show that the Hilbert matrix defines a bounded operator on \(\ell^2\).</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 196" role="img" aria-label="The unit circle with its horizontal diameter from negative 1 to 1">
+      <circle class="curve" cx="220" cy="98" r="78"/>
+      <path class="band" d="M142 98L298 98"/>
+      <text class="label-soft" x="134" y="102" style="text-anchor:end">−1</text>
+      <text class="label-soft" x="306" y="102">1</text>
+      <text class="label" x="284" y="34">|z| = 1</text>
+    </svg>
+    <figcaption>The integral of \(|f|\) over the diameter is at most one half of its integral over the circle.</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Symmetry</span><span class="work">The matrix is symmetric. For symmetric and Hermitian matrices \[\|A\| = \sup_{\|x\|=1}|\langle Ax, x\rangle|\]We will prove this in Section 2.2.</span></li>
+        <li><span class="step">Quadratic form</span><span class="work">Given \(c_1, \dots, c_n \in \mathbb R\), let \(p(x) = \sum_i c_i x^{i-1}\). Then \[\langle Ac, c\rangle = \sum_i\sum_j \frac{c_ic_j}{i+j-1}\]\[= \int_0^1 p(x)^2\,dx\]</span></li>
+        <li><span class="step">Norm</span><span class="work">By the orthogonality of the powers of \(z\) on \(|z| = 1\), \[\|c\|^2 = \frac{1}{2\pi}\int_0^{2\pi}|p(e^{i\theta})|^2\,d\theta\]</span></li>
+        <li><span class="step">Fej&eacute;r&ndash;Riesz</span><span class="work">The Fej&eacute;r&ndash;Riesz inequality for holomorphic functions: \[\int_{-1}^1 |f(x)|\,dx \le \frac12\int_0^{2\pi}|f(e^{i\theta})|\,d\theta\]</span></li>
+        <!-- ADDED: the class notes stop at the previous step. -->
+        <li><span class="step">Conclusion</span><span class="work">Apply this to \(f = p^2\): \[\langle Ac, c\rangle \le \int_{-1}^1 p(x)^2\,dx\]\[\le \frac12\int_0^{2\pi}|p(e^{i\theta})|^2\,d\theta = \pi\|c\|^2\]So the upper left \(n \times n\) block of \(A\), for every \(n\), has norm at most \(\pi\), and therefore \(A\) is bounded on \(\ell^2\), with \(\|A\| \le \pi\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ADDED: a proof of the Fejer-Riesz inequality in the case used above. -->
+  <div class="problem">
+    <p>Prove the Fej&eacute;r&ndash;Riesz inequality for \(f = p^2\), where \(p\) is a polynomial with real coefficients.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Cauchy&rsquo;s theorem</span><span class="work">The integral of \(f\) over the boundary of the upper half-disk is zero, so \[\int_{-1}^1 f(x)\,dx = -i\int_0^\pi f(e^{i\theta})\,e^{i\theta}\,d\theta\]</span></li>
+        <li><span class="step">Estimate</span><span class="work">The left side is \(\int_{-1}^1|f|\), because \(f \ge 0\) on the real line. The right side is at most \(\int_0^\pi|f(e^{i\theta})|\,d\theta\).</span></li>
+        <li><span class="step">Symmetry</span><span class="work">\(f(\overline z) = \overline{f(z)}\), so the integral of \(|f|\) over the upper half-circle is half of the integral over the circle.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 2.1</p>
+</footer>
+
+</div>
+</body>
+</html>

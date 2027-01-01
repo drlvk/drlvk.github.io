@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 5.3 &mdash; Alaoglu theorem</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Alaoglu theorem</h1>
+  <p class="standfirst">Section 5.3. The closed unit ball of a dual space is compact in the weak* topology. When can we find convergent subsequences?</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#theorem">Theorem</a>
+  <a href="#compactness">Compactness</a>
+  <a href="#tychonoff">Tychonoff</a>
+  <a href="#proof">Proof</a>
+  <a href="#separable">Separable case</a>
+  <a href="#function-spaces">Examples</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="theorem">
+  <h2><span class="marker">5.3 &middot; Theorem</span>Alaoglu theorem</h2>
+
+  <p>We skip Section 5.2, duals of subspaces and quotients: it says what you would expect it to say.</p>
+
+  <div class="card">
+    <p class="card-label">Alaoglu (or Banach&ndash;Alaoglu) theorem</p>
+    <p>If \(X\) is a normed space, then the closed unit ball of \(X^*\) is weak* compact.</p>
+  </div>
+
+  <p>Hence, every bounded weak* closed subset of \(X^*\) is weak* compact.</p>
+
+  <p><strong>Caution:</strong> this theorem <strong>does not</strong> imply that every bounded sequence in \(X^*\) has a weak* convergent subsequence. Indeed, this is false in general. Finding an example is an exercise.</p>
+</section>
+
+<section id="compactness">
+  <h2><span class="marker">5.3 &middot; Topology</span>Compactness, sequences, and nets</h2>
+
+  <div class="card">
+    <p class="card-label">Definitions</p>
+    <ul class="keys">
+      <li>In a topological space, a set \(E\) is <strong>compact</strong> if every open cover of \(E\) has a finite subcover.</li>
+      <li>A set \(E\) is <strong>sequentially compact</strong> if every sequence in \(E\) has a subsequence that converges to some point of \(E\).</li>
+    </ul>
+  </div>
+
+  <p>These properties are equivalent in metrizable spaces, but in general neither one implies the other.</p>
+
+  <div class="problem">
+    <p>Let \(E\) be a compact set. What can we say about a sequence \(\{x_k\}\) in \(E\)?</p>
+  </div>
+
+  <!-- CORRECTED: the class notes say that each point has a neighborhood with at most one term of the sequence. In a general topological space we only get a neighborhood with finitely many terms, which is enough. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>It has a <strong>cluster point</strong> \(p \in E\): every neighborhood of \(p\) contains \(x_k\) for infinitely many \(k\). Indeed, otherwise every \(p \in E\) has an open neighborhood \(U_p\) such that \(x_k \in U_p\) for only finitely many \(k\). Since \(E\) is covered by finitely many of the sets \(U_p\), we get a contradiction.</p>
+
+  <p>In a metrizable space we can use this to find a convergent subsequence. But if \(p\) does not have a countable local base, there may be no subsequence that converges to \(p\).</p>
+
+    </div>
+  </details>
+
+  <h3>Nets</h3>
+
+  <p>To describe compactness in general, we need a generalization of sequences.</p>
+
+  <div class="card">
+    <p class="card-label">Definitions</p>
+    <ul class="keys">
+      <li>A <strong>directed set</strong> \(A\) has a relation \(\preceq\) which is reflexive, transitive, and such that every finite subset has an upper bound.</li>
+      <li>A <strong>net</strong> in \(E\) is a map from a directed set \(A\) into \(E\), usually written in index notation \((x_a)_{a \in A}\).</li>
+      <li>A <strong>tail</strong> of the net is the set \(T_b = \{x_a : b \preceq a\}\).</li>
+      <li>\(\lim x_a = p\) if every neighborhood of \(p\) contains a tail of the net.</li>
+      <li>\(p\) is a <strong>cluster point</strong> of \((x_a)\) if every neighborhood of \(p\) has nonempty intersection with every tail of the net.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Show that in a Hausdorff space a net has at most one limit.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(p \ne q\) are two limits. They have disjoint neighborhoods, which contain some tails \(T_\alpha\) and \(T_\beta\). Let \(\gamma\) be an upper bound for \(\{\alpha, \beta\}\). Then \(T_\gamma\) is contained in both neighborhoods, which is impossible since \(T_\gamma\) is not empty.</p>
+
+    </div>
+  </details>
+
+  <p><strong>Example:</strong> for every neighborhood \(U\) of \(0\) in an LCS, pick an element \(x_U \in U\). Define the order by containment: \(U \preceq V\) if \(U \supseteq V\). Then \((x_U)\) is a net converging to \(0\), because for every neighborhood \(W\) of \(0\) the tail \(\{x_U : U \subseteq W\}\) is contained in \(W\). In a weak topology such a net may even be unbounded in the norm.</p>
+
+  <div class="problem">
+    <p>Show that a set \(E\) is closed if and only if it contains the limits of all convergent nets in \(E\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Not closed</span><span class="work">If \(E\) is not closed, pick \(x \in \overline E \setminus E\). For every neighborhood \(U\) of \(x\) we can choose \(x_U \in U \cap E\). This is a net in \(E\), and \(x_U \to x \notin E\).</span></li>
+        <li><span class="step">Closed</span><span class="work">If \(x_a \in E\) and \(x_a \to x\), then every neighborhood of \(x\) contains a tail of the net, hence intersects \(E\). So \(x \in \overline E\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>A set \(E\) is compact if and only if every net in \(E\) has a cluster point in \(E\).</p>
+  </div>
+
+  <!-- ADDED: the class notes state this theorem without a proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Compact</span><span class="work">Suppose \(E\) is compact and a net \((x_a)\) in \(E\) has no cluster points in \(E\). Then every \(p \in E\) has an open neighborhood \(U_p\) that is disjoint from some tail \(T_{a(p)}\). Pick a finite subcover \(U_{p_1}, \dots, U_{p_n}\), and let \(b\) be an upper bound of \(a(p_1), \dots, a(p_n)\). Then \(x_b\) is not in any of these sets, a contradiction.</span></li>
+        <li><span class="step">Not compact</span><span class="work">Suppose an open cover \(\mathcal U\) of \(E\) has no finite subcover. The finite subsets \(F \subset \mathcal U\) form a directed set, ordered by inclusion. For each of them pick \(x_F \in E\) which is not covered by \(F\). This net has no cluster points in \(E\): every \(p \in E\) is contained in some \(U \in \mathcal U\), and the tail \(\{x_F : U \in F\}\) is disjoint from \(U\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="tychonoff">
+  <h2><span class="marker">5.3 &middot; Topology</span>Tychonoff&rsquo;s theorem</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Any product of compact topological spaces is compact.</p>
+  </div>
+
+  <p>Specifically: suppose each \(X_\alpha\) (\(\alpha \in I\)) is compact. The product topology on \(X = \prod_{\alpha \in I}X_\alpha\) has a subbase formed by all sets \(\pi_\alpha^{-1}(U)\), where \(\pi_\alpha\colon X \to X_\alpha\) is the coordinate projection and \(U \subseteq X_\alpha\) is open. The claim is that \(X\) is compact.</p>
+
+  <p>Note that the elements of \(X\) are functions \(f\colon I \to \bigcup_\alpha X_\alpha\) such that \(f(\alpha) \in X_\alpha\) for all \(\alpha\). So the subbase of the product topology consists of the sets \[\{f : f(\alpha) \in U\}, \quad U \subseteq X_\alpha \text{ is open}\]Note the similarity with the definition of the weak* topology.</p>
+
+  <p>Today the name &#1058;&#1080;&#1093;&#1086;&#1085;&#1086;&#1074; would be transliterated as Tikhonov. The theorem could be called the Tikhonov&ndash;&Ccaron;ech theorem, as &Ccaron;ech was the first to publish its proof in the general case.</p>
+</section>
+
+<section id="proof">
+  <h2><span class="marker">5.3 &middot; Proof</span>Proof of Alaoglu&rsquo;s theorem</h2>
+
+  <div class="card">
+    <p class="card-label">Notation</p>
+    <ul class="keys">
+      <li>\(B = \{x \in X : \|x\| \le 1\}\)</li>
+      <li>\(B^* = \{x^* \in X^* : \|x^*\| \le 1\}\)</li>
+      <li>\(\mathbb U = \{z \in \mathbb C : |z| \le 1\}\) (or \([-1, 1]\), if the scalars are real)</li>
+      <li>\(Z = \mathbb U^B\), the set of all functions \(f\colon B \to \mathbb U\). This is the product of copies of \(\mathbb U\) indexed by \(B\).</li>
+    </ul>
+  </div>
+
+  <p>By Tychonoff&rsquo;s theorem, \(Z\) is compact in the product topology. Every \(x^* \in B^*\) is a map \(B \to \mathbb U\). Let \(W\) be the subset of \(Z\) that consists of the restrictions of the elements of \(B^*\) to \(B\).</p>
+
+  <details class="sol" open>
+    <summary>Show proof of the theorem</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Plan</span><span class="work">We need to show that \(W\) is a closed subset of \(Z\), and therefore compact in the induced topology. Also, that the natural correspondence between \(B^*\) and \(W\) is a homeomorphism.</span></li>
+        <!-- ADDED: this step and the next one. The class notes do not have a proof that W is closed. -->
+        <li><span class="step">Closed conditions</span><span class="work">For any scalars \(a, b\) and any \(x, y \in B\) such that \(ax + by \in B\), consider the set of all \(f \in Z\) such that \[f(ax + by) = af(x) + bf(y)\]This set is closed in \(Z\), because the evaluation \(f \mapsto f(x)\) is continuous on \(Z\) for every \(x \in B\).</span></li>
+        <li><span class="step">Intersection</span><span class="work">The elements of \(W\) satisfy all these conditions. Conversely, if \(f \in Z\) satisfies them, then \(f \in W\). Indeed, define \(F(x) = t^{-1}f(tx)\) where \(t &gt; 0\) is small enough so that \(tx \in B\). The result does not depend on \(t\), since \(f(sx) = sf(x)\) when \(0 \le s \le 1\) and \(x \in B\). It follows that \(F\) is linear, and \(F = f\) on \(B\), so \(\|F\| \le 1\). Thus \(W\) is an intersection of closed sets.</span></li>
+        <li><span class="step">Homeomorphism</span><span class="work">In \(Z\), a base neighborhood of \(f_0\) is given by points \(x_1, \dots, x_n \in B\) and the conditions \[|f(x_k) - f_0(x_k)| &lt; r\]In \(B^*\), it is the same except that \(x_1, \dots, x_n \in X\). By scaling (which changes \(r\)) we can arrange that \(x_k \in B\). So the topologies are the same.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="separable">
+  <h2><span class="marker">5.3 &middot; Theorem</span>Separable Alaoglu theorem</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If \(X\) is a <strong>separable</strong> normed space, then \(B^*\) is metrizable in the weak* topology, and sequentially weak* compact.</p>
+  </div>
+
+  <p>Note that only the ball is metrizable, not the entire space \(X^*\) (if \(X\) is an infinite-dimensional Banach space). Once we know that \(B^*\) is metrizable, the general Alaoglu theorem implies that it is sequentially weak* compact. But the separable version has an independent and more transparent proof.</p>
+
+  <details class="sol" open>
+    <summary>Show proof of metrizability</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Countable set</span><span class="work">Choose a dense countable subset \(C \subset X\). It induces a metrizable topology \(\sigma(X^*, C)\), since there are countably many seminorms. This topology is weaker than the weak* topology \(\sigma(X^*, X)\). However, they are the same when restricted to \(B^*\).</span></li>
+        <li><span class="step">Neighborhoods</span><span class="work">Given \(x^* \in B^*\), consider its neighborhood in \(B^*\) \[\{y^* \in B^* : |\langle x, y^* - x^*\rangle| &lt; r \ \ \forall x \in J\}\]where \(J \subset X\) is finite. Pick a finite set \(K \subset C\) such that for every \(x \in J\) there is \(z \in K\) with \(\|x - z\| &lt; r/4\).</span></li>
+        <li><span class="step">Estimate</span><span class="work">If \(y^* \in B^*\) satisfies \(|\langle z, y^* - x^*\rangle| &lt; r/2\) for all \(z \in K\), then for all \(x \in J\) we have \[|\langle x, y^* - x^*\rangle|\]\[\le \|x - z\|\,\|y^* - x^*\| + |\langle z, y^* - x^*\rangle|\]\[&lt; \frac r4\cdot2 + \frac r2 = r\]Thus, any \(\sigma(X^*, X)\)-neighborhood in \(B^*\) contains some \(\sigma(X^*, C)\)-neighborhood.</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 206" role="img" aria-label="A disk, and a strip around its center which crosses the disk. A narrower strip in a slightly different direction stays inside the first strip as long as it is within the disk">
+      <path class="box" d="M61.3 37.6L391.2 119.9L378.7 170.4L48.8 88.1z"/>
+      <circle class="helper" cx="220" cy="104" r="72"/>
+      <path class="curve" d="M56.5 32.8L391 154.5"/>
+      <path class="curve" d="M49 53.5L383.5 175.2"/>
+      <circle class="dot" cx="220" cy="104" r="3.4"/>
+      <text class="label" x="228" y="26">B*</text>
+    </svg>
+    <figcaption>Inside of the ball, a neighborhood given by \(x\) (shaded) contains a neighborhood given by a nearby vector \(z\) (between the solid lines).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <details class="sol" open>
+    <summary>Show proof of sequential compactness</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Diagonal subsequence</span><span class="work">Let \(C = \{c_1, c_2, \dots\}\) be a dense subset of \(X\). Given a sequence of functionals \(f_n \in B^*\), pick a subsequence that converges at \(c_1\). From it pick a subsequence that converges at \(c_2\), and so on. The diagonal subsequence converges at every point of \(C\). Denote it \(\{f_n\}\) again.</span></li>
+        <li><span class="step">All points</span><span class="work">Since the functionals \(f_n\) are equicontinuous, they converge pointwise on \(X\): \[|f_n(x) - f_m(x)|\]\[\le |f_n(c) - f_m(c)| + 2\|x - c\|\]because \(\|f_n - f_m\| \le 2\). Here we can choose \(c \in C\) to make \(\|x - c\|\) small. So \(\{f_n(x)\}\) is a Cauchy sequence for every \(x \in X\).</span></li>
+        <li><span class="step">Limit</span><span class="work">The pointwise limit \(f\) is a linear functional. Since \(|f_n(x)| \le \|x\|\) for all \(n\), we have \(|f(x)| \le \|x\|\), so \(f \in B^*\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="function-spaces">
+  <h2><span class="marker">5.3 &middot; Examples</span>Bounded sequences of functions</h2>
+
+  <div class="problem">
+    <p>Let \(\{f_n\}\) be a norm-bounded sequence in \(L^p[0, 1]\), \(1 &lt; p &lt; \infty\). Show that it has a weakly convergent subsequence.</p>
+  </div>
+
+  <!-- ADDED: the class notes have this example without an explanation. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>\(L^p[0, 1]\) is the dual of \(L^q[0, 1]\), which is separable. So there is a weak* convergent subsequence. And since these spaces are reflexive, weak* convergence is the same as weak convergence.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that in \(L^1[0, 1]\) the sequence \(f_n = n\chi_{[0, 1/n]}\) does not have a weakly convergent subsequence.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Averages</span><span class="work">If \(f_{n_k} \to f\) weakly, then for every \(g \in L^\infty[0, 1]\) \[n_k\int_0^{1/n_k}g(x)\,dx \to \int_0^1f(x)g(x)\,dx\]We will construct \(g\) for which the left side, the average of \(g\) over \([0, 1/n_k]\), has no limit.</span></li>
+        <!-- ADDED: the details of the construction. The class notes have a sketch of such a function. -->
+        <li><span class="step">Construction</span><span class="work">We may assume that \(n_{k+1} \ge 4n_k\), passing to a subsequence. Let \(g = (-1)^k\) on the interval \((1/n_{k+1}, 1/n_k]\) for each \(k\), and \(g = 0\) elsewhere.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">The interval \((1/n_{k+1}, 1/n_k]\) occupies at least \(3/4\) of \([0, 1/n_k]\). So the average of \(g\) over \([0, 1/n_k]\) is at least \(\frac34 - \frac14 = \frac12\) when \(k\) is even, and at most \(-\frac12\) when \(k\) is odd. There is no limit.</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 180" role="img" aria-label="On the left, graphs of three functions, each of them constant on an interval that starts at 0, with narrower intervals and larger values. On the right, a function that alternates between 1 and -1 on intervals which accumulate at 0">
+      <path class="helper" d="M28 148L206 148"/>
+      <path class="helper" d="M36 156L36 14"/>
+      <rect class="curve-2" x="36" y="118" width="80" height="30"/>
+      <rect class="curve-2" x="36" y="88" width="40" height="60"/>
+      <rect class="box" x="36" y="28" width="20" height="120"/>
+      <path class="helper" d="M236 94L430 94"/>
+      <path class="helper" d="M244 24L244 160"/>
+      <path class="curve" d="M302.7 50L420 50"/>
+      <path class="curve" d="M263.6 138L302.7 138"/>
+      <path class="curve" d="M250.5 50L263.6 50"/>
+      <path class="curve" d="M246.2 138L250.5 138"/>
+      <text class="label-soft" x="196" y="167" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="30" y="167" style="text-anchor:middle">0</text>
+      <text class="label-key" x="66" y="42">f</text>
+      <text class="label-key sub" x="72" y="46">n</text>
+      <text class="label-key" x="360.2" y="41" style="text-anchor:middle">g</text>
+      <text class="label-soft" x="420" y="113" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="235" y="112" style="text-anchor:middle">0</text>
+    </svg>
+    <figcaption>The functions \(f_n\), and a function \(g\) for which the averages over \([0, 1/n_k]\) have no limit.</figcaption>
+  </figure>
+
+  <p>Another way: for every \(a &gt; 0\) and every \(g\) that vanishes on \([0, a]\) we have \(\int_0^1f_ng = 0\) for large \(n\). So, a weak limit \(f\) must be zero on \([a, 1]\) for every \(a &gt; 0\), hence \(f = 0\). But \(g \equiv 1\) shows that \(\int_0^1f = 1\), a contradiction.</p>
+
+    </div>
+  </details>
+
+  <p>There is a workaround: the space \(M[0, 1]\) of signed (or complex) measures with the total variation norm \(\|\mu\| = |\mu|([0, 1])\) is the dual of \(C[0, 1]\), and it contains \(L^1[0, 1]\) as a subspace: \(f\) corresponds to the measure \(f\,dx\). The sequence \(f_n\) converges in the weak* topology of \(M[0, 1]\) to the Dirac measure \(\delta_0\), since \[n\int_0^{1/n}g(x)\,dx \to g(0)\]for every \(g \in C[0, 1]\).</p>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">5.3 &middot; Remarks</span>Sequential compactness and separable quotients</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>For nonseparable \(X\), the ball \(B^*\) may or may not be sequentially weak* compact. It follows from a theorem of Hagler and Johnson (1977) that if \(B^*\) is <strong>not</strong> sequentially weak* compact, then \(X\) has a quotient that is isomorphic to \(c_0\) or \(\ell^2\).</p>
+
+  <p>This is relevant to the separable quotient problem from Section 3.4. If there is an infinite-dimensional Banach space without infinite-dimensional separable quotients, then the unit ball of its dual must be sequentially weak* compact. (According to the preprint mentioned there, the continuum hypothesis implies that such spaces exist.) See Theorem 18 in the survey <a href="https://arxiv.org/abs/1709.09646">On the separable quotient problem for Banach spaces</a> (2017).</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 5.3</p>
+</footer>
+
+</div>
+</body>
+</html>

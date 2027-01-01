@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 3.12, part 2 &mdash; Closed Graph Theorem</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Closed Graph Theorem</h1>
+  <p class="standfirst">Section 3.12, part 2. A linear operator between Banach spaces is bounded if its graph is closed. This gives a convenient way to prove that operators are bounded.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#theorem">Theorem</a>
+  <a href="#proof">Proof</a>
+  <a href="#equivalence">Equivalent forms</a>
+  <a href="#using">Using CGT</a>
+  <a href="#matrices">Matrices</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="theorem">
+  <h2><span class="marker">3.12 &middot; Theorem</span>The statement and its converse</h2>
+
+  <p>The graph of a function \(f\colon X \to Y\) is a subset of \(X \oplus Y\), namely</p>
+
+  \[G_f = \{(x, f(x)) : x \in X\}\]
+
+  <p>When \(X, Y\) are normed spaces, we equip \(X \oplus Y\) with the \(1\)-norm \(\|(x, y)\| = \|x\| + \|y\|\).</p>
+
+  <div class="card">
+    <p class="card-label">Closed Graph Theorem (CGT)</p>
+    <p>If the graph of a linear operator \(T\colon X \to Y\) between Banach spaces \(X, Y\) is a closed set, then \(T\) is bounded. (The converse is true as well.)</p>
+  </div>
+
+  <p>The converse is easy to prove, and does not rely on completeness or linearity.</p>
+
+  <div class="problem">
+    <p>Show that if \(f\colon X \to Y\) is a continuous map between metric spaces, then its graph is closed.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \((x_n, f(x_n)) \to (x, y)\), then \(x_n \to x\) and \(f(x_n) \to y\). By continuity \(f(x_n) \to f(x)\), so \(y = f(x)\).</p>
+
+    </div>
+  </details>
+
+  <h3>Nonlinear counterexample</h3>
+
+  <p>The function \(f(x) = 1/x\) (except \(f(0) = 0\)) is not continuous as a function \(f\colon \mathbb R \to \mathbb R\) but its graph is closed. For example, if \(x_n = \frac1n\), then \(f(x_n) = n\) has no limit in \(\mathbb R\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 208" role="img" aria-label="The graph of 1/x, two branches of a hyperbola, and an isolated point at the origin">
+      <path class="helper" d="M40 104L400 104"/>
+      <path class="helper" d="M220 8L220 200"/>
+      <path class="curve" d="M232.6 12.1L233.3 16.8L234 21.2L234.7 25.4L235.5 29.4L236.3 33.2L237.2 36.8L238.1 40.2L239.1 43.4L240.1 46.5L241.2 49.4L242.3 52.2L243.5 54.8L244.8 57.3L246.1 59.7L247.5 61.9L248.9 64.1L250.5 66.1L252.1 68L253.8 69.8L255.6 71.6L257.5 73.2L259.6 74.8L261.7 76.3L263.9 77.7L266.2 79L268.7 80.3L271.3 81.5L274.1 82.6L277 83.7L280 84.7L283.2 85.7L286.6 86.6L290.1 87.5L293.9 88.4L297.8 89.1L302 89.9L306.4 90.6L311 91.3L315.9 91.9L321 92.6L326.4 93.1L332.1 93.7L338.1 94.2L344.4 94.7L351 95.2L358 95.6L365.4 96.1L373.2 96.5L381.4 96.8L390 97.2"/>
+      <path class="curve" d="M207.4 195.9L206.7 191.2L206 186.8L205.3 182.6L204.5 178.6L203.7 174.8L202.8 171.2L201.9 167.8L200.9 164.6L199.9 161.5L198.8 158.6L197.7 155.8L196.5 153.2L195.2 150.7L193.9 148.3L192.5 146.1L191.1 143.9L189.5 141.9L187.9 140L186.2 138.2L184.4 136.4L182.5 134.8L180.4 133.2L178.3 131.7L176.1 130.3L173.8 129L171.3 127.7L168.7 126.5L165.9 125.4L163 124.3L160 123.3L156.8 122.3L153.4 121.4L149.9 120.5L146.1 119.6L142.2 118.9L138 118.1L133.6 117.4L129 116.7L124.1 116.1L119 115.4L113.6 114.9L107.9 114.3L101.9 113.8L95.6 113.3L89 112.8L82 112.4L74.6 111.9L66.8 111.5L58.6 111.2L50 110.8"/>
+      <circle class="dot" cx="220" cy="104" r="4.2"/>
+    </svg>
+    <figcaption>This graph is a closed set, but the function is not continuous.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>(Real analysis exercise) Prove that if \(f\colon \mathbb R \to \mathbb R\) is locally bounded and has closed graph, then \(f\) is continuous. To what metric spaces does this result generalize?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Subsequence</span><span class="work">Let \(x_n \to x\). Since \(f(x_n)\) are bounded, any subsequence of \(\{x_n\}\) has a further subsequence for which \(f(x_{n_k})\) converges to some \(y\). Then \(y = f(x)\) because the graph is closed.</span></li>
+        <li><span class="step">Same limit</span><span class="work">So, every subsequence has a further subsequence along which \(f(x_{n_k}) \to f(x)\), with the same limit. Hence \(f(x_n) \to f(x)\).</span></li>
+        <!-- ADDED: the class notes only mention compact Y. -->
+        <li><span class="step">Generalization</span><span class="work">The same proof works for \(f\colon X \to Y\) where \(X, Y\) are metric spaces and bounded closed subsets of \(Y\) are compact. When \(Y\) is compact, we do not need to assume that \(f\) is locally bounded.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="proof">
+  <h2><span class="marker">3.12 &middot; Proof</span>Proof of CGT</h2>
+
+  <p>The proof is very short, which makes CGT essentially a corollary of OMT.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Banach space</span><span class="work">The graph \(G_T = \{(x, Tx) : x \in X\}\) is a linear manifold in the Banach space \(X \oplus Y\). Since we assumed \(G_T\) is closed, it inherits completeness, so it is a Banach space.</span></li>
+        <li><span class="step">Projection</span><span class="work">The projection onto the \(X\) component, \(\pi(x, y) = x\), is a bijective linear operator \(G_T \to X\). It is bounded because \[\|\pi(x, y)\| = \|x\| \le \|(x, y)\|\]Hence it is invertible by OMT.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">It follows that \[\|x\| + \|Tx\| = \|(x, Tx)\|\]\[= \|\pi^{-1}(x)\| \le \|\pi^{-1}\|\,\|x\|\]Hence \(\|T\| \le \|\pi^{-1}\|\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>As in OMT, the completeness of the spaces is necessary in CGT: we used it to ensure that \(X \oplus Y\) is complete.</p>
+
+  <div class="problem">
+    <p>Show that the operator \(A\{x_n\} = \{nx_n\}\) on \(c_{00}\) is not bounded but its graph is closed.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>It is not bounded since \(Ae_n = ne_n\). The graphs of \(A\) and \(A^{-1}\) are obtained from each other by switching the components, so one is closed if and only if the other is closed. And since \(A^{-1}\{x_n\} = \{x_n/n\}\) is continuous, its graph is closed.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="equivalence">
+  <h2><span class="marker">3.12 &middot; Remarks</span>Three forms of the same theorem</h2>
+
+  <p>CGT has the same corollary as OMT: the inverse of a bounded bijective operator between Banach spaces is bounded.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(T\colon X \to Y\) be such an operator. The graph of \(T^{-1}\) is \(\{(Tx, x) : x \in X\}\), which is the graph of \(T\) with switched components. So it is closed, and \(T^{-1}\) is bounded by CGT.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that this corollary implies OMT. So all three statements are equivalent.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Quotient</span><span class="work">Let \(T\colon X \to Y\) be a surjective bounded operator between Banach spaces. Then \(T = \widehat T \circ \pi\), where \(\pi\colon X \to X/{\ker T}\) is the quotient map and \(\widehat T\colon X/{\ker T} \to Y\) is bijective.</span></li>
+        <li><span class="step">Bounded</span><span class="work">\(\widehat T\) is bounded. Indeed, for \(\hat x \ne 0\) and \(\epsilon &gt; 0\) we can choose a representative with \(\|x\| \le (1 + \epsilon)\|\hat x\|\). Then \[\|\widehat T\hat x\| = \|Tx\| \le (1 + \epsilon)\|T\|\,\|\hat x\|\]</span></li>
+        <li><span class="step">Open</span><span class="work">By the corollary, \(\widehat T\) has a bounded inverse, so \(\widehat T\) is open. The quotient map \(\pi\) is also open, because it maps the open unit ball onto the open unit ball. Therefore, \(T\) is open.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="using">
+  <h2><span class="marker">3.12 &middot; Method</span>Using CGT</h2>
+
+  <p>To show the graph is closed, we assume that \((x_n, Tx_n) \to (x, y)\) and need to prove that \(y = Tx\). This can be simplified by subtracting \(x\) from \(x_n\), which reduces the problem to the case \(x = 0\).</p>
+
+  <div class="card">
+    <p class="card-label">What to check</p>
+    <p>Assume \(x_n \to 0\) <strong>and</strong> \(Tx_n \to y\); prove \(y = 0\).</p>
+  </div>
+
+  <p>The benefit of CGT is that we get to assume \(\lim Tx_n\) exists.</p>
+
+  <div class="problem">
+    <p>Suppose \(1 \le p \le \infty\) and \(A\) is a lower-triangular infinite matrix such that \(Ax \in \ell^p\) for every \(x \in \ell^p\). Prove that \(A\) is a bounded operator on \(\ell^p\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Components</span><span class="work">The assumption of lower-triangular matrix ensures each entry of \(Ax\) is a finite sum \[(Ax)(i) = \sum_{k=1}^iA_{ik}x(k)\]Therefore, \(x \mapsto (Ax)(i)\) is a bounded linear functional on \(\ell^p\). This, of course, is far from saying that \(x \mapsto Ax\) is a bounded operator on \(\ell^p\).</span></li>
+        <li><span class="step">Closed graph</span><span class="work">Suppose \(x_n \to 0\) in \(\ell^p\) (note: each \(x_n\) is a sequence), and assume \(Ax_n \to y\). We need to prove that \(y = 0\), which can be checked coordinate-wise.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">For every \(i\), \((Ax_n)(i) \to 0\) as \(n \to \infty\), by the continuity of the linear functional \(x \mapsto (Ax)(i)\). So \(y(i) = 0\), the graph is closed, and \(A\) is bounded.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Abstract form of this argument</h3>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>Let \(X, Y\) be Banach spaces, and let \(\mathcal F \subset Y^*\) be some set of linear functionals that separates the points of \(Y\), meaning that \[\bigcap_{f \in \mathcal F}\ker f = \{0\}\]If \(A\colon X \to Y\) is linear and \(f \circ A \in X^*\) for all \(f \in \mathcal F\), then \(A\) is bounded.</p>
+  </div>
+
+  <!-- ADDED: the class notes do not have this proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(x_n \to 0\) and \(Ax_n \to y\), then \(f(y) = \lim f(Ax_n) = 0\) for every \(f \in \mathcal F\). So \(y = 0\).</p>
+
+    </div>
+  </details>
+
+  <!-- CORRECTED: the class notes say "every Banach space we considered", but the quotient of bounded sequences by null sequences is an exception. -->
+  <p>Most Banach spaces that we considered have a <strong>countable</strong> separating family of functionals. (One exception is \(\ell^\infty/c_0\), as we will see in Section 3.13.)</p>
+
+  <div class="problem">
+    <p>Find a countable separating family of functionals on \(L^\infty[0, 1]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(\varphi_k(f) = \int_{I_k}f\), where \(\{I_k\}\) are the dyadic intervals. If \(\varphi_k(f) = 0\) for all \(k\), then the Lebesgue differentiation theorem shows \(f = 0\) a.e.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="matrices">
+  <h2><span class="marker">3.12 &middot; Example</span>More on matrix-defined operators</h2>
+
+  <p>The assumption of lower-triangular structure can be removed.</p>
+
+  <div class="problem">
+    <p>Suppose \(1 \le p \le \infty\) and \(A\) is an infinite matrix such that \(Ax \in \ell^p\) for every \(x \in \ell^p\). Prove that \(A\) is a bounded operator on \(\ell^p\).</p>
+  </div>
+
+  <p>Now \((Ax)(i) = \sum_{k=1}^\infty A_{ik}x(k)\), and the series converges by our assumption. We need to prove that \(x \mapsto (Ax)(i)\) is a bounded functional on \(\ell^p\). CGT does not really help with functionals.</p>
+
+  <div class="card">
+    <p class="card-label">Lemma</p>
+    <p>If \(\sum_{k=1}^\infty x(k)y(k)\) converges for every \(x \in \ell^p\), then \(y \in \ell^q\), where \(\frac1p + \frac1q = 1\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Blocks</span><span class="work">Suppose \(y \notin \ell^q\). Divide \(y\) into finite blocks \(y^1, y^2, \dots\) such that \(\|y^k\|_q &gt; 2^k\). That is, \(y^k = y\chi_{B_k}\), where \(B_1, B_2, \dots\) are consecutive finite intervals in \(\mathbb N\).</span></li>
+        <li><span class="step">Choose</span><span class="work">For each \(k\), by the equality case of H&ouml;lder&rsquo;s inequality there is a sequence \(x^k\) supported on \(B_k\) such that \(\|x^k\|_p = 2^{-k}\) and \[\sum_jx^k(j)y^k(j) = \|x^k\|_p\|y^k\|_q &gt; 1\]</span></li>
+        <li><span class="step">Add up</span><span class="work">The sequence \(x = \sum_kx^k\) is in \(\ell^p\). But \(\sum_jx(j)y(j)\) diverges, because its sum over each of the blocks \(B_k\) is greater than \(1\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Using the lemma, we find that every row of \(A\) is an element of \(\ell^q\), hence the functional \(x \mapsto (Ax)(i)\) is bounded on \(\ell^p\). The rest proceeds as before, using CGT.</p>
+
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 3.12, part 2</p>
+</footer>
+
+</div>
+</body>
+</html>

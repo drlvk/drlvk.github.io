@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; Supplement &mdash; Differentiability of Sobolev functions</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Differentiability of Sobolev functions</h1>
+  <p class="standfirst">Sobolev functions have weak derivatives. Are they differentiable in the usual sense?</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#partial-derivatives">Weak derivatives</a>
+  <a href="#not-differentiable">Example</a>
+  <a href="#large-exponent">Large exponents</a>
+  <a href="#approximate">Approximate derivative</a>
+  <a href="#recent-results">Recent result</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="partial-derivatives">
+  <h2><span class="marker">Beyond the textbook &middot; Introduction</span>Pointwise and weak derivatives</h2>
+
+  <p>Here we focus on 1st order derivatives, and thus on the spaces \(W^{1,p}(\mathbb R^n)\) with \(1 \le p &lt; \infty\).</p>
+
+  <p>If \(n = 1\), then every Sobolev function is absolutely continuous, hence differentiable a.e., and its pointwise derivative agrees with \(f^{[1]}\) a.e.</p>
+
+  <p>In higher dimensions we have the ACL property, and therefore partial derivatives exist a.e. By a Fubini-type argument, the partial derivative with respect to \(x_1\) agrees with \(f^{[1,0,\dots,0]}\) a.e., and the same holds for other variables.</p>
+</section>
+
+<section id="not-differentiable">
+  <h2><span class="marker">Beyond the textbook &middot; Example</span>A Sobolev function without points of continuity</h2>
+
+  <p>However, Sobolev functions are in general <strong>not</strong> differentiable a.e. when \(n &gt; 1\). Recall what this means.</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>A function \(f\) is <strong>differentiable</strong> at \(x \in \mathbb R^n\) if there exists \(v \in \mathbb R^n\) such that \[\lim_{h \to 0}\frac{f(x + h) - f(x) - \langle v, h\rangle}{|h|} = 0\]</p>
+  </div>
+
+  <p>This property clearly implies continuity. And a Sobolev function need not be continuous anywhere at all.</p>
+
+  <div class="problem">
+    <p>Let \(n &gt; 1\). Construct a function \(F \in W^{1,n}(\mathbb R^n)\) such that \(\operatorname{ess\,sup}F = \infty\) on every nonempty open set.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- CORRECTED: the class notes have max(0, -log|x|) to the power 1/3 here. See the comment on the page about Sobolev spaces. -->
+        <li><span class="step">One singularity</span><span class="work">Recall from <a href="mat702-supplement-sobolev-spaces.html#example">the page on Sobolev spaces</a> that the function \[f(x) = \bigl(\max(1, -\log|x|)\bigr)^{1/3} - 1\]is in \(W^{1,n}(\mathbb R^n)\).</span></li>
+        <li><span class="step">Dense singularities</span><span class="work">Take a countable dense set \(\{c_k\} \subset \mathbb R^n\) and define \[F(x) = \sum_{k=1}^\infty2^{-k}f(x - c_k)\]This series converges in \(W^{1,n}(\mathbb R^n)\), because \[\|F\|_{1,n} \le \sum_{k=1}^\infty2^{-k}\|f\|_{1,n} = \|f\|_{1,n}\]</span></li>
+        <li><span class="step">Unbounded</span><span class="work">Every nonempty open set contains some point \(c_k\). Since \(f \ge 0\), we have \(F(x) \ge 2^{-k}f(x - c_k)\), which tends to \(\infty\) as \(x \to c_k\).</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 172" role="img" aria-label="A graph with many thin tall spikes. The largest is in the middle, and smaller spikes are everywhere">
+      <path class="axis" d="M36 150L404 150"/>
+      <path class="curve" d="M50 149.7L50.6 149.7L51.1 149.7L51.4 149.6L51.7 149.6L52.3 149.6L52.8 149.5L53.4 149.5L53.4 149.5L54 149.4L54.5 149.4L55.1 149.3L55.7 149.3L56.2 149.2L56.8 149.2L56.9 149.2L57.4 149.1L57.9 149.1L58.5 149L59.1 149L59.6 148.9L59.6 148.9L60.2 148.8L60.8 148.8L61.3 148.7L61.9 148.7L61.9 148.7L62.5 148.6L63 148.5L63.6 148.4L63.6 148.4L64.1 148.4L64.2 148.3L64.7 148.3L65 148.2L65.3 148.2L65.9 148.1L66.1 148L66.4 147.9L67 147.8L67 147.8L67.2 147.8L67.6 147.7L67.7 147.6L68.1 147.5L68.3 147.5L68.7 147.3L68.7 147.3L69 147.1L69.3 147L69.3 147L69.5 146.8L69.7 146.7L69.8 146.6L69.9 146.5L70 146.4L70.1 146.3L70.1 146.2L70.2 146L70.2 145.9L70.3 145.8L70.3 145.6L70.3 145.5L70.3 145.4L70.3 145.3L70.4 145.2L70.4 145.1L70.4 139.8L70.4 145L70.4 145.1L70.5 145.2L70.5 145.3L70.5 145.4L70.5 145.5L70.5 145.6L70.6 145.7L70.6 145.8L70.7 145.9L70.7 146L70.8 146.1L70.9 146.2L71 146.2L71.1 146.3L71.3 146.4L71.5 146.4L71.5 146.4L71.8 146.5L72.1 146.5L72.1 146.5L72.5 146.4L72.7 146.4L72.7 146.4L73.1 146.4L73.2 146.4L73.8 146.3L73.8 146.3L74.4 146.1L74.7 146.1L74.9 146L75.2 145.9L75.5 145.8L75.8 145.8L76.1 145.7L76.6 145.5L77.2 145.3L77.2 145.3L77.2 145.3L77.8 145.1L78.3 144.9L78.9 144.7L78.9 144.7L79.5 144.5L80 144.2L80.6 144L80.7 144L81.2 143.7L81.2 143.7L81.7 143.5L82.3 143.2L82.9 142.9L83.4 142.6L83.4 142.6L83.9 142.3L84 142.3L84.6 142L85.1 141.6L85.7 141.3L85.7 141.3L86.3 140.9L86.8 140.5L87.4 140.1L87.4 140.1L87.4 140.1L87.9 139.7L88 139.6L88.5 139.2L88.8 138.9L89.1 138.6L89.7 138L89.9 137.8L90.2 137.4L90.8 136.7L90.8 136.7L91 136.4L91.4 135.9L91.5 135.6L91.9 135L91.9 134.9L92.1 134.7L92.5 133.7L92.5 133.7L92.8 132.8L93.1 132.1L93.1 131.9L93.3 131L93.5 130.2L93.6 129.5L93.7 129.3L93.8 128.6L93.9 127.8L93.9 127L94 126.3L94 125.6L94.1 124.9L94.1 124.2L94.1 123.6L94.1 122.9L94.1 122.3L94.2 121.7L94.2 121.1L94.2 89.9L94.2 121.1L94.2 121.7L94.3 122.3L94.3 122.9L94.3 123.6L94.3 124.2L94.3 124.9L94.4 125.6L94.4 126.3L94.5 127L94.5 127.7L94.6 128.5L94.7 129.3L94.8 129.4L94.9 130.1L95.1 130.9L95.3 131.7L95.3 131.9L95.6 132.6L95.9 133.5L95.9 133.5L96.3 134.4L96.5 134.6L96.5 134.8L96.9 135.3L97 135.5L97.4 136.1L97.6 136.3L98.2 137L98.5 137.3L98.7 137.5L99 137.8L99.3 138.1L99.6 138.3L99.9 138.5L100.4 139L101 139.3L101 139.3L101 139.3L101.6 139.7L102.1 140L102.7 140.3L102.7 140.4L103.3 140.6L103.8 140.9L104.4 141L104.5 141L105 141L105 141L105.5 141L106.1 140.9L106.7 140.9L107.2 140.8L107.2 140.8L107.7 140.8L107.8 140.7L108.3 140.7L108.4 140.6L108.9 140.5L109.5 140.4L109.5 140.4L110.1 140.3L110.6 140.1L111.2 140L111.2 140L111.2 139.9L111.8 139.8L112.3 139.6L112.6 139.4L112.9 139.3L113.2 139.2L113.5 139.1L113.7 138.9L114 138.8L114.6 138.5L114.8 138.3L115.2 138.1L115.3 138L115.7 137.7L115.7 137.6L115.9 137.5L116.3 137.1L116.3 137.1L116.6 136.7L116.9 136.4L116.9 136.3L117.1 135.9L117.3 135.5L117.4 135.3L117.5 135.2L117.6 134.9L117.7 134.5L117.7 134.2L117.8 133.9L117.8 133.6L117.9 133.3L117.9 133.1L117.9 132.8L117.9 132.5L117.9 132.3L118 132L118 131.8L118 119L118 131.8L118 132L118.1 132.3L118.1 132.5L118.1 132.8L118.1 133L118.1 133.3L118.2 133.6L118.2 133.9L118.3 134.2L118.3 134.4L118.4 134.7L118.5 135L118.6 135L118.7 135.2L118.9 135.5L119.1 135.7L119.1 135.8L119.4 136L119.4 136L119.7 136.2L119.7 136.2L120.1 136.3L120.3 136.4L120.3 136.4L120.7 136.5L120.8 136.5L121.2 136.5L121.4 136.5L121.4 136.5L122 136.5L122.3 136.5L122.5 136.5L123.1 136.4L123.4 136.4L123.7 136.3L124.2 136.2L124.3 136.2L124.8 136L124.8 136L124.8 136L125.4 135.9L125.9 135.7L126.5 135.5L126.5 135.5L127 135.3L127.1 135.3L127.6 135L128.2 134.8L128.3 134.8L128.8 134.5L128.8 134.5L129.3 134.2L129.9 133.9L130.5 133.6L131 133.3L131 133.3L131.5 133L131.6 132.9L132.2 132.5L132.7 132.1L133.3 131.7L133.3 131.7L133.9 131.2L134.4 130.7L135 130.2L135 130.2L135 130.2L135.2 130L135.6 129.6L136.1 129L136.4 128.7L136.7 128.3L137 127.9L137.3 127.5L137.5 127.2L137.8 126.7L138.1 126.2L138.4 125.7L139 124.5L139.1 124.2L139.5 123.4L139.5 123.1L139.7 122.8L140.1 121.4L140.1 121.4L140.4 120.1L140.7 119.1L140.7 118.8L140.7 118.7L140.9 117.6L141.1 116.3L141.2 115.4L141.3 115.1L141.4 114L141.5 112.8L141.5 111.7L141.6 110.7L141.6 109.6L141.7 108.6L141.7 107.6L141.7 106.6L141.7 105.6L141.7 104.7L141.8 103.8L141.8 102.9L141.8 56L141.8 102.9L141.8 103.8L141.9 104.7L141.9 105.7L141.9 106.6L141.9 107.6L141.9 108.6L142 109.7L142 110.7L142.1 111.8L142.1 112.9L142.2 114L142.3 115.2L142.4 115.5L142.5 116.4L142.7 117.7L142.9 118.9L142.9 119.2L143.2 120.2L143.5 121.6L143.5 121.6L143.9 123L144.1 123.4L144.5 124.5L144.6 124.8L145 125.6L145.2 125.9L145.2 126L145.8 127.1L146.1 127.6L146.3 128L146.9 128.8L146.9 128.8L147.2 129.2L147.4 129.5L147.5 129.6L148 130.3L148.1 130.4L148.6 130.9L148.6 131L148.7 131L149.2 131.6L149.7 132.2L150.3 132.7L150.3 132.7L150.9 133.2L151.4 133.7L151.4 133.7L152 134.2L152 134.2L152.6 134.6L152.6 134.6L153.1 135.1L153.7 135.4L153.7 135.5L153.9 135.6L154.3 135.9L154.8 136.2L155.3 136.6L155.4 136.6L155.4 136.6L156 137L156.5 137.3L156.8 137.4L157.1 137.5L157.7 137.7L157.9 137.8L158.2 137.8L158.5 137.9L158.8 138L158.8 138L159.4 138.1L159.4 138.1L159.5 138.1L159.9 138.1L160.1 138.1L160.5 138.2L160.5 138.2L160.8 138.2L160.8 138.2L161.1 138.2L161.1 138.2L161.3 138.1L161.5 138.1L161.6 138L161.7 138L161.8 138L161.9 137.9L161.9 137.9L162 137.8L162 137.7L162.1 137.7L162.1 137.6L162.1 137.5L162.1 137.5L162.1 137.4L162.2 137.3L162.2 137.3L162.2 133.9L162.2 137.3L162.2 137.4L162.3 137.4L162.3 137.5L162.3 137.6L162.3 137.7L162.3 137.7L162.4 137.8L162.4 137.9L162.5 138L162.5 138.1L162.6 138.2L162.7 138.3L162.8 138.3L162.9 138.4L163.1 138.6L163.3 138.7L163.3 138.7L163.3 138.8L163.6 138.9L163.9 139L163.9 139.1L163.9 139.1L164.3 139.3L164.5 139.3L164.9 139.5L165 139.5L165.6 139.7L166.1 139.9L166.2 139.9L166.5 140L166.7 140.1L167.3 140.2L167.4 140.3L167.6 140.3L167.9 140.4L168.4 140.5L168.8 140.6L169 140.6L169 140.6L169.6 140.7L170.1 140.8L170.1 140.8L170.7 140.9L170.7 140.9L171.3 141L171.8 141L171.9 141L172.4 141L172.4 141L173 141.1L173 141.1L173.5 141.1L174.1 141L174.1 141L174.3 141L174.7 141L175.2 141L175.5 140.9L175.7 140.9L175.8 140.9L176.4 140.7L176.6 140.7L176.9 140.6L177.2 140.5L177.5 140.3L178.1 140L178.2 139.9L178.6 139.5L178.8 139.4L179.2 139L179.2 138.9L179.2 138.9L179.5 138.5L179.8 138L179.8 137.9L179.8 137.8L180 137.3L180.2 136.7L180.3 136.3L180.4 136.2L180.5 135.7L180.6 135.2L180.6 134.7L180.7 134.2L180.7 133.8L180.8 133.3L180.8 132.9L180.8 132.5L180.8 132L180.8 131.6L180.9 131.2L180.9 130.9L180.9 110.9L180.9 130.9L180.9 131.2L181 131.6L181 132L181 132.5L181 132.9L181 133.3L181.1 133.7L181.1 134.2L181.2 134.7L181.2 135.1L181.3 135.6L181.4 136.1L181.5 136.2L181.6 136.6L181.8 137.2L182 137.7L182 137.9L182.3 138.3L182.6 138.7L182.6 138.7L183 139.1L183.2 139.1L183.6 139.4L183.7 139.4L183.7 139.5L184.3 139.7L184.3 139.7L184.6 139.8L184.9 139.8L185.2 139.9L185.4 139.9L186 139.9L186.3 139.9L186.5 139.9L186.6 139.9L187.1 139.9L187.7 139.8L187.7 139.8L187.8 139.8L188.3 139.7L188.8 139.6L189.2 139.5L189.4 139.5L189.4 139.5L190 139.3L190.5 139.2L190.5 139.2L191.1 139L191.7 138.8L191.7 138.8L192.2 138.6L192.8 138.4L192.8 138.4L193 138.3L193.4 138.1L193.9 137.9L194.4 137.6L194.5 137.6L194.5 137.6L195.1 137.3L195.6 137L195.7 137L195.9 136.8L196.2 136.7L196.2 136.7L196.8 136.3L197 136.2L197.3 136L197.6 135.8L197.9 135.6L197.9 135.5L198.5 135.1L198.5 135.1L198.6 135L199 134.7L199.2 134.6L199.6 134.1L199.6 134.1L199.9 133.7L200.2 133.4L200.2 133.4L200.4 133L200.6 132.7L200.7 132.5L200.8 132.5L200.9 132.2L201 132L201 131.7L201.1 131.5L201.1 131.3L201.2 131.1L201.2 130.9L201.2 130.8L201.2 130.6L201.2 130.4L201.3 130.2L201.3 130.1L201.3 121.9L201.3 130L201.3 130.2L201.4 130.4L201.4 130.5L201.4 130.7L201.4 130.8L201.4 131L201.5 131.2L201.5 131.3L201.6 131.5L201.6 131.7L201.7 131.8L201.8 132L201.9 132L202 132.1L202.2 132.3L202.4 132.4L202.4 132.4L202.4 132.4L202.7 132.5L203 132.6L203 132.6L203 132.6L203.4 132.6L203.6 132.6L204 132.6L204.1 132.6L204.7 132.5L205 132.4L205.3 132.3L205.6 132.1L205.8 132L206.4 131.6L206.4 131.6L206.5 131.6L206.7 131.4L207 131.3L207.5 130.9L207.9 130.6L208.1 130.5L208.1 130.5L208.6 130.1L208.7 130L209.2 129.5L209.2 129.5L209.8 129L209.8 129L210.4 128.5L210.9 128L211.5 127.4L211.5 127.4L212.1 126.7L212.1 126.7L212.6 126.1L213.2 125.3L213.2 125.3L213.4 125.1L213.8 124.6L214.3 123.7L214.6 123.3L214.8 122.9L214.9 122.8L215.5 121.8L215.7 121.3L216 120.7L216.1 120.5L216.6 119.4L217.2 117.9L217.3 117.5L217.7 116.1L217.9 115.7L218.3 113.9L218.3 113.9L218.3 113.7L218.6 112.2L218.9 111L218.9 110.6L218.9 110.5L219.1 109L219.3 107.5L219.4 106.3L219.5 106L219.6 104.5L219.7 103.1L219.7 102.4L219.7 101.7L219.8 100.4L219.8 99L219.9 97.8L219.9 96.5L219.9 95.3L219.9 94.1L219.9 92.9L220 91.7L220 90.6L220 32L220 90.6L220 91.7L220.1 92.9L220.1 94.1L220.1 95.3L220.1 96.5L220.1 97.8L220.2 99.1L220.2 100.4L220.3 101.8L220.3 103.2L220.4 104.6L220.5 106.1L220.6 106.4L220.7 107.6L220.9 109.2L221.1 110.8L221.1 111.2L221.4 112.5L221.7 114.2L221.7 114.2L222.1 116L222.3 116.5L222.7 117.9L222.8 118.1L222.8 118.4L223.4 119.8L223.4 119.9L223.7 120.7L224 121.3L224.3 122L224.5 122.6L225.1 123.7L225.4 124.2L225.7 124.7L226.2 125.6L226.8 126.4L226.8 126.4L226.9 126.5L227.3 127.2L227.4 127.2L227.9 128L228.3 128.4L228.5 128.7L228.5 128.7L229.1 129.3L229.6 130L229.6 130L230.2 130.6L230.8 131.1L230.8 131.1L231.3 131.7L231.9 132.2L231.9 132.2L232.5 132.7L233 133.2L233.5 133.7L233.6 133.7L233.6 133.7L234.2 134.2L234.7 134.6L234.8 134.6L235 134.8L235.3 135L235.5 135.2L235.9 135.4L236.1 135.6L236.4 135.8L237 136.2L237 136.3L237.6 136.6L237.7 136.7L238.1 136.9L238.3 137L238.4 137.1L238.7 137.2L238.7 137.2L239 137.3L239.3 137.3L239.3 137.3L239.5 137.4L239.7 137.4L239.8 137.4L239.9 137.4L240 137.4L240.1 137.4L240.1 137.3L240.2 137.3L240.2 137.3L240.3 137.2L240.3 137.2L240.3 137.1L240.3 137.1L240.3 137L240.4 137L240.4 136.9L240.4 134.3L240.4 137L240.4 137L240.5 137.1L240.5 137.1L240.5 137.2L240.5 137.3L240.5 137.3L240.6 137.4L240.6 137.5L240.7 137.6L240.7 137.7L240.8 137.8L240.9 137.9L241 137.9L241 138L241.1 138L241.3 138.2L241.5 138.4L241.5 138.4L241.5 138.4L241.8 138.6L242.1 138.8L242.1 138.8L242.5 139.1L242.7 139.2L243.1 139.4L243.2 139.5L243.8 139.8L243.8 139.8L244.1 139.9L244.4 140.1L244.7 140.2L244.9 140.4L245.5 140.6L245.5 140.6L245.8 140.8L246.1 140.9L246.6 141.1L247 141.3L247.2 141.3L247.2 141.4L247.2 141.4L247.7 141.6L247.8 141.6L248.3 141.8L248.9 142L248.9 142L249 142L249.5 142.2L250 142.4L250.6 142.6L251.2 142.8L251.2 142.8L251.7 142.9L251.7 142.9L252.3 143.1L252.9 143.2L253.4 143.4L253.9 143.5L254 143.5L254 143.5L254.2 143.5L254.6 143.6L255.1 143.7L255.2 143.7L255.7 143.8L255.7 143.8L256.3 143.8L256.8 143.9L257.1 143.9L257.4 143.9L257.4 143.9L258 143.8L258.2 143.6L258.5 143.4L258.8 143.2L259.1 143L259.7 142.6L259.7 142.5L259.8 142.4L260.2 142L260.4 141.9L260.8 141.4L260.8 141.4L261.1 140.9L261.4 140.5L261.4 140.4L261.6 140L261.8 139.5L261.9 139.4L261.9 139.2L262 139.1L262.1 138.7L262.2 138.3L262.2 137.9L262.3 137.5L262.3 137.2L262.4 136.8L262.4 136.4L262.4 136.1L262.4 135.8L262.4 135.5L262.5 135.1L262.5 134.8L262.5 118.9L262.5 134.8L262.5 135.1L262.6 135.5L262.6 135.8L262.6 136.1L262.6 136.4L262.6 136.8L262.7 137.1L262.7 137.5L262.8 137.9L262.8 138.1L262.8 138.3L262.9 138.7L263 139.1L263.1 139.1L263.2 139.5L263.4 139.9L263.6 140.4L263.6 140.5L263.9 140.8L264.2 141.1L264.2 141.2L264.2 141.2L264.6 141.5L264.8 141.6L265.2 141.8L265.3 141.9L265.9 142.1L266.5 142.3L266.8 142.3L267 142.4L267.4 142.4L267.6 142.5L267.7 142.5L267.9 142.5L268.2 142.5L268.7 142.5L269.3 142.6L269.3 142.6L269.9 142.6L270.4 142.5L270.4 142.5L271 142.5L271 142.5L271.5 142.5L271.6 142.5L272.1 142.4L272.7 142.3L272.7 142.3L273.3 142.2L273.3 142.2L273.8 142.1L273.9 142.1L274.4 142L274.4 142L274.6 142L275 141.9L275.5 141.8L275.8 141.7L276 141.7L276.1 141.7L276.7 141.5L276.9 141.4L277.2 141.3L277.8 141.2L278.4 141L278.5 140.9L278.9 140.7L279.1 140.7L279.5 140.5L279.5 140.5L279.5 140.4L279.8 140.3L280.1 140.1L280.1 140.1L280.1 140.1L280.3 139.9L280.5 139.8L280.6 139.7L280.7 139.7L280.8 139.5L280.9 139.4L280.9 139.3L281 139.2L281 139.1L281.1 139L281.1 138.9L281.1 138.8L281.1 138.7L281.1 138.6L281.2 138.5L281.2 138.4L281.2 134.3L281.2 138.4L281.2 138.5L281.3 138.6L281.3 138.7L281.3 138.7L281.3 138.8L281.3 138.9L281.4 139L281.4 139.1L281.5 139.2L281.5 139.3L281.6 139.3L281.7 139.4L281.8 139.4L281.9 139.5L282.1 139.6L282.3 139.7L282.3 139.7L282.6 139.7L282.6 139.7L282.9 139.8L282.9 139.8L283.2 139.8L283.3 139.8L283.5 139.8L283.9 139.8L284 139.8L284 139.8L284.6 139.7L284.6 139.7L284.6 139.7L285.2 139.7L285.5 139.6L285.7 139.6L286.3 139.5L286.6 139.4L286.9 139.3L287.4 139.1L288 138.8L288 138.8L288.1 138.8L288.6 138.6L289.1 138.3L289.5 138.1L289.7 138L289.7 138L290.3 137.7L290.8 137.4L290.8 137.3L291.4 137L291.4 137L292 136.7L292 136.7L292.5 136.3L293.1 135.9L293.1 135.9L293.7 135.5L294.2 135L294.3 135L294.7 134.6L294.8 134.5L294.8 134.5L295.3 134.1L295.4 134L295.9 133.5L296.2 133.2L296.5 132.9L297.1 132.2L297.3 131.9L297.6 131.5L298.2 130.7L298.2 130.6L298.4 130.3L298.8 129.7L298.9 129.5L299.3 128.6L299.5 128.3L299.9 127.2L299.9 127.2L300.2 126.1L300.5 125.3L300.5 125L300.7 124L300.9 123L301 122.3L301.1 122.1L301.2 121.2L301.3 120.2L301.3 119.4L301.4 118.5L301.4 117.6L301.5 116.8L301.5 116L301.5 115.2L301.5 114.4L301.5 113.7L301.6 112.9L301.6 112.2L301.6 74.7L301.6 112.2L301.6 112.9L301.7 113.7L301.7 114.4L301.7 115.2L301.7 116L301.7 116.8L301.8 117.6L301.8 118.5L301.9 119.3L301.9 120.2L302 121.1L302.1 122L302.2 122.3L302.3 123L302.5 124L302.7 124.9L302.7 125L302.7 125.2L303 126L303.3 127.1L303.3 127.1L303.7 128.2L303.9 128.5L303.9 128.7L304.3 129.4L304.4 129.6L305 130.5L305.3 131L305.6 131.3L305.9 131.7L306.1 132L306.4 132.3L306.7 132.6L307 132.9L307.3 133.2L307.8 133.7L308.2 134L308.4 134.1L308.4 134.2L308.4 134.2L309 134.6L309.5 135L310.1 135.4L310.1 135.4L310.7 135.7L311.2 136L311.8 136.3L311.9 136.4L312.4 136.6L312.4 136.6L312.9 136.9L313.5 137.2L314.1 137.4L314.6 137.6L314.6 137.6L315.1 137.8L315.2 137.8L315.7 138L315.8 138L316.3 138.2L316.4 138.2L316.9 138.4L316.9 138.4L317.5 138.6L318 138.7L318.6 138.8L318.6 138.8L318.6 138.8L319.2 138.9L319.7 139L320 139.1L320.3 139.1L320.9 139.2L321.1 139.2L321.4 139.2L322 139.2L322.2 139.2L322.6 139.2L322.7 139.2L323.1 139.1L323.1 139.1L323.3 139.1L323.7 138.9L323.7 138.9L324 138.8L324 138.8L324.3 138.6L324.3 138.6L324.5 138.4L324.7 138.2L324.8 138L324.9 138L325 137.8L325.1 137.5L325.1 137.3L325.2 137.1L325.2 136.9L325.3 136.7L325.3 136.4L325.3 136.2L325.3 136L325.3 135.8L325.4 135.6L325.4 135.4L325.4 125.2L325.4 135.4L325.4 135.6L325.5 135.8L325.5 136L325.5 136.2L325.5 136.4L325.5 136.7L325.6 136.9L325.6 137.1L325.7 137.4L325.7 137.6L325.8 137.9L325.9 138.2L326 138.2L326.1 138.4L326.3 138.7L326.5 139L326.5 139.1L326.8 139.3L326.8 139.4L327.1 139.7L327.1 139.7L327.5 140L327.7 140.1L327.7 140.2L328.1 140.4L328.2 140.5L328.6 140.7L328.8 140.8L328.8 140.8L329.4 141L329.7 141.2L329.9 141.3L330.5 141.5L330.8 141.6L331.1 141.6L331.6 141.8L332.2 142L332.2 142L332.2 142L332.8 142.1L333.3 142.2L333.9 142.3L333.9 142.3L334.5 142.4L335 142.5L335.1 142.5L335.6 142.6L335.7 142.6L336.2 142.7L336.2 142.7L336.7 142.7L337.3 142.7L337.9 142.8L338.4 142.8L338.4 142.8L338.9 142.8L339 142.8L339.6 142.7L340.1 142.5L340.7 142.3L340.7 142.3L341.3 142L341.8 141.8L342.4 141.5L342.4 141.5L342.4 141.4L342.6 141.4L343 141.2L343.5 140.8L343.8 140.6L344.1 140.5L344.4 140.2L344.7 140L344.9 139.8L345.2 139.6L345.8 139L346.4 138.4L346.5 138.2L346.9 137.7L346.9 137.6L347.1 137.4L347.5 136.6L347.5 136.6L347.8 135.9L348.1 135.3L348.1 135.2L348.1 135.1L348.3 134.5L348.5 133.8L348.6 133.3L348.7 133.1L348.8 132.5L348.9 131.9L348.9 131.3L349 130.7L349 130.1L349.1 129.6L349.1 129.1L349.1 128.5L349.1 128L349.1 127.5L349.2 127L349.2 126.5L349.2 101.6L349.2 126.5L349.2 127L349.3 127.5L349.3 128L349.3 128.5L349.3 129.1L349.3 129.6L349.4 130.2L349.4 130.7L349.5 131.3L349.5 131.9L349.6 132.5L349.7 133.1L349.8 133.3L349.9 133.8L350.1 134.5L350.3 135.1L350.3 135.3L350.6 135.8L350.9 136.6L350.9 136.6L351.3 137.3L351.5 137.5L351.9 138.1L352 138.3L352.4 138.7L352.6 138.9L352.6 138.9L353.2 139.5L353.5 139.7L353.7 139.9L354.3 140.4L354.6 140.6L354.9 140.8L355.4 141.1L355.5 141.2L356 141.5L356 141.5L356.1 141.5L356.6 141.8L357.1 142.1L357.7 142.3L357.7 142.4L358.3 142.6L358.8 142.8L358.8 142.8L359.4 143.1L360 143.3L360 143.3L360.5 143.5L361.1 143.6L361.1 143.7L361.7 143.8L362.2 144L362.7 144.1L362.8 144.1L362.8 144.1L363.4 144.3L363.9 144.4L364.2 144.5L364.5 144.5L365.1 144.6L365.3 144.7L365.6 144.7L366.2 144.8L366.2 144.8L366.2 144.8L366.8 144.8L366.9 144.8L367.3 144.8L367.5 144.8L367.9 144.7L367.9 144.7L368.2 144.7L368.2 144.7L368.5 144.6L368.5 144.6L368.7 144.5L368.9 144.4L369 144.3L369.1 144.2L369.2 144.1L369.3 144L369.3 143.9L369.4 143.7L369.4 143.6L369.5 143.5L369.5 143.3L369.5 143.2L369.5 143.1L369.5 142.9L369.6 142.8L369.6 142.7L369.6 136.2L369.6 142.7L369.6 142.8L369.7 143L369.7 143.1L369.7 143.3L369.7 143.4L369.7 143.6L369.8 143.7L369.8 143.9L369.9 144L369.9 144.2L370 144.4L370.1 144.6L370.2 144.7L370.3 144.8L370.5 145.1L370.7 145.3L370.7 145.4L370.7 145.4L371 145.6L371.3 146L371.3 146L371.7 146.3L371.9 146.4L372.3 146.7L372.4 146.8L373 147.2L373.6 147.4L373.9 147.5L374.1 147.6L374.7 147.7L375 147.8L375.3 147.8L375.8 147.9L376.2 148L376.4 148L376.4 148L377 148.1L377.5 148.2L378.1 148.3L378.1 148.3L378.7 148.4L379.2 148.5L379.3 148.5L379.8 148.6L380.4 148.6L380.4 148.6L380.9 148.7L381.5 148.8L382.1 148.8L382.6 148.9L383.1 149L383.2 149L383.8 149L384.3 149.1L384.9 149.2L385.5 149.2L386 149.3L386.6 149.3L386.6 149.3L387.2 149.4L387.7 149.5L388.3 149.5L388.9 149.6L389.4 149.6L390 149.7"/>
+    </svg>
+    <figcaption>Some of the terms of the sum. In fact every spike is infinitely tall, and the spikes are everywhere.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>So \(F\) is not continuous at any point, even if we change it on a null set. Since \(f\) has compact support, \(F\) is also in \(W^{1,p}(\mathbb R^n)\) for \(1 \le p &lt; n\).</p>
+</section>
+
+<section id="large-exponent">
+  <h2><span class="marker">Beyond the textbook &middot; Theorem</span>Differentiability for large exponents</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If \(p &gt; n\), then every function in \(W^{1,p}(\mathbb R^n)\) is differentiable a.e., and its pointwise derivative is the weak derivative.</p>
+  </div>
+
+  <p>Having continuity helps.</p>
+
+  <!-- ADDED: the class notes state this theorem without a proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Local estimate</span><span class="work">The proof of the Morrey&ndash;Sobolev embedding has a local form: if \(|h| = r\) and \(B\) is the ball with center \(x\) and radius \(2r\), then \[|g(x + h) - g(x)|\]\[\le Cr\Bigl(\frac1{\mathcal L^n(B)}\int_B|\nabla g|^p\Bigr)^{1/p}\]where \(C\) depends only on \(n\) and \(p\).</span></li>
+        <li><span class="step">Lebesgue points</span><span class="work">By the Lebesgue differentiation theorem, for almost every \(x\) \[\frac1{\mathcal L^n(B)}\int_B|\nabla f(y) - \nabla f(x)|^p\,dy \to 0\]as \(r \to 0\). Here \(\nabla f\) is the weak gradient.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">For such \(x\), let \(v = \nabla f(x)\) and apply the local estimate to the function \[g(y) = f(y) - \langle v, y\rangle\]Since \(\nabla g(y) = \nabla f(y) - \nabla f(x)\), it follows that \[\frac{|f(x + h) - f(x) - \langle v, h\rangle|}{|h|} \to 0\]as \(h \to 0\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="approximate">
+  <h2><span class="marker">Beyond the textbook &middot; Definition</span>Approximate differentiability</h2>
+
+  <p>There is a weaker notion of continuity and differentiability, which works for all \(W^{1,p}\) functions. It is based on the <strong>approximate limit</strong>.</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>\[\operatorname*{ap\,lim}_{y \to x}f(y) = L\]means that for every \(\epsilon &gt; 0\), the set \(A = \{|f - L| \ge \epsilon\}\) has zero density at \(x\): \[\lim_{r \to 0}\frac{\mathcal L^n(A \cap B(x, r))}{\mathcal L^n(B(x, r))} = 0\]where \(\mathcal L^n\) is the Lebesgue measure and \(B(x, r)\) is the ball with center \(x\) and radius \(r\).</p>
+  </div>
+
+  <p>Replacing limits with approximate limits, we get <strong>approximate continuity</strong> and <strong>approximate differentiability</strong>. The approximate limit and the approximate derivative are unique if they exist.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Any Sobolev function \(f \in W^{1,p}(\mathbb R^n)\) is approximately differentiable (hence approximately continuous) a.e. The approximate derivative is equal to the weak derivative a.e.</p>
+  </div>
+
+  <div class="problem">
+    <p>How does this work for functions like \(F\) above? Show directly that \(F\) is approximately continuous a.e.</p>
+  </div>
+
+  <!-- ADDED: the class notes ask this question without an answer. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Small balls</span><span class="work">The idea is that most of the spikes are extremely thin. Let \(B_k\) be the ball with center \(c_k\) and radius \[\rho_k = \exp\bigl(-(1 + 2^k/k^2)^3\bigr)\]Outside of \(B_k\) we have \(2^{-k}f(x - c_k) \le 1/k^2\).</span></li>
+        <li><span class="step">Good points</span><span class="work">Since \(\sum\rho_k^{n/2} &lt; \infty\), the Borel&ndash;Cantelli lemma implies that almost every \(x\) is contained in only finitely many of the larger balls \(B(c_k, \sqrt{\rho_k})\). Let \(x\) be such a point, different from all \(c_k\). Then there is \(N\) such that \(|x - c_k| \ge \sqrt{\rho_k}\) for all \(k &gt; N\).</span></li>
+        <li><span class="step">Zero density</span><span class="work">Let \(E\) be the union of \(B_k\) over all \(k &gt; N\). If such a ball meets \(B(x, r)\), then \(\sqrt{\rho_k} &lt; r + \rho_k\). Since \(\rho_k &lt; 1/4\), this implies \(\sqrt{\rho_k} &lt; 2r\), hence \(\rho_k/r &lt; 2\sqrt{\rho_k}\). So, the part of \(B(x, r)\) covered by \(E\) is at most \[\sum\bigl(2\sqrt{\rho_k}\bigr)^n\]where the sum is over all \(k &gt; N\) such that \(\sqrt{\rho_k} &lt; 2r\). This tends to \(0\) as \(r \to 0\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Given \(\epsilon &gt; 0\), make \(N\) larger so that \(\sum_{k &gt; N}1/k^2 &lt; \epsilon/3\). The sum of the first \(N\) terms of \(F\) is continuous at \(x\). When \(y \notin E\), the sum of other terms is less than \(\epsilon/3\) at both \(x\) and \(y\). Therefore, \(|F(y) - F(x)| &lt; \epsilon\) for all \(y \notin E\) that are sufficiently close to \(x\). And \(E\) has zero density at \(x\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">Beyond the textbook &middot; Remarks</span>Recent result: tangents of Sobolev images</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>Differentiability is related to the existence of tangents. Suppose \(f\) is a continuous map of class \(W^{1,p}\) from the cube \([0, 1]^n\) to a Euclidean space, where \(p &gt; n\). It is differentiable a.e., but the image \(f([0, 1]^n)\) can overlap itself in a complicated way: some of its points have many preimages, perhaps infinitely many. Does the image still have a tangent at most of its points?</p>
+
+  <p>In <a href="https://arxiv.org/abs/2601.22473">Tangents to Lipschitz and Sobolev images</a> (January 2026), M. Badger, J. Krandel, and V. Vellis proved that it does: at almost every point of the image, with respect to the \(n\)-dimensional Hausdorff measure, the tangent set exists and is unique.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Supplement</p>
+</footer>
+
+</div>
+</body>
+</html>

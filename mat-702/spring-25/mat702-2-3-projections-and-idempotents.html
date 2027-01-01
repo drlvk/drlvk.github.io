@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 2.3 &mdash; Projections and idempotents</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Projections and idempotents</h1>
+  <p class="standfirst">Section 2.3. Idempotent operators, and projections among them. How to split an operator into blocks, and what it means when some of the blocks are zero.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#blocks">Blocks</a>
+  <a href="#idempotents">Idempotents</a>
+  <a href="#projections">Projections</a>
+  <a href="#decomposition">Decomposition</a>
+  <a href="#invariant">Invariant subspaces</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="blocks">
+  <h2><span class="marker">2.3 &middot; Motivation</span>Operators made of blocks</h2>
+
+  <p>In Chapter 1 we decomposed Hilbert spaces into orthogonal subspaces. Here we apply this idea to decompose linear operators, with the same purpose: recognize an operator as being built out of smaller (simpler?) blocks.</p>
+
+  <p>The concept of a block matrix is a useful guide. Block matrices are multiplied in the same way as matrices of numbers:</p>
+
+  \[\left(\begin{array}{c|c}A &amp; B\\ \hline C &amp; D\end{array}\right)\left(\begin{array}{c|c}E &amp; F\\ \hline G &amp; H\end{array}\right)\]
+
+  \[= \left(\begin{array}{c|c}AE + BG &amp; AF + BH\\ \hline CE + DG &amp; CF + DH\end{array}\right)\]
+</section>
+
+<section id="idempotents">
+  <h2><span class="marker">2.3 &middot; Definition</span>Idempotent operators</h2>
+
+  <p>The space \(\mathcal B(\mathcal H)\) is a <strong>ring</strong> with respect to addition and composition. Its neutral elements are \(0\) (the zero operator) and \(I\) (the identity). It also has scalar multiplication, so it is an algebra.</p>
+
+  <div class="card">
+    <p class="card-label">Idempotent operator</p>
+    <p>An operator \(E\) is <strong>idempotent</strong> if \(E^2 = E\).</p>
+  </div>
+
+  <p><strong>Intuition:</strong> a &ldquo;forgetful&rdquo; operation, like projection (forget the \(y\)-coordinate, for example).</p>
+
+  <div class="problem">
+    <p><strong>Warm-up:</strong> in a ring with unity element \(I\), if \(A^2 = A\), then \((I - A)^2 = I - A\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Expand</span><span class="work">\[(I-A)(I-A) = I - A - A + A^2\]\[= I - A\]</span></li>
+        <li><span class="step">Example</span><span class="work">If \(A\) forgets \(z\), then \(I - A\) forgets \(x\) and \(y\): \[A\begin{pmatrix}x\\ y\\ z\end{pmatrix} = \begin{pmatrix}x\\ y\\ 0\end{pmatrix}\]\[(I-A)\begin{pmatrix}x\\ y\\ z\end{pmatrix} = \begin{pmatrix}0\\ 0\\ z\end{pmatrix}\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p><strong>Geometric meaning</strong> for a linear operator: it is the identity on its range (and only there). Visualize it as a &ldquo;skew projection&rdquo; along the kernel.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 190" role="img" aria-label="The horizontal line ran E and the slanted line ker E cross at the origin. A vector x is the sum of E x, which lies on ran E, and I minus E applied to x, which lies on ker E. A dashed line from x to E x is parallel to ker E">
+      <path class="helper" d="M30 142L440 142"/>
+      <path class="helper" d="M140.6 174.7L281.1 18.6"/>
+      <path class="curve-2" d="M359.6 64.7L290 142"/>
+      <path class="helper" d="M359.6 64.7L239.6 64.7"/>
+      <path class="axis" d="M170 142L284 142"/>
+      <path class="mark" d="M290 142L281 146L281 138z"/>
+      <path class="axis" d="M170 142L235.6 69.2"/>
+      <path class="mark" d="M239.6 64.7L236.5 74.1L230.6 68.7z"/>
+      <path class="axis" d="M170 142L354 67"/>
+      <path class="mark" d="M359.6 64.7L352.8 71.8L349.7 64.4z"/>
+      <circle class="dot" cx="170" cy="142" r="3.2"/>
+      <text class="label-key" x="368.6" y="66.7">x</text>
+      <text class="label-key" x="292" y="161" style="text-anchor:middle">Ex</text>
+      <text class="label-key" x="229.6" y="66.7" style="text-anchor:end">x − Ex</text>
+      <text class="label" x="404" y="160">ran E</text>
+      <text class="label" x="291.1" y="26.6">ker E</text>
+    </svg>
+    <figcaption>A skew projection: \(E\) moves every point along the kernel until it reaches the range.</figcaption>
+  </figure>
+
+  <p>For example, \((x, y) \mapsto (x - y, 0)\) is a skew projection of \(\mathbb R^2\) onto the \(x\)-axis along the line \(y = x\). Its matrix is</p>
+
+  \[A = \begin{pmatrix}1 &amp; -1\\ 0 &amp; 0\end{pmatrix}, \quad \|A\| = \sqrt2\]
+
+  <h3>Some questions to consider</h3>
+
+  <div class="problem">
+    <p><strong>1.</strong> Can an idempotent have arbitrarily large norm?</p>
+  </div>
+
+  <!-- ADDED: the example with c. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes, if the angle between range and kernel is small. For example, \[A = \begin{pmatrix}1 &amp; -c\\ 0 &amp; 0\end{pmatrix}, \quad \|A\| = \sqrt{1 + c^2}\]Here the kernel is the line \(x = cy\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> How small can the norm of an idempotent be?</p>
+  </div>
+
+  <!-- ADDED: the reason. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>It is either \(0\) or at least \(1\), because \(\|E\| = \|E^2\| \le \|E\|^2\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> Is the adjoint of an idempotent also an idempotent?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes: \((E^*)^2 = (E^2)^* = E^*\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>4.</strong> Is a linear combination of idempotents an idempotent?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Not in general. Even for a multiple of one idempotent \(E \ne 0\) we have \((cE)^2 = c^2E\), which is equal to \(cE\) only if \(c = 0\) or \(c = 1\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> What about compositions?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Commuting</span><span class="work">Yes if \(AB = BA\), because then \[ABAB = AABB = AB\]</span></li>
+        <!-- ADDED: the class notes say "probably not", without an example. -->
+        <li><span class="step">In general</span><span class="work">No. For example, \[A = \begin{pmatrix}1 &amp; 0\\ 0 &amp; 0\end{pmatrix}, \quad B = \frac12\begin{pmatrix}1 &amp; 1\\ 1 &amp; 1\end{pmatrix}\]Then \((AB)^2 = \frac12AB \ne AB\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Important properties</h3>
+
+  <ol>
+    <li>The norm of an idempotent is either \(0\) or \(\ge 1\).</li>
+    <li>The range of an idempotent \(E\) is closed, because \(\operatorname{ran} E = \ker(I - E)\).</li>
+    <li>We can write any \(x \in \mathcal H\) as the sum of \(y \in \operatorname{ran} E\) and \(z \in \ker E\), in a unique way.</li>
+    <li>An idempotent is determined by its range and kernel.</li>
+  </ol>
+
+  <div class="problem">
+    <p>Prove properties (3) and (4). Is the decomposition in (3) orthogonal?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Existence</span><span class="work">\(y = Ex\) and \(z = x - Ex\).</span></li>
+        <li><span class="step">Uniqueness</span><span class="work">\(\operatorname{ran} E \cap \ker E = \{0\}\), because \(E\) is the identity on its range.</span></li>
+        <li><span class="step">Determined</span><span class="work">Given the range and the kernel, every \(x\) has a unique decomposition \(x = x' + x''\) with \(x' \in \operatorname{ran} E\) and \(x'' \in \ker E\). Then \(Ex = x'\).</span></li>
+        <li><span class="step">Orthogonal?</span><span class="work">Not in general, as the picture shows. We will consider the orthogonal case next.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>From two subspaces to an idempotent</h3>
+
+  <div class="problem">
+    <p>Can we construct an idempotent, given two subspaces \(\mathcal M, \mathcal N\) with trivial intersection which span \(\mathcal H\), that is, \(\mathcal M + \mathcal N = \mathcal H\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Definition</span><span class="work">For every \(x \in \mathcal H\) there are unique \(m \in \mathcal M\) and \(n \in \mathcal N\) such that \(m + n = x\). So, let \(Ex = m\).</span></li>
+        <li><span class="step">Bounded?</span><span class="work">But is this operator bounded? We cannot prove this yet.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="projections">
+  <h2><span class="marker">2.3 &middot; Theorem</span>Projections</h2>
+
+  <p>The following properties of an idempotent \(E\) are equivalent:</p>
+
+  <ol>
+    <li>\(E\) is self-adjoint;</li>
+    <li>\(\operatorname{ran} E \perp \ker E\);</li>
+    <li>\(\|E\| \le 1\) (so, it is \(1\) unless \(E = 0\)).</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-label">Projection</p>
+    <p>Such an idempotent is called a <strong>projection</strong>. In other words, \(P\) is a projection if and only if \[P^2 = P = P^*\]</p>
+  </div>
+
+  <p>Some books call them orthogonal projections, and use &ldquo;projection&rdquo; as a synonym of &ldquo;idempotent&rdquo;.</p>
+
+  <div class="problem">
+    <p>Prove that the three properties are equivalent.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">(1) &rArr; (2)</span><span class="work">Recall that \(\ker A = (\operatorname{ran} A^*)^\perp\) for any operator \(A\).</span></li>
+        <!-- ADDED: the class notes refer to the formula for the kernel in both directions. -->
+        <li><span class="step">(2) &rArr; (1)</span><span class="work">For all \(x, y\), write \(y = Ey + (y - Ey)\), where \(y - Ey \in \ker E\). Then \[\langle Ex, y\rangle = \langle Ex, Ey\rangle\]In the same way, \(\langle x, Ey\rangle = \langle Ex, Ey\rangle\).</span></li>
+        <li><span class="step">(2) &rArr; (3)</span><span class="work">Apply \(E\) to the sum of \(y \in \operatorname{ran} E\) and \(z \in \ker E\). The result is \(y\), and \[\|y\|^2 \le \|y\|^2 + \|z\|^2 = \|y + z\|^2\]</span></li>
+        <!-- CORRECTED: the factor of 2 is missing in the class notes. -->
+        <li><span class="step">(3) &rArr; (2)</span><span class="work">Property (3) says that \(\|y + tz\| \ge \|y\|\) for all \(t \in \mathbb R\). So \[2t\operatorname{Re}\langle y, z\rangle + t^2\|z\|^2 \ge 0 \quad \forall t\]Hence \(\operatorname{Re}\langle y, z\rangle = 0\). Using \(iz\) instead of \(z\), we get \(\langle y, z\rangle = 0\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>Note that a projection is determined by its range. The projection with range \(\mathcal M\) is precisely what we called \(P_{\mathcal M}\) previously.</p>
+
+  <h3>The metric space of subspaces</h3>
+
+  <p>So there is a bijection between the set of linear subspaces of \(\mathcal H\) and the set of projections in \(\mathcal B(\mathcal H)\). This bijection makes the set of all linear subspaces a metric space, with the metric</p>
+
+  \[d(\mathcal M, \mathcal N) = \|P_{\mathcal M} - P_{\mathcal N}\|\]
+
+  <p>See also: Grassmannian.</p>
+
+  <div class="problem">
+    <p>What does this have to do with the angle between subspaces? Consider lines in \(\mathbb R^2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Projections</span><span class="work">The projection onto the line at angle \(\theta\) to the \(x\)-axis is \[\begin{pmatrix}\cos^2\theta &amp; \cos\theta\sin\theta\\ \cos\theta\sin\theta &amp; \sin^2\theta\end{pmatrix}\]</span></li>
+        <li><span class="step">Examples</span><span class="work">For \(\theta = 0\) and \(\theta = \frac\pi2\): \[\begin{pmatrix}1 &amp; 0\\ 0 &amp; 0\end{pmatrix}, \quad \begin{pmatrix}0 &amp; 0\\ 0 &amp; 1\end{pmatrix}\]For \(\theta = \pm\frac\pi4\): \[\frac12\begin{pmatrix}1 &amp; \pm1\\ \pm1 &amp; 1\end{pmatrix}\]</span></li>
+        <!-- ADDED: the class notes have only the matrices. -->
+        <li><span class="step">Distance</span><span class="work">The difference of the projections onto two lines is a symmetric matrix with trace 0. If the angle between the lines is \(\theta\), its determinant is \(-\sin^2\theta\). So its eigenvalues are \(\pm\sin\theta\), and the distance between the lines is \(\sin\theta\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What is the diameter of this space, \(\sup_{\mathcal M, \mathcal N}\|P_{\mathcal M} - P_{\mathcal N}\|\)? It is clearly at most 2. Is it 1?</p>
+  </div>
+
+  <!-- ADDED: the class notes ask this question but do not answer it. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Split</span><span class="work">Yes. Let \(P, Q\) be two projections, and \(P^\perp = I - P\), \(Q^\perp = I - Q\). Then \[P - Q = PQ^\perp - P^\perp Q\]</span></li>
+        <li><span class="step">Estimate</span><span class="work">The ranges of \(P\) and \(P^\perp\) are orthogonal, so \[\|(P - Q)x\|^2\]\[= \|PQ^\perp x\|^2 + \|P^\perp Qx\|^2\]\[\le \|Q^\perp x\|^2 + \|Qx\|^2 = \|x\|^2\]</span></li>
+        <li><span class="step">Attained</span><span class="work">The distance between \(\{0\}\) and \(\mathcal H\) is 1, and so is the distance between two orthogonal lines.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="decomposition">
+  <h2><span class="marker">2.3 &middot; Definition</span>Decomposition of operators</h2>
+
+  <p>Let \(P\) be a projection in \(\mathcal H\), and write \(P^\perp = I - P\) for its &ldquo;complementary&rdquo; projection. For any \(A \in \mathcal B(\mathcal H)\) we have</p>
+
+  \[A = (P + P^\perp)A(P + P^\perp)\]
+
+  \[= PAP + PAP^\perp + P^\perp AP + P^\perp AP^\perp\]
+
+  <p>This is the sum of four &ldquo;smaller&rdquo; operators; the decomposition can be represented by a \(2 \times 2\) block matrix</p>
+
+  \[\left(\begin{array}{c|c}PAP &amp; PAP^\perp\\ \hline P^\perp AP &amp; P^\perp AP^\perp\end{array}\right)\]
+
+  <p>These matrices are multiplied as block matrices, because \(PP^\perp\) and \(P^\perp P\) are both \(0\). If some of the blocks are zero, we found something interesting about this operator.</p>
+
+  <div class="card">
+    <p class="card-label">Invariant and reducing subspaces</p>
+    <ul class="keys">
+      <li>\(\mathcal M\) is an <strong>invariant subspace</strong> for \(A\) if \(A\mathcal M \subseteq \mathcal M\).</li>
+      <li>\(\mathcal M\) is a <strong>reducing subspace</strong> for \(A\) if both \(\mathcal M\) and \(\mathcal M^\perp\) are invariant.</li>
+    </ul>
+  </div>
+
+  <p>In terms of \(P\), the projection onto \(\mathcal M\):</p>
+
+  <ul>
+    <li>\(\mathcal M\) is invariant if and only if \(PAP = AP\), or equivalently, \(P^\perp AP = 0\): \[A = \left(\begin{array}{c|c}* &amp; *\\ \hline 0 &amp; *\end{array}\right)\]</li>
+    <li>\(\mathcal M\) is reducing if and only if \(PA = AP\), or equivalently, \(P^\perp AP = 0 = PAP^\perp\): \[A = \left(\begin{array}{c|c}* &amp; 0\\ \hline 0 &amp; *\end{array}\right)\]</li>
+  </ul>
+
+  <p>(Here the first row and column correspond to \(\mathcal M\), and the second to \(\mathcal M^\perp\).)</p>
+
+  <div class="problem">
+    <p>Show that \(\mathcal M\) is a reducing subspace for \(A\) if and only if it is invariant for both \(A\) and \(A^*\). In particular, for a self-adjoint operator, every invariant subspace is reducing.</p>
+  </div>
+
+  <!-- ADDED: the class notes state this without proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>\(\mathcal M\) is invariant for \(A^*\) if and only if \(P^\perp A^*P = 0\). Taking adjoints, we get \(PAP^\perp = 0\), which is the second condition for a reducing subspace.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="invariant">
+  <h2><span class="marker">2.3 &middot; Examples</span>More on invariant and reducing subspaces</h2>
+
+  <!-- CORRECTED: the class notes say "The problem is considered to be open despite multiple recent claims of a solution."
+       This was written before December 2026. Sources: Claude (Anthropic), "A counterexample to the invariant subspace problem on l^2",
+       https://github.com/anthropics/formal-math, December 2, 2026 (preprint with a Lean proof); T. Tao, arXiv:2612.21477, December 14, 2026. -->
+  <div class="card">
+    <p class="card-label">Invariant Subspace Problem</p>
+    <p>Does every \(A \in \mathcal B(\mathcal H)\) have an invariant subspace, other than the trivial \(\{0\}\) and \(\mathcal H\)? Assume \(\mathcal H\) is separable and infinite-dimensional, over complex scalars.</p>
+  </div>
+
+  <p>This was a famous open problem for many years. In December 2026, a counterexample was posted in a <a href="https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/paper.pdf">preprint</a> credited to Claude, an AI model made by Anthropic, together with a formal proof in Lean. For an explanation of the construction, see <a href="https://arxiv.org/abs/2612.21477">the paper by Terence Tao</a>. But many operators do have nontrivial invariant subspaces.</p>
+
+  <div class="problem">
+    <p>The multiplication operator \(M_\varphi\) has many invariant subspaces. Find some.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>For any measurable set \(G\), the operator \(M_{\chi_G}\) is a projection. Its range, the functions that vanish outside of \(G\), is invariant because \[M_{\chi_{G^c}}M_\varphi M_{\chi_G} = 0\]This holds because \(\chi_{G^c}\,\varphi\,\chi_G \equiv 0\). It is also reducing.</p>
+
+    </div>
+  </details>
+
+  <p>More generally, every normal operator has nontrivial invariant subspaces.</p>
+
+  <p>The integral operator on \(L^2\) has an invariant subspace. (This is a special case of a theorem that applies to compact operators, to be studied later.)</p>
+
+  <h3>Shift operators</h3>
+
+  <p>The shift operator \(S\) is neither normal nor compact, but it has many nontrivial invariant subspaces. (They are naturally described in terms of complex analysis.) For example, \(\operatorname{ran} S\) is invariant: \(S\) maps \((0, *, *, \dots)\) to \((0, 0, *, *, \dots)\).</p>
+
+  <p>It is easy to find invariant subspaces for the backward shift \(B\). For example, the sequences of the form \((*, *, *, 0, 0, \dots)\) form one.</p>
+
+  <div class="problem">
+    <p>There are no nontrivial reducing subspaces for \(S\) or \(B\). Why? Use \(x - SBx\) to show that a reducing subspace would contain \(e_1\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Both shifts</span><span class="work">Since \(S^* = B\), a reducing subspace \(\mathcal M\) for either of them is invariant under both \(S\) and \(B\).</span></li>
+        <!-- ADDED: why we can assume that the first entry is not zero. -->
+        <li><span class="step">Nonzero entry</span><span class="work">Take a nonzero \(x \in \mathcal M\). If its first nonzero entry is \(x_k\), then \(B^{k-1}x \in \mathcal M\) has a nonzero first entry. So we can assume \(x_1 \ne 0\).</span></li>
+        <li><span class="step">First vector</span><span class="work">\[x - SBx = x_1e_1\]So \(e_1 \in \mathcal M\).</span></li>
+        <!-- CORRECTED: the class notes have S^n instead of S^(n-1). -->
+        <li><span class="step">All of them</span><span class="work">\(e_n = S^{n-1}e_1 \in \mathcal M\) for all \(n\), so \(\mathcal M = \ell^2\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 2.3</p>
+</footer>
+
+</div>
+</body>
+</html>

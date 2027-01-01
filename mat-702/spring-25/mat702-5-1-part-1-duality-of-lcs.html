@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 5.1, part 1 &mdash; Duality of LCS</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Duality of LCS</h1>
+  <p class="standfirst">Section 5.1, part 1. Every locally convex space has a weak topology, and its dual has a weak* topology. How are they related to other topologies?</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#dual-pair">Weak topologies</a>
+  <a href="#comparing">Comparing topologies</a>
+  <a href="#reflexivity">Reflexivity</a>
+  <a href="#convexity">Convexity</a>
+  <a href="#recent-results">Recent result</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="dual-pair">
+  <h2><span class="marker">5.1 &middot; Definition</span>Weak topologies on an LCS</h2>
+
+  <p>Let \(X\) be an LCS, and \(X^*\) its dual (the set of continuous linear functionals). As for Banach spaces, it helps to write \[\langle x, x^*\rangle = x^*(x)\]to emphasize duality. Here \(x^*\) is an arbitrary element of \(X^*\) (it could be denoted \(f\)), with no relation to the vector \(x\).</p>
+
+  <div class="card">
+    <p class="card-label">Definitions</p>
+    <ul class="keys">
+      <li>The <strong>weak topology</strong> on \(X\), denoted \(\sigma(X, X^*)\), is induced by the seminorms \(p_{x^*}(x) = |\langle x, x^*\rangle|\), \(x^* \in X^*\).</li>
+      <li>The <strong>weak* topology</strong> on \(X^*\), denoted \(\sigma(X^*, X)\), is induced by the seminorms \(p_x(x^*) = |\langle x, x^*\rangle|\), \(x \in X\).</li>
+    </ul>
+  </div>
+
+  <p>We also write \((X, \mathrm{wk})\) and \((X^*, \mathrm{wk}^*)\) for these spaces.</p>
+
+  <p>On \(X^*\), the weak* topology is the only topology we have, unless \(X\) was normed (in which case we also have the norm topology on \(X^*\)). On \(X\), the weak topology is the second topology, after the original LCS topology, which we can call \(\tau\).</p>
+
+  <div class="problem">
+    <p>Show that the weak topology is weaker than (or equal to) \(\tau\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Compare base neighborhoods of \(0\). A base neighborhood in the weak topology is \[U = \{x : \max_{x^* \in J}|\langle x, x^*\rangle| &lt; r\}\]where \(J \subset X^*\) is finite. This is the intersection of finitely many preimages of the disk \(\{|z| &lt; r\}\) under continuous functionals \(x^* \in J\). Hence \(U\) is open in \(\tau\).</p>
+
+    </div>
+  </details>
+
+  <p>Moreover, the weak topology is the weakest topology in which all \(x^* \in X^*\) remain continuous. Indeed, if they are continuous, then all sets \(\{x : |\langle x - x_0, x^*\rangle| &lt; r\}\) must be open, and these sets form a subbase of the weak topology.</p>
+</section>
+
+<section id="comparing">
+  <h2><span class="marker">5.1 &middot; Examples</span>Comparing topologies</h2>
+
+  <p>Various topological concepts can be preceded by &ldquo;weakly&rdquo; or &ldquo;weak*&rdquo;, for example &ldquo;weakly open&rdquo; or &ldquo;weak* open&rdquo;. Recall that a weaker topology has fewer open sets. Caution should be exercised here: often, &ldquo;weakly &hellip;&rdquo; is a <strong>stronger</strong> property than &ldquo;&hellip;&rdquo;.</p>
+
+  <div class="card">
+    <p class="card-label">Sets</p>
+    <ul class="keys">
+      <li>weakly open \(\implies\) open</li>
+      <li>weakly closed \(\implies\) closed</li>
+      <li>weakly closed \(\implies\) sequentially weakly closed</li>
+      <li>dense \(\implies\) weakly dense</li>
+      <li>compact \(\implies\) weakly compact</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Maps into a topological space</p>
+    <ul class="keys">
+      <li>weakly continuous \(\implies\) continuous</li>
+      <li>weakly continuous \(\implies\) sequentially weakly continuous</li>
+    </ul>
+  </div>
+
+  <p>Here a set \(E\) is <strong>sequentially weakly closed</strong> if the conditions \(x_n \in E\) and \(x_n \to x\) weakly imply \(x \in E\). If \(E\) is weakly closed, then it has this property: every weak neighborhood of \(x\) contains some \(x_n\), hence intersects \(E\), so \(x\) is in the weak closure of \(E\).</p>
+
+  <p>The converse implications are false in general.</p>
+
+  <h3>Open and closed sets</h3>
+
+  <div class="problem">
+    <p>Let \(X\) be an infinite-dimensional normed space. Show that its open unit ball is not weakly open.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>As we saw in Section 4.1, part 2, nonempty weakly open sets are unbounded. The unit ball is bounded, so it is not weakly open. Consequently, the complement of the open unit ball is a closed set that is not weakly closed.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let \(X\) be an infinite-dimensional normed space. Show that the unit sphere \(S = \{\|x\| = 1\}\) is weakly dense in the closed unit ball.</p>
+  </div>
+
+  <!-- ADDED: the class notes state this fact without a proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(\|x\| &lt; 1\). Every weak neighborhood of \(x\) contains a line \(\{x + tv : t \in \mathbb R\}\) with \(v \ne 0\), because finitely many functionals have a common nonzero vector in their kernels. The function \(t \mapsto \|x + tv\|\) is continuous, less than \(1\) at \(t = 0\), and tends to infinity as \(t \to \infty\). So the line intersects \(S\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 196" role="img" aria-label="A circle, and a strip around a line that passes through a point x inside of the circle. The line intersects the circle at two points">
+      <path class="box" d="M28.5 116.4L355.3 22.7L363.5 51.6L36.7 145.3z"/>
+      <circle class="curve" cx="220" cy="100" r="64"/>
+      <path class="helper" d="M32.6 130.9L359.4 37.1"/>
+      <circle class="dot" cx="196" cy="84" r="3.6"/>
+      <circle class="dot" cx="271.7" cy="62.3" r="3.6"/>
+      <circle class="dot" cx="156.2" cy="95.4" r="3.6"/>
+      <text class="label-key" x="198" y="77" style="text-anchor:middle">x</text>
+      <text class="label" x="272" y="162">S</text>
+    </svg>
+    <figcaption>A weak neighborhood of \(x\) contains a line, which intersects the unit sphere.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <h3>Sequences</h3>
+
+  <div class="problem">
+    <p>Show that in \(\ell^p\), \(1 &lt; p &lt; \infty\), the function \(x \mapsto \|x\|\) is not sequentially weakly continuous, and the unit sphere is not sequentially weakly closed.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Consider \(\{e_n\}\). For every \(y \in \ell^q = (\ell^p)^*\) we have \[|\langle e_n, y\rangle| = |y(n)| \to 0\]because \(q &lt; \infty\). So \(e_n \to 0\) weakly, although \(\|e_n\| = 1\) for all \(n\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What about the unit sphere in \(\ell^1\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>It is sequentially weakly closed, because weakly convergent sequences in \(\ell^1\) also converge in the norm (Schur&rsquo;s theorem). But it is not weakly closed: its weak closure is the closed unit ball.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What about \(L^1[0, 1]\)? If \(\|f_n\|_1 = 1\) for all \(n\), and \(f_n \to f\) weakly, does it follow that \(\|f\|_1 = 1\)? Does it follow that \(f_n \to f\) in the norm?</p>
+  </div>
+
+  <!-- ADDED: the class notes leave this question open here. It is answered in the next lecture with the functions sin nx. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. Let \(f_n(x) = \pm1\) be the Rademacher functions: the interval \([0, 1]\) is divided into \(2^n\) equal parts, on which \(f_n = 1\) and \(f_n = -1\) alternately. These functions are orthonormal in \(L^2[0, 1]\). Every \(g \in L^\infty[0, 1]\) is also in \(L^2[0, 1]\), so \(\int_0^1f_ng \to 0\) by Bessel&rsquo;s inequality. Thus \(f_n \to 0\) weakly in \(L^1[0, 1]\), although \(\|f_n\|_1 = 1\).</p>
+
+    </div>
+  </details>
+
+  <h3>Compactness</h3>
+
+  <!-- CORRECTED: the class notes say that weak compactness and sequential weak compactness are not related. This is true for general LCS, but not for Banach spaces. -->
+  <p>For general LCS, &ldquo;weakly compact&rdquo; and &ldquo;sequentially weakly compact&rdquo; are different properties: neither one implies the other. Examples will appear after the Banach&ndash;Alaoglu theorem. But for the weak topology of a <strong>Banach</strong> space these properties are equivalent. This is a nontrivial fact, the Eberlein&ndash;&Scaron;mulian theorem.</p>
+</section>
+
+<section id="reflexivity">
+  <h2><span class="marker">5.1 &middot; Theorem</span>Reflexivity</h2>
+
+  <p>When weak and weak* topologies are used, <strong>all LCS are reflexive</strong>.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>The dual of \((X^*, \mathrm{wk}^*)\) is \((X, \mathrm{wk})\).</p>
+  </div>
+
+  <p>The proof is based on a fact from linear algebra, in which no topology is involved.</p>
+
+  <div class="card">
+    <p class="card-label">Lemma</p>
+    <p>Let \(f, f_1, \dots, f_n\) be linear functionals on a vector space \(V\). If \[\bigcap_{k=1}^n\ker f_k \subseteq \ker f\]then \(f\) is a linear combination of \(f_1, \dots, f_n\).</p>
+  </div>
+
+  <!-- CORRECTED: in the class notes this argument is a part of the proof of the theorem, and it says that these vectors span X. They span the space on which the functionals are defined, which is X*. -->
+  <details class="sol" open>
+    <summary>Show proof of the lemma</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Dual vectors</span><span class="work">We may assume that \(f_1, \dots, f_n\) are linearly independent (otherwise, drop redundant ones). Then there are vectors \(v_1, \dots, v_n \in V\) such that \(f_k(v_j) = \delta_{kj}\).</span></li>
+        <li><span class="step">Spanning set</span><span class="work">Let \(\mathcal M\) be the intersection of the kernels \(\ker f_k\). Then \(\mathcal M \cup \{v_j\}\) spans \(V\), because \[x - \sum_{k=1}^nf_k(x)v_k \in \mathcal M\]for every \(x \in V\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">The functional \(\sum_{k=1}^nf(v_k)f_k\) matches the values of \(f\) on \(\mathcal M\) and on each \(v_j\). So they are equal everywhere.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="sol" open>
+    <summary>Show proof of the theorem</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Majorization</span><span class="work">Every element of \(X\) is a weak* continuous functional on \(X^*\). Conversely, every continuous functional \(f\) on \((X^*, \mathrm{wk}^*)\) is majorized by seminorms: \[|f(x^*)| \le C\max_{1 \le k \le n}|\langle x_k, x^*\rangle|\]for some \(x_1, \dots, x_n \in X\).</span></li>
+        <li><span class="step">Kernels</span><span class="work">Let \(f_k(x^*) = \langle x_k, x^*\rangle\), the evaluation at \(x_k\). Then \(\bigcap_{k=1}^n\ker f_k \subseteq \ker f\). By the lemma, \(f = \sum_{k=1}^nc_kf_k\) for some scalars \(c_k\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">This means \[f(x^*) = \Bigl\langle\sum_{k=1}^nc_kx_k, x^*\Bigr\rangle\]so \(f\) is given by an element of \(X\).</span></li>
+        <li><span class="step">Topology</span><span class="work">The weak* topology on the dual of \((X^*, \mathrm{wk}^*)\) is given by the seminorms \(|\langle x, x^*\rangle|\) with \(x^* \in X^*\). This is the weak topology of \(X\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Consequences</h3>
+
+  <ul>
+    <li>The weak topology on \((X^*, \mathrm{wk}^*)\) is the same as \(\mathrm{wk}^*\).</li>
+    <li>The dual of \((X, \mathrm{wk})\) is the same as \((X^*, \mathrm{wk}^*)\), because every continuous linear functional on \(X\) is also weakly continuous. So, two different topologies on \(X\) give the same dual space.</li>
+    <li>The dual of \(\ell^\infty\) with the norm topology is intractable. But the dual of \((\ell^\infty, \mathrm{wk}^*)\) is \((\ell^1, \mathrm{wk})\).</li>
+  </ul>
+</section>
+
+<section id="convexity">
+  <h2><span class="marker">5.1 &middot; Theorem</span>Weak closure and convexity</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>For a <strong>convex</strong> set \(A\) in an LCS, the weak closure is the same as the closure in the original topology.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The weak closure contains the closure \(\overline A\), because the weak topology is weaker. Suppose \(x \notin \overline A\). The set \(\overline A\) is closed and convex, so it can be strongly separated from \(x\). That is, there are a continuous real-linear functional \(f\) and \(\alpha &lt; \beta\) such that \(f \le \alpha\) on \(A\) and \(f(x) \ge \beta\). (If the scalars are complex, then \(f = \operatorname{Re}x^*\) for some \(x^* \in X^*\).) The set \(\{f &gt; \alpha\}\) is a weak neighborhood of \(x\), and it is disjoint from \(A\). So \(x\) is not in the weak closure either.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 184" role="img" aria-label="A closed convex set A, a point x outside of it, and two parallel lines between them">
+      <path class="box" d="M92 92C92 48 132 28 176 34C222 40 246 66 242 98C238 134 200 154 160 150C118 146 92 128 92 92z"/>
+      <path class="curve" d="M300 10L250 174"/>
+      <path class="curve" d="M318 10L268 174"/>
+      <circle class="dot" cx="332" cy="92" r="3.8"/>
+      <text class="label" x="166" y="98" style="text-anchor:middle">A</text>
+      <text class="label-key" x="343" y="97">x</text>
+      <text class="label-key" x="214" y="174" style="text-anchor:middle">f ≤ α</text>
+      <text class="label-key" x="330" y="160">f ≥ β</text>
+    </svg>
+    <figcaption>Strong separation shows that \(x\) is not in the weak closure of \(A\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>Closed convex sets are weakly closed.</p>
+  </div>
+
+  <p>In particular, closed balls in a normed space are weakly closed, and so are closed subspaces.</p>
+
+  <h3>The weak* topology is different</h3>
+
+  <div class="problem">
+    <p>Let \(X\) be a Banach space. Is every norm-closed convex set in \(X^*\) also weak* closed?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. A standard example is \(X = \ell^1\) and \(X^* = \ell^\infty\). The subspace \(c_0 \subset \ell^\infty\) is closed in the norm, but not weak* closed. Indeed, \(e_1 + \dots + e_k \in c_0\), and for every \(x \in \ell^1\) we have \[\langle x, e_1 + \dots + e_k\rangle = \sum_{n=1}^kx(n)\]\[\to \sum_{n=1}^\infty x(n) = \langle x, (1, 1, 1, \dots)\rangle\]So this sequence converges to \((1, 1, 1, \dots) \notin c_0\) in the weak* topology.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that Banach limits are not weak* continuous on \(\ell^\infty\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>A Banach limit is equal to \(0\) on \(e_1 + \dots + e_k\) for every \(k\), but it is equal to \(1\) on \((1, 1, 1, \dots)\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let \(X\) be a Banach space, and \(\rho\colon X \to X^{**}\) the canonical embedding. Show that \(\rho(X)\) is weak* dense in \(X^{**}\). (If \(X\) is not reflexive, then \(\rho(X)\) is a proper subspace of \(X^{**}\), closed in the norm.)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Separation</span><span class="work">The weak* topology on \(X^{**}\) is \(\sigma(X^{**}, X^*)\). Suppose \(\varphi \in X^{**}\) is not in the weak* closure of \(\rho(X)\). Then \(\varphi\) can be strongly separated from \(\rho(X)\) by a weak* continuous functional. By the theorem on reflexivity, such a functional is an element \(f \in X^*\).</span></li>
+        <li><span class="step">Contradiction</span><span class="work">As we saw with separation of a subspace and a point, \(f = 0\) on \(\rho(X)\), and \(\varphi(f) \ne 0\). The first property means \(f(x) = 0\) for all \(x \in X\). So \(f = 0\), which contradicts \(\varphi(f) \ne 0\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">5.1 &middot; Remarks</span>Recent result: weak and pointwise topologies on C[0, 1]</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>The space \(C[0, 1]\) has at least three interesting topologies: the norm topology, the weak topology, and the topology of pointwise convergence. The last one is the weakest of them: it uses only the functionals \(f \mapsto f(x)\), while the weak topology uses all measures on \([0, 1]\).</p>
+
+  <p>So, the weak and pointwise topologies are different. But could there be some homeomorphism (not necessarily linear) between \(C[0, 1]\) with one of them and \(C[0, 1]\) with the other? This was an open problem until 2026, when <a href="https://arxiv.org/abs/2608.17549">T. Kania and J. K&aogon;kol</a> showed that the answer is negative. The same is true if \([0, 1]\) is replaced by any infinite compact Hausdorff space.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 5.1, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

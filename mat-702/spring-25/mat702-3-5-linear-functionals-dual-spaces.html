@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 3.5 &mdash; Linear functionals and dual spaces</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Linear functionals and dual spaces</h1>
+  <p class="standfirst">Section 3.5. The space of bounded linear functionals, its geometric meaning, and how to identify it for some finite-dimensional, sequence, and function spaces.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#functionals">Functionals</a>
+  <a href="#dual">Dual space</a>
+  <a href="#polar">Polar set</a>
+  <a href="#identification">Identification</a>
+  <a href="#sequences">Sequence spaces</a>
+  <a href="#functions">Function spaces</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="functionals">
+  <h2><span class="marker">3.5 &middot; Definition</span>Linear functionals and hyperplanes</h2>
+
+  <div class="card">
+    <p class="card-label">Definitions</p>
+    <ul class="keys">
+      <li>As with Hilbert spaces, a <strong>linear functional</strong> is a linear map \(f\colon X \to \mathbb F\), where \(\mathbb F\) is the ground field (\(\mathbb C\) or \(\mathbb R\)).</li>
+      <li>A <strong>hyperplane</strong> \(\mathcal M\) is a linear manifold of codimension 1 (with one more vector, it would span the entire space). It need not be closed.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Claim 1</p>
+    <p>Every hyperplane is the kernel of some nonzero linear functional, and conversely.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">From hyperplane</span><span class="work">Pick \(v \notin \mathcal M\). Every \(x \in X\) can be written as \[x = tv + m, \quad t \in \mathbb F, \ m \in \mathcal M\]in a unique way. Define \(f(x) = t\). This is a linear functional with \(\ker f = \mathcal M\).</span></li>
+        <li><span class="step">From functional</span><span class="work">If \(f\) is not identically zero, pick \(v\) with \(f(v) \ne 0\). Then for every \(x \in X\) we have \[x = \frac{f(x)}{f(v)}\,v + m, \quad m \in \ker f\]So \(\ker f\) has codimension \(1\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- CORRECTED: the class notes do not exclude the zero functional, for which the kernel is dense but the functional is bounded. -->
+  <div class="card">
+    <p class="card-label">Claim 2</p>
+    <p>For a nonzero linear functional \(f\):</p>
+<ul class="keys">
+      <li>\(\ker f\) is closed \(\iff\) \(f\) is bounded;</li>
+      <li>\(\ker f\) is dense \(\iff\) \(f\) is unbounded.</li>
+    </ul>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Bounded</span><span class="work">If \(f\) is bounded, then it is continuous, so \(\ker f\) is closed.</span></li>
+        <!-- ADDED: this step is not in the class notes. -->
+        <li><span class="step">Unbounded</span><span class="work">If \(f\) is unbounded, then there are unit vectors \(x_n\) such that \(|f(x_n)| \to \infty\). For any \(x \in X\), \[x - \frac{f(x)}{f(x_n)}\,x_n \in \ker f\]and these vectors converge to \(x\). So \(\ker f\) is dense.</span></li>
+        <li><span class="step">Converse</span><span class="work">The implications \(\Rightarrow\) follow by contrapositive, because \(\ker f \ne X\) cannot be both closed and dense.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="dual">
+  <h2><span class="marker">3.5 &middot; Definition</span>Dual space</h2>
+
+  <div class="card">
+    <p class="card-label">Dual space</p>
+    <p>For a normed space \(X\), the <strong>dual space</strong> \(X^*\) is \(\mathcal B(X, \mathbb F)\), the space of all bounded linear functionals with the usual norm: \[\|f\| = \sup\{|f(x)| : \|x\| \le 1\}\]</p>
+  </div>
+
+  <p>Even if \(X\) is not complete, \(X^*\) is: because only the completeness of \(Y\) was used to prove that \(\mathcal B(X, Y)\) is complete (Section 3.2).</p>
+
+  <p>This fact already indicates that \((X^*)^*\) may be different from \(X\). We will consider this later.</p>
+</section>
+
+<section id="polar">
+  <h2><span class="marker">3.5 &middot; Geometry</span>Geometric interpretation: polar set</h2>
+
+  <p>The unit ball \(\operatorname{ball}X^*\) consists of the linear functionals that are bounded by \(1\) on \(\operatorname{ball}X\). In convex geometry on \(\mathbb R^n\), this is known as the polar set.</p>
+
+  <div class="card">
+    <p class="card-label">Polar set</p>
+    <p>The <strong>polar set</strong> of \(K \subset \mathbb R^n\) is \[K^\circ = \{y : \langle x, y\rangle \le 1 \text{ for all } x \in K\}\]</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 452 160" role="img" aria-label="On the left, a disk with a part cut off by a vertical line, containing 0. On the right, its polar set: the disk together with a corner, formed by two tangent lines that meet on the right">
+      <path class="helper" d="M38 78L182 78"/>
+      <path class="helper" d="M110 16L110 140"/>
+      <path class="helper" d="M232 78L408 78"/>
+      <path class="helper" d="M320 16L320 140"/>
+      <path class="curve" d="M138.8 39.6L135.9 37.6L132.8 35.8L129.7 34.2L126.4 32.9L123 31.8L119.6 31L116.1 30.4L112.5 30.1L109 30L105.5 30.2L102 30.7L98.5 31.4L95.1 32.4L91.8 33.6L88.5 35.1L85.4 36.8L82.5 38.7L79.6 40.8L77 43.2L74.5 45.7L72.2 48.4L70.1 51.3L68.3 54.3L66.6 57.4L65.2 60.7L64.1 64L63.2 67.5L62.5 70.9L62.1 74.5L62 78L62.1 81.5L62.5 85.1L63.2 88.5L64.1 92L65.2 95.3L66.6 98.6L68.3 101.7L70.1 104.7L72.2 107.6L74.5 110.3L77 112.8L79.6 115.2L82.5 117.3L85.4 119.2L88.5 120.9L91.8 122.4L95.1 123.6L98.5 124.6L102 125.3L105.5 125.8L109 126L112.5 125.9L116.1 125.6L119.6 125L123 124.2L126.4 123.1L129.7 121.8L132.8 120.2L135.9 118.4L138.8 116.4z"/>
+      <path class="curve" d="M348.8 39.6L345.9 37.6L342.8 35.8L339.7 34.2L336.4 32.9L333 31.8L329.6 31L326.1 30.4L322.5 30.1L319 30L315.5 30.2L312 30.7L308.5 31.4L305.1 32.4L301.8 33.6L298.5 35.1L295.4 36.8L292.5 38.7L289.6 40.8L287 43.2L284.5 45.7L282.2 48.4L280.1 51.3L278.3 54.3L276.6 57.4L275.2 60.7L274.1 64L273.2 67.5L272.5 70.9L272.1 74.5L272 78L272.1 81.5L272.5 85.1L273.2 88.5L274.1 92L275.2 95.3L276.6 98.6L278.3 101.7L280.1 104.7L282.2 107.6L284.5 110.3L287 112.8L289.6 115.2L292.5 117.3L295.4 119.2L298.5 120.9L301.8 122.4L305.1 123.6L308.5 124.6L312 125.3L315.5 125.8L319 126L322.5 125.9L326.1 125.6L329.6 125L333 124.2L336.4 123.1L339.7 121.8L342.8 120.2L345.9 118.4L348.8 116.4L400 78z"/>
+      <circle class="dot" cx="110" cy="78" r="3"/>
+      <circle class="dot" cx="320" cy="78" r="3"/>
+      <text class="label" x="154" y="34">K</text>
+      <text class="label" x="376" y="34">K°</text>
+    </svg>
+    <figcaption>A convex set \(K\) and its polar \(K^\circ\). A flat side of one set becomes a corner of the other.</figcaption>
+  </figure>
+
+  <p>When the original set \(K\) is centrally symmetric, having \(\langle x, y\rangle \le 1\) for all \(x \in K\) is equivalent to having \(|\langle x, y\rangle| \le 1\).</p>
+
+  <p>On a finite-dimensional \(X\), the set of linear functionals does not depend on the norm, and it has the same dimension as \(X\): if \(\dim X = n\), then</p>
+
+  \[X^* = \{(\alpha_1, \dots, \alpha_n) : \alpha_k = f(e_k)\}\]
+
+  \[\|(\alpha_1, \dots, \alpha_n)\| = \sup_{\|x\|\le 1}\Bigl|\sum\alpha_kx_k\Bigr|\]
+
+  <div class="problem">
+    <p>Sketch \(\operatorname{ball}X^*\) for the two-dimensional spaces \(X\) over \(\mathbb R\) with the \(\ell^1\) norm, and with the \(\ell^p\) norm.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First space</span><span class="work">Let \(f(x, y) = \alpha x + \beta y\). With the \(\ell^1\) norm on \(X\), \[\|f\| = \sup_{|x| + |y| \le 1}|\alpha x + \beta y|\]\[= \max(|\alpha|, |\beta|)\]So \(X^*\) has the \(\ell^\infty\) norm.</span></li>
+        <li><span class="step">Second space</span><span class="work">If \(1 &lt; p &lt; \infty\), then H&ouml;lder&rsquo;s inequality says \[\Bigl|\sum\alpha_kx_k\Bigr| \le \|x\|_p\|\alpha\|_q, \quad \frac1p + \frac1q = 1\]with equality attained when \(|x_k|^p\) is proportional to \(|\alpha_k|^q\) and the signs match. So \(X^*\) has the \(\ell^q\) norm.</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 452 296" role="img" aria-label="Four unit balls. Top row: a square with vertices on the axes for p equal to 1, and a square with sides parallel to the axes for q equal to infinity. Bottom row: a rounded square for p equal to 4, and a rounded diamond for q equal to 4/3">
+      <path class="helper" d="M38 74L182 74"/>
+      <path class="helper" d="M110 12L110 136"/>
+      <path class="helper" d="M258 74L402 74"/>
+      <path class="helper" d="M330 12L330 136"/>
+      <path class="helper" d="M38 222L182 222"/>
+      <path class="helper" d="M110 160L110 284"/>
+      <path class="helper" d="M258 222L402 222"/>
+      <path class="helper" d="M330 160L330 284"/>
+      <path class="curve" d="M158 74L110 26L62 74L110 122z"/>
+      <path class="curve" d="M378 26L282 26L282 122L378 122z"/>
+      <path class="curve" d="M158 222L158 218.9L158 215.7L158 212.5L157.9 209.2L157.8 205.8L157.7 202.3L157.3 198.7L156.8 195L155.9 191.4L154.6 187.8L152.7 184.5L150.4 181.6L147.5 179.3L144.2 177.4L140.6 176.1L137 175.2L133.3 174.7L129.7 174.3L126.2 174.2L122.8 174.1L119.5 174L116.3 174L113.1 174L110 174L106.9 174L103.7 174L100.5 174L97.2 174.1L93.8 174.2L90.3 174.3L86.7 174.7L83 175.2L79.4 176.1L75.8 177.4L72.5 179.3L69.6 181.6L67.3 184.5L65.4 187.8L64.1 191.4L63.2 195L62.7 198.7L62.3 202.3L62.2 205.8L62.1 209.2L62 212.5L62 215.7L62 218.9L62 222L62 225.1L62 228.3L62 231.5L62.1 234.8L62.2 238.2L62.3 241.7L62.7 245.3L63.2 249L64.1 252.6L65.4 256.2L67.3 259.5L69.6 262.4L72.5 264.7L75.8 266.6L79.4 267.9L83 268.8L86.7 269.3L90.3 269.7L93.8 269.8L97.2 269.9L100.5 270L103.7 270L106.9 270L110 270L113.1 270L116.3 270L119.5 270L122.8 269.9L126.2 269.8L129.7 269.7L133.3 269.3L137 268.8L140.6 267.9L144.2 266.6L147.5 264.7L150.4 262.4L152.7 259.5L154.6 256.2L155.9 252.6L156.8 249L157.3 245.3L157.7 241.7L157.8 238.2L157.9 234.8L158 231.5L158 228.3L158 225.1z"/>
+      <path class="curve" d="M378 222L377.1 218.9L375.7 216L374.2 213.2L372.6 210.6L370.9 208.1L369.2 205.8L367.5 203.5L365.8 201.4L364 199.3L362.2 197.3L360.4 195.3L358.5 193.5L356.7 191.6L354.7 189.8L352.7 188L350.6 186.2L348.5 184.5L346.2 182.8L343.9 181.1L341.4 179.4L338.8 177.8L336 176.3L333.1 174.9L330 174L326.9 174.9L324 176.3L321.2 177.8L318.6 179.4L316.1 181.1L313.8 182.8L311.5 184.5L309.4 186.2L307.3 188L305.3 189.8L303.3 191.6L301.5 193.5L299.6 195.3L297.8 197.3L296 199.3L294.2 201.4L292.5 203.5L290.8 205.8L289.1 208.1L287.4 210.6L285.8 213.2L284.3 216L282.9 218.9L282 222L282.9 225.1L284.3 228L285.8 230.8L287.4 233.4L289.1 235.9L290.8 238.2L292.5 240.5L294.2 242.6L296 244.7L297.8 246.7L299.6 248.7L301.5 250.5L303.3 252.4L305.3 254.2L307.3 256L309.4 257.8L311.5 259.5L313.8 261.2L316.1 262.9L318.6 264.6L321.2 266.2L324 267.7L326.9 269.1L330 270L333.1 269.1L336 267.7L338.8 266.2L341.4 264.6L343.9 262.9L346.2 261.2L348.5 259.5L350.6 257.8L352.7 256L354.7 254.2L356.7 252.4L358.5 250.5L360.4 248.7L362.2 246.7L364 244.7L365.8 242.6L367.5 240.5L369.2 238.2L370.9 235.9L372.6 233.4L374.2 230.8L375.7 228L377.1 225.1z"/>
+      <text class="label" x="164" y="28">p = 1</text>
+      <text class="label" x="384" y="28">q = ∞</text>
+      <text class="label" x="164" y="176">p = 4</text>
+      <text class="label" x="384" y="176">q = 4/3</text>
+    </svg>
+    <figcaption>Unit balls of \(X\) (left) and of \(X^*\) (right).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="identification">
+  <h2><span class="marker">3.5 &middot; Method</span>Identification of the dual space</h2>
+
+  <ul>
+    <li>If \(X\) is finite-dimensional, pick a convenient basis for it.</li>
+    <li>If \(X\) is infinite-dimensional but separable, pick a convenient spanning set (maybe a basis) for its dense linear manifold.</li>
+    <li>If \(X\) is not separable, then \(X^*\) is usually intractable, so forget about it.</li>
+  </ul>
+
+  <p>A bounded linear functional is determined by its values on the chosen set. Try to express its norm in terms of those values. Specifically:</p>
+
+  <ul>
+    <li>A finite-dimensional normed space is just \(\mathbb F^n\) with some norm. Use the standard basis of \(\mathbb F^n\).</li>
+    <li>In a separable sequence space, \(c_{00}\) is probably dense, and it has a convenient basis \(\{e_k\}\).</li>
+    <li>In a separable function space such as \(L^p\) with \(1 \le p &lt; \infty\), the choice is not obvious. Simple functions work well in \(L^p\).</li>
+  </ul>
+
+  <h3>Example: the space of matrices</h3>
+
+  <p>Let \(X = \mathcal B(\mathbb C^n)\) with the operator norm. This is the space of matrices \(A = (a_{ij})\), its dimension is \(n^2\). So \(X^*\) is also a space of matrices \(\Gamma = (\gamma_{ij})\), where</p>
+
+  \[f(A) = \sum_{i,j}\gamma_{ij}a_{ij} = \operatorname{Tr}(\Gamma A^T)\]
+
+  <div class="problem">
+    <p>What is the norm of \(\Gamma\) as an element of \(X^*\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: the class notes leave this as a question. -->
+        <li><span class="step">Answer</span><span class="work">It is the <strong>trace norm</strong> \(\|\Gamma\|_T = \sigma_1 + \cdots + \sigma_n\), the sum of the singular values of \(\Gamma\).</span></li>
+        <li><span class="step">Decomposition</span><span class="work">Let \(\Gamma = U\Sigma V^*\) be the singular value decomposition. Then \[\operatorname{Tr}(\Gamma A^T) = \operatorname{Tr}(\Sigma W), \quad W = V^*A^TU\]</span></li>
+        <li><span class="step">Estimate</span><span class="work">If \(\|A\| \le 1\), then \(\|W\| \le 1\), so the entries of \(W\) are at most \(1\) in absolute value. Hence \[|\operatorname{Tr}(\Sigma W)| = \Bigl|\sum\sigma_iw_{ii}\Bigr| \le \sum\sigma_i\]</span></li>
+        <li><span class="step">Equality</span><span class="work">If \(A^T = VU^*\), then \(W = I\) and we have equality.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="sequences">
+  <h2><span class="marker">3.5 &middot; Examples</span>Duals of sequence spaces</h2>
+
+  <p>In the following examples \(c_{00}\) is dense in \(X\), and a bounded linear functional \(f \in X^*\) is written as</p>
+
+  \[f(x) = \sum_{k=1}^\infty\alpha_kx_k, \quad \alpha_k = f(e_k)\]
+
+  <div class="problem">
+    <p>Show that the dual of \(\ell^1\) is \(\ell^\infty\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Upper bound</span><span class="work">\[|f(x)| \le \sup|\alpha_k| \cdot \sum|x_k|\]so \(\|f\| \le \sup|\alpha_k|\).</span></li>
+        <li><span class="step">Lower bound</span><span class="work">\[\|f\| \ge \sup_k|f(e_k)| = \sup_k|\alpha_k|\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that the dual of \(c_0\) is \(\ell^1\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Upper bound</span><span class="work">If \(|x_k| \le 1\) for all \(k\), then \(|f(x)| \le \sum|\alpha_k|\).</span></li>
+        <li><span class="step">Lower bound</span><span class="work">For any \(N\), let \[x_k = \frac{|\alpha_k|}{\alpha_k} \quad \text{for } k \le N\](or \(0\) if \(\alpha_k = 0\)), and \(x_k = 0\) for \(k &gt; N\). Then \(x \in c_0\), \(\|x\|_\infty \le 1\), and \[f(x) = \sum_{k=1}^N|\alpha_k|\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Since \(N\) was arbitrary, \(\|f\| = \|\alpha\|_1\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that the dual of \(\ell^p\), \(1 &lt; p &lt; \infty\), is \(\ell^q\), where \(\frac1p + \frac1q = 1\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Upper bound</span><span class="work">H&ouml;lder&rsquo;s inequality says \(|f(x)| \le \|\alpha\|_q\|x\|_p\).</span></li>
+        <!-- ADDED: the details. The class notes only mention the equality case. -->
+        <li><span class="step">Lower bound</span><span class="work">Use the equality case of H&ouml;lder&rsquo;s inequality. For any \(N\), let \[x_k = \frac{|\alpha_k|^q}{\alpha_k} \quad \text{for } k \le N\](or \(0\) if \(\alpha_k = 0\)), and \(x_k = 0\) for \(k &gt; N\). Since \((q - 1)p = q\), \[f(x) = \sum_{k=1}^N|\alpha_k|^q = \|x\|_p^p\]Hence \[\|f\| \ge \frac{f(x)}{\|x\|_p} = \Bigl(\sum_{k=1}^N|\alpha_k|^q\Bigr)^{1/q}\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>So, \(c_0^* = \ell^1\) and \((\ell^1)^* = \ell^\infty\), which means \(c_0^{**} \ne c_0\).</p>
+
+  <p>The dual of \(\ell^\infty\) is intractable.</p>
+</section>
+
+<section id="functions">
+  <h2><span class="marker">3.5 &middot; Theorem</span>Function spaces: Riesz representation</h2>
+
+  <!-- ADDED: the assumptions "sigma-finite" and "regular" are not in the class notes. -->
+  <ul>
+    <li>The dual of \(L^p\) with \(1 \le p &lt; \infty\) is \(L^q\), where \(\frac1p + \frac1q = 1\). (When \(p = 1\), we assume that the measure is \(\sigma\)-finite.)</li>
+    <li>The dual of \(C(K)\) is the space of signed (or complex) regular Borel measures \(\mu\) with the total variation \(|\mu|(K)\) as the norm.</li>
+  </ul>
+
+  <p>The proofs are involved.</p>
+
+  <p>Note that there is no analog of \(c_0^* = \ell^1\) here: there is no \(X\) such that \(X^* = L^1[0, 1]\).</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 3.5</p>
+</footer>
+
+</div>
+</body>
+</html>

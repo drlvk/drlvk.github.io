@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 2.2 &mdash; Adjoint operators</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Adjoint operators</h1>
+  <p class="standfirst">Section 2.2. The adjoint of a bounded operator, and its properties. Self-adjoint and normal operators.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#adjoint">Adjoint</a>
+  <a href="#examples">Examples</a>
+  <a href="#self-adjoint">Self-adjoint operators</a>
+  <a href="#composition">Composition with adjoints</a>
+  <a href="#normal">Normal operators</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="adjoint">
+  <h2><span class="marker">2.2 &middot; Definition</span>The adjoint of an operator</h2>
+
+  <p><strong>Motivation:</strong> in linear algebra, symmetric matrices (over \(\mathbb R\)) or Hermitian matrices (over \(\mathbb C\)) are important: they have an orthogonal set of eigenvectors, so can be efficiently diagonalized.</p>
+
+  <p>The analog of this concept for operators is a self-adjoint operator, one that is equal to its adjoint. But we have to define &ldquo;adjoint operator&rdquo; first.</p>
+
+  <div class="card">
+    <p class="card-label">Adjoint operator</p>
+    <p>The <strong>adjoint</strong> of an operator \(A \in \mathcal B(\mathcal H, \mathcal K)\) is the unique operator \(A^* \in \mathcal B(\mathcal K, \mathcal H)\) such that \[\langle Ax, y\rangle = \langle x, A^*y\rangle\]for all \(x \in \mathcal H\) and all \(y \in \mathcal K\).</p>
+  </div>
+
+  <p>Note that this relates two inner products:</p>
+
+  \[\langle Ax, y\rangle_{\mathcal K} = \langle x, A^*y\rangle_{\mathcal H}\]
+
+  <div class="problem">
+    <p>Why does such an operator exist, and why is it unique? Show also that \(\|A^*\| = \|A\|\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Functional</span><span class="work">For each \(y \in \mathcal K\) the function \(x \mapsto \langle Ax, y\rangle\) is a linear functional on \(\mathcal H\). It is bounded, and its norm is at most \(\|A\|\,\|y\|\).</span></li>
+        <li><span class="step">Riesz</span><span class="work">By the Riesz representation theorem, there exists a unique \(z \in \mathcal H\) such that \(\langle Ax, y\rangle = \langle x, z\rangle\) for all \(x \in \mathcal H\). Also, \(\|z\| \le \|A\|\,\|y\|\).</span></li>
+        <li><span class="step">Definition</span><span class="work">So, the only choice is \(A^*y = z\). Linearity is easy to check. Since \(\|A^*y\| \le \|A\|\,\|y\|\), the operator \(A^*\) is bounded, with \[\|A^*\| \le \|A\|\]</span></li>
+        <li><span class="step">Reverse</span><span class="work">Finally, \((A^*)^* = A\), so we also get the reverse inequality: \(\|A^*\| = \|A\|\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let \(A\) be the \(n \times n\) matrix with ones in the first row and zeros elsewhere. Every column of \(A\) is a unit vector: \(Ae_k = e_1\). What is \(\|A\|\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Adjoint</span><span class="work">\(A^*\) has ones in the first column and zeros elsewhere. For example, when \(n = 3\), \[A = \begin{pmatrix}1 &amp; 1 &amp; 1\\ 0 &amp; 0 &amp; 0\\ 0 &amp; 0 &amp; 0\end{pmatrix}\]\[A^* = \begin{pmatrix}1 &amp; 0 &amp; 0\\ 1 &amp; 0 &amp; 0\\ 1 &amp; 0 &amp; 0\end{pmatrix}\]</span></li>
+        <li><span class="step">Lower bound</span><span class="work">\(\|A^*e_1\| = \sqrt n\), so \(\|A\| = \|A^*\| \ge \sqrt n\).</span></li>
+        <!-- ADDED: the class notes have only the lower bound. -->
+        <li><span class="step">Equality</span><span class="work">For every \(x\), \(\|A^*x\| = \sqrt n\,|x_1| \le \sqrt n\,\|x\|\). So \(\|A\| = \sqrt n\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">2.2 &middot; Examples</span>Examples of adjoint operators</h2>
+
+  <p>The map \(A \mapsto A^*\) is conjugate-linear; think of it as &ldquo;conjugate-transpose&rdquo;.</p>
+
+  <p>Most of the time adjoints are considered for operators on the same space: when \(A \in \mathcal B(\mathcal H)\), we get \(A^* \in \mathcal B(\mathcal H)\). Let&rsquo;s focus on this case from now on. This makes \(\mathcal B(\mathcal H)\) a <strong>*-algebra</strong>: an algebra with an involution that has some natural properties.</p>
+
+  <div class="problem">
+    <p>Find the adjoint of the forward shift \(Sx = (0, x_1, x_2, \dots)\) on \(\ell^2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Compute</span><span class="work">\[\langle Sx, y\rangle = x_1\overline{y_2} + x_2\overline{y_3} + \cdots\]This must be equal to \(\langle x, S^*y\rangle\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">\[S^*y = (y_2, y_3, y_4, \dots) = By\]So \(S^* = B\), the backward shift, and \(B^* = S\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find the adjoint of the multiplication operator \(M_\varphi f = \varphi f\) on \(L^2(\Omega)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Compute</span><span class="work">\[\langle M_\varphi f, g\rangle = \int_\Omega \varphi f\,\overline g = \int_\Omega f\,\overline{\overline\varphi g}\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">\[M_\varphi^* = M_{\overline\varphi}\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="self-adjoint">
+  <h2><span class="marker">2.2 &middot; Definition</span>Self-adjoint operators</h2>
+
+  <div class="card">
+    <p class="card-label">Self-adjoint operator</p>
+    <p>An operator \(A \in \mathcal B(\mathcal H)\) is called <strong>self-adjoint</strong> (or Hermitian) if \(A^* = A\).</p>
+  </div>
+
+  <p>Examples:</p>
+
+  <ul>
+    <li>multiplication by a real sequence or by a real function: \(M_\varphi^* = M_\varphi\) if \(\varphi\) is real;</li>
+    <li>the &ldquo;Hilbert matrix&rdquo; operator.</li>
+  </ul>
+
+  <div class="card">
+    <p class="card-label">Useful property</p>
+    <p>If \(A\) is self-adjoint, then \[\|A\| = \sup_{\|x\|=1}|\langle Ax, x\rangle|\]</p>
+  </div>
+
+  <p>So instead of taking the norm of \(Ax\) we project it onto \(x\). The expression \(\langle Ax, x\rangle\) is a <strong>quadratic form</strong> associated with \(A\). For real matrices it is \(x^TAx\).</p>
+
+  <p>For a general operator \(A\) we only have</p>
+
+  \[\|A\| = \sup_{\|x\|=\|y\|=1}|\langle Ax, y\rangle|\]
+
+  <p>which is easy to see (and is sometimes useful).</p>
+
+  <div class="problem">
+    <p>Show that the useful property may fail for operators that are not self-adjoint.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- CORRECTED: "for all x" in the class notes is true only over the reals. With x = (1, i) the value is 2i. -->
+        <li><span class="step">Real scalars</span><span class="work">Rotation by 90 degrees in \(\mathbb R^2\): \[\left\langle\begin{pmatrix}0 &amp; 1\\ -1 &amp; 0\end{pmatrix}x, x\right\rangle = 0 \quad \forall x \in \mathbb R^2\]</span></li>
+        <!-- ADDED: an example with complex scalars. -->
+        <li><span class="step">Complex scalars</span><span class="work">Over \(\mathbb C\), consider \[A = \begin{pmatrix}0 &amp; 1\\ 0 &amp; 0\end{pmatrix}\]Here \(\langle Ax, x\rangle = x_2\overline{x_1}\), so \[\sup_{\|x\|=1}|\langle Ax, x\rangle| = \tfrac12\]but \(\|A\| = 1\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove the useful property.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Notation</span><span class="work">Let \(M = \sup_{\|x\|=1}|\langle Ax, x\rangle|\). By Cauchy&ndash;Schwarz, \(M \le \|A\|\). We need the reverse.</span></li>
+        <li><span class="step">Polarization</span><span class="work">When \(A = A^*\), \[\langle A(x+y), x+y\rangle - \langle A(x-y), x-y\rangle\]\[= 2\langle Ax, y\rangle + 2\langle Ay, x\rangle\]\[= 4\operatorname{Re}\langle Ax, y\rangle\]because \(\langle Ay, x\rangle = \langle y, Ax\rangle = \overline{\langle Ax, y\rangle}\).</span></li>
+        <li><span class="step">Estimate</span><span class="work">If \(\|x\| = \|y\| = 1\), the left side is at most \[M\|x+y\|^2 + M\|x-y\|^2\]\[= 2M\bigl(\|x\|^2 + \|y\|^2\bigr) = 4M\]by the parallelogram identity. So \(\operatorname{Re}\langle Ax, y\rangle \le M\).</span></li>
+        <li><span class="step">Rotation</span><span class="work">Replacing \(x\) by \(e^{i\theta}x\), we get \(\operatorname{Re}(e^{i\theta}w) \le M\) for all \(\theta\), where \(w = \langle Ax, y\rangle\). Hence \(|w| \le M\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">\[\|A\| = \sup_{\|x\|=\|y\|=1}|\langle Ax, y\rangle| \le M\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="composition">
+  <h2><span class="marker">2.2 &middot; Theorem</span>Composition with adjoints</h2>
+
+  <div class="card">
+    <p class="card-label">Rules for adjoints</p>
+    <ul class="keys">
+      <li>Adjoint of a sum: \((A + B)^* = A^* + B^*\)</li>
+      <li>Adjoint of a scalar multiple: \((cA)^* = \overline c\,A^*\)</li>
+      <li>Adjoint of a composition: \((AB)^* = B^*A^*\)</li>
+    </ul>
+  </div>
+
+  <p>The last one holds because</p>
+
+  \[\langle ABx, y\rangle = \langle Bx, A^*y\rangle = \langle x, B^*A^*y\rangle\]
+
+  <p>The composition of an operator with its adjoint has several interesting properties, analogous to \(\overline z z = |z|^2\).</p>
+
+  <p><strong>1.</strong> Both \(A^*A\) and \(AA^*\) are self-adjoint.</p>
+
+  <div class="problem">
+    <p><strong>2.</strong> Their norm is <strong>equal</strong> to \(\|A\|^2\) (not just \(\le\)): \[\|AA^*\| = \|A^*A\| = \|A\|^2\] Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Key identity</span><span class="work">For all \(x \in \mathcal H\), \[\langle A^*Ax, x\rangle = \|Ax\|^2\]</span></li>
+        <li><span class="step">Lower bound</span><span class="work">Given \(\epsilon &gt; 0\), pick a unit vector \(x\) such that \(\|Ax\|^2 \ge \|A\|^2 - \epsilon\). Then \[\|A^*Ax\| \ge \langle A^*Ax, x\rangle \ge \|A\|^2 - \epsilon\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">So \(\|A^*A\| = \|A\|^2\). Apply this to \(A^*\) to get \(\|AA^*\| = \|A^*\|^2 = \|A\|^2\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>This property, together with the rules for adjoints, is what makes \(\mathcal B(\mathcal H)\) a <strong>\(C^*\)-algebra</strong>.</p>
+
+  <p><strong>3.</strong> \(\ker(A^*A) = \ker A\). This also follows from \(\langle A^*Ax, x\rangle = \|Ax\|^2\).</p>
+
+  <p><strong>4.</strong> \(\ker A = (\operatorname{ran} A^*)^\perp\). Indeed, \(Ax = 0\) if and only if \(\langle x, A^*y\rangle = \langle Ax, y\rangle = 0\) for all \(y\), which means \(x \perp \operatorname{ran} A^*\).</p>
+
+  <p>This needs a modification for the range, since the range need not be closed:</p>
+
+  \[\overline{\operatorname{ran} A} = (\ker A^*)^\perp\]
+
+  <div class="card">
+    <p class="card-label">Lemma</p>
+    <p>If \(\mathcal Y\) is a linear manifold in \(\mathcal H\), then \((\mathcal Y^\perp)^\perp\) is the closure of \(\mathcal Y\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We know from Section 1.2 that \(\mathcal Y^\perp = \left(\overline{\mathcal Y}\right)^\perp\). Since \(\overline{\mathcal Y}\) is a linear subspace, taking another \(\perp\) returns \(\overline{\mathcal Y}\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> Is it true that \(\operatorname{ran}(AA^*) = \operatorname{ran} A\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">No</span><span class="work">In \(\ell^2\), consider \[Ax = \left(\frac{x_n}{n}\right), \quad A = A^*\]</span></li>
+        <li><span class="step">Ranges</span><span class="work">\[\operatorname{ran} A = \Bigl\{y : \sum n^2|y_n|^2 &lt; \infty\Bigr\}\]\[\operatorname{ran} AA^* = \Bigl\{y : \sum n^4|y_n|^2 &lt; \infty\Bigr\}\]</span></li>
+        <!-- ADDED: an explicit element. -->
+        <li><span class="step">Difference</span><span class="work">For example, \(y_n = \frac{1}{n^2}\) is in the first set but not in the second.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p><strong>6.</strong> Is it true that if \(\operatorname{ran} A\) is closed, then \(\operatorname{ran} A^*\) is closed? We leave this question for later.</p>
+</section>
+
+<section id="normal">
+  <h2><span class="marker">2.2 &middot; Definition</span>Normal operators</h2>
+
+  <div class="card">
+    <p class="card-label">Normal operator</p>
+    <p>An operator is called <strong>normal</strong> when it commutes with its adjoint: \[A^*A = AA^*\]</p>
+  </div>
+
+  <p><strong>Motivation:</strong> this is a property that diagonal operators have, yet it is independent of the basis. In some sense, being normal means &ldquo;diagonal in some basis&rdquo;, but this is a deep result (the Spectral Theorem).</p>
+
+  <h3>Examples</h3>
+
+  <p><strong>Multiplication operators:</strong> if \(A = M_\varphi\), then \(AA^* = A^*A = M_{|\varphi|^2}\).</p>
+
+  <p><strong>Shifts</strong> on \(\ell^2(\mathbb Z)\) or \(L^2(\mathbb R)\). On \(L^2(\mathbb R)\), let \(T_hf(x) = f(x - h)\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 136" role="img" aria-label="The graph of a function f, dashed, and the same graph moved to the right by h, solid">
+      <path class="axis" d="M16 104L456 104"/>
+      <path class="axis" d="M110 100L110 108"/>
+      <text class="label-soft" x="110" y="122" style="text-anchor:middle">0</text>
+      <path class="curve-2" d="M24 104L27 104L30 104L33 104L36 104L39 104L42 104L45 104L48 104L51 104L54 104L57 104L60 104L63 104L66 104L69 104L72 104L75 104L78 104L81 104L84 104L87 104L90 104L93 104L96 104L99 104L102 103.9L105 103.9L108 103.8L111 103.6L114 103.3L117 102.8L120 102.1L123 101.2L126 99.9L129 98.3L132 96.4L135 94.1L138 91.6L141 88.8L144 85.8L147 82.5L150 78.8L153 74.7L156 69.8L159 64.4L162 58.5L165 52.5L168 47.1L171 42.7L174 40.2L177 39.9L180 42L183 46.5L186 52.7L189 60.1L192 68L195 75.7L198 82.5L201 88.4L204 93L207 96.5L210 99L213 100.8L216 101.9L219 102.7L222 103.2L225 103.5L228 103.7L231 103.8L234 103.9L237 103.9L240 104L243 104L246 104L249 104L252 104L255 104L258 104L261 104L264 104L267 104L270 104L273 104L276 104L279 104L282 104L285 104L288 104L291 104L294 104L297 104L300 104L303 104L306 104L309 104L312 104L315 104L318 104L321 104L324 104L327 104L330 104L333 104L336 104L339 104L342 104L345 104L348 104L351 104L354 104L357 104L360 104L363 104L366 104L369 104L372 104L375 104L378 104L381 104L384 104L387 104L390 104L393 104L396 104L399 104L402 104L405 104L408 104L411 104L414 104L417 104L420 104L423 104L426 104L429 104L432 104L435 104L438 104L441 104L444 104L447 104L450 104"/>
+      <path class="curve" d="M24 104L27 104L30 104L33 104L36 104L39 104L42 104L45 104L48 104L51 104L54 104L57 104L60 104L63 104L66 104L69 104L72 104L75 104L78 104L81 104L84 104L87 104L90 104L93 104L96 104L99 104L102 104L105 104L108 104L111 104L114 104L117 104L120 104L123 104L126 104L129 104L132 104L135 104L138 104L141 104L144 104L147 104L150 104L153 104L156 104L159 104L162 104L165 104L168 104L171 104L174 104L177 104L180 104L183 104L186 104L189 104L192 104L195 104L198 104L201 104L204 104L207 104L210 104L213 104L216 104L219 104L222 103.9L225 103.9L228 103.8L231 103.6L234 103.3L237 102.8L240 102.1L243 101.2L246 99.9L249 98.3L252 96.4L255 94.1L258 91.6L261 88.8L264 85.8L267 82.5L270 78.8L273 74.7L276 69.8L279 64.4L282 58.5L285 52.5L288 47.1L291 42.7L294 40.2L297 39.9L300 42L303 46.5L306 52.7L309 60.1L312 68L315 75.7L318 82.5L321 88.4L324 93L327 96.5L330 99L333 100.8L336 101.9L339 102.7L342 103.2L345 103.5L348 103.7L351 103.8L354 103.9L357 103.9L360 104L363 104L366 104L369 104L372 104L375 104L378 104L381 104L384 104L387 104L390 104L393 104L396 104L399 104L402 104L405 104L408 104L411 104L414 104L417 104L420 104L423 104L426 104L429 104L432 104L435 104L438 104L441 104L444 104L447 104L450 104"/>
+      <path class="axis" d="M176 24L284 24"/>
+      <path class="mark" d="M290 24L281 28L281 20z"/>
+      <text class="label-key" x="233" y="16" style="text-anchor:middle">h</text>
+      <text class="label" x="132" y="66" style="text-anchor:end">f</text>
+      <text class="label" x="322" y="62">T</text>
+      <text class="label sub" x="329" y="66">h</text>
+      <text class="label" x="337" y="62">f</text>
+    </svg>
+    <figcaption>The translation \(T_hf(x) = f(x - h)\) moves the graph to the right when \(h &gt; 0\).</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Find the adjoint of \(T_h\), and show that \(T_h\) is normal.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Compute</span><span class="work">\[\langle T_hf, g\rangle = \int_{\mathbb R} f(x-h)\,\overline{g(x)}\,dx\]\[= \int_{\mathbb R} f(x)\,\overline{g(x+h)}\,dx\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">\(T_h^* = T_{-h}\), and so \[T_hT_h^* = I = T_h^*T_h\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Non-examples</h3>
+
+  <p>The shifts on \(\ell^2(\mathbb N)\) are not normal. Indeed, \(S^* = B\), so \(S^*S = I\), but \(SS^*\) is the projection onto \(\{e_1\}^\perp\).</p>
+
+  <h3>A criterion</h3>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>An operator \(A \in \mathcal B(\mathcal H)\) is normal if and only if \[\|Ax\| = \|A^*x\| \quad \text{for all } x \in \mathcal H\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Only if</span><span class="work">\[\langle Ax, Ax\rangle = \langle x, A^*Ax\rangle\]\[= \langle x, AA^*x\rangle = \langle A^*x, A^*x\rangle\]</span></li>
+        <li><span class="step">If</span><span class="work">\(AA^* - A^*A\) is self-adjoint, as the difference of self-adjoint operators. By the useful property above, it is zero if and only if \[\langle (AA^* - A^*A)x, x\rangle = 0 \quad \forall x \in \mathcal H\]</span></li>
+        <li><span class="step">Rewrite</span><span class="work">\[\langle AA^*x, x\rangle - \langle A^*Ax, x\rangle\]\[= \|A^*x\|^2 - \|Ax\|^2\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ADDED: the example with the shift. -->
+  <p>This property may be useful for proving something is not normal. For example, the shift on \(\ell^2(\mathbb N)\) is not normal because \(\|Se_1\| = 1\) but \(\|S^*e_1\| = 0\).</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 2.2</p>
+</footer>
+
+</div>
+</body>
+</html>

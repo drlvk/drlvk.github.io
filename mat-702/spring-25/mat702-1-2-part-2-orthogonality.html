@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 1.2, part 2 &mdash; Hilbert spaces: orthogonality, part 2</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Hilbert spaces: orthogonality, part 2</h1>
+  <p class="standfirst">Section 1.2. Properties and examples of orthogonal projection, and how orthogonality helps us prove that a linear manifold is dense.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#density">Density</a>
+  <a href="#properties">Properties of projection</a>
+  <a href="#rademacher">Rademacher functions</a>
+  <a href="#l2">Projection in L&sup2;</a>
+  <a href="#dense-manifolds">Dense manifolds</a>
+  <a href="#examples">Examples</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="density">
+  <h2><span class="marker">1.2 &middot; Recall</span>Density</h2>
+
+  <p>In this part:</p>
+
+  <ul>
+    <li>more properties and examples of orthogonal decomposition;</li>
+    <li>as an application, we will show that certain linear manifolds are dense.</li>
+  </ul>
+
+  <div class="card">
+    <p class="card-label">Dense set</p>
+    <p>A set \(E\) is <strong>dense</strong> in a metric space \(X\) if the closure of \(E\) is \(X\). Equivalently:</p>
+    <ul class="keys">
+      <li>\(E\) meets every neighborhood of every point of \(X\);</li>
+      <li>every element of \(X\) is the limit of a sequence of elements of \(E\).</li>
+    </ul>
+  </div>
+
+  <p>For example, \(\overline{\mathbb Q} = \mathbb R\): every interval \((x - r, x + r)\) contains rational numbers. (Aside: \(\mathbb R\) is an infinite-dimensional vector space over \(\mathbb Q\).)</p>
+
+  <p><strong>Example: the Weierstrass theorem on the density of polynomials.</strong> Let \(\mathcal H = L^2([0,1])\), and let \(\mathcal M \subset \mathcal H\) be the set of all polynomials. It is true that \(\overline{\mathcal M} = \mathcal H\), but this is not obvious. This claim means that for every \(f \in L^2([0,1])\) and every \(\epsilon &gt; 0\) there exists \(p \in \mathcal M\) such that \(\|f - p\| &lt; \epsilon\), that is,</p>
+
+  \[\int_0^1 |f - p|^2 &lt; \epsilon^2\]
+
+  <p><strong>Another example:</strong> the set of continuous functions \(C([0,1])\) is a dense linear manifold in \(L^2([0,1])\).</p>
+</section>
+
+<section id="properties">
+  <h2><span class="marker">1.2 &middot; Theorem</span>Properties of orthogonal projection</h2>
+
+  <p>As usual, \(\mathcal H\) denotes a Hilbert space. In part 1 we found that for every \(x \in \mathcal H\) and any linear subspace \(\mathcal M\) there is a closest element of \(\mathcal M\) to \(x\). It is denoted \(P_{\mathcal M}\,x\), and satisfies the property \(x - P_{\mathcal M}\,x \in \mathcal M^\perp\).</p>
+
+  <div class="problem">
+    <p>\(P_{\mathcal M}\,x\) is the unique element \(x' \in \mathcal M\) such that \(x - x' \in \mathcal M^\perp\). Why unique?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Suppose</span><span class="work">\(y \in \mathcal M\) and \(x - y \in \mathcal M^\perp\).</span></li>
+        <!-- CORRECTED: the class notes have (x - x') - (x' - y) on the right. -->
+        <li><span class="step">Difference</span><span class="work">\(y - x' \in \mathcal M\), and also \[y - x' = (x - x') - (x - y) \in \mathcal M^\perp\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">\(\mathcal M \cap \mathcal M^\perp = \{0\}\), so \(y = x'\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>Let&rsquo;s prove the following properties of orthogonal projection.</p>
+
+  <!-- CORRECTED: in the class notes, the last term of the first formula has x instead of y. -->
+  <div class="card">
+    <p class="card-label">Properties</p>
+    <ul class="keys">
+      <li>It is <strong>linear</strong>: \[P_{\mathcal M}(\alpha x + \beta y) = \alpha P_{\mathcal M}\,x + \beta P_{\mathcal M}\,y\]</li>
+      <li>It is <strong>nonexpanding</strong>: \[\|P_{\mathcal M}\,x - P_{\mathcal M}\,y\| \le \|x - y\|\]</li>
+      <li>It is related to the projection onto \(\mathcal M^\perp\): namely, \(P_{\mathcal M} + P_{\mathcal M^\perp} = I\), the identity map.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Prove that the projection is linear.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Candidate</span><span class="work">Let \(z = \alpha P_{\mathcal M}\,x + \beta P_{\mathcal M}\,y\). Clearly, \(z \in \mathcal M\).</span></li>
+        <li><span class="step">Check</span><span class="work">\[z - (\alpha x + \beta y)\]\[= \alpha(P_{\mathcal M}\,x - x) + \beta(P_{\mathcal M}\,y - y)\]which is in \(\mathcal M^\perp\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">By uniqueness, \(z = P_{\mathcal M}(\alpha x + \beta y)\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove that the projection is nonexpanding.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Reduce</span><span class="work">By linearity, \(P_{\mathcal M}\,x - P_{\mathcal M}\,y = P_{\mathcal M}(x - y)\). So we claim that \[\|P_{\mathcal M}\,v\| \le \|v\|\]</span></li>
+        <li><span class="step">Pythagoras</span><span class="work">\[\|v\|^2 = \|P_{\mathcal M}\,v + (v - P_{\mathcal M}\,v)\|^2\]\[= \|P_{\mathcal M}\,v\|^2 + \|v - P_{\mathcal M}\,v\|^2\]\[\ge \|P_{\mathcal M}\,v\|^2\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove that \(P_{\mathcal M} + P_{\mathcal M^\perp} = I\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Decompose</span><span class="work">\[v = P_{\mathcal M}\,v + (v - P_{\mathcal M}\,v)\]This is the sum of a vector in \(\mathcal M\) and a vector in \(\mathcal M^\perp\). Hence \[v - P_{\mathcal M}\,v = P_{\mathcal M^\perp}\,v\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="rademacher">
+  <h2><span class="marker">1.2 &middot; Example</span>Rademacher functions</h2>
+
+  <p>Orthogonal projections can be complicated. Consider the <strong>Rademacher functions</strong></p>
+
+  \[R_n(x) = \operatorname{sign}\sin(2^n\pi x), \quad n = 0, 1, 2, \dots\]
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 140" role="img" aria-label="Graphs of four functions on the interval from 0 to 1 with values plus or minus 1. R sub 0 is constantly 1. R sub 1 is 1 on the first half and negative 1 on the second half. R sub 2 alternates plus, minus, plus, minus on quarters. The function g is plus on the first quarter, minus on the middle half, and plus on the last quarter">
+      <path class="axis" d="M8 70L118 70"/>
+      <path class="axis" d="M14 116L14 22"/>
+      <path class="curve" d="M14 32L110 32"/>
+      <path class="axis" d="M110 67L110 73"/>
+      <text class="label-soft" x="110" y="87" style="text-anchor:middle">1</text>
+      <text class="label" x="57" y="136">R</text>
+      <text class="label sub" x="65" y="140">0</text>
+      <path class="axis" d="M124 70L234 70"/>
+      <path class="axis" d="M130 116L130 22"/>
+      <path class="helper" d="M178 32L178 108"/>
+      <path class="curve" d="M130 32L178 32"/>
+      <path class="curve" d="M178 108L226 108"/>
+      <path class="axis" d="M178 67L178 73"/>
+      <text class="label-soft" x="181" y="87" style="text-anchor:start">1/2</text>
+      <path class="axis" d="M226 67L226 73"/>
+      <text class="label-soft" x="226" y="87" style="text-anchor:middle">1</text>
+      <text class="label" x="173" y="136">R</text>
+      <text class="label sub" x="181" y="140">1</text>
+      <path class="axis" d="M240 70L350 70"/>
+      <path class="axis" d="M246 116L246 22"/>
+      <path class="helper" d="M270 32L270 108"/>
+      <path class="helper" d="M294 32L294 108"/>
+      <path class="helper" d="M318 32L318 108"/>
+      <path class="curve" d="M246 32L270 32"/>
+      <path class="curve" d="M270 108L294 108"/>
+      <path class="curve" d="M294 32L318 32"/>
+      <path class="curve" d="M318 108L342 108"/>
+      <path class="axis" d="M342 67L342 73"/>
+      <text class="label-soft" x="342" y="87" style="text-anchor:middle">1</text>
+      <text class="label" x="289" y="136">R</text>
+      <text class="label sub" x="297" y="140">2</text>
+      <path class="axis" d="M356 70L466 70"/>
+      <path class="axis" d="M362 116L362 22"/>
+      <path class="helper" d="M386 32L386 108"/>
+      <path class="helper" d="M434 32L434 108"/>
+      <path class="curve" d="M362 32L386 32"/>
+      <path class="curve" d="M386 108L434 108"/>
+      <path class="curve" d="M434 32L458 32"/>
+      <path class="axis" d="M386 67L386 73"/>
+      <text class="label-soft" x="389" y="87" style="text-anchor:start">1/4</text>
+      <path class="axis" d="M434 67L434 73"/>
+      <text class="label-soft" x="431" y="87" style="text-anchor:end">3/4</text>
+      <path class="axis" d="M458 67L458 73"/>
+      <text class="label-soft" x="458" y="87" style="text-anchor:middle">1</text>
+      <text class="label-key" x="410" y="136" style="text-anchor:middle">g</text>
+    </svg>
+    <figcaption>The Rademacher functions \(R_0, R_1, R_2\), and a function \(g\) that is orthogonal to all \(R_n\).</figcaption>
+  </figure>
+
+  <p>Let \(\mathcal M\) be the closure of \(\operatorname{span}\{R_0, R_1, R_2, \dots\}\).</p>
+
+  <div class="problem">
+    <p>\(\mathcal M\) is a proper subspace of \(L^2([0,1])\). Why?</p>
+  </div>
+
+  <!-- ADDED: the reasons why the inner products are zero. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The function \(g\) in the picture is not zero, but \(\langle R_n, g\rangle = 0\) for all \(n\). Indeed, for \(n = 0, 1, 2\) the values of \(R_n\,g\) on the four quarters of \([0,1]\) add up to zero. For \(n \ge 3\), the integral of \(R_n\) over each quarter is zero.</p>
+  <p>Thus \(\mathcal M^\perp \ne \{0\}\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="l2">
+  <h2><span class="marker">1.2 &middot; Examples</span>Orthogonal projection in L&sup2;</h2>
+
+  <p>Let&rsquo;s work with orthogonality in \(\mathcal H = L^2([0,1])\), where it is less intuitive than in the sequence spaces.</p>
+
+  <div class="problem">
+    <p><strong>A.</strong> Let \(\mathcal M\) be the set of all constant functions. What is \(\mathcal M^\perp\)? What is \(P_{\mathcal M}\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Complement</span><span class="work">If \(g\) is constant, \(\int_0^1 f\,\overline{g} = 0\) means that \(\overline{g}\int_0^1 f = 0\). So \[\mathcal M^\perp = \left\{f \in \mathcal H : \int_0^1 f = 0\right\}\]</span></li>
+        <li><span class="step">Projection</span><span class="work">\[P_{\mathcal M}\,f = c, \quad c = \int_0^1 f\]because \(f = c + g\), where \(\int_0^1 g = 0\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>B.</strong> Let \(\mathcal M\) be the set of all \(\frac12\)-periodic functions, \(f(x + \frac12) = f(x)\). What is \(\mathcal M^\perp\)? What is \(P_{\mathcal M}\)?</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 146" role="img" aria-label="Left: a function whose graph on the interval from one half to 1 repeats its graph on the interval from 0 to one half. Right: a function whose graph on the second half is the same shape flipped upside down">
+      <path class="axis" d="M18 72L214 72"/>
+      <path class="axis" d="M24 124L24 18"/>
+      <path class="helper" d="M114 22L114 120"/>
+      <path class="curve" d="M24 72L26 69.4L28 66.8L30 64.3L32 62.1L34 60L36 58.3L38 56.8L40 55.6L42 54.7L44 54.1L46 53.8L48 53.6L50 53.6L52 53.7L54 53.8L56 53.9L58 53.9L60 53.7L62 53.3L64 52.7L66 51.8L68 50.7L70 49.3L72 47.7L74 45.8L76 43.9L78 41.9L80 40L82 38.1L84 36.5L86 35.2L88 34.2L90 33.7L92 33.8L94 34.4L96 35.7L98 37.6L100 40.2L102 43.4L104 47.2L106 51.5L108 56.2L110 61.3L112 66.6L114 72L116 69.4L118 66.8L120 64.3L122 62.1L124 60L126 58.3L128 56.8L130 55.6L132 54.7L134 54.1L136 53.8L138 53.6L140 53.6L142 53.7L144 53.8L146 53.9L148 53.9L150 53.7L152 53.3L154 52.7L156 51.8L158 50.7L160 49.3L162 47.7L164 45.8L166 43.9L168 41.9L170 40L172 38.1L174 36.5L176 35.2L178 34.2L180 33.7L182 33.8L184 34.4L186 35.7L188 37.6L190 40.2L192 43.4L194 47.2L196 51.5L198 56.2L200 61.3L202 66.6L204 72"/>
+      <text class="label-soft" x="110" y="88" style="text-anchor:end">1/2</text>
+      <text class="label-soft" x="204" y="88" style="text-anchor:middle">1</text>
+      <text class="label" x="114" y="142" style="text-anchor:middle">1/2-periodic</text>
+      <path class="axis" d="M260 72L456 72"/>
+      <path class="axis" d="M266 124L266 18"/>
+      <path class="helper" d="M356 22L356 120"/>
+      <path class="curve" d="M266 72L268 69.4L270 66.8L272 64.3L274 62.1L276 60L278 58.3L280 56.8L282 55.6L284 54.7L286 54.1L288 53.8L290 53.6L292 53.6L294 53.7L296 53.8L298 53.9L300 53.9L302 53.7L304 53.3L306 52.7L308 51.8L310 50.7L312 49.3L314 47.7L316 45.8L318 43.9L320 41.9L322 40L324 38.1L326 36.5L328 35.2L330 34.2L332 33.7L334 33.8L336 34.4L338 35.7L340 37.6L342 40.2L344 43.4L346 47.2L348 51.5L350 56.2L352 61.3L354 66.6L356 72L358 74.6L360 77.2L362 79.7L364 81.9L366 84L368 85.7L370 87.2L372 88.4L374 89.3L376 89.9L378 90.2L380 90.4L382 90.4L384 90.3L386 90.2L388 90.1L390 90.1L392 90.3L394 90.7L396 91.3L398 92.2L400 93.3L402 94.7L404 96.3L406 98.2L408 100.1L410 102.1L412 104L414 105.9L416 107.5L418 108.8L420 109.8L422 110.3L424 110.2L426 109.6L428 108.3L430 106.4L432 103.8L434 100.6L436 96.8L438 92.5L440 87.8L442 82.7L444 77.4L446 72"/>
+      <text class="label-soft" x="352" y="88" style="text-anchor:end">1/2</text>
+      <text class="label-soft" x="446" y="65" style="text-anchor:middle">1</text>
+      <text class="label" x="356" y="142" style="text-anchor:middle">1/2-antiperiodic</text>
+    </svg>
+    <figcaption>Left: \(f(x + \frac12) = f(x)\). Right: \(g(x + \frac12) = -g(x)\).</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Antiperiodic</span><span class="work">A function is called <strong>antiperiodic</strong>, with antiperiod \(T\), if \(g(x + T) = -g(x)\). If \(g\) is \(\frac12\)-antiperiodic, then \(\langle f, g\rangle = 0\) for all \(f \in \mathcal M\).</span></li>
+        <li><span class="step">Decompose</span><span class="work">Write a general \(f\) as \(f_1 + f_2\), where for \(x \in [0,1)\) \[f_1(x) = \tfrac12\left[f(x) + f(x + \tfrac12 \bmod 1)\right]\]\[f_2(x) = \tfrac12\left[f(x) - f(x + \tfrac12 \bmod 1)\right]\]Here \(f_1\) is \(\frac12\)-periodic, and \(f_2\) is \(\frac12\)-antiperiodic.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">\(P_{\mathcal M}\,f = f_1\) and \(P_{\mathcal M^\perp}\,f = f_2\). So \(\mathcal M^\perp\) consists of all \(\frac12\)-antiperiodic functions.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="dense-manifolds">
+  <h2><span class="marker">1.2 &middot; Theorem</span>Dense linear manifolds</h2>
+
+  <p>What does density have to do with orthogonality?</p>
+
+  <p>First, note that for any subset \(E \subset \mathcal H\) we have \(\left(\overline{E}\right)^\perp = E^\perp\). The reason is the continuity of the inner product in each argument: if \(x \in \overline{E}\), then there are \(x_n \in E\) such that \(x_n \to x\). So, for every \(y \in E^\perp\),</p>
+
+  \[\langle x, y\rangle = \lim_{n\to\infty}\langle x_n, y\rangle = 0\]
+
+  <p>which means \(y \in \left(\overline{E}\right)^\perp\). The reverse inclusion is clear because \(E \subset \overline{E}\).</p>
+
+  <p>If \(E\) is a linear manifold, then its closure \(\overline{E}\) is a linear subspace (easy to see). We want to know when \(E\) is dense, that is, when \(\overline{E} = \mathcal H\).</p>
+
+  <div class="card">
+    <p class="card-label">Lemma</p>
+    <p>A linear manifold \(E\) is dense in \(\mathcal H\) if and only if \(E^\perp = \{0\}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Only if</span><span class="work">If \(E^\perp\) contains a nonzero vector \(a\), then \(E \subset \{a\}^\perp\), which is a proper linear subspace of \(\mathcal H\). So \(\overline{E} \subset \{a\}^\perp\), and \(\overline{E} \ne \mathcal H\).</span></li>
+        <li><span class="step">Another way</span><span class="work">If \(a \in E^\perp\) is nonzero, then \(\|x - a\| \ge \|a\|\) for all \(x \in E\), so \(a \notin \overline{E}\).</span></li>
+        <li><span class="step">If</span><span class="work">If \(\overline{E}\) is not \(\mathcal H\), then \(\overline{E}\) is a linear subspace with nontrivial orthogonal complement: \(x - P_{\overline{E}}\,x\) is a nonzero element of it when \(x \notin \overline{E}\). And \(\left(\overline{E}\right)^\perp = E^\perp\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">1.2 &middot; Examples</span>Examples of dense linear manifolds</h2>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(c_{00}\) is dense in \(\ell^2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Suppose</span><span class="work">\(a \in c_{00}^\perp\).</span></li>
+        <li><span class="step">Test</span><span class="work">Let \(e_n = (0, \dots, 0, 1, 0, \dots)\), with \(1\) in the \(n\)-th place. Then \(\langle a, e_n\rangle = 0\) for all \(n\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">But \(\langle a, e_n\rangle = a(n)\), the \(n\)-th entry of \(a\). So \(a = 0\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>2.</strong> The space \(S\) of simple functions (those that attain finitely many values) is dense in \(L^2([a,b])\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Idea of proof: apply the Lebesgue differentiation theorem to a function orthogonal to all simple functions.</p>
+
+      <ol class="ledger">
+        <li><span class="step">Suppose</span><span class="work">There is a nonzero function \(f \in S^\perp\).</span></li>
+        <li><span class="step">Lebesgue</span><span class="work">By the Lebesgue differentiation theorem, there is \(x \in (a, b)\) such that \[\lim_{\epsilon \downarrow 0}\frac{1}{2\epsilon}\int_{x-\epsilon}^{x+\epsilon} f = L \ne 0\]</span></li>
+        <li><span class="step">Contradiction</span><span class="work">The function \(\chi_{[x-\epsilon, x+\epsilon]}\) is in \(S\), so \(\langle f, \chi_{[x-\epsilon, x+\epsilon]}\rangle\) must be 0.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>3.</strong> The space of all continuous functions on \([a,b]\), denoted \(C([a,b])\), is also dense in \(L^2([a,b])\).</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 142" role="img" aria-label="Left: a rectangular bump, equal to a constant on the interval from x minus epsilon to x plus epsilon and 0 elsewhere. Right: a triangular bump on the same interval with its peak at x">
+      <path class="axis" d="M16 86L220 86"/>
+      <path class="curve" d="M20 86L89.9 86L89.9 28L153.9 28L153.9 86L216 86"/>
+      <path class="axis" d="M121.9 83L121.9 89"/>
+      <text class="label-key" x="121.9" y="104" style="text-anchor:middle">x</text>
+      <text class="label-soft" x="89.9" y="104" style="text-anchor:middle">x − ε</text>
+      <text class="label-soft" x="153.9" y="104" style="text-anchor:middle">x + ε</text>
+      <text class="label-soft" x="20" y="104" style="text-anchor:middle">a</text>
+      <text class="label-soft" x="216" y="104" style="text-anchor:middle">b</text>
+      <text class="label" x="118" y="128" style="text-anchor:middle">simple</text>
+      <path class="axis" d="M254 86L458 86"/>
+      <path class="curve" d="M258 86L327.9 86L359.9 28L391.9 86L454 86"/>
+      <path class="axis" d="M359.9 83L359.9 89"/>
+      <text class="label-key" x="359.9" y="104" style="text-anchor:middle">x</text>
+      <text class="label-soft" x="327.9" y="104" style="text-anchor:middle">x − ε</text>
+      <text class="label-soft" x="391.9" y="104" style="text-anchor:middle">x + ε</text>
+      <text class="label-soft" x="258" y="104" style="text-anchor:middle">a</text>
+      <text class="label-soft" x="454" y="104" style="text-anchor:middle">b</text>
+      <text class="label" x="356" y="128" style="text-anchor:middle">continuous</text>
+    </svg>
+    <figcaption>A rectangular bump \(\chi_{[x-\epsilon, x+\epsilon]}\) and a triangular bump \(g\).</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Strategy</span><span class="work">The same, with a triangular bump instead of a rectangular one. Suppose \(f\), \(x\), \(L\) are as above, but \(f\) is orthogonal to \(C([a,b])\). Then \(\int fg = 0\) for the triangular bump \(g\).</span></li>
+        <li><span class="step">Average</span><span class="work">A triangular bump is an average of rectangular ones: \[g(z) = c\int_0^\epsilon \chi_{[x-t, x+t]}(z)\,dt\]</span></li>
+        <!-- ADDED: the class notes only say that one can prove this. -->
+        <li><span class="step">Estimate</span><span class="work">By Fubini&rsquo;s theorem, \[\int fg = c\int_0^\epsilon\left(\int_{x-t}^{x+t} f\right)dt\]The inner integral is \(2t\,(L + o(1))\), and so \[\int fg = c\,\epsilon^2(L + o(1))\]Here \(c\,\epsilon^2 = \int g\).</span></li>
+        <li><span class="step">Contradiction</span><span class="work">\(\int fg \approx L\int g \ne 0\) when \(\epsilon\) is small.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 1.2, part 2</p>
+</footer>
+
+</div>
+</body>
+</html>

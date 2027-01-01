@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 3.4 &mdash; Quotients and products of Banach spaces</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Quotients and products of Banach spaces</h1>
+  <p class="standfirst">Section 3.4. How to build new Banach spaces from old ones: direct sums with different norms, and quotients by a subspace.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#products">Products</a>
+  <a href="#infinite-products">Infinite products</a>
+  <a href="#quotients">Quotients</a>
+  <a href="#not-attained">Nearest points</a>
+  <a href="#quotient-map">Quotient map</a>
+  <a href="#identification">Identification</a>
+  <a href="#recent-results">Two problems</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="products">
+  <h2><span class="marker">3.4 &middot; Definition</span>Products of two Banach spaces</h2>
+
+  <p>&ldquo;Product&rdquo; is synonymous with &ldquo;direct sum&rdquo; in this context.</p>
+
+  <p>The definition of the product / direct sum \(X \oplus Y\) of two Banach spaces \(X, Y\) is a four-step process: define it as a set, define vector space structure, define a norm, and verify completeness. This is the same as for Hilbert spaces, except there is a choice to make at Step 3.</p>
+
+  <div class="card">
+    <p class="card-label">Direct sum</p>
+    <ul class="keys">
+      <li>The elements of \(X \oplus Y\) are ordered pairs \((x, y)\) with \(x \in X\) and \(y \in Y\).</li>
+      <li>Addition and scalar multiplication are component-wise.</li>
+      <li>The norm on \(X \oplus Y\) is formed by one of the following formulas: \[\|(x, y)\|_p = \bigl(\|x\|_X^p + \|y\|_Y^p\bigr)^{1/p}\]which becomes \[\|(x, y)\|_\infty = \max(\|x\|_X, \|y\|_Y)\]when \(p = \infty\).</li>
+      <li>Being a convergent sequence, or a Cauchy sequence, are properties that can be checked component-wise. So the product is complete.</li>
+    </ul>
+  </div>
+
+  <p>One might write \(X \oplus_p Y\) to indicate the product norm used.</p>
+
+  <div class="problem">
+    <p>Suppose we want a norm such that \(\|(x, 0)\| = \|x\|\) and \(\|(0, y)\| = \|y\|\). What is the largest possible norm? What is the smallest, if we also want \(\|(\pm x, \pm y)\| = \|(x, y)\|\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Largest</span><span class="work">\(p = 1\), because the triangle inequality says \(\|(x, y)\| \le \|x\| + \|y\|\).</span></li>
+        <!-- ADDED: the explanation. -->
+        <li><span class="step">Smallest</span><span class="work">\(p = \infty\). Indeed, since \((x, 0)\) is the average of \((x, y)\) and \((x, -y)\), we get \[\|x\| \le \frac{\|(x, y)\| + \|(x, -y)\|}{2}\]\[= \|(x, y)\|\]and similarly for \(\|y\|\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="infinite-products">
+  <h2><span class="marker">3.4 &middot; Definition</span>Products of countably many spaces</h2>
+
+  <p>How to define \(X = \bigoplus_{n=1}^\infty X_n\), the product of an infinite sequence of Banach spaces?</p>
+
+  <p>It is necessary to change the first step of the definition: not all elements of the Cartesian product of these sets qualify to be in the product space. Specifically, we have different products for different choices of \(p\)-norm, and also a \(c_0\) product that is different from \(\ell^\infty\).</p>
+
+  <div class="card">
+    <p class="card-label">Infinite direct sum</p>
+    <ul class="keys">
+      <li>The elements of \(X\) are sequences \(\{x_n\}\) such that \(x_n \in X_n\) for each \(n\), and \[\sum_{n=1}^\infty\|x_n\|^p &lt; \infty \quad (1 \le p &lt; \infty)\]or \(\sup\|x_n\| &lt; \infty\) if \(p = \infty\), or \(\lim\|x_n\| = 0\) for the \(c_0\) product.</li>
+      <li>Addition and scalar multiplication are component-wise.</li>
+      <li>The product norm on \(X\) is based on the definition of the \(\ell^p\) norm. The \(c_0\) product uses the \(\infty\)-norm.</li>
+      <li>The proof of completeness follows the same logic as the proof of completeness of \(\ell^p\).</li>
+    </ul>
+  </div>
+
+  <p>Indeed, the space \(\ell^p\) is the product of this kind with \(X_n = \mathbb C\) for all \(n\). Same for \(c_0\).</p>
+
+  <p><strong>Example:</strong> the \(p\)-product of the spaces \(L^q[n, n+1]\), \(n \in \mathbb Z\), is called an <strong>amalgam space</strong>. Its elements are functions on \(\mathbb R\) which are like \(L^q\) locally, and like \(L^p\) globally.</p>
+</section>
+
+<section id="quotients">
+  <h2><span class="marker">3.4 &middot; Definition</span>Quotient spaces</h2>
+
+  <div class="card">
+    <p class="card-label">Quotient space</p>
+    <ul class="keys">
+      <li>Given a Banach space \(X\) and its (closed) subspace \(\mathcal M\), the elements of the <strong>quotient</strong> \(X/\mathcal M\) are the <strong>cosets</strong> \(x + \mathcal M\) (think of parallel planes). The notation \(\hat x = x + \mathcal M\) may be useful.</li>
+      <li>Addition and scalar multiplication are performed on representative vectors.</li>
+      <li>The quotient norm is \[\|x + \mathcal M\| = \inf\{\|x + y\| : y \in \mathcal M\}\]It is equal to the distance of \(x\) from \(\mathcal M\), denoted \(\operatorname{dist}(x, \mathcal M)\).</li>
+    </ul>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 222" role="img" aria-label="Parallel lines. The line M passes through 0. A parallel line x plus M passes through the point x. The distance between them is marked">
+      <path class="curve" d="M51.4 195.5L368.6 104.5"/>
+      <path class="helper" d="M40.6 158L357.9 67"/>
+      <path class="curve-2" d="M29.9 120.5L347.1 29.5"/>
+      <path class="helper" d="M82.6 213.6L351.7 136.4"/>
+      <path class="helper" d="M238.8 141.7L217.3 66.8"/>
+      <circle class="dot" cx="210" cy="150" r="3.2"/>
+      <circle class="dot" cx="217.3" cy="66.8" r="4.2"/>
+      <text class="label-soft" x="207" y="168" style="text-anchor:middle">0</text>
+      <text class="label-key" x="209.3" y="57.8" style="text-anchor:end">x</text>
+      <text class="label" x="375.3" y="107.6">M</text>
+      <text class="label" x="353.8" y="32.6">x + M</text>
+    </svg>
+    <figcaption>The cosets of \(\mathcal M\) are parallel to it. The norm of a coset is its distance to \(0\), which is the distance from \(x\) to \(\mathcal M\).</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Prove that this is a norm, and that the quotient space is complete.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <!-- ADDED: this step is not in the class notes. -->
+        <li><span class="step">Positive</span><span class="work">If \(\operatorname{dist}(x, \mathcal M) = 0\), then \(x \in \mathcal M\) because \(\mathcal M\) is closed. So \(\hat x = 0\).</span></li>
+        <li><span class="step">Triangle</span><span class="work">For \(y_1, y_2 \in \mathcal M\) \[\|x_1 + y_1\| + \|x_2 + y_2\|\]\[\ge \|x_1 + x_2 + y_1 + y_2\|\]\[\ge \|\hat x_1 + \hat x_2\|\]Take the infimum over \(y_1\) and \(y_2\).</span></li>
+        <li><span class="step">Completeness</span><span class="work">It suffices to consider a sequence \(\{\hat x_n\}\) with \(\|\hat x_n - \hat x_{n+1}\| &lt; 2^{-n}\).</span></li>
+        <li><span class="step">Representatives</span><span class="work">We can pick representatives with \(\|x_n - x_{n+1}\| &lt; 2^{-n}\). Indeed, if \(x_n\) is already chosen, then there is \(y \in \mathcal M\) such that \[\|x_n - x_{n+1} + y\| &lt; 2^{-n}\]Replace \(x_{n+1}\) with \(x_{n+1} - y\).</span></li>
+        <li><span class="step">Limit</span><span class="work">Now \(\{x_n\}\) is a Cauchy sequence. Let \(x = \lim x_n\) and note that \(\hat x_n \to \hat x\), because \(\|\hat x_n - \hat x\| \le \|x_n - x\|\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="not-attained">
+  <h2><span class="marker">3.4 &middot; Example</span>The norm of a coset is not always attained</h2>
+
+  <p>The infimum in the definition of \(\|x + \mathcal M\|\) is not always attained.</p>
+
+  <div class="problem">
+    <p>Let \(X = \ell^1\) and \[\mathcal M = \Bigl\{x : \sum_{n=1}^\infty\frac{n}{n+1}x_n = 0\Bigr\}\]Show that the distance from \(e_1\) to this space is \(\frac12\), but it is not attained.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Closed</span><span class="work">\(\mathcal M\) is closed, because it is the kernel of a bounded linear functional \[Tx = \sum_{n=1}^\infty\frac{n}{n+1}x_n, \quad |Tx| \le \|x\|_1\]</span></li>
+        <li><span class="step">Upper bound</span><span class="work">For \(n &gt; 1\), the vector \(x = e_1 - \dfrac{n+1}{2n}\,e_n\) is in \(\mathcal M\), and \[\|x - e_1\|_1 = \frac{n+1}{2n} \to \frac12\]Hence \(\operatorname{dist}(e_1, \mathcal M) \le \frac12\).</span></li>
+        <li><span class="step">Lower bound</span><span class="work">If \(y \in \mathcal M\), then \(z = e_1 - y\) satisfies \[\|z\|_1 = \sum_{k=1}^\infty|z_k| \ge \sum_{k=1}^\infty\frac{k}{k+1}|z_k|\]\[\ge |Tz| = |Te_1| = \frac12\]</span></li>
+        <!-- ADDED: this step is not in the class notes. -->
+        <li><span class="step">Not attained</span><span class="work">Since \(z \ne 0\) and \(\frac{k}{k+1} &lt; 1\), the first inequality is strict. So \(\|e_1 - y\|_1 &gt; \frac12\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>Therefore, in a general Banach space there is no &ldquo;nearest point projection&rdquo; onto a subspace. Notes:</p>
+
+  <ul>
+    <li>In many spaces, including \(\ell^p\) and \(L^p\) with \(1 &lt; p &lt; \infty\), such projections do exist (but are not linear maps in general). We will prove the existence later.</li>
+    <li>The nearest point, when it exists, is not always unique.</li>
+  </ul>
+
+  <div class="problem">
+    <p>Give an example where the nearest point is not unique.</p>
+  </div>
+
+  <!-- ADDED: this example is not in the class notes. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Take \(\mathbb R^2\) with the \(\infty\)-norm, let \(\mathcal M\) be the horizontal axis, and \(x = (0, 1)\). Every point \((t, 0)\) with \(|t| \le 1\) is at distance \(1\) from \(x\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 176" role="img" aria-label="A horizontal line M, and a square with the center at x above the line. The bottom side of the square lies on the line">
+      <rect class="box" x="168" y="36" width="104" height="104"/>
+      <path class="curve" d="M60 140L380 140"/>
+      <path class="curve-2" d="M168 140L272 140"/>
+      <path class="helper" d="M220 88L220 140"/>
+      <path class="helper" d="M220 88L190 140"/>
+      <path class="helper" d="M220 88L256 140"/>
+      <circle class="dot" cx="220" cy="88" r="4.2"/>
+      <circle class="dot" cx="220" cy="140" r="3.2"/>
+      <circle class="dot" cx="190" cy="140" r="3.2"/>
+      <circle class="dot" cx="256" cy="140" r="3.2"/>
+      <text class="label-key" x="230" y="84">x</text>
+      <text class="label" x="388" y="145">M</text>
+    </svg>
+    <figcaption>All points on the bottom side of the unit ball centered at \(x\) are nearest to \(x\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="quotient-map">
+  <h2><span class="marker">3.4 &middot; Definition</span>The quotient map</h2>
+
+  <div class="card">
+    <p class="card-label">Quotient map</p>
+    <p>The <strong>quotient map</strong> \(Q\colon X \to X/\mathcal M\) is \(Q(x) = \hat x\).</p>
+  </div>
+
+  <p>Excluding the trivial case \(\mathcal M = X\), this map is a linear operator of norm \(1\). It is clear that \(\|Q\| \le 1\), since \(\|\hat x\| \le \|x\|\). Equality follows from a stronger property:</p>
+
+  <div class="card">
+    <p class="card-label">Image of the unit ball</p>
+    <p>The image of the open unit ball of \(X\) under \(Q\) is precisely the open unit ball of \(X/\mathcal M\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(\|\hat x\| &lt; 1\), then by the definition of infimum this coset has a representative \(x\) with \(\|x\| &lt; 1\). And \(Qx = \hat x\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>This is not true for closed balls. Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>See the previous example: the coset \(2e_1 + \mathcal M\) has norm \(1\), but all of its elements have norm greater than \(1\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="identification">
+  <h2><span class="marker">3.4 &middot; Examples</span>Identification of quotient spaces</h2>
+
+  <p>General idea: if \(T \in \mathcal B(X, Y)\) is surjective and \(\ker T = \mathcal M\), then we have a bijective linear map</p>
+
+  \[\widehat T\colon X/\mathcal M \to Y, \quad \widehat T(x + \mathcal M) = Tx\]
+
+  <p>Here \(\|\widehat T\| = \|T\|\), because \(Q\) maps the open unit ball onto the open unit ball. (In Section 3.12 we will find out that \(\widehat T\) is always an isomorphism when \(X, Y\) are Banach spaces.)</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 178" role="img" aria-label="A triangle of maps. T goes from X to Y. Q goes from X down to the quotient X over M. The induced map T hat goes from the quotient up to Y">
+      <path class="axis" d="M130 40L294 40"/>
+      <path class="mark" d="M300 40L291 44L291 36z"/>
+      <path class="axis" d="M110 58L110 120"/>
+      <path class="mark" d="M110 126L106 117L114 117z"/>
+      <path class="axis" d="M150 134L298.6 58.7"/>
+      <path class="mark" d="M304 56L297.8 63.6L294.2 56.5z"/>
+      <text class="label" x="110" y="45" style="text-anchor:middle">X</text>
+      <text class="label" x="318" y="45">Y</text>
+      <text class="label" x="110" y="150" style="text-anchor:middle">X / M</text>
+      <text class="label-key" x="212" y="30" style="text-anchor:middle">T</text>
+      <text class="label-key" x="92" y="97" style="text-anchor:end">Q</text>
+      <text class="label-key" x="244" y="112">T̂</text>
+    </svg>
+    <figcaption>The maps \(T = \widehat T \circ Q\).</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Let \(c\) be the space of all convergent sequences with the \(\ell^\infty\) norm. The quotient of \(c\) by the subspace of constant sequences is isomorphic to&hellip;</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Decompose</span><span class="work">Every convergent sequence is the sum of a constant sequence and an element of \(c_0\): \[x_n = \lim x_n + (x_n - \lim x_n)\]</span></li>
+        <li><span class="step">Map</span><span class="work">Let \(Tx = x - \lim x_n\). This is an operator from \(c\) onto \(c_0\), with \(\|Tx\|_\infty \le 2\|x\|_\infty\), and \(\ker T\) consists of the constant sequences.</span></li>
+        <!-- ADDED: why the inverse is bounded. -->
+        <li><span class="step">Conclusion</span><span class="work">The quotient is isomorphic to \(c_0\). The inverse of \(\widehat T\) is bounded because it sends \(y \in c_0\) to the coset of \(y\), which has norm at most \(\|y\|_\infty\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let \(\mathcal M\) be the subspace of \(C[0, 1]\) that consists of the functions with \(f(0) = f(1) = 0\). The quotient \(C[0, 1]/\mathcal M\) is isomorphic to&hellip;</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Map</span><span class="work">Let \(Tf = (f(0), f(1))\). This operator maps \(C[0, 1]\) onto \(\mathbb C^2\), and \(\ker T = \mathcal M\). So the quotient is isomorphic to \(\mathbb C^2\).</span></li>
+        <li><span class="step">Norm</span><span class="work">All functions in the coset \(f + \mathcal M\) have the same values at the endpoints, hence \[\|f + \mathcal M\| \ge \max(|f(0)|, |f(1)|)\]</span></li>
+        <!-- ADDED: the class notes ask this question without an answer. -->
+        <li><span class="step">Equality</span><span class="work">Is this an equality? Yes: the coset contains a linear function with the values \(f(0)\) and \(f(1)\) at the endpoints, and the norm of this function is \(\max(|f(0)|, |f(1)|)\). So the quotient is isometric to \(\mathbb C^2\) with the \(\infty\)-norm.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">3.4 &middot; Remarks</span>Two problems about subspaces and quotients</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <div class="card">
+    <p class="card-label">Separable quotient problem</p>
+    <p>Does every infinite-dimensional Banach space have a separable infinite-dimensional quotient?</p>
+  </div>
+
+  <p>This question is attributed to Banach and Mazur. According to a preprint released by OpenAI in September 2026, the answer depends on the axioms of set theory. The continuum hypothesis implies that there is a real Banach space without such quotients. But under a different assumption (the continuum is real-valued measurable) every infinite-dimensional Banach space has one. See <a href="https://arxiv.org/abs/2611.21328">the exposition by S. Argyros</a>.</p>
+
+  <div class="card">
+    <p class="card-label">Singer&rsquo;s problem</p>
+    <p>Does every infinite-dimensional Banach space contain a subspace of codimension 2 for which the distance to every point is attained?</p>
+  </div>
+
+  <p>The answer is negative: <a href="https://arxiv.org/abs/1307.7958">C. Read</a> constructed a Banach space with no such subspaces of any finite codimension greater than 1. In codimension 1 they always exist, as we will see in Section 3.6.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 3.4</p>
+</footer>
+
+</div>
+</body>
+</html>

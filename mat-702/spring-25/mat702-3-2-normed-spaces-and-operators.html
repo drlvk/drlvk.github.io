@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 3.2 &mdash; Normed spaces and operators on them</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Normed spaces and operators on them</h1>
+  <p class="standfirst">Section 3.2. The space of bounded operators is a Banach space, and sometimes an algebra. Multiplication, shift, and composition operators. Embeddings, and extension from a dense set.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#operators">Operator norm</a>
+  <a href="#algebras">Banach algebras</a>
+  <a href="#multiplication">Multiplication</a>
+  <a href="#shift-composition">Shift and composition</a>
+  <a href="#embeddings">Embeddings</a>
+  <a href="#extension">Extension</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="operators">
+  <h2><span class="marker">3.2 &middot; Theorem</span>The space of bounded operators</h2>
+
+  <div class="card">
+    <p class="card-label">Operator norm</p>
+    <p>For two Banach spaces \(X, Y\) the space of all bounded operators \(\mathcal B(X, Y)\) is itself a Banach space, equipped with the operator norm \[\|T\| = \sup\{\|Tx\| : \|x\| = 1\}\]</p>
+  </div>
+
+  <p>Note that the three norms involved here are all different:</p>
+
+  \[\|T\|_{\mathcal B(X, Y)} = \sup\{\|Tx\|_Y : \|x\|_X = 1\}\]
+
+  <div class="problem">
+    <p>Show that \(\mathcal B(X, Y)\) is complete.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Reduction</span><span class="work">It suffices to show that every sequence \(\{T_n\}\) with \(\|T_{n+1} - T_n\| \le 2^{-n}\) converges to some \(T\), because every Cauchy sequence has a subsequence with this property.</span></li>
+        <li><span class="step">Pointwise limit</span><span class="work">For any \(x \in X\) the sequence \(\{T_nx\}\) is Cauchy in \(Y\), hence converges. Let \[Tx = \lim_{n\to\infty}T_nx\]</span></li>
+        <li><span class="step">Linear</span><span class="work">\[T(x + y) = \lim T_n(x + y)\]\[= \lim T_nx + \lim T_ny\]and similarly for scalar multiples.</span></li>
+        <li><span class="step">Bounded</span><span class="work">If \(\|x\| = 1\), then \[\|Tx\| = \Bigl\|T_1x + \sum_{n=1}^\infty(T_{n+1}x - T_nx)\Bigr\|\]\[\le \|T_1\| + \sum_{n=1}^\infty\|T_{n+1} - T_n\| &lt; \infty\]</span></li>
+        <!-- CORRECTED: the class notes have the sum over k > n, and the bound 2^(-n). -->
+        <li><span class="step">Estimate</span><span class="work">If \(\|x\| = 1\) and \(m &gt; n\), then \[\|T_mx - T_nx\| \le \sum_{k=n}^{m-1}2^{-k} &lt; 2^{1-n}\]Let \(m \to \infty\) to get \(\|Tx - T_nx\| \le 2^{1-n}\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Taking the supremum over \(\|x\| = 1\), we get \[\|T - T_n\| \le 2^{1-n} \to 0\]</span></li>
+      </ol>
+  <p>The proof did not use the completeness of \(X\), only of \(Y\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Pointwise convergence of operators does not imply convergence in \(\mathcal B(X, Y)\). Give an example.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(B\) be the backward shift on \(\ell^2\), or on \(\ell^p\) with \(1 \le p &lt; \infty\): \[Bx = (x_2, x_3, x_4, \dots)\]Then \(B^nx \to 0\) for every \(x\), but \(\|B^n\| = 1\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="algebras">
+  <h2><span class="marker">3.2 &middot; Definition</span>Banach algebras</h2>
+
+  <div class="card">
+    <p class="card-label">Banach algebra</p>
+    <p>When \(Y = X\), the Banach space \(\mathcal B(X) = \mathcal B(X, X)\) is also an algebra with the property that \[\|AB\| \le \|A\|\,\|B\|\]which makes it a <strong>Banach algebra</strong>.</p>
+  </div>
+
+  <p>There is more structure when \(X\) is a Hilbert space \(\mathcal H\), because we also have the adjoint operation on \(\mathcal B(\mathcal H)\), with \(\|A^*A\| = \|A\|^2\). This leads to the concept of a \(C^*\)-algebra.</p>
+
+  <p>Other Banach algebras: \(\ell^\infty\), \(c_0\), \(L^\infty(\Omega)\), and \(C(K)\), with pointwise multiplication.</p>
+
+  <div class="problem">
+    <p>Is \(L^1(\mathbb R)\) a Banach algebra under pointwise multiplication?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Inequality fails</span><span class="work">No. The inequality \[\int_{\mathbb R}|fg| \le \int_{\mathbb R}|f|\int_{\mathbb R}|g|\]fails for \(f = g = n\chi_{[0, 1/n]}\) when \(n &gt; 1\): the right side is \(1\), but the left side is \(n\).</span></li>
+        <li><span class="step">Not even a product</span><span class="work">If \(f(x) = g(x) = \dfrac{1}{\sqrt x}\,\chi_{(0, 1]}(x)\), then \(f, g \in L^1(\mathbb R)\), but \(fg \notin L^1(\mathbb R)\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>But \(L^1(\mathbb R)\) <strong>is</strong> a Banach algebra under convolution</p>
+
+  \[(f * g)(x) = \int_{-\infty}^\infty f(x - t)g(t)\,dt\]
+
+  <p>The required inequality is known as Young&rsquo;s inequality:</p>
+
+  \[\|f * g\|_1 \le \|f\|_1\,\|g\|_1\]
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>It suffices to consider \(f, g \ge 0\). Change the order of integration: \[\int_{-\infty}^\infty\!\int_{-\infty}^\infty f(x - t)g(t)\,dx\,dt\]\[= \int_{-\infty}^\infty\|f\|_1\,g(t)\,dt = \|f\|_1\,\|g\|_1\]</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="multiplication">
+  <h2><span class="marker">3.2 &middot; Examples</span>Multiplication operators</h2>
+
+  <ul>
+    <li>On \(\ell^p\) and \(c_0\): the multiplier can be any bounded sequence. If \(b \in \ell^\infty\), then \(M_bx = (b_nx_n)\) is bounded, with \(\|M_b\| = \sup|b_n|\).</li>
+    <li>On \(L^p\): the multiplier can be any bounded measurable function \(\varphi \in L^\infty\). Here \(M_\varphi f = \varphi f\).</li>
+    <li>On \(C(K)\): the multiplier can be any element of \(C(K)\).</li>
+  </ul>
+
+  <p>Recall that the spaces \(\ell^\infty, c_0, L^\infty, C(K)\) are Banach algebras under the natural multiplication.</p>
+
+  <div class="problem">
+    <p>Do they have a unit?</p>
+  </div>
+
+  <!-- ADDED: the class notes ask this question without an answer. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>\(\ell^\infty\), \(L^\infty\), and \(C(K)\) do: it is the constant \(1\). But \(c_0\) does not have a unit. Indeed, if \(ue_n = e_n\), then \(u_n = 1\), and this cannot hold for all \(n\) when \(u_n \to 0\).</p>
+
+    </div>
+  </details>
+
+  <p>More generally, the multiplication operator \(M_\varphi\) may be bounded from some space \(L^p\) to some \(L^q\).</p>
+
+  <div class="problem">
+    <p>What condition on \(\varphi\) do we need here, if \(1 \le q \le p \le \infty\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Exponent</span><span class="work">\(\varphi \in L^r\), where \[\frac1q = \frac1r + \frac1p\]</span></li>
+        <li><span class="step">Estimate</span><span class="work">Since \(1 = \dfrac{1}{r/q} + \dfrac{1}{p/q}\), H&ouml;lder&rsquo;s inequality says \[\int|\varphi f|^q\]\[\le \Bigl(\int|\varphi|^r\Bigr)^{q/r}\Bigl(\int|f|^p\Bigr)^{q/p}\]which means \(\|\varphi f\|_q \le \|\varphi\|_r\|f\|_p\). This is the generalized H&ouml;lder inequality.</span></li>
+        <!-- ADDED: the function for which equality holds, and the assumption that q is at most p. -->
+        <li><span class="step">Equality</span><span class="work">Equality holds for \(f = |\varphi|^{r/p}\) (if \(r &lt; \infty\)). Hence \[\|M_\varphi\|_{L^p\to L^q} = \|\varphi\|_{L^r}\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="shift-composition">
+  <h2><span class="marker">3.2 &middot; Examples</span>Shift and composition operators</h2>
+
+  <p>The forward shift \(S\) and the backward shift \(B\) are bounded operators on \(\ell^p\) and \(c_0\), with \(\|S\| = \|B\| = 1\).</p>
+
+  <div class="card">
+    <p class="card-label">Composition operator</p>
+    <p>\[C_\varphi(f) = f \circ \varphi\]</p>
+  </div>
+
+  <p>Note the order of composition is important to ensure linearity.</p>
+
+  <!-- ADDED: the condition on null sets. -->
+  <p>On \(C(K)\) and \(L^\infty\) we have \(\|C_\varphi\| = 1\). (In \(L^\infty\), where functions are defined up to null sets, we need \(\varphi^{-1}(E)\) to be a null set whenever \(E\) is.)</p>
+
+  <p>If \(K\) and \(L\) are homeomorphic compact spaces, then \(C(K)\) and \(C(L)\) are isometrically isomorphic via a composition operator, where \(\varphi\) is a homeomorphism. The converse is also true: this is the Banach&ndash;Stone theorem, in Chapter VI.</p>
+
+  <div class="problem">
+    <p>Let \(\varphi(x) = x^3\). Is the composition operator \(C_\varphi\) bounded on \(L^1(\mathbb R)\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Compare</span><span class="work">We need to compare \(\|f \circ \varphi\|_1 = \displaystyle\int_{-\infty}^\infty|f(x^3)|\,dx\) with \[\|f\|_1 = \int_{-\infty}^\infty|f(x^3)|\cdot 3x^2\,dx\]The factor \(3x^2\) is small near \(0\).</span></li>
+        <li><span class="step">Example</span><span class="work">Let \(f = n\chi_{[0, 1/n]}\), so \(\|f\|_1 = 1\). Then \[f \circ \varphi = n\chi_{[0, n^{-1/3}]}\]\[\|f \circ \varphi\|_1 = n^{2/3} \to \infty\]So \(C_\varphi\) is not bounded.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>In general, the derivative of \(\varphi\) matters here. If \(\varphi' \ge c &gt; 0\), then \(C_\varphi\colon L^p(\mathbb R) \to L^p(\mathbb R)\) is bounded (an exercise). For example, this is the case for \(\varphi(x) = x^3 + x\).</p>
+</section>
+
+<section id="embeddings">
+  <h2><span class="marker">3.2 &middot; Definition</span>Isomorphisms and embeddings</h2>
+
+  <p>Recall that an isomorphism of Banach spaces is an invertible linear operator.</p>
+
+  <p>In general, a bijective bounded operator between normed spaces need not have a bounded inverse: consider \((x_n) \mapsto \bigl(\frac{x_n}{n}\bigr)\) on \(c_{00}\). Later we will prove that a bijective bounded operator between <strong>Banach</strong> spaces always has a bounded inverse, as a consequence of the Open Mapping Theorem in Section 3.12.</p>
+
+  <div class="card">
+    <p class="card-label">Embedding</p>
+    <p>An <strong>embedding</strong> of \(X\) into \(Y\) is an operator \(T \in \mathcal B(X, Y)\) that has a lower bound: there is \(c &gt; 0\) such that \[\|Tx\| \ge c\|x\| \quad \text{for all } x \in X\]An embedding is <strong>isometric</strong> if \(\|Tx\| = \|x\|\) for all \(x \in X\).</p>
+  </div>
+
+  <p>The idea is that the range of \(T\) is a subspace of \(Y\) that is isomorphic to \(X\): the operator \(T\colon X \to \operatorname{ran}T\) is an isomorphism. (Some say &ldquo;embedding&rdquo; for any injective bounded operator.)</p>
+
+  <div class="problem">
+    <p>Is the identity map \(I\colon \ell^1 \to \ell^\infty\) an embedding?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. Here \(\|I\| = 1\) but there is no lower bound: the sequence \[\Bigl(\frac1n, \dots, \frac1n, 0, 0, \dots\Bigr)\]with \(n\) nonzero terms has \(\ell^1\) norm \(1\) and \(\ell^\infty\) norm \(\frac1n\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find an isometric embedding of \(\ell^1\) into \(\ell^\infty\), for real scalars.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">All signs</span><span class="work">Map \((x_n)\) to the sequence of all finite sums with \(\pm\) signs: \[\begin{aligned}(&amp;x_1,\\ &amp;x_1 + x_2,\ x_1 - x_2,\\ &amp;x_1 + x_2 + x_3,\ x_1 + x_2 - x_3,\\ &amp;x_1 - x_2 + x_3,\ x_1 - x_2 - x_3,\ \dots)\end{aligned}\]</span></li>
+        <li><span class="step">Upper bound</span><span class="work">The absolute value of each term is at most \(\|x\|_1\).</span></li>
+        <li><span class="step">Lower bound</span><span class="work">For every \(\epsilon &gt; 0\) there is a finite sum for which \[\Bigl|\sum\pm x_k\Bigr| \ge \|x\|_1 - \epsilon\]So the supremum norm is equal to \(\|x\|_1\).</span></li>
+        <!-- ADDED: the class notes only say that the real case is easier to describe. -->
+        <li><span class="step">Complex scalars</span><span class="work">Instead of \(\pm1\), use coefficients from a countable dense subset of the unit circle.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>When is the identity map bounded?</h3>
+
+  <ul>
+    <li>\(I\colon \ell^p \to \ell^q\) is bounded if and only if \(p \le q\).</li>
+    <li>\(I\colon L^p[0, 1] \to L^q[0, 1]\) is bounded if and only if \(p \ge q\).</li>
+    <li>\(I\colon L^p(\mathbb R) \to L^q(\mathbb R)\) is bounded if and only if \(p = q\).</li>
+  </ul>
+</section>
+
+<section id="extension">
+  <h2><span class="marker">3.2 &middot; Theorem</span>Extension from a dense linear manifold</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Suppose \(X, Y\) are Banach spaces, \(\mathcal M \subset X\) is a dense linear manifold, and \(T\colon \mathcal M \to Y\) is a bounded linear operator. Then \(T\) has a unique extension to a bounded linear operator \(\widetilde T\colon X \to Y\).</p>
+  </div>
+
+  <p>This is similar to a theorem from real analysis: if \(X, Y\) are metric spaces, \(Y\) is complete, \(E\) is dense in \(X\), and \(f\colon E \to Y\) is uniformly continuous, then there exists a unique continuous extension \(F\colon X \to Y\).</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Uniqueness</span><span class="work">A continuous function is determined by its values on a dense subset, using \(f(x) = \lim f(x_n)\) as \(x_n \to x\), \(x_n \in \mathcal M\).</span></li>
+        <li><span class="step">Existence</span><span class="work">We want to define \(\widetilde T(x) = \lim T(x_n)\), but this requires checking that the limit exists and does not depend on the choice of the sequence \(x_n \to x\), \(x_n \in \mathcal M\).</span></li>
+        <li><span class="step">Limit exists</span><span class="work">The sequence \(\{x_n\}\) is Cauchy, and since \[\|Tx_n - Tx_m\| \le \|T\|\,\|x_n - x_m\|\]we get that \(\{Tx_n\}\) is Cauchy in \(Y\), hence it has a limit.</span></li>
+        <!-- ADDED: the details of the interlacing trick. -->
+        <li><span class="step">Same limit</span><span class="work">The &ldquo;interlacing trick&rdquo;: if \(x_n \to x\) and \(x_n' \to x\), then \[x_1, x_1', x_2, x_2', \dots\]also converges to \(x\). The images of this sequence have a limit, so \(\lim Tx_n = \lim Tx_n'\).</span></li>
+        <!-- ADDED: this step is not in the class notes. -->
+        <li><span class="step">Linear and bounded</span><span class="work">Linearity follows from the properties of limits, and \[\|\widetilde Tx\| = \lim\|Tx_n\| \le \|T\|\,\|x\|\]So \(\|\widetilde T\| = \|T\|\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 3.2</p>
+</footer>
+
+</div>
+</body>
+</html>

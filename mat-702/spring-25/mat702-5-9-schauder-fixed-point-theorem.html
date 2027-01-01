@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 5.9 &mdash; Schauder&rsquo;s fixed point theorem</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Schauder&rsquo;s fixed point theorem</h1>
+  <p class="standfirst">Section 5.9. When does a nonlinear map in a Banach space have a fixed point?</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#introduction">Introduction</a>
+  <a href="#banach-spaces">Examples</a>
+  <a href="#compact-maps">Compact maps</a>
+  <a href="#theorem">Theorem</a>
+  <a href="#flattening">Flattening lemma</a>
+  <a href="#proof">Proof</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="introduction">
+  <h2><span class="marker">5.9 &middot; Introduction</span>Fixed point theorems</h2>
+
+  <p>Schauder&rsquo;s fixed point theorem is the only result of <strong>nonlinear functional analysis</strong> that we consider. It is a generalization of Brouwer&rsquo;s fixed point theorem to Banach spaces.</p>
+
+  <p>There are metric and topological fixed point theorems. The prototype of the metric approach is:</p>
+
+  <div class="card">
+    <p class="card-label">Contraction mapping theorem</p>
+    <p>Let \(X\) be a nonempty complete metric space, and suppose that \(F\colon X \to X\) satisfies \[d(F(x), F(y)) \le \lambda\,d(x, y)\]for all \(x, y \in X\), where \(\lambda &lt; 1\). Then there is a unique \(x \in X\) such that \(F(x) = x\).</p>
+  </div>
+
+  <p>And of the topological approach:</p>
+
+  <div class="card">
+    <p class="card-label">Brouwer&rsquo;s fixed point theorem</p>
+    <p>Every continuous map \(F\colon B \to B\), where \(B\) is the closed unit ball of \(\mathbb R^n\), has a <strong>fixed point</strong>: there is \(x \in B\) such that \(F(x) = x\).</p>
+  </div>
+
+  <p>Here \(B\) can be replaced by any homeomorphic space. So, the theorem also applies to any nonempty convex compact set in \(\mathbb R^n\), since any such set is homeomorphic to a closed ball (perhaps in an affine subspace). It is not true for general compact sets: consider rotating a circle.</p>
+</section>
+
+<section id="banach-spaces">
+  <h2><span class="marker">5.9 &middot; Examples</span>Fixed points in Banach spaces</h2>
+
+  <p>How to extend Brouwer&rsquo;s fixed point theorem to a Banach space?</p>
+
+  <p>Weak topology is rarely helpful in nonlinear problems, because nonlinear maps are usually not continuous in the weak topology. For example, \(\sin nx \to 0\) weakly in \(L^p[0, 1]\), \(1 \le p &lt; \infty\), but this is not preserved by nonlinear operations: \(\sin^2nx \to \frac12\). So we use the norm topology.</p>
+
+  <p>But there are few compact sets in the norm topology, so to keep the theorem useful we do not want to impose compactness on the set.</p>
+
+  <div class="problem">
+    <p>Let \(B\) be the closed unit ball of \(\ell^2\), and define \(F\colon B \to B\) by the formula \[F(x) = \bigl(\sqrt{1 - \|x\|^2}, x_1, x_2, x_3, \dots\bigr)\]\[= \sqrt{1 - \|x\|^2}\,e_1 + Sx\]where \(S\) is the shift operator. This map is continuous, and \(F(B) \subseteq B\). Show that \(F\) has no fixed points.</p>
+  </div>
+
+  <p>This is an exercise. So, the theorem needs some compactness after all.</p>
+</section>
+
+<section id="compact-maps">
+  <h2><span class="marker">5.9 &middot; Definition</span>Compact maps</h2>
+
+  <p>To obtain a fixed point theorem for a map \(F\), we impose the assumption of compactness on the map \(F\) itself. Compact maps arise in Banach spaces more naturally than compact sets.</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>A continuous map \(F\) in a Banach space is <strong>compact</strong> if \(\overline{F(A)}\) is compact for every bounded set \(A\). Equivalently, \(F\) maps bounded sets to totally bounded sets.</p>
+  </div>
+
+  <p>This is a generalization of compact linear operators.</p>
+
+  <div class="problem">
+    <p>Show that in \(\ell^2\) the map \(F(x) = \{x_n^2/n\}\) is compact, but the map \(G(x) = \{x_n^2\}\) is not.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Composition</span><span class="work">Think of \(F\) as the composition \(F = T \circ G\), where \(Ty = \{y_n/n\}\). The linear operator \(T\) is compact, because it is a multiplication operator with \(\{1/n\} \in c_0\).</span></li>
+        <li><span class="step">Estimate</span><span class="work">We have \[\|G(x) - G(y)\|^2\]\[= \sum|x_n - y_n|^2|x_n + y_n|^2\]Since \(|x_n + y_n| \le \|x\| + \|y\|\), this implies \[\|G(x) - G(y)\|\]\[\le (\|x\| + \|y\|)\,\|x - y\|\]Thus, \(G\) is Lipschitz continuous on any bounded set.</span></li>
+        <li><span class="step">Compact</span><span class="work">In particular, \(G\) is continuous, and it maps a bounded set \(A\) to a bounded set \(G(A)\). Then \(F(A) = T(G(A))\) is totally bounded.</span></li>
+        <li><span class="step">Not compact</span><span class="work">By itself, \(G\) is not compact: \(G(e_k) = e_k\) for all \(k\), and the set \(\{e_k\}\) is bounded but not totally bounded.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Suppose \(X\) is an infinite-dimensional Banach space. Does every continuous map \(F\colon X \to X\) take bounded sets to bounded sets?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. Take a uniformly separated subset \(\{x_k\}\) of the unit ball: \(\|x_k - x_l\| \ge c &gt; 0\) for all \(k \ne l\). We can map it to arbitrary points \(y_k\) via something like \[F(x) = \sum_ky_k\,(1 - M\|x - x_k\|)^+\]where \(M &gt; 2/c\). The \(k\)th term is zero when \(\|x - x_k\| \ge 1/M\). So every \(x\) has a neighborhood in which at most one term is nonzero, hence \(F\) is continuous. And \(F(x_k) = y_k\), where \(\{y_k\}\) can be unbounded.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 196" role="img" aria-label="A disk with four small disks inside. Each of the small disks is stretched toward a point far away from the large disk">
+      <circle class="box" cx="128" cy="98" r="62"/>
+      <circle class="curve" cx="164.6" cy="72.4" r="12"/>
+      <circle class="curve" cx="166.7" cy="120.3" r="12"/>
+      <circle class="curve" cx="89.3" cy="75.7" r="12"/>
+      <circle class="curve" cx="91.4" cy="123.6" r="12"/>
+      <path class="helper" d="M164.6 72.4L270 24"/>
+      <path class="helper" d="M166.7 120.3L410 120"/>
+      <path class="helper" d="M89.3 75.7L30 16"/>
+      <path class="helper" d="M91.4 123.6L24 182"/>
+      <circle class="dot" cx="164.6" cy="72.4" r="3"/>
+      <circle class="dot" cx="166.7" cy="120.3" r="3"/>
+      <circle class="dot" cx="89.3" cy="75.7" r="3"/>
+      <circle class="dot" cx="91.4" cy="123.6" r="3"/>
+      <circle class="dot" cx="270" cy="24" r="3.8"/>
+      <circle class="dot" cx="410" cy="120" r="3.8"/>
+      <circle class="dot" cx="30" cy="16" r="3.8"/>
+      <circle class="dot" cx="24" cy="182" r="3.8"/>
+      <text class="label-key" x="279" y="29">y</text>
+      <text class="label-key sub" x="286" y="33">1</text>
+      <text class="label-key" x="406" y="110">y</text>
+      <text class="label-key sub" x="413" y="114">2</text>
+    </svg>
+    <figcaption>A continuous map can send a neighborhood of \(x_k\) far away, to the point \(y_k\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="theorem">
+  <h2><span class="marker">5.9 &middot; Theorem</span>Schauder&rsquo;s fixed point theorem</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem (Schauder)</p>
+    <p>Let \(E\) be a nonempty closed bounded convex subset of a Banach space. If a map \(F\colon E \to E\) is compact, then \(F\) has a fixed point.</p>
+  </div>
+
+  <p>This contains Brouwer&rsquo;s theorem, since in \(\mathbb R^n\) every continuous map on a closed set is compact.</p>
+
+  <h3>Application to differential equations</h3>
+
+  <p>The theorem has applications to differential equations, if one can rewrite the equation as a fixed point problem for an integral operator (those are usually compact).</p>
+
+  <div class="problem">
+    <p>Use Schauder&rsquo;s theorem to show that the initial value problem \[y^{\prime}(t) = \sin y(t), \quad y(0) = 2\]has a solution on \([0, 1]\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Integral equation</span><span class="work">Rewrite the problem as an <strong>integral equation</strong> \[y(t) = 2 + \int_0^t\sin y(s)\,ds\]This is a fixed point problem \(F(y) = y\), where \(F(y)\) is the right side. One then has to think of a function space on which \(F\) is compact, and maps some closed bounded convex set into itself.</span></li>
+        <li><span class="step">Compact embedding</span><span class="work">Instead of proving compactness case-by-case, one uses a supply of (many) known <strong>compact embeddings</strong>. For example, the identity map \(T\colon C^1[0, 1] \to C[0, 1]\) is known to be compact, on the basis of equicontinuity (Arzel&agrave;&ndash;Ascoli theorem). The usual norm on \(C^1[0, 1]\) is \[\|y\|_{C^1} = \sup|y| + \sup|y^{\prime}|\]Any bounded sequence in this space has a subsequence that converges in the uniform norm, the norm of \(C[0, 1]\).</span></li>
+        <li><span class="step">Factorization</span><span class="work">Our map can be factored as \(F = T \circ G\), where \(G\colon C[0, 1] \to C^1[0, 1]\) is defined by the same formula: \(G(y) = z\) with \[z(t) = 2 + \int_0^t\sin y(s)\,ds\]Observe that \(G\) is continuous, and maps bounded sets in \(C[0, 1]\) to bounded sets in \(C^1[0, 1]\). Indeed, \(\|z\|_{C^1} \le 3 + 1 = 4\). Since \(T\) is compact, \(F\) is compact.</span></li>
+        <li><span class="step">Invariant set</span><span class="work">Also, \(F\) maps the ball \[\{y \in C[0, 1] : \sup|y| \le 3\}\]into itself. Hence Schauder&rsquo;s theorem applies: there exists a solution \(y \in C[0, 1]\) of the integral equation.</span></li>
+        <li><span class="step">Regularity</span><span class="work">One then observes that \(y\) is actually infinitely differentiable. The integral equation shows that \[y \in C \implies y \in C^1\]\[\implies y \in C^2 \implies \cdots\]This is a separate subject, the <strong>regularity</strong> of solutions.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ADDED: this remark is not in the class notes. -->
+  <p>For this equation one could also use the contraction mapping theorem (on shorter intervals), which also proves uniqueness. But the above argument works if \(\sin\) is replaced by any bounded continuous function \(f\colon \mathbb R \to \mathbb R\). In this generality there is no uniqueness: for example, \(y(t) = 0\) and \(y(t) = t^2/4\) are two solutions of \(y^{\prime} = \sqrt{|y|}\), \(y(0) = 0\).</p>
+</section>
+
+<section id="flattening">
+  <h2><span class="marker">5.9 &middot; Lemma</span>Flattening a compact set</h2>
+
+  <div class="card">
+    <p class="card-label">Flattening lemma</p>
+    <p>Let \(X\) be a Banach space. For every compact set \(K \subset X\) and every \(\epsilon &gt; 0\) there exists a continuous map \(\varphi\colon K \to X\) such that \(\varphi(K)\) is <strong>contained in a finite-dimensional subspace</strong> and \(\|\varphi(x) - x\| &lt; \epsilon\) for all \(x \in K\). Moreover, \(\varphi(K)\) is contained in the convex hull of \(K\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Partition of unity</span><span class="work">Cover \(K\) by finitely many open balls \(B_k\) of radius \(\epsilon\) with centers \(c_k \in K\). There is a partition of unity: continuous functions \(\psi_k\) on \(K\) such that \(0 \le \psi_k \le 1\), \(\psi_k = 0\) outside of \(B_k\), and \(\sum_k\psi_k = 1\) on \(K\).</span></li>
+        <!-- ADDED: this formula is not in the class notes. -->
+        <li><span class="step">Formula</span><span class="work">For example, let \(\eta_k(x) = (\epsilon - \|x - c_k\|)^+\) and \[\psi_k = \frac{\eta_k}{\sum_j\eta_j}\]The denominator is not zero on \(K\), because the balls cover \(K\).</span></li>
+        <li><span class="step">Definition</span><span class="work">Let \[\varphi(x) = \sum_k\psi_k(x)c_k\]This is a convex combination of the centers \(c_k \in K\), so it is contained in the convex hull of \(K\), and also in the span of these centers, which is a finite-dimensional subspace.</span></li>
+        <li><span class="step">Estimate</span><span class="work">For every \(x \in K\), \[\|\varphi(x) - x\| = \Bigl\|\sum_k\psi_k(x)(c_k - x)\Bigr\|\]\[\le \sum_k\psi_k(x)\|c_k - x\| &lt; \epsilon\]because \(\|c_k - x\| &lt; \epsilon\) whenever \(\psi_k(x) \ne 0\).</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 262" role="img" aria-label="A wavy curve K covered by five disks with centers on it. The image of K under the map is close to it: it stays near the segments connecting the centers of the disks">
+      <circle class="helper" cx="81" cy="83.7" r="54"/>
+      <circle class="helper" cx="145.2" cy="101.3" r="54"/>
+      <circle class="helper" cx="188.9" cy="178.9" r="54"/>
+      <circle class="helper" cx="252.7" cy="155.7" r="54"/>
+      <circle class="helper" cx="296.9" cy="78.9" r="54"/>
+      <circle class="helper" cx="360.6" cy="108.3" r="54"/>
+      <path class="curve" d="M62 115.7L63.1 113.7L64.1 111.7L65.2 109.7L66.2 107.8L67.3 105.8L68.3 103.9L69.4 102.1L70.4 100.2L71.5 98.4L72.5 96.6L73.6 94.9L74.6 93.2L75.7 91.5L76.7 89.8L77.8 88.2L78.9 86.7L79.9 85.1L81 83.7L82 82.2L83.1 80.8L84.1 79.5L85.2 78.2L86.2 77L87.3 75.8L88.3 74.7L89.4 73.6L90.4 72.6L91.5 71.6L92.5 70.7L93.6 69.8L94.7 69L95.7 68.3L96.8 67.6L97.8 67L98.9 66.5L99.9 66L101 65.6L102 65.2L103.1 64.9L104.1 64.7L105.2 64.5L106.2 64.4L107.3 64.3L108.3 64.4L109.4 64.4L110.5 64.6L111.5 64.8L112.6 65.1L113.6 65.4L114.7 65.8L115.7 66.3L116.8 66.8L117.8 67.4L118.9 68.1L119.9 68.8L121 69.5L122 70.4L123.1 71.3L124.1 72.2L125.2 73.2L126.3 74.3L127.3 75.4L128.4 76.5L129.4 77.7L130.5 79L131.5 80.3L132.6 81.7L133.6 83.1L134.7 84.6L135.7 86.1L136.8 87.6L137.8 89.2L138.9 90.8L139.9 92.5L141 94.2L142.1 95.9L143.1 97.7L144.2 99.5L145.2 101.3L146.3 103.2L147.3 105.1L148.4 107L149.4 108.9L150.5 110.8L151.5 112.8L152.6 114.8L153.6 116.8L154.7 118.8L155.7 120.8L156.8 122.9L157.9 124.9L158.9 126.9L160 129L161 131L162.1 133.1L163.1 135.1L164.2 137.2L165.2 139.2L166.3 141.2L167.3 143.2L168.4 145.2L169.4 147.2L170.5 149.2L171.5 151.1L172.6 153L173.7 154.9L174.7 156.8L175.8 158.7L176.8 160.5L177.9 162.3L178.9 164L180 165.8L181 167.5L182.1 169.1L183.1 170.7L184.2 172.3L185.2 173.8L186.3 175.3L187.3 176.8L188.4 178.2L189.5 179.5L190.5 180.8L191.6 182.1L192.6 183.3L193.7 184.5L194.7 185.6L195.8 186.6L196.8 187.6L197.9 188.5L198.9 189.4L200 190.2L201 191L202.1 191.7L203.1 192.3L204.2 192.9L205.3 193.4L206.3 193.9L207.4 194.3L208.4 194.6L209.5 194.9L210.5 195.1L211.6 195.2L212.6 195.3L213.7 195.3L214.7 195.2L215.8 195.1L216.8 194.9L217.9 194.7L218.9 194.4L220 194L221.1 193.6L222.1 193.1L223.2 192.5L224.2 191.9L225.3 191.2L226.3 190.5L227.4 189.7L228.4 188.9L229.5 187.9L230.5 187L231.6 186L232.6 184.9L233.7 183.8L234.7 182.6L235.8 181.3L236.9 180L237.9 178.7L239 177.3L240 175.9L241.1 174.4L242.1 172.9L243.2 171.4L244.2 169.8L245.3 168.1L246.3 166.5L247.4 164.8L248.4 163L249.5 161.2L250.5 159.4L251.6 157.6L252.7 155.7L253.7 153.9L254.8 152L255.8 150L256.9 148.1L257.9 146.1L259 144.1L260 142.1L261.1 140.1L262.1 138.1L263.2 136.1L264.2 134.1L265.3 132L266.3 130L267.4 128L268.5 125.9L269.5 123.9L270.6 121.9L271.6 119.9L272.7 117.9L273.7 115.9L274.8 113.9L275.8 112L276.9 110L277.9 108.1L279 106.2L280 104.3L281.1 102.5L282.1 100.6L283.2 98.9L284.3 97.1L285.3 95.4L286.4 93.7L287.4 92L288.5 90.4L289.5 88.8L290.6 87.2L291.6 85.7L292.7 84.3L293.7 82.9L294.8 81.5L295.8 80.2L296.9 78.9L297.9 77.7L299 76.5L300.1 75.4L301.1 74.3L302.2 73.3L303.2 72.4L304.3 71.5L305.3 70.6L306.4 69.9L307.4 69.1L308.5 68.5L309.5 67.9L310.6 67.3L311.6 66.8L312.7 66.4L313.7 66.1L314.8 65.8L315.9 65.5L316.9 65.4L318 65.3L319 65.2L320.1 65.2L321.1 65.3L322.2 65.5L323.2 65.7L324.3 66L325.3 66.3L326.4 66.7L327.4 67.2L328.5 67.7L329.5 68.3L330.6 68.9L331.7 69.6L332.7 70.4L333.8 71.2L334.8 72.1L335.9 73L336.9 74L338 75L339 76.1L340.1 77.3L341.1 78.5L342.2 79.7L343.2 81L344.3 82.4L345.3 83.8L346.4 85.2L347.5 86.7L348.5 88.2L349.6 89.8L350.6 91.4L351.7 93L352.7 94.7L353.8 96.4L354.8 98.2L355.9 99.9L356.9 101.7L358 103.6L359 105.4L360.1 107.3L361.1 109.2L362.2 111.1L363.3 113.1L364.3 115L365.4 117L366.4 119L367.5 121L368.5 123L369.6 125L370.6 127L371.7 129L372.7 131L373.8 133L374.8 135.1L375.9 137.1L376.9 139.1L378 141.1"/>
+      <path class="curve-2" d="M81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81 83.7L81.8 83.9L83.9 84.5L86.1 85.1L88.5 85.7L90.8 86.4L93.3 87.1L95.8 87.7L98.4 88.4L101 89.2L103.5 89.9L106.1 90.6L108.7 91.3L111.2 92L113.7 92.7L116.2 93.3L118.6 94L121 94.7L123.3 95.3L125.6 95.9L127.9 96.6L130.1 97.2L132.3 97.8L134.4 98.3L136.5 98.9L138.6 99.5L140.6 100.1L142.7 100.6L144.7 101.2L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L145.2 101.3L147.3 105.1L152.6 114.5L157.9 123.8L163.2 133.2L168.4 142.5L173.7 151.8L178.9 161L184 170.2L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L188.9 178.9L189.1 178.8L191.5 177.9L194 177L196.5 176.1L199.1 175.2L201.8 174.2L204.4 173.2L207.1 172.3L209.8 171.3L212.5 170.3L215.2 169.3L217.8 168.4L220.4 167.4L223 166.5L225.6 165.6L228.1 164.7L230.6 163.7L233 162.9L235.5 162L237.9 161.1L240.2 160.3L242.6 159.4L244.9 158.6L247.2 157.7L249.5 156.9L251.8 156.1L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L252.7 155.7L255.7 150.5L260.9 141.5L266.1 132.4L271.3 123.4L276.4 114.5L281.5 105.6L286.6 96.7L291.7 87.9L296.8 79.2L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L296.9 78.9L297.3 79.1L300.2 80.4L303.2 81.8L306.2 83.2L309.2 84.6L312.2 86L315.2 87.4L318.2 88.7L321.2 90.1L324.2 91.5L327.1 92.8L330 94.2L332.9 95.5L335.7 96.8L338.5 98.1L341.3 99.4L344.1 100.6L346.8 101.9L349.5 103.1L352.2 104.4L354.9 105.6L357.5 106.8L360.2 108.1L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3L360.6 108.3"/>
+      <circle class="dot" cx="81" cy="83.7" r="4"/>
+      <circle class="dot" cx="145.2" cy="101.3" r="4"/>
+      <circle class="dot" cx="188.9" cy="178.9" r="4"/>
+      <circle class="dot" cx="252.7" cy="155.7" r="4"/>
+      <circle class="dot" cx="296.9" cy="78.9" r="4"/>
+      <circle class="dot" cx="360.6" cy="108.3" r="4"/>
+      <text class="label" x="388" y="143.1">K</text>
+    </svg>
+    <figcaption>The set \(K\) (solid), the centers of the balls, and the set \(\varphi(K)\) (dashed).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p><strong>Remark:</strong> in many Banach spaces, \(\varphi\) can be chosen to be a linear operator of finite rank (if we do not require that \(\varphi(K)\) is in the convex hull). Such spaces are said to have the <a href="https://en.wikipedia.org/wiki/Approximation_property">approximation property</a> (AP). The first example of a Banach space without AP was found by Enflo in 1973; later it was proved that \(\mathcal B(\ell^2)\) does not have AP. So in general \(\varphi\) needs to be nonlinear.</p>
+</section>
+
+<section id="proof">
+  <h2><span class="marker">5.9 &middot; Proof</span>Proof of Schauder&rsquo;s theorem</h2>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Approximation</span><span class="work">The set \(K = \overline{F(E)}\) is compact and contained in \(E\). For each \(n = 1, 2, \dots\) use the flattening lemma with this \(K\) and \(\epsilon = 1/n\). This provides a continuous map \(\varphi_n\) such that \(\varphi_n(K) \subset \mathcal M_n\), where \(\mathcal M_n\) is a finite-dimensional subspace.</span></li>
+        <li><span class="step">Finite-dimensional map</span><span class="work">Let \(E_n = E \cap \mathcal M_n\) and \(F_n = \varphi_n \circ F\). The set \(E_n\) is convex and compact. Since \(\varphi_n(K)\) is in the convex hull of \(K\), it is contained in \(E\). So \(F_n\) maps \(E_n\) to \(E_n\). By Brouwer&rsquo;s theorem, \(F_n\) has a fixed point in \(E_n\). Call this fixed point \(x_n\).</span></li>
+        <li><span class="step">Almost fixed</span><span class="work">We have \[\|F(x_n) - x_n\|\]\[= \|F(x_n) - \varphi_n(F(x_n))\| &lt; \frac1n\]</span></li>
+        <li><span class="step">Limit</span><span class="work">Does \(\{x_n\}\) converge? Since \(F\) is compact, we can choose a convergent subsequence of \(\{F(x_n)\}\), say \(F(x_{n_k}) \to x_0\). Since \(\|F(x_{n_k}) - x_{n_k}\| \to 0\), it follows that \(x_{n_k} \to x_0\) as well. Since \(E\) is closed, \(x_0 \in E\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">By the continuity of \(F\), \[F(x_0) = \lim_{k \to \infty}F(x_{n_k}) = x_0\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">5.9 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <h3>Nonexpansive maps</h3>
+
+  <p>What if \(\lambda = 1\) in the contraction mapping theorem? Such maps are called <strong>nonexpansive</strong>. Suppose \(E\) is a nonempty closed bounded convex subset of a Banach space, and \(F\colon E \to E\) satisfies \(\|F(x) - F(y)\| \le \|x - y\|\). Does \(F\) have a fixed point? No compactness of \(F\) is assumed. The answer is negative in some spaces, such as \(c_0\) and \(\ell^1\). It is positive in Hilbert spaces and in all uniformly convex spaces (Browder, G&ouml;hde, Kirk, 1965).</p>
+
+  <p>For reflexive spaces this was an open problem for about 60 years. According to <a href="https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Fixed-Points-of-Nonexpansive-Maps-in-Reflexive-Banach-Spaces-September-24-2026/paper.pdf">a preprint released by OpenAI</a> in September 2026, the answer is positive for all reflexive spaces.</p>
+
+  <h3>Without local convexity</h3>
+
+  <p>Schauder&rsquo;s theorem for compact convex sets \(E\) was generalized to all LCS by Tychonoff. Is it true for compact convex sets in all Hausdorff TVS? This question of Schauder is Problem 54 in the Scottish Book. Positive answers were published by Cauty (2001) and by Ennassik and Taoudi (2021), but according to <a href="https://arxiv.org/abs/2507.08521">a recent preprint</a>, which refers to the work of Yu, the problem is still open.</p>
+
+  <h3>Approximation property</h3>
+
+  <p>It was a long-standing open question if the space \(H^\infty\) of bounded holomorphic functions on the unit disk has the approximation property. According to <a href="https://arxiv.org/abs/2612.20622">a preprint by R. Liu and J. Shen</a> (December 2026), it does not.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 5.9</p>
+</footer>
+
+</div>
+</body>
+</html>

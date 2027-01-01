@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 1.2, part 1 &mdash; Hilbert spaces: orthogonality, part 1</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Hilbert spaces: orthogonality, part 1</h1>
+  <p class="standfirst">Section 1.2. Linear manifolds and linear subspaces, and the orthogonal decomposition of a vector: its nearest element in a subspace, plus a vector orthogonal to the subspace.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#why">Why orthogonality</a>
+  <a href="#manifolds">Manifolds and subspaces</a>
+  <a href="#decomposition">Orthogonal decomposition</a>
+  <a href="#example">Example of projection</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="why">
+  <h2><span class="marker">1.2 &middot; Motivation</span>Why orthogonality</h2>
+
+  <p>We care about vectors &ldquo;forming a 90 degree angle&rdquo; a lot more than we do about 60 degree angles, etc. Why?</p>
+
+  <ul>
+    <li><strong>It is easy to check:</strong> \(\langle x, y\rangle = 0\). This is the definition of orthogonal vectors.</li>
+    <li><strong>Pythagorean theorem:</strong> \(\|x \pm y\|\) depends only on \(\|x\|\) and \(\|y\|\) when \(x\) and \(y\) are orthogonal. In general, \[\|x + y\|^2 = \|x\|^2 + \|y\|^2 + 2\operatorname{Re}\langle x, y\rangle\]</li>
+    <li>The set of all vectors orthogonal to a given one has a nice structure.</li>
+  </ul>
+
+  <h3>What about other angles?</h3>
+
+  <p>Over \(\mathbb R\), we can use the formula</p>
+
+  \[\cos\alpha = \frac{\langle x, y\rangle}{\|x\|\,\|y\|}\]
+
+  <p>Over \(\mathbb C\), one could try</p>
+
+  \[\cos\alpha = \frac{\operatorname{Re}\langle x, y\rangle}{\|x\|\,\|y\|}\]
+
+  <p>but this is questionable. For example, in \(\mathbb C\) itself the inner product of \(z = x + iy\) and \(w = u + iv\) is</p>
+
+  \[z\,\overline{w} = (xu + yv) + i(yu - xv)\]
+
+  <p>The real part is the dot product of \((x, y)\) and \((u, v)\) in \(\mathbb R^2\), but the imaginary part is lost.</p>
+
+  <div class="note">
+    <p class="card-label">Note</p>
+    <p>\(\langle x, ix\rangle = -i\,\|x\|^2\) has real part 0. So the second formula would give a 90 degree angle between \(x\) and \(ix\), which are not orthogonal unless \(x = 0\).</p>
+  </div>
+</section>
+
+<section id="manifolds">
+  <h2><span class="marker">1.2 &middot; Definition</span>Linear manifolds and subspaces</h2>
+
+  <p>Let \(\mathcal H\) be a Hilbert space.</p>
+
+  <div class="card">
+    <p class="card-label">Two definitions</p>
+    <ul class="keys">
+      <li>A <strong>linear manifold</strong> is a subset of \(\mathcal H\) that is closed under addition and scalar multiplication.</li>
+      <li>A <strong>linear subspace</strong>, in our book and in this course, is a closed linear manifold.</li>
+    </ul>
+  </div>
+
+  <p>In other books, you would see them called &ldquo;linear subspace&rdquo; and &ldquo;closed linear subspace&rdquo;, respectively.</p>
+
+  <h3>Examples</h3>
+
+  <div class="problem">
+    <p><strong>1.</strong> \(c_{00}\) is a linear manifold in \(\ell^2\), but it is not closed. Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Manifold</span><span class="work">This part is easy: sums and scalar multiples of finitely supported sequences are finitely supported.</span></li>
+        <li><span class="step">Not closed</span><span class="work">Let \(x_n = \left(1, \frac12, \dots, \frac1n, 0, 0, \dots\right)\) and \(x = \left(1, \frac12, \frac13, \dots\right)\). Then \(x_n \in c_{00}\), but \(x \notin c_{00}\), and \[\|x_n - x\|^2 = \sum_{k &gt; n}\frac{1}{k^2} \to 0\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p><strong>2.</strong> The set of sequences in \(\ell^2\) such that \(x(k) = 0\) for even \(k\) is a linear subspace.</p>
+
+  <div class="problem">
+    <p><strong>3.</strong> The set of continuous functions in \(L^2([0,1])\) is a linear manifold, but it is not closed. Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>We need a sequence of continuous functions whose limit in \(L^2\) is not continuous. The functions \(f_n(x) = x^n\), or the functions on the left below, do not work: their limits are 0 a.e.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 474 168" role="img" aria-label="Three graphs on the interval from 0 to 1. First: zero until 1 minus 1 over n, then a steep line up to 1. Second: zero, then a steep ramp of width 1 over n near one half, then constant 1. Third: the step function, 0 before one half and 1 after one half">
+      <path class="axis" d="M14 104L148 104"/>
+      <path class="axis" d="M20 108L20 30"/>
+      <path class="curve" d="M20 104L116 104L140 42"/>
+      <text class="label-soft" x="20" y="122" style="text-anchor:middle">0</text>
+      <text class="label-soft" x="145" y="122">1</text>
+      <path class="helper" d="M116 104L116 126"/>
+      <path class="helper" d="M140 104L140 126"/>
+      <text class="label-key" x="128" y="137" style="text-anchor:middle">1/n</text>
+      <text class="label" x="80" y="158" style="text-anchor:middle">does not work</text>
+      <path class="axis" d="M172 104L306 104"/>
+      <path class="axis" d="M178 108L178 30"/>
+      <path class="curve" d="M178 104L226 104L250 42L298 42"/>
+      <text class="label-soft" x="178" y="122" style="text-anchor:middle">0</text>
+      <text class="label-soft" x="303" y="122">1</text>
+      <path class="helper" d="M226 104L226 126"/>
+      <path class="helper" d="M250 104L250 126"/>
+      <text class="label-key" x="238" y="137" style="text-anchor:middle">1/n</text>
+      <text class="label" x="238" y="158" style="text-anchor:middle">works</text>
+      <path class="axis" d="M330 104L464 104"/>
+      <path class="axis" d="M336 108L336 30"/>
+      <path class="curve" d="M336 104L396 104"/>
+      <path class="curve" d="M396 42L456 42"/>
+      <text class="label-soft" x="336" y="122" style="text-anchor:middle">0</text>
+      <text class="label-soft" x="461" y="122">1</text>
+      <text class="label-soft" x="396" y="122" style="text-anchor:middle">1/2</text>
+      <text class="label" x="396" y="158" style="text-anchor:middle">limit</text>
+      <path class="helper" d="M396 104L396 42"/>
+    </svg>
+    <figcaption>Left: these functions converge to 0 in \(L^2\), and 0 is continuous. Center and right: these functions converge to a step function.</figcaption>
+  </figure>
+
+  <p>The functions in the center work. Their limit is the step function on the right, which does not agree a.e. with any continuous function.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>4.</strong> The set of functions in \(L^2([0,1])\) that are zero a.e. on \(\left[0, \frac12\right]\) is a linear subspace. Why is it closed?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Setup</span><span class="work">Let \(\mathcal M\) be this set. Suppose that \(f_n \in \mathcal M\) and \(f_n \to f\) in \(L^2\).</span></li>
+        <li><span class="step">One way</span><span class="work">There is a subsequence \(f_{n_k} \to f\) a.e. Hence \(f = 0\) a.e. on \(\left[0, \frac12\right]\).</span></li>
+        <li><span class="step">Better</span><span class="work">\[\int_0^{1/2} |f_n - f|^2 \to 0\]Since \(f_n = 0\) here, this says \[\int_0^{1/2} |f|^2 = 0\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>5.</strong> Consider the set of functions in \(L^2([0,1])\) that are increasing (not necessarily strictly), that is, have an increasing representative. Real scalars, of course. This is not a linear manifold. But it is a closed set. Why?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Test function</span><span class="work">Let \(\mathcal M\) be this set. For \(a &lt; b\) and small \(\epsilon &gt; 0\), let \[g = -\chi_{[a, a+\epsilon]} + \chi_{[b, b+\epsilon]}\]</span></li>
+        <li><span class="step">Inequality</span><span class="work">For every \(f \in \mathcal M\), \[\langle f, g\rangle = \int_b^{b+\epsilon} f - \int_a^{a+\epsilon} f \ge 0\]</span></li>
+        <li><span class="step">Limit</span><span class="work">If \(f_n \in \mathcal M\) and \(f_n \to f\) in \(L^2\), then \(\langle f_n, g\rangle \to \langle f, g\rangle\), because \[|\langle f_n - f, g\rangle| \le \|f_n - f\|\,\|g\| \to 0\]So \(\langle f, g\rangle \ge 0\) for all such \(g\).</span></li>
+        <!-- ADDED: the class notes stop at the previous step. -->
+        <li><span class="step">Conclusion</span><span class="work">Divide by \(\epsilon\) and let \(\epsilon \to 0\). By the Lebesgue differentiation theorem, \(f(a) \le f(b)\) for almost all \(a\) and almost all \(b &gt; a\). Hence \(f\) has an increasing representative.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="decomposition">
+  <h2><span class="marker">1.2 &middot; Theorem</span>Orthogonal decomposition of vectors</h2>
+
+  <p>Two vectors are <strong>orthogonal</strong> if their inner product is zero. The Pythagorean theorem applies: \(\|x+y\|^2 = \|x\|^2 + \|y\|^2\) when \(x, y\) are orthogonal. The converse is false in complex vector spaces: try \(y = ix\).</p>
+
+  <div class="card">
+    <p class="card-label">Orthogonal complement</p>
+    <p>For a subset \(A \subset \mathcal H\), its <strong>orthogonal complement</strong> \(A^\perp\) is the set of vectors orthogonal to every element of \(A\). This is a linear subspace even if \(A\) is not.</p>
+  </div>
+
+  <p>It is closed because the inner product is continuous: if \(x_n \in A^\perp\) and \(x_n \to x\), then for every \(a \in A\)</p>
+
+  \[\langle x, a\rangle = \lim_{n\to\infty}\langle x_n, a\rangle = 0\]
+
+  <p>Suppose \(\mathcal M\) is a linear subspace of \(\mathcal H\). We&rsquo;d like to decompose every element \(x \in \mathcal H\) as \(x' + x''\) with \(x' \in \mathcal M\) and \(x'' \in \mathcal M^\perp\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 206" role="img" aria-label="A plane M through the origin and the vertical line M perp. A vector x above the plane is the sum of x prime, which lies in the plane, and x double prime, which lies on the vertical line">
+      <path class="axis" d="M56 176H342L414 112H128z"/>
+      <path class="helper" d="M252 14L252 194"/>
+      <path class="axis" d="M252 144L166 153.4"/>
+      <path class="mark" d="M160 154L168.5 149.1L169.4 157z"/>
+      <path class="axis" d="M252 144L252 60"/>
+      <path class="mark" d="M252 54L256 63L248 63z"/>
+      <path class="axis" d="M252 144L164.5 67.9"/>
+      <path class="mark" d="M160 64L169.4 66.9L164.2 72.9z"/>
+      <path class="helper" d="M160 64L160 154"/>
+      <path class="helper" d="M160 64L252 54"/>
+      <circle class="dot" cx="252" cy="144" r="3.2"/>
+      <text class="label-key" x="146" y="60">x</text>
+      <text class="label-key" x="144" y="170">x′</text>
+      <text class="label-key" x="261" y="62">x″</text>
+      <text class="label" x="372" y="166">M</text>
+      <text class="label" x="261" y="24">M</text>
+      <text class="label sup" x="272" y="19">⊥</text>
+    </svg>
+    <figcaption>Orthogonal decomposition: \(x = x' + x''\), where \(x' \in \mathcal M\) and \(x'' \in \mathcal M^\perp\).</figcaption>
+  </figure>
+
+  <p><strong>Geometric idea:</strong> let \(x'\) be the nearest element of \(\mathcal M\) to \(x\), that is,</p>
+
+  \[x' = \operatorname*{arg\,min}_{m \in \mathcal M}\|m - x\|\]
+
+  <h3>Why does a nearest element exist?</h3>
+
+  <p>You may know from MAT 601 about the distance to a compact set being attained. But we do not have compactness here: in an infinite-dimensional Hilbert space, &ldquo;closed and bounded&rdquo; does not imply compact. Completeness will have to do, but to use it we need a Cauchy sequence.</p>
+
+  <!-- CORRECTED: in the class notes, the infimum is over x in M instead of m in M. -->
+  <p>So, let \(d = \inf_{m \in \mathcal M}\|m - x\|\) be the distance from \(x\) to \(\mathcal M\), and pick a &ldquo;minimizing sequence&rdquo; \(x_n \in \mathcal M\) such that</p>
+
+  \[\|x - x_n\| &lt; d + \frac1n\]
+
+  <p>What forces \(\|x_n - x_m\|\) to be small when \(n, m\) are large? Draw a 2D picture: two points lie in a disk of radius \(d + \frac1n\), and the line segment between them stays at distance \(\ge d\) from the center. Such a segment must be short.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 474 176" role="img" aria-label="Left: a point x above a horizontal line at distance d. A circular arc centered at x with radius d plus 1 over n dips slightly below the line, and the points x sub n and x sub m lie on the short part of the line inside the circle. Right: a parallelogram with sides a and b and its two diagonals">
+      <path class="axis" d="M12 124L228 124"/>
+      <path class="helper" d="M28.5 90A110 110 0 0 0 207.5 90"/>
+      <path class="band" d="M82 124L154 124"/>
+      <path class="axis" d="M118 26L82 124"/>
+      <path class="axis" d="M118 26L154 124"/>
+      <path class="helper" d="M118 26L118 124"/>
+      <path class="helper" d="M118 26L190.5 108.7"/>
+      <circle class="dot" cx="118" cy="26" r="4.2"/>
+      <circle class="dot" cx="82" cy="124" r="4.2"/>
+      <circle class="dot" cx="154" cy="124" r="4.2"/>
+      <text class="label-key" x="112" y="16">x</text>
+      <text class="label-key" x="74" y="144">x</text>
+      <text class="label-key sub" x="80.5" y="148">n</text>
+      <text class="label-key" x="148" y="144">x</text>
+      <text class="label-key sub" x="154.5" y="148">m</text>
+      <text class="label-soft" x="122" y="92">d</text>
+      <text class="label-soft" x="178" y="62">d + 1/n</text>
+      <text class="label" x="14" y="116">M</text>
+      <path class="axis" d="M264 132H398L446 54H312z"/>
+      <path class="helper" d="M264 132L446 54"/>
+      <path class="helper" d="M398 132L312 54"/>
+      <text class="label" x="331" y="150" style="text-anchor:middle">a</text>
+      <text class="label" x="430" y="102">b</text>
+      <text class="label-soft" x="408" y="46" style="text-anchor:middle">a + b</text>
+      <text class="label-soft" x="306" y="46" style="text-anchor:middle">a − b</text>
+    </svg>
+    <figcaption>Left: inside the disk of radius \(d + \frac1n\), a segment that stays at distance at least \(d\) from the center must be short. Right: the sides and diagonals in the parallelogram identity.</figcaption>
+  </figure>
+
+  <p>The formal reason is the parallelogram identity. (Proof: expand the left-hand side.)</p>
+
+  <div class="card">
+    <p class="card-label">Parallelogram identity</p>
+    \[\|a+b\|^2 + \|a-b\|^2 = 2\|a\|^2 + 2\|b\|^2\]
+  </div>
+
+  <div class="problem">
+    <p>Use the parallelogram identity to show that \(\{x_n\}\) is a Cauchy sequence.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Choose</span><span class="work">\[a = x_n - x, \quad b = x_m - x\]</span></li>
+        <li><span class="step">Right side</span><span class="work">If \(n, m &gt; N\), then \[2\|a\|^2 + 2\|b\|^2 &lt; 4\left(d + \tfrac1N\right)^2\]</span></li>
+        <!-- CORRECTED: the class notes have a strict inequality here. -->
+        <li><span class="step">Left side</span><span class="work">The midpoint \(\frac{x_n + x_m}{2}\) is in \(\mathcal M\), so \[4\left\|\tfrac{x_n + x_m}{2} - x\right\|^2 + \|x_n - x_m\|^2\]\[\ge 4d^2 + \|x_n - x_m\|^2\]</span></li>
+        <!-- ADDED: the explicit bound. -->
+        <li><span class="step">Together</span><span class="work">\[\|x_n - x_m\|^2 &lt; 4\left(d + \tfrac1N\right)^2 - 4d^2\]\[= \frac{8d}{N} + \frac{4}{N^2} \to 0\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>So, the sequence is Cauchy, hence convergent. Its limit \(x'\) is in \(\mathcal M\) because \(\mathcal M\) is closed, and \(\|x - x'\| = d\). With it we get \(x'' = x - x'\).</p>
+
+  <h3>Why is the difference orthogonal to the subspace?</h3>
+
+  <div class="problem">
+    <p>Let \(x'\) be the nearest element of \(\mathcal M\) to \(x\). Show that \(x - x' \in \mathcal M^\perp\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Expand</span><span class="work">Let \(a \in \mathcal M\) and \(t \in \mathbb R\). Then \[\|x - x' + ta\|^2 = \|x - x'\|^2\]\[{}+ 2t\operatorname{Re}\langle x - x', a\rangle + t^2\|a\|^2\]</span></li>
+        <li><span class="step">Minimum</span><span class="work">Since \(x' - ta \in \mathcal M\), this polynomial attains its minimum at \(t = 0\). So \[\operatorname{Re}\langle x - x', a\rangle = 0 \quad \forall a \in \mathcal M\]</span></li>
+        <li><span class="step">Imaginary part</span><span class="work">But \(ia \in \mathcal M\) too, and so \(\operatorname{Im}\langle x - x', a\rangle = 0\) as well.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>This completes the proof of the existence of orthogonal decomposition.</p>
+
+  <h3>Uniqueness</h3>
+
+  <div class="problem">
+    <p>This decomposition is unique. Why?</p>
+  </div>
+
+  <!-- ADDED: the class notes ask why, and answer it in part 2. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>If \(x = x' + x'' = y' + y''\) are two such decompositions, then \(x' - y' = y'' - x''\) is in both \(\mathcal M\) and \(\mathcal M^\perp\). A vector that is orthogonal to itself is zero, so \(\mathcal M \cap \mathcal M^\perp = \{0\}\). Hence \(x' = y'\) and \(x'' = y''\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Orthogonal projection</p>
+    <p>Thus, we can define the <strong>orthogonal projection</strong> onto \(\mathcal M\) by \(P_{\mathcal M}\,x = x'\).</p>
+  </div>
+</section>
+
+<section id="example">
+  <h2><span class="marker">1.2 &middot; Example</span>Example of orthogonal projection</h2>
+
+  <p>In \(\ell^2\), let \(\mathcal M = \{x \in \ell^2 : x_1 = x_2 = x_3\}\).</p>
+
+  <div class="problem">
+    <p>Is \(\mathcal M\) a linear manifold? Is it a linear subspace? What is \(\mathcal M^\perp\)? What is \(P_{\mathcal M}\,x\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Subspace</span><span class="work">Yes and yes. The elements of \(\mathcal M\) are the sequences \[(x_1, x_1, x_1, x_4, x_5, x_6, \dots)\]</span></li>
+        <li><span class="step">Complement</span><span class="work">Some vectors in \(\mathcal M^\perp\): \[(1, 1, -2, 0, 0, \dots)\]\[(1, -1, 0, 0, 0, \dots)\]\[(1, 0, -1, 0, 0, \dots)\]In general, \(x \in \mathcal M^\perp\) if and only if \[x_1 + x_2 + x_3 = 0\]\[x_4 = x_5 = \dots = 0\]</span></li>
+        <li><span class="step">Dimension</span><span class="work">\(\dim \mathcal M^\perp = 2\), and so \(\operatorname{codim} \mathcal M = 2\).</span></li>
+        <li><span class="step">Projection</span><span class="work">\(P_{\mathcal M}\,x = x - x''\), where \(x'' \in \mathcal M^\perp\). Hence \[P_{\mathcal M}\,x = (y, y, y, x_4, x_5, \dots)\]\[y = \frac{x_1 + x_2 + x_3}{3}\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find an orthonormal pair of vectors in \(\mathcal M^\perp\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Start</span><span class="work">Two unit vectors, not orthogonal to each other: \[v_1 = \left(\tfrac{1}{\sqrt2}, -\tfrac{1}{\sqrt2}, 0, 0, \dots\right)\]\[v_2 = \left(0, \tfrac{1}{\sqrt2}, -\tfrac{1}{\sqrt2}, 0, \dots\right)\]</span></li>
+        <li><span class="step">Subtract projection</span><span class="work">\[w_2 = v_2 - \langle v_2, v_1\rangle v_1 = v_2 + \tfrac12 v_1\]\[= \left(\tfrac{1}{2\sqrt2}, \tfrac{1}{2\sqrt2}, -\tfrac{1}{\sqrt2}, 0, \dots\right)\]</span></li>
+        <li><span class="step">Normalize</span><span class="work">\[\widetilde{v}_2 = \left(\tfrac{1}{\sqrt6}, \tfrac{1}{\sqrt6}, -\tfrac{2}{\sqrt6}, 0, \dots\right)\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 1.2, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

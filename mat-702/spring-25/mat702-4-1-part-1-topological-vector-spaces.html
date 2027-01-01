@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 4.1, part 1 &mdash; Topological vector spaces</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Topological vector spaces</h1>
+  <p class="standfirst">Section 4.1, part 1. Vector spaces with a topology that does not have to come from a norm.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#motivation">Motivation</a>
+  <a href="#definition">Definition</a>
+  <a href="#topology">Topology</a>
+  <a href="#sequences">All sequences</a>
+  <a href="#metric">Metric-based</a>
+  <a href="#lcs">Locally convex spaces</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="motivation">
+  <h2><span class="marker">4.1 &middot; Motivation</span>Beyond the norm topology</h2>
+
+  <p>Some natural spaces of functions do not fit in the framework of Banach spaces: \(C(\mathbb R)\), \(C^1(\mathbb R)\), \(C^\infty[0, 1]\), the space \(\operatorname{Hol}(\Omega)\) of all holomorphic functions on some domain \(\Omega \subseteq \mathbb C\).</p>
+
+  <p>For example, \(C(\mathbb R)\) consists of all continuous functions on \(\mathbb R\). It is a vector space, but what would be the norm? The supremum \(\sup_{\mathbb R}|f|\) does not have to be finite.</p>
+
+  <p>Each of these vector spaces has a natural concept of convergence:</p>
+
+  <ul>
+    <li>for \(C(\mathbb R)\) and \(\operatorname{Hol}(\Omega)\), uniform convergence on compact subsets;</li>
+    <li>for \(C^1(\mathbb R)\), uniform convergence \(f_n \to f\) and \(f_n^{\prime} \to f^{\prime}\) on compact subsets;</li>
+    <li>for \(C^\infty[0, 1]\), uniform convergence of derivatives of all orders.</li>
+  </ul>
+
+  <p>For example, \(f_n(x) = e^{x/n}\) converges to \(1\) in \(C(\mathbb R)\) and in \(C^1(\mathbb R)\).</p>
+
+  <p>But these notions of convergence cannot be expressed as \(\|f_n - f\| \to 0\) for some norm.</p>
+
+  <!-- ADDED: the class notes say &quot;at least it is not clear how one would do that&quot;. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Continuous functions</span><span class="work">Suppose there is such a norm on \(C(\mathbb R)\). Let \(f_n\) be a nonzero function in \(C^1(\mathbb R)\) that vanishes outside of \([n, n + 1]\). Multiplying \(f_n\) by a constant, we can make \(\|f_n\| = 1\). But \(f_n \to 0\) uniformly on compact subsets, which is a contradiction. The proof for \(C^1(\mathbb R)\) is the same.</span></li>
+        <li><span class="step">Infinitely differentiable functions</span><span class="work">Suppose there is such a norm on \(C^\infty[0, 1]\). The operator \(Df = f^{\prime}\) preserves convergence, so it would be a bounded operator. But it has eigenvectors \(e^{\lambda x}\) with arbitrarily large eigenvalues \(\lambda\), a contradiction.</span></li>
+        <li><span class="step">Holomorphic functions</span><span class="work">The same proof works for \(\operatorname{Hol}(\Omega)\), because uniform convergence of holomorphic functions on compact subsets implies the same for their derivatives.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Another reason: too many open sets</h3>
+
+  <p>Even on normed spaces we do not always want to use the topology induced by the norm. For some purposes, it has &ldquo;too many&rdquo; open sets, consequently &ldquo;too few&rdquo; compact sets, and that makes it difficult to achieve convergence.</p>
+
+  <p>Another example: linear combinations of the standard basis elements \(e_k\) are not dense in \(\ell^\infty\) with the norm topology, but they may be dense in another topology.</p>
+
+  <div class="card">
+    <p class="card-label">Topological reminder</p>
+    <p>If a topology is <strong>weaker</strong> (has fewer open sets), then it has:</p>
+<ul class="keys">
+      <li>more compact sets</li>
+      <li>more dense sets</li>
+      <li>fewer continuous functions</li>
+    </ul>
+  </div>
+
+  <p>The last item is because \(f\colon X \to \mathbb R\) is continuous if and only if the sets \(f^{-1}((a, b))\) are open in \(X\). We like to have many compact sets because a continuous function attains its minimum and maximum on a compact set.</p>
+</section>
+
+<section id="definition">
+  <h2><span class="marker">4.1 &middot; Definition</span>Topological vector spaces</h2>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>A <strong>topological vector space</strong> (TVS) is a vector space \(X\) with a topology such that addition and scalar multiplication are jointly continuous:</p>
+<ul class="keys">
+      <li>Addition \((x, y) \mapsto x + y\) is continuous as a map \(X \times X \to X\)</li>
+      <li>Scalar multiplication \((c, x) \mapsto cx\) is continuous as a map \(\mathbb F \times X \to X\)</li>
+    </ul>
+  </div>
+
+  <p>Many TVS are not metrizable (the topology is not induced by a metric). This means that the sequential characterization of continuity is not necessarily valid. Instead, we have to express continuity in terms of neighborhoods.</p>
+
+  <p>For example, the continuity of addition means that for any \(x, y \in X\) and any neighborhood \(U\) of \(x + y\) there exist a neighborhood \(V\) of \(x\) and a neighborhood \(W\) of \(y\) such that \(V + W \subseteq U\). That is, \[\forall v \in V \ \ \forall w \in W \quad v + w \in U\]</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 178" role="img" aria-label="Two small disks on the left: V, centered at x, and W, centered at y. Arrows lead from both of them into a larger disk U on the right, centered at x plus y">
+      <circle class="box" cx="92" cy="48" r="24"/>
+      <circle class="box" cx="92" cy="132" r="24"/>
+      <circle class="curve" cx="324" cy="90" r="56"/>
+      <path class="axis" d="M120 52L298.1 81"/>
+      <path class="mark" d="M304 82L294.5 84.5L295.8 76.6z"/>
+      <path class="axis" d="M120 128L298.1 99"/>
+      <path class="mark" d="M304 98L295.8 103.4L294.5 95.5z"/>
+      <circle class="dot" cx="92" cy="48" r="3"/>
+      <circle class="dot" cx="92" cy="132" r="3"/>
+      <circle class="dot" cx="324" cy="90" r="3.2"/>
+      <text class="label" x="56" y="44" style="text-anchor:end">V</text>
+      <text class="label" x="56" y="142" style="text-anchor:end">W</text>
+      <text class="label" x="392" y="62">U</text>
+      <text class="label-key" x="98" y="42">x</text>
+      <text class="label-key" x="98" y="128">y</text>
+      <text class="label-key" x="333" y="94">x + y</text>
+    </svg>
+    <figcaption>Continuity of addition: every \(v \in V\) and every \(w \in W\) have \(v + w \in U\).</figcaption>
+  </figure>
+
+  <p>This is because the sets \(V \times W\) form a base of neighborhoods of the point \((x, y)\) in \(X \times X\).</p>
+</section>
+
+<section id="topology">
+  <h2><span class="marker">4.1 &middot; Recall</span>Ways to define a topology</h2>
+
+  <div class="card">
+    <p class="card-label">Definitions</p>
+    <ul class="keys">
+      <li>A <strong>topology</strong> on \(X\) is the collection of all sets \(A \subseteq X\) that we call open. It must satisfy some requirements: \(\varnothing\) and \(X\) are open; finite intersections of open sets are open; arbitrary unions of open sets are open.</li>
+      <li>A <strong>base</strong> of topology is a collection of open sets such that every open set is a union of some base elements.</li>
+      <li>A <strong>subbase</strong> of topology is a collection of sets from which we get a base by taking all finite intersections.</li>
+    </ul>
+  </div>
+
+  <p>Examples of a base: all open disks in the plane. Or, all such disks with radius \(1/k\), \(k \in \mathbb N\). Example of a subbase: all open infinite strips (horizontal and vertical) in the plane.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 160" role="img" aria-label="A vertical strip in the plane, a horizontal strip, and their intersection, which is a rectangle">
+      <path class="helper" d="M24 80L136 80"/>
+      <path class="helper" d="M80 22L80 138"/>
+      <path class="helper" d="M164 80L276 80"/>
+      <path class="helper" d="M220 22L220 138"/>
+      <path class="helper" d="M304 80L416 80"/>
+      <path class="helper" d="M360 22L360 138"/>
+      <rect class="box" x="92" y="22" width="32" height="116"/>
+      <rect class="box" x="164" y="34" width="112" height="28"/>
+      <path class="helper" d="M372 22L372 138"/>
+      <path class="helper" d="M404 22L404 138"/>
+      <path class="helper" d="M304 34L416 34"/>
+      <path class="helper" d="M304 62L416 62"/>
+      <rect class="box" x="372" y="34" width="32" height="28"/>
+      <text class="label" x="150" y="86" style="text-anchor:middle">∩</text>
+      <text class="label" x="290" y="86" style="text-anchor:middle">=</text>
+    </svg>
+    <figcaption>Strips form a subbase. Their finite intersections (rectangles) form a base.</figcaption>
+  </figure>
+
+  <p>Think of base elements as neighborhoods of points. A set is open if it contains a neighborhood of each of its points.</p>
+
+  <p>In a TVS, neighborhoods of \(0\) determine neighborhoods of other points, because translation \(\tau_v(x) = x + v\) is a homeomorphism. So it suffices to describe a system of neighborhoods of \(0\).</p>
+
+  <h3>From metrics, norms, and seminorms</h3>
+
+  <ul>
+    <li>From a metric \(d\) we get a base of topology: \(U_r(x) = \{y : d(y, x) &lt; r\}\).</li>
+    <li>Similarly from a norm: \(U_r(x) = \{y : \|y - x\| &lt; r\}\).</li>
+    <li>More generally, we can use multiple norms or seminorms. A seminorm is like a norm but is allowed to be \(0\) for some nonzero vectors, so a neighborhood it defines can be like a cylinder.</li>
+  </ul>
+
+  <div class="card">
+    <p class="card-label">Topology from seminorms</p>
+    <p>A collection of seminorms \(\{p_\alpha\}\) gives us a subbase \[U_{r, \alpha}(x) = \{y : p_\alpha(y - x) &lt; r\}\]The corresponding base consists of the sets \[U_{r, \alpha_1, \dots, \alpha_n}(x) = \{y : p_{\alpha_k}(y - x) &lt; r,\]\[k = 1, \dots, n\}\]</p>
+  </div>
+
+  <p>One could use different values of \(r\) for different seminorms, but there is no need: we can take the smallest of them.</p>
+
+  <div class="problem">
+    <p>On \(\mathbb R^3\), let \(p_1(x) = |x_1|\) and \(p_2(x) = |x_2 + x_3|\). Describe the neighborhoods of \(0\) that they define.</p>
+  </div>
+
+  <!-- ADDED: the class notes give these seminorms without a description. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Each of the sets \(\{p_1 &lt; r\}\) and \(\{p_2 &lt; r\}\) is a slab between two parallel planes. Their intersection is an infinite cylinder with a rectangular cross-section. All these neighborhoods contain the line through \((0, 1, -1)\), on which both seminorms are zero.</p>
+
+    </div>
+  </details>
+
+  <p>Two systems of neighborhoods of \(0\) generate the same topology if each neighborhood in one system contains a neighborhood in the other system, and conversely.</p>
+</section>
+
+<section id="sequences">
+  <h2><span class="marker">4.1 &middot; Example</span>The space of all sequences</h2>
+
+  <p>Consider the space \(\mathbb C^\infty\) of all sequences of complex numbers, with the product topology. A neighborhood in its base is specified by a radius \(r\) and a finite set of indices \(\{n_1, \dots, n_p\}\): \[U(x; r; n_1, \dots, n_p)\]\[= \{y \in \mathbb C^\infty : |y_n - x_n| &lt; r\]\[\forall n \in \{n_1, \dots, n_p\}\}\]</p>
+
+  <p>The sets \(U(x; r; n) = \{y \in \mathbb C^\infty : |y_n - x_n| &lt; r\}\) form a subbase.</p>
+
+  <div class="problem">
+    <p>Check that \(\mathbb C^\infty\) is a TVS.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Not enough</span><span class="work">It is not enough to check that \(x_k \to x\) and \(y_k \to y\) imply \(x_k + y_k \to x + y\). In general, this is only sequential continuity.</span></li>
+        <li><span class="step">Addition</span><span class="work">Given \(U = U(x + y; r; n_1, \dots, n_p)\), let \[V = U(x; r/2; n_1, \dots, n_p)\]\[W = U(y; r/2; n_1, \dots, n_p)\]The triangle inequality implies that if \(v \in V\) and \(w \in W\), then \(v + w \in U\).</span></li>
+        <!-- ADDED: the class notes check only the addition. -->
+        <li><span class="step">Scalar multiplication</span><span class="work">If \(|c^{\prime} - c| &lt; \delta \le 1\) and \(|y_n - x_n| &lt; \delta\), then \[|c^{\prime}y_n - cx_n|\]\[\le |c^{\prime}|\,|y_n - x_n| + |c^{\prime} - c|\,|x_n|\]\[\le (|c| + 1 + |x_n|)\,\delta\]Given \(r\) and \(n_1, \dots, n_p\), choose \(\delta\) so that this is less than \(r\) for \(n = n_1, \dots, n_p\).</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>The same proof, with \(p_\alpha(x)\) instead of \(|x_n|\), shows that the topology defined by any collection of seminorms makes \(X\) a TVS.</p>
+
+  <h3>Products of normed spaces</h3>
+
+  <p>More generally, the product topology on the Cartesian product of normed spaces \(\prod_{\alpha \in I}X_\alpha\) is defined by the seminorms \(p_\alpha(x) = \|x_\alpha\|\). Note that all elements of the Cartesian product (formally, functions \(f\colon I \to \bigcup_\alpha X_\alpha\) such that \(f(\alpha) \in X_\alpha\) for all \(\alpha\)) are included, unlike in the direct sum of normed spaces in Section 3.4.</p>
+</section>
+
+<section id="metric">
+  <h2><span class="marker">4.1 &middot; Example</span>Metric-based TVS</h2>
+
+  <p>Some TVS are naturally defined by a <strong>translation-invariant</strong> metric, meaning a metric \(d\) such that \(d(x, y)\) depends only on \(x - y\).</p>
+
+  <ul>
+    <li>\(L^p[0, 1]\) with \(0 &lt; p &lt; 1\), where \[d(f, g) = \int_0^1|f - g|^p\]</li>
+    <li>All measurable functions on \([0, 1]\), with the metric \[d(f, g) = \int_0^1\frac{|f - g|}{1 + |f - g|}\]</li>
+  </ul>
+
+  <p>Both are of the form \[d(f, g) = \int_0^1\psi(|f - g|)\]where \(\psi\) is increasing and concave on \([0, \infty)\), with \(\psi(0) = 0\). Such functions are subadditive, \(\psi(t + s) \le \psi(t) + \psi(s)\), and this implies the triangle inequality for \(d\).</p>
+
+  <!-- ADDED: the class notes state that such functions are subadditive. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Since \(\psi\) is concave and \(\psi(0) = 0\), we have \[\psi(t) \ge \frac{t}{t + s}\,\psi(t + s)\]\[\psi(s) \ge \frac{s}{t + s}\,\psi(t + s)\]Add these inequalities.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Check that addition is continuous with respect to any translation-invariant metric.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(U\) be the \(r\)-neighborhood of \(f + g\). Let \(V\) and \(W\) be the \(r/2\)-neighborhoods of \(f\) and \(g\). If \(v \in V\) and \(w \in W\), then \[d(v + w, f + g) = d(v, f + g - w)\]\[\le d(v, f) + d(f, f + g - w)\]\[= d(v, f) + d(w, g) &lt; r\]</p>
+
+    </div>
+  </details>
+
+  <p>The continuity of scalar multiplication does not follow from translation invariance alone. For example, the discrete metric on \(\mathbb R\) is translation-invariant. In the above examples scalar multiplication is continuous. This is easy to see for \(L^p[0, 1]\), where \(d(cf, cg) = |c|^pd(f, g)\).</p>
+
+  <!-- ADDED: the last paragraph is not in the class notes. -->
+</section>
+
+<section id="lcs">
+  <h2><span class="marker">4.1 &middot; Definition</span>Locally convex spaces</h2>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>A <strong>locally convex space</strong> (LCS) is a vector space with the topology given by a collection of seminorms \(\{p_\alpha\}\) such that \[\bigcap_\alpha\{p_\alpha = 0\} = \{0\}\]</p>
+  </div>
+
+  <p>This is a reasonable requirement: the only vector for which all seminorms are zero is the zero vector. It means that for every \(v \ne 0\) there is a neighborhood \(U\) of \(0\) such that \(v \notin U\).</p>
+
+  <p>The name comes from the fact that the topology of an LCS has a base of convex sets, thanks to the triangle inequality and homogeneity. This property turns out to be crucial: it leads to a form of the Hahn&ndash;Banach theorem and a rich theory of dual spaces.</p>
+
+  <div class="problem">
+    <p>Show that the set \(\{x : p_\alpha(x) &lt; r\}\) is convex. Is the set \(\{x : d(x, 0) &lt; r\}\) convex when \(d\) is a translation-invariant metric?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Seminorm</span><span class="work">If \(p_\alpha(y) &lt; r\), \(p_\alpha(z) &lt; r\), and \(0 &lt; t &lt; 1\), then \[p_\alpha(ty + (1 - t)z)\]\[\le p_\alpha(ty) + p_\alpha((1 - t)z)\]\[= t\,p_\alpha(y) + (1 - t)\,p_\alpha(z) &lt; r\]</span></li>
+        <li><span class="step">Metric</span><span class="work">Not in general. For example, let \[d(x, y) = \sqrt{|x_1 - y_1|} + \sqrt{|x_2 - y_2|}\]on \(\mathbb R^2\). Then the set \(\{d(x, 0) &lt; 1\}\) is a star with vertices on the axes.</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 196" role="img" aria-label="On the left, a tilted strip around 0, with a segment between two of its points contained in the strip. On the right, a star with four vertices on the axes. The segment between points near two of its vertices is outside of the star">
+      <path class="box" d="M34 120L206 36L206 76L34 160z"/>
+      <path class="helper" d="M28 98L212 98"/>
+      <path class="helper" d="M120 14L120 182"/>
+      <path class="curve" d="M58 138L186 54"/>
+      <circle class="dot" cx="58" cy="138" r="3.4"/>
+      <circle class="dot" cx="186" cy="54" r="3.4"/>
+      <path class="box" d="M404 98L400.3 98L396.8 97.8L393.3 97.6L389.9 97.3L386.7 96.8L383.5 96.3L380.4 95.7L377.4 95L374.4 94.3L371.6 93.4L368.9 92.4L366.3 91.3L363.7 90.2L361.3 88.9L358.9 87.6L356.6 86.2L354.5 84.6L352.4 83L350.4 81.3L348.5 79.5L346.7 77.6L345 75.6L343.4 73.5L341.8 71.4L340.4 69.1L339.1 66.7L337.8 64.3L336.7 61.7L335.6 59.1L334.6 56.4L333.7 53.6L333 50.6L332.3 47.6L331.7 44.5L331.2 41.3L330.7 38.1L330.4 34.7L330.2 31.2L330 27.7L330 24L330 24L330 27.7L329.8 31.2L329.6 34.7L329.3 38.1L328.8 41.3L328.3 44.5L327.7 47.6L327 50.6L326.3 53.6L325.4 56.4L324.4 59.1L323.3 61.7L322.2 64.3L320.9 66.7L319.6 69.1L318.2 71.4L316.6 73.5L315 75.6L313.3 77.6L311.5 79.5L309.6 81.3L307.6 83L305.5 84.6L303.4 86.2L301.1 87.6L298.7 88.9L296.3 90.2L293.7 91.3L291.1 92.4L288.4 93.4L285.6 94.3L282.6 95L279.6 95.7L276.5 96.3L273.3 96.8L270.1 97.3L266.7 97.6L263.2 97.8L259.7 98L256 98L256 98L259.7 98L263.2 98.2L266.7 98.4L270.1 98.7L273.3 99.2L276.5 99.7L279.6 100.3L282.6 101L285.6 101.7L288.4 102.6L291.1 103.6L293.7 104.7L296.3 105.8L298.7 107.1L301.1 108.4L303.4 109.8L305.5 111.4L307.6 113L309.6 114.7L311.5 116.5L313.3 118.4L315 120.4L316.6 122.5L318.2 124.6L319.6 126.9L320.9 129.3L322.2 131.7L323.3 134.3L324.4 136.9L325.4 139.6L326.3 142.4L327 145.4L327.7 148.4L328.3 151.5L328.8 154.7L329.3 157.9L329.6 161.3L329.8 164.8L330 168.3L330 172L330 172L330 168.3L330.2 164.8L330.4 161.3L330.7 157.9L331.2 154.7L331.7 151.5L332.3 148.4L333 145.4L333.7 142.4L334.6 139.6L335.6 136.9L336.7 134.3L337.8 131.7L339.1 129.3L340.4 126.9L341.8 124.6L343.4 122.5L345 120.4L346.7 118.4L348.5 116.5L350.4 114.7L352.4 113L354.5 111.4L356.6 109.8L358.9 108.4L361.3 107.1L363.7 105.8L366.3 104.7L368.9 103.6L371.6 102.6L374.4 101.7L377.4 101L380.4 100.3L383.5 99.7L386.7 99.2L389.9 98.7L393.3 98.4L396.8 98.2L400.3 98L404 98z"/>
+      <path class="helper" d="M238 98L422 98"/>
+      <path class="helper" d="M330 14L330 182"/>
+      <path class="curve" d="M396.6 98L330 31.4"/>
+      <circle class="dot" cx="396.6" cy="98" r="3.4"/>
+      <circle class="dot" cx="330" cy="31.4" r="3.4"/>
+    </svg>
+    <figcaption>Left: a neighborhood of \(0\) given by a seminorm is convex. Right: the set \(d(x, 0) &lt; 1\) is not convex.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>In contrast to LCS, the two metric-based TVS considered above have no continuous linear functionals except for \(f \equiv 0\). They lack nontrivial <strong>convex</strong> open sets, and if \(f\) is a continuous linear functional, then the set \(\{x : |f(x)| &lt; r\}\) is open and convex. (We will prove this in Section 4.3.) A metric satisfies the triangle inequality, but without homogeneity this is not enough to ensure the convexity of neighborhoods.</p>
+
+  <h3>Back to function spaces</h3>
+
+  <div class="problem">
+    <p>Recall the spaces \(C(\mathbb R)\), \(C^1(\mathbb R)\), \(C^\infty[0, 1]\), \(\operatorname{Hol}(\Omega)\). What seminorms should we use to get the natural notions of convergence?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Continuous functions</span><span class="work">The seminorms \(p_x(f) = |f(x)|\), \(x \in \mathbb R\), give only pointwise convergence. Use \(p_K(f) = \sup_K|f|\), where \(K \subset \mathbb R\) is compact. It is enough to use countably many of them: \[p_n(f) = \sup_{[-n, n]}|f|, \quad n = 1, 2, \dots\]</span></li>
+        <!-- ADDED: the class notes have an answer only for C(R). This step and the next two are added. -->
+        <li><span class="step">One derivative</span><span class="work">For \(C^1(\mathbb R)\) use \[p_n(f) = \sup_{[-n, n]}|f| + \sup_{[-n, n]}|f^{\prime}|\]</span></li>
+        <li><span class="step">All derivatives</span><span class="work">For \(C^\infty[0, 1]\) use \[p_n(f) = \sup_{[0, 1]}|f^{(n)}|, \quad n = 0, 1, 2, \dots\]</span></li>
+        <li><span class="step">Holomorphic functions</span><span class="work">For \(\operatorname{Hol}(\Omega)\) use \(p_K(f) = \sup_K|f|\), where \(K \subset \Omega\) is compact. Again, countably many sets are enough: for example, let \(K_n\) consist of all \(z \in \Omega\) such that \(|z| \le n\) and \(\operatorname{dist}(z, \partial\Omega) \ge 1/n\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">4.1 &middot; Remarks</span>Recent results: an alternative to TVS</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>D. Clausen and P. Scholze are developing another approach to spaces with both algebraic and topological structure, called <strong>condensed mathematics</strong>. Their alternative to topological vector spaces is called <strong>liquid vector spaces</strong>. An interesting feature of this theory is that it involves spaces which are not locally convex, similar to \(\ell^p\) with \(0 &lt; p &lt; 1\).</p>
+
+  <p>Their main theorem on liquid vector spaces has a long and technical proof, and in 2020 Scholze <a href="https://www.ma.imperial.ac.uk/~buzzard/xena/pdfs/liquid_tensor_experiment.pdf">asked for a computer verification</a> of it. This was <a href="https://leanprover-community.github.io/blog/posts/lte-final">completed in 2022</a>, using the proof assistant Lean.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 4.1, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

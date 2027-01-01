@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 702 &mdash; 5.4 &mdash; Applications of Alaoglu theorem; reflexivity</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 702 &middot; Functional Analysis I</p>
+  <h1>Applications of Alaoglu theorem; reflexivity</h1>
+  <p class="standfirst">Section 5.4. In a reflexive space the closed unit ball is weakly compact. This helps to find points where functions attain their extreme values.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#reflexive">Reflexive spaces</a>
+  <a href="#semicontinuity">Semicontinuity</a>
+  <a href="#converse">Converse</a>
+  <a href="#second-dual">Second dual</a>
+  <a href="#minimization">Minimization</a>
+  <a href="#operators">Operators</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="reflexive">
+  <h2><span class="marker">5.4 &middot; Theorem</span>Three properties of reflexive spaces</h2>
+
+  <p>If \(X\) is reflexive, then it is a dual space: \(X = (X^*)^*\). Moreover, its weak topology is also a weak* topology, \[\sigma(X, X^*) = \sigma(X^{**}, X^*)\]So, we can use the Alaoglu theorem. Notation: \(\operatorname{ball}X\) is the closed unit ball \(\{x \in X : \|x\| \le 1\}\) of the space.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>In a reflexive Banach space \(X\):</p>
+<ul class="keys">
+      <li><strong>(1)</strong> Bounded closed convex sets are weakly compact.</li>
+      <li><strong>(2)</strong> Every bounded linear functional attains its norm on \(\operatorname{ball}X\).</li>
+      <li><strong>(3)</strong> Every subspace \(\mathcal M\) is <strong>proximinal</strong>. This means that for every \(x \in X\) there is a nearest point \(y \in \mathcal M\); it need not be unique.</li>
+    </ul>
+  </div>
+
+  <!-- ADDED: the class notes say that (1) is immediate. -->
+  <details class="sol" open>
+    <summary>Show proof of (1)</summary>
+    <div class="sol-body">
+  <p>A bounded set is contained in some closed ball, which is weakly compact by the Alaoglu theorem. Closed convex sets are weakly closed, and a weakly closed subset of a weakly compact set is weakly compact.</p>
+
+    </div>
+  </details>
+
+  <details class="sol" open>
+    <summary>Show proof of (2)</summary>
+    <div class="sol-body">
+  <p>Every \(f \in X^*\) is a continuous map from \((X, \mathrm{wk})\) to \(\mathbb F\). The image of a compact set under a continuous map is compact, so \(f(\operatorname{ball}X)\) is compact in \(\mathbb F\). Hence \(|f|\) attains its maximum on \(\operatorname{ball}X\), which is \(\|f\|\).</p>
+
+  <p>(In fact, \(f(\operatorname{ball}X)\) is the interval \([-a, a]\) or the disk \(\{|z| \le a\}\), where \(a = \|f\|\).)</p>
+
+    </div>
+  </details>
+
+  <p>The proof of (3) uses lower semicontinuity.</p>
+</section>
+
+<section id="semicontinuity">
+  <h2><span class="marker">5.4 &middot; Tool</span>Lower semicontinuous functions</h2>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>A function \(f\colon X \to \mathbb R\) on a topological space \(X\) is <strong>lower semicontinuous</strong> (lsc) if the set \(\{x : f(x) \le \alpha\}\) is closed for every \(\alpha \in \mathbb R\).</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 178" role="img" aria-label="Two functions, each with one jump from a smaller to a larger value, and a dashed horizontal line between these values. On the left, the value at the jump is the smaller one. On the right, it is the larger one">
+      <path class="helper" d="M34 140L194 140"/>
+      <path class="curve" d="M42 104L114 104"/>
+      <path class="curve" d="M114 44L186 44"/>
+      <path class="curve-2" d="M34 76L194 76"/>
+      <circle class="dot" cx="114" cy="104" r="4"/>
+      <circle class="box" cx="114" cy="44" r="4"/>
+      <text class="label" x="202" y="80">α</text>
+      <path class="helper" d="M250 140L410 140"/>
+      <path class="curve" d="M258 104L330 104"/>
+      <path class="curve" d="M330 44L402 44"/>
+      <path class="curve-2" d="M250 76L410 76"/>
+      <circle class="dot" cx="330" cy="44" r="4"/>
+      <circle class="box" cx="330" cy="104" r="4"/>
+      <text class="label" x="418" y="80">α</text>
+      <text class="label-soft" x="114" y="166" style="text-anchor:middle">lower semicontinuous</text>
+      <text class="label-soft" x="330" y="166" style="text-anchor:middle">upper semicontinuous</text>
+    </svg>
+    <figcaption>For the function on the left, the set where \(f \le \alpha\) contains the point of the jump, so it is closed.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Lemma</p>
+    <p>In a normed space, the function \(f(x) = \|x - x_0\|\) is lower semicontinuous in the weak topology.</p>
+  </div>
+
+  <p>Indeed, the set \(\{f \le \alpha\}\) is the closed ball with center \(x_0\) and radius \(\alpha\), and closed balls are weakly closed. Recall that the norm is not continuous in the weak topology (Section 5.1).</p>
+
+  <div class="card">
+    <p class="card-label">Extreme Value Theorem, generalized</p>
+    <p>In any topological space, a lower semicontinuous function \(f\) attains its infimum on any nonempty compact set \(K\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Cover</span><span class="work">Let \(t = \inf_Kf\), and take a strictly decreasing sequence \(t_n \to t\). The sets \(U_n = \{x \in K : f(x) &gt; t_n\}\) are open in \(K\). If \(f\) never attains the value \(t\), then \(\{U_n\}\) is an open cover of \(K\).</span></li>
+        <li><span class="step">Finite subcover</span><span class="work">These sets are nested, so the existence of a finite subcover means that \(K = U_N\) for some \(N\). Thus \(f &gt; t_N &gt; t\) on \(K\), which contradicts the definition of infimum.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="sol" open>
+    <summary>Show proof of (3)</summary>
+    <div class="sol-body">
+  <p>Given a subspace \(\mathcal M \subset X\) and \(x_0 \notin \mathcal M\), let \(d = \operatorname{dist}(x_0, \mathcal M)\). Consider the set \[K = \{x \in \mathcal M : \|x - x_0\| \le 2d\}\]It is closed, convex, and bounded, hence weakly compact. It is nonempty since \(d &gt; 0\). By the generalized Extreme Value Theorem, \(\|x - x_0\|\) attains its infimum on \(K\), which is equal to \(d\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="converse">
+  <h2><span class="marker">5.4 &middot; Theorem</span>Converse statements</h2>
+
+  <p>We will see soon that (1) implies reflexivity. The following theorem is much more difficult, and we do not prove it here.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem (James)</p>
+    <p>Property (2) implies that \(X\) is reflexive.</p>
+  </div>
+
+  <div class="problem">
+    <p>Prove that (3) implies (2).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Nearest point</span><span class="work">Given a nonzero functional \(f \in X^*\), pick \(x_0 \notin \ker f\). By (3), there is \(x \in \ker f\) such that \(\|x - x_0\| = \operatorname{dist}(x_0, \ker f)\). Let \(r = \|x - x_0\|\).</span></li>
+        <li><span class="step">Claim</span><span class="work">We claim that \(|f(x - x_0)| = \|f\|\,\|x - x_0\|\), which means that \(f\) attains its norm at \((x - x_0)/r\).</span></li>
+        <li><span class="step">Values on the ball</span><span class="work">If \(\|z\| &lt; r\), then \(x_0 + z \notin \ker f\), so \(f(z) \ne -f(x_0)\). This implies \(|f(z)| &lt; |f(x_0)|\). Otherwise we could multiply \(z\) by a scalar \(c\) with \(|c| \le 1\) to get \(f(cz) = -f(x_0)\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Thus \[\|f\| \le \frac{|f(x_0)|}r\]Since \(f(x - x_0) = -f(x_0)\), we have \(|f(x - x_0)| \ge \|f\|\,r\), as claimed.</span></li>
+      </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 440 206" role="img" aria-label="A ball centered at a point, touching a tilted line from above. The point where they touch is connected to the center">
+      <circle class="box" cx="200" cy="74" r="52"/>
+      <path class="curve" d="M14 48.1L343.7 194.9"/>
+      <path class="helper" d="M200 74L178.8 121.5"/>
+      <circle class="dot" cx="200" cy="74" r="3.8"/>
+      <circle class="dot" cx="178.8" cy="121.5" r="3.8"/>
+      <text class="label-key" x="196" y="65">x</text>
+      <text class="label-key sub" x="203" y="69">0</text>
+      <text class="label-key" x="176.8" y="141.5" style="text-anchor:middle">x</text>
+      <text class="label" x="372" y="178" style="text-anchor:middle">ker f</text>
+    </svg>
+    <figcaption>The nearest point \(x \in \ker f\). The open ball with center \(x_0\) and radius \(\|x - x_0\|\) does not meet \(\ker f\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>So, if all subspaces of a Banach space are proximinal, then it is reflexive.</p>
+
+  <div class="card">
+    <p class="card-label">Consequence of (3)</p>
+    <p>If \(X\) is reflexive, then the image of \(\operatorname{ball}X\) under the quotient map \(X \to X/\mathcal M\) is the closed unit ball of \(X/\mathcal M\).</p>
+  </div>
+
+  <!-- ADDED: the class notes have this explanation on the last page, in a different context. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(\hat x \in X/\mathcal M\). It is easy to see that if \(\|\hat x\| &lt; 1\), then there is a representative \(x \in \hat x\) with \(\|x\| &lt; 1\). It is harder to find \(x \in \hat x\) with \(\|x\| \le 1\) when \(\|\hat x\| = 1\), and this may be impossible in general. But if \(X\) is reflexive, take any \(x_0 \in \hat x\) and let \(y \in \mathcal M\) be the nearest point to it. Then \(x = x_0 - y\) has \(\|x\| = \|\hat x\|\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="second-dual">
+  <h2><span class="marker">5.4 &middot; Theorem</span>Weak* density in the second dual</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem (Goldstine)</p>
+    <p>The image of \(\operatorname{ball}X\) under the canonical embedding \(\rho\colon X \to X^{**}\) is weak* dense in \(\operatorname{ball}X^{**}\).</p>
+  </div>
+
+  <p>The weak* topology here is \(\sigma(X^{**}, X^*)\), which agrees with the weak topology \(\sigma(X, X^*)\) on \(X\). As a corollary, \(\rho(X)\) is weak* dense in \(X^{**}\), but we proved this earlier.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Separation</span><span class="work">Suppose the claim is false. Then we can strongly separate the weak* closure of \(\rho(\operatorname{ball}X)\), which is a closed convex set, from some element \(z \in \operatorname{ball}X^{**}\). That is, there are \(x^* \in X^*\) and \(\alpha \in \mathbb R\) such that \[\operatorname{Re}\langle x^*, z\rangle &gt; \alpha\]\[&gt; \sup_{x \in \operatorname{ball}X}\operatorname{Re}\langle x, x^*\rangle = \|x^*\|\]</span></li>
+        <li><span class="step">Contradiction</span><span class="work">But we also have \[|\langle x^*, z\rangle| \le \|x^*\|\,\|z\| \le \|x^*\|\]</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Criterion for reflexivity</p>
+    <p>A Banach space is reflexive if and only if its closed unit ball is weakly compact.</p>
+  </div>
+
+  <!-- ADDED: the details of this proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(X\) is reflexive, this is property (1). Conversely, suppose \(\operatorname{ball}X\) is weakly compact. Then \(\rho(\operatorname{ball}X)\) is weak* compact, hence weak* closed in \(X^{**}\). It is also weak* dense in \(\operatorname{ball}X^{**}\). So \(\rho(\operatorname{ball}X) = \operatorname{ball}X^{**}\), which means that \(\rho\) is surjective.</p>
+
+    </div>
+  </details>
+
+  <p>In particular, this proves that (1) implies reflexivity.</p>
+
+  <div class="problem">
+    <p>Use this criterion to show that subspaces of a reflexive space are reflexive.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(\mathcal M\) be a subspace of a reflexive space \(X\). Its closed unit ball is \(\operatorname{ball}X \cap \mathcal M\), the intersection of a weakly compact set and a weakly closed set. So it is weakly compact in \(X\). The weak topology of \(\mathcal M\) is the same as the one induced from \(X\), because every functional on \(\mathcal M\) extends to \(X\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="minimization">
+  <h2><span class="marker">5.4 &middot; Application</span>Minimization of a convex functional</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Suppose \(X\) is a reflexive Banach space and \(\varphi\colon X \to \mathbb R\) is a convex norm-continuous function such that \(\varphi(x) \to +\infty\) as \(\|x\| \to \infty\). Then there exists \(x_0 \in X\) such that \(\varphi(x_0) = \inf_X\varphi\).</p>
+  </div>
+
+  <p>The assumption about the limit is called <strong>coercivity</strong>.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Sublevel sets</span><span class="work">Let \(t = \inf_X\varphi\). For every \(s &gt; t\) the sublevel set \[K(s) = \{x : \varphi(x) \le s\}\]is closed and convex, hence weakly closed. It is also norm-bounded, hence weakly compact.</span></li>
+        <li><span class="step">Cover</span><span class="work">Fix \(s &gt; t\) and take a strictly decreasing sequence \(t_n \to t\) with \(t_n &lt; s\). The sets \(U_n = X \setminus K(t_n)\) are weakly open. If \(\varphi\) never attains the value \(t\), then \(\{U_n\}\) is an open cover of \(K(s)\).</span></li>
+        <li><span class="step">Contradiction</span><span class="work">Take a finite subcover. Since the sets \(U_n\) are nested, this means \(K(s) \subseteq U_N\) for some \(N\). Hence \(\varphi &gt; t_N\) on \(K(s)\), and also outside of \(K(s)\), where \(\varphi &gt; s\). This contradicts the definition of infimum.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <p>Note that the proof avoids the use of sequences in \(X\) (we did not assume \(X\) separable) and does not assume from the beginning that \(t\) is finite.</p>
+</section>
+
+<section id="operators">
+  <h2><span class="marker">5.4 &middot; Operators</span>Weak-weak continuity of linear operators</h2>
+
+  <div class="problem">
+    <p>Suppose \(X\) and \(Y\) are Banach spaces and \(T \in \mathcal B(X, Y)\). Is \(T\) continuous as a map from \((X, \mathrm{wk})\) to \((Y, \mathrm{wk})\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes. We need to check that preimages of weakly open sets in \(Y\) are weakly open in \(X\). By linearity, it suffices to prove that for every weak neighborhood of \(0\) in \(Y\), its preimage contains a weak neighborhood of \(0\) in \(X\). So, let \[U = \{y \in Y : |f_k(y)| &lt; r,\]\[k = 1, \dots, n\}\]Let \(g_k = f_k \circ T \in X^*\) and note that \[T^{-1}(U) = \{x \in X : |g_k(x)| &lt; r,\]\[k = 1, \dots, n\}\]which is a weak neighborhood of \(0\) in \(X\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>The image of a weakly compact set under a bounded linear operator is weakly compact.</p>
+  </div>
+
+  <div class="problem">
+    <p>Show that if \(X\) is reflexive, then for every subspace \(\mathcal M\) the quotient \(X/\mathcal M\) is reflexive.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Consider the quotient map \(\pi\colon X \to X/\mathcal M\). The image of \(\operatorname{ball}X\) under \(\pi\) is a weakly compact subset of \(X/\mathcal M\). As we saw above, it coincides with the closed unit ball of \(X/\mathcal M\). Hence \(X/\mathcal M\) is reflexive.</p>
+
+    </div>
+  </details>
+
+  <h3>Weak* topologies</h3>
+
+  <div class="problem">
+    <p>Is the adjoint operator \(T^*\) continuous as a map from \((Y^*, \mathrm{wk}^*)\) to \((X^*, \mathrm{wk}^*)\)? Is every bounded linear operator \(A\colon Y^* \to X^*\) continuous from \((Y^*, \mathrm{wk}^*)\) to \((X^*, \mathrm{wk}^*)\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Adjoint: yes</span><span class="work">Consider a base neighborhood of \(0\) in \(X^*\), \[U = \{f \in X^* : |f(x)| &lt; r \ \ \forall x \in J\}\]where \(J \subset X\) is finite. Then \[(T^*)^{-1}(U) = \{g \in Y^* : g \circ T \in U\}\]\[= \{g \in Y^* : |g(y)| &lt; r \ \ \forall y \in T(J)\}\]which is a base neighborhood of \(0\) in \(Y^*\).</span></li>
+        <li><span class="step">In general: no</span><span class="work">Let \(Y = c_0\), so that \(Y^* = \ell^1\), and let \(X\) be one-dimensional. As we saw in Section 5.1, part 2, the functional \(f(y) = \sum_{k=1}^\infty y_k\) is bounded but not weak* continuous on \(\ell^1\). In particular, this operator is not the adjoint of any operator from \(X\) to \(Y\).</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">5.4 &middot; Remarks</span>Recent results: norm-attaining functionals</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>By the theorem of James, a nonreflexive Banach space has functionals that do not attain the norm. How many functionals do attain it? By the Bishop&ndash;Phelps theorem (1961) they are always dense in \(X^*\). But the set of such functionals can have a strange structure.</p>
+
+  <p>In <a href="https://arxiv.org/abs/2406.07273">A Banach space whose set of norm-attaining functionals is algebraically trivial</a> (2024), M. Mart&iacute;n constructed an equivalent norm on \(c_0\) with the following property: the norm-attaining functionals in any two-dimensional subspace of \(X^*\) are contained in the union of two lines. In this space no subspace of codimension \(2\) is proximinal. (Compare with Singer&rsquo;s problem in Section 3.4.)</p>
+
+  <p>The density of norm-attaining operators is not fully understood even for finite rank: it is not known if every finite-rank operator between Banach spaces can be approximated by norm-attaining operators. See <a href="https://arxiv.org/abs/2611.28352">Norm-attaining operators on renormings of c<sub>0</sub></a> (November 2026) for recent progress.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 702 &middot; Section 5.4</p>
+</footer>
+
+</div>
+</body>
+</html>
