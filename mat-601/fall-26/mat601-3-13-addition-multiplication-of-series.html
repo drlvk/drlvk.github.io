@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 3.13 &mdash; Addition and multiplication of series</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Addition and multiplication of series</h1>
+  <p class="standfirst">Section 3.13. How to multiply two infinite sums, and when does this work?</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#addition">Addition</a>
+  <a href="#partial-sums">Products of sums</a>
+  <a href="#cauchy-product">Cauchy product</a>
+  <a href="#divergent-product">Divergent product</a>
+  <a href="#absolutely-convergent">Absolute case</a>
+  <a href="#mertens">Mertens’ theorem</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="addition">
+  <h2><span class="marker">3.13 &middot; Theorem</span>Addition of series</h2>
+
+  <p>The sum of two series \(\sum a_k\) and \(\sum b_k\) is defined as \(\sum(a_k + b_k)\).</p>
+
+  <div class="problem">
+    <p>What are the partial sums of \(\sum(a_k + b_k)\)? Why does the sum of two convergent series converge?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(s_n = \sum_{k=1}^na_k\) and \(t_n = \sum_{k=1}^nb_k\). Then \[\sum_{k=1}^n(a_k + b_k) = s_n + t_n\]and \(\lim(s_n + t_n) = \lim s_n + \lim t_n\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Why does the sum of two absolutely convergent series converge absolutely?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>For every \(n\), \[\sum_{k=1}^n|a_k + b_k| \le \sum_{k=1}^n|a_k| + \sum_{k=1}^n|b_k|\]Both sums on the right are bounded. Hence the left side is bounded, which is enough for absolute convergence.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What if one series converges absolutely, and the other converges but not absolutely?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Suppose \(\sum a_k\) converges absolutely, and \(\sum b_k\) does not. Then \(\sum(a_k + b_k)\) converges by the above, but <strong>not</strong> absolutely. Indeed, \[\sum b_k = \sum\big[(a_k + b_k) + (-a_k)\big]\]where \(\sum(-a_k)\) converges absolutely. If \(\sum(a_k + b_k)\) converged absolutely, then \(\sum b_k\) would converge absolutely too, a contradiction.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="partial-sums">
+  <h2><span class="marker">3.13 &middot; Idea</span>Product of partial sums</h2>
+
+  <p>Before trying to define the product of two infinite series, consider the product of their partial sums: \[\left(\sum_{k=0}^na_k\right)\left(\sum_{m=0}^nb_m\right) = \sum_{k=0}^n\sum_{m=0}^na_kb_m\]</p>
+
+  <p>The sum on the right has many terms like \(a_kb_m\), where the indices \(k, m\) are from \(0\) to \(n\). Compare this to a double integral over a square: \[\int_0^2\!\!\int_0^2x^3y^4\,dy\,dx\]\[= \left(\int_0^2x^3\,dx\right)\left(\int_0^2y^4\,dy\right)\]</p>
+
+  <p>We can arrange these terms into a matrix.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 212" role="img" aria-label="A square grid of points with coordinates k and m from 0 to n">
+      <path class="box" d="M131 185V35H281V185Z"/>
+      <path class="axis" d="M132 176L306 176M298.8 172.5L306 176L298.8 179.5"/>
+      <path class="axis" d="M140 184L140 14M136.5 21.2L140 14L143.5 21.2"/>
+      <text class="label" x="314" y="181">k</text>
+      <text class="label" x="132" y="18" style="text-anchor:end">m</text>
+      <circle class="mark" cx="140" cy="176" r="2.8"/>
+      <circle class="mark" cx="140" cy="154" r="2.8"/>
+      <circle class="mark" cx="140" cy="132" r="2.8"/>
+      <circle class="mark" cx="140" cy="110" r="2.8"/>
+      <circle class="mark" cx="140" cy="88" r="2.8"/>
+      <circle class="mark" cx="140" cy="66" r="2.8"/>
+      <circle class="mark" cx="140" cy="44" r="2.8"/>
+      <circle class="mark" cx="162" cy="176" r="2.8"/>
+      <circle class="mark" cx="162" cy="154" r="2.8"/>
+      <circle class="mark" cx="162" cy="132" r="2.8"/>
+      <circle class="mark" cx="162" cy="110" r="2.8"/>
+      <circle class="mark" cx="162" cy="88" r="2.8"/>
+      <circle class="mark" cx="162" cy="66" r="2.8"/>
+      <circle class="mark" cx="162" cy="44" r="2.8"/>
+      <circle class="mark" cx="184" cy="176" r="2.8"/>
+      <circle class="mark" cx="184" cy="154" r="2.8"/>
+      <circle class="mark" cx="184" cy="132" r="2.8"/>
+      <circle class="mark" cx="184" cy="110" r="2.8"/>
+      <circle class="mark" cx="184" cy="88" r="2.8"/>
+      <circle class="mark" cx="184" cy="66" r="2.8"/>
+      <circle class="mark" cx="184" cy="44" r="2.8"/>
+      <circle class="mark" cx="206" cy="176" r="2.8"/>
+      <circle class="mark" cx="206" cy="154" r="2.8"/>
+      <circle class="mark" cx="206" cy="132" r="2.8"/>
+      <circle class="mark" cx="206" cy="110" r="2.8"/>
+      <circle class="mark" cx="206" cy="88" r="2.8"/>
+      <circle class="mark" cx="206" cy="66" r="2.8"/>
+      <circle class="mark" cx="206" cy="44" r="2.8"/>
+      <circle class="mark" cx="228" cy="176" r="2.8"/>
+      <circle class="mark" cx="228" cy="154" r="2.8"/>
+      <circle class="mark" cx="228" cy="132" r="2.8"/>
+      <circle class="mark" cx="228" cy="110" r="2.8"/>
+      <circle class="mark" cx="228" cy="88" r="2.8"/>
+      <circle class="mark" cx="228" cy="66" r="2.8"/>
+      <circle class="mark" cx="228" cy="44" r="2.8"/>
+      <circle class="mark" cx="250" cy="176" r="2.8"/>
+      <circle class="mark" cx="250" cy="154" r="2.8"/>
+      <circle class="mark" cx="250" cy="132" r="2.8"/>
+      <circle class="mark" cx="250" cy="110" r="2.8"/>
+      <circle class="mark" cx="250" cy="88" r="2.8"/>
+      <circle class="mark" cx="250" cy="66" r="2.8"/>
+      <circle class="mark" cx="250" cy="44" r="2.8"/>
+      <circle class="mark" cx="272" cy="176" r="2.8"/>
+      <circle class="mark" cx="272" cy="154" r="2.8"/>
+      <circle class="mark" cx="272" cy="132" r="2.8"/>
+      <circle class="mark" cx="272" cy="110" r="2.8"/>
+      <circle class="mark" cx="272" cy="88" r="2.8"/>
+      <circle class="mark" cx="272" cy="66" r="2.8"/>
+      <circle class="mark" cx="272" cy="44" r="2.8"/>
+      <text class="label" x="272" y="202" style="text-anchor:middle">n</text>
+      <text class="label" x="140" y="202" style="text-anchor:middle">0</text>
+      <text class="label" x="124" y="49" style="text-anchor:end">n</text>
+    </svg>
+    <figcaption>Each point \((k, m)\) represents the product \(a_kb_m\).</figcaption>
+  </figure>
+
+  <p>If both series converge, say \(\sum_{k=0}^\infty a_k = A\) and \(\sum_{k=0}^\infty b_k = B\), then these products of partial sums tend to \(AB\) as \(n \to \infty\), because the limit of a product is the product of limits. In other words, the <strong>sums over squares</strong> converge to \(AB\).</p>
+</section>
+
+<section id="cauchy-product">
+  <h2><span class="marker">3.13 &middot; Definition</span>Cauchy product</h2>
+
+  <div class="card">
+    <p class="card-label">Cauchy product</p>
+    <p>The <strong>Cauchy product</strong> of two series \(\sum_{k=0}^\infty a_k\) and \(\sum_{k=0}^\infty b_k\) is the series \[\sum_{n=0}^\infty c_n, \quad \text{where } c_n = \sum_{k=0}^na_kb_{n-k}\]</p>
+  </div>
+
+  <p>Visualize this as grouping the terms \(a_kb_m\) along diagonals. The term \(c_n\) includes all products where the indices add up to \(n\). The partial sum \(\sum_{n=0}^Nc_n\) is a <strong>sum over a triangle</strong>.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 208" role="img" aria-label="A triangular grid of points, grouped along diagonals on which k plus m is constant">
+      <path class="axis" d="M132 176L306 176M298.8 172.5L306 176L298.8 179.5"/>
+      <path class="axis" d="M140 184L140 14M136.5 21.2L140 14L143.5 21.2"/>
+      <text class="label" x="314" y="181">k</text>
+      <text class="label" x="132" y="18" style="text-anchor:end">m</text>
+      <path class="curve" d="M140 154L162 176"/>
+      <path class="curve" d="M140 132L184 176"/>
+      <path class="curve" d="M140 110L206 176"/>
+      <path class="curve" d="M140 88L228 176"/>
+      <path class="curve" d="M140 66L250 176"/>
+      <path class="curve" d="M140 44L272 176"/>
+      <circle class="mark" cx="140" cy="176" r="2.8"/>
+      <circle class="mark" cx="140" cy="154" r="2.8"/>
+      <circle class="mark" cx="140" cy="132" r="2.8"/>
+      <circle class="mark" cx="140" cy="110" r="2.8"/>
+      <circle class="mark" cx="140" cy="88" r="2.8"/>
+      <circle class="mark" cx="140" cy="66" r="2.8"/>
+      <circle class="mark" cx="140" cy="44" r="2.8"/>
+      <circle class="mark" cx="162" cy="176" r="2.8"/>
+      <circle class="mark" cx="162" cy="154" r="2.8"/>
+      <circle class="mark" cx="162" cy="132" r="2.8"/>
+      <circle class="mark" cx="162" cy="110" r="2.8"/>
+      <circle class="mark" cx="162" cy="88" r="2.8"/>
+      <circle class="mark" cx="162" cy="66" r="2.8"/>
+      <circle class="mark" cx="184" cy="176" r="2.8"/>
+      <circle class="mark" cx="184" cy="154" r="2.8"/>
+      <circle class="mark" cx="184" cy="132" r="2.8"/>
+      <circle class="mark" cx="184" cy="110" r="2.8"/>
+      <circle class="mark" cx="184" cy="88" r="2.8"/>
+      <circle class="mark" cx="206" cy="176" r="2.8"/>
+      <circle class="mark" cx="206" cy="154" r="2.8"/>
+      <circle class="mark" cx="206" cy="132" r="2.8"/>
+      <circle class="mark" cx="206" cy="110" r="2.8"/>
+      <circle class="mark" cx="228" cy="176" r="2.8"/>
+      <circle class="mark" cx="228" cy="154" r="2.8"/>
+      <circle class="mark" cx="228" cy="132" r="2.8"/>
+      <circle class="mark" cx="250" cy="176" r="2.8"/>
+      <circle class="mark" cx="250" cy="154" r="2.8"/>
+      <circle class="mark" cx="272" cy="176" r="2.8"/>
+      <text class="label" x="272" y="198" style="text-anchor:middle">N</text>
+      <text class="label" x="140" y="198" style="text-anchor:middle">0</text>
+      <text class="label" x="130" y="49" style="text-anchor:end">N</text>
+      <text class="label-key" x="229" y="93">each diagonal adds up to cₙ</text>
+    </svg>
+    <figcaption>The Cauchy product collects the terms \(a_kb_m\) with the same \(k + m\).</figcaption>
+  </figure>
+
+  <p>If the series are indexed from \(1\), like \(\sum_{k=1}^\infty a_k\) and \(\sum_{k=1}^\infty b_k\), then the index of \(c_n\) will begin with \(2\), no big deal.</p>
+
+  <p>The Cauchy product matches the behavior of polynomials and power series. When multiplying \(\sum_{k=0}^\infty a_kz^k\) and \(\sum_{m=0}^\infty b_mz^m\), we naturally group the terms with the same \(k + m\). So, \(c_n\) is the coefficient of \(z^n\) in the product.</p>
+</section>
+
+<section id="divergent-product">
+  <h2><span class="marker">3.13 &middot; Example</span>Example of a divergent product</h2>
+
+  <p>The Cauchy product of two convergent series may diverge.</p>
+
+  <div class="problem">
+    <p>Let \(a_k = b_k = \dfrac{(-1)^k}{\sqrt{k + 1}}\). Show that the series \(\sum_{k=0}^\infty a_k\) converges, but the terms \(c_n\) of the Cauchy product do not even tend to \(0\).</p>
+  </div>
+
+  <!-- CORRECTED: the signs in the first formula, since the series begins with k = 0. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The series \[\frac1{\sqrt1} - \frac1{\sqrt2} + \frac1{\sqrt3} - \frac1{\sqrt4} + \cdots\]converges by the <a href="mat601-3-11-summation-by-parts-dirichlet-test.html#dirichlet-test">Alternating Series Test</a>.</p>
+
+  <p>The products are \[a_kb_m = \frac{(-1)^{k+m}}{\sqrt{k + 1}\sqrt{m + 1}}\]If \(k + m\) is even, then all \(a_kb_m\) are positive. If \(k + m\) is odd, then all \(a_kb_m\) are negative. So, there is no cancellation within \(c_n\), and \[|c_n| = \sum_{k=0}^n\frac1{\sqrt{k + 1}\sqrt{n - k + 1}}\]\[\ge \sum_{k=0}^n\frac1{\sqrt{n + 1}\sqrt{n + 1}} = \frac{n + 1}{n + 1} = 1\]Thus, \(c_n \not\to 0\), and the Cauchy product diverges.</p>
+
+    </div>
+  </details>
+
+  <p>The root cause: the partial sums of the Cauchy product are <strong>triangular, not square</strong>.</p>
+
+  <!-- ADDED: this exercise. The class notes only say that the homework has a more general form of the example. -->
+  <div class="problem">
+    <p><strong>Exercise.</strong> Generalize this example to \(a_k = b_k = \dfrac{(-1)^k}{(k + 1)^p}\). For which \(p &gt; 0\) does the above argument work?</p>
+  </div>
+
+  <div class="problem">
+    <p><strong>Exercise.</strong> Prove that the Cauchy product of \(\displaystyle\sum_{k=0}^\infty\frac{(-1)^k}{k + 1}\) with itself converges.</p>
+  </div>
+</section>
+
+<section id="absolutely-convergent">
+  <h2><span class="marker">3.13 &middot; Theorem</span>Product of absolutely convergent series</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>The Cauchy product of two absolutely convergent series converges absolutely. Moreover, \[\sum_{n=0}^\infty c_n = \left(\sum_{k=0}^\infty a_k\right)\left(\sum_{k=0}^\infty b_k\right)\]</p>
+  </div>
+
+  <!-- ADDED: the first and last steps of the proof. The class notes have the middle part in the form of pictures. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The idea: <strong>|square &minus; triangle| &le; square &minus; smaller square</strong>.</p>
+
+      <ol class="ledger">
+        <li><span class="step">Squares</span><span class="work">Let \(A = \sum a_k\) and \(B = \sum b_k\). We know that \[\sum_{k,m\le N}a_kb_m \to AB \quad \text{as } N \to \infty\]So, we need to prove that the difference between this sum over a square and the sum over the triangle \(k + m \le N\) tends to \(0\).</span></li>
+        <li><span class="step">Difference</span><span class="work">This difference is at most the sum of \(|a_kb_m|\) over the complementary triangle \[k \le N, \quad m \le N, \quad k + m &gt; N\]</span></li>
+        <li><span class="step">Larger set</span><span class="work">If \(k \le N/2\) and \(m \le N/2\), then \(k + m \le N\). So, the complementary triangle does not intersect the smaller square. Therefore, the sum of \(|a_kb_m|\) over the complementary triangle is at most \[\sum_{k,m\le N}|a_kb_m| - \sum_{k,m\le N/2}|a_kb_m|\]</span></li>
+      </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 218" role="img" aria-label="A square grid of points. The points above the diagonal are marked, and a smaller square of half the size is outlined. It does not contain any of the marked points">
+      <path class="box" d="M133 189V103H219V189Z"/>
+      <path class="axis" d="M132 182L318 182M310.8 178.5L318 182L310.8 185.5"/>
+      <path class="axis" d="M140 190L140 8M136.5 15.2L140 8L143.5 15.2"/>
+      <text class="label" x="326" y="187">k</text>
+      <text class="label" x="132" y="12" style="text-anchor:end">m</text>
+      <path class="curve-2" d="M134 23L299 188"/>
+      <circle class="mark" cx="140" cy="182" r="1.9"/>
+      <circle class="mark" cx="140" cy="164" r="1.9"/>
+      <circle class="mark" cx="140" cy="146" r="1.9"/>
+      <circle class="mark" cx="140" cy="128" r="1.9"/>
+      <circle class="mark" cx="140" cy="110" r="1.9"/>
+      <circle class="mark" cx="140" cy="92" r="1.9"/>
+      <circle class="mark" cx="140" cy="74" r="1.9"/>
+      <circle class="mark" cx="140" cy="56" r="1.9"/>
+      <circle class="mark" cx="140" cy="38" r="1.9"/>
+      <circle class="mark" cx="158" cy="182" r="1.9"/>
+      <circle class="mark" cx="158" cy="164" r="1.9"/>
+      <circle class="mark" cx="158" cy="146" r="1.9"/>
+      <circle class="mark" cx="158" cy="128" r="1.9"/>
+      <circle class="mark" cx="158" cy="110" r="1.9"/>
+      <circle class="mark" cx="158" cy="92" r="1.9"/>
+      <circle class="mark" cx="158" cy="74" r="1.9"/>
+      <circle class="mark" cx="158" cy="56" r="1.9"/>
+      <circle class="mark" cx="176" cy="182" r="1.9"/>
+      <circle class="mark" cx="176" cy="164" r="1.9"/>
+      <circle class="mark" cx="176" cy="146" r="1.9"/>
+      <circle class="mark" cx="176" cy="128" r="1.9"/>
+      <circle class="mark" cx="176" cy="110" r="1.9"/>
+      <circle class="mark" cx="176" cy="92" r="1.9"/>
+      <circle class="mark" cx="176" cy="74" r="1.9"/>
+      <circle class="mark" cx="194" cy="182" r="1.9"/>
+      <circle class="mark" cx="194" cy="164" r="1.9"/>
+      <circle class="mark" cx="194" cy="146" r="1.9"/>
+      <circle class="mark" cx="194" cy="128" r="1.9"/>
+      <circle class="mark" cx="194" cy="110" r="1.9"/>
+      <circle class="mark" cx="194" cy="92" r="1.9"/>
+      <circle class="mark" cx="212" cy="182" r="1.9"/>
+      <circle class="mark" cx="212" cy="164" r="1.9"/>
+      <circle class="mark" cx="212" cy="146" r="1.9"/>
+      <circle class="mark" cx="212" cy="128" r="1.9"/>
+      <circle class="mark" cx="212" cy="110" r="1.9"/>
+      <circle class="mark" cx="230" cy="182" r="1.9"/>
+      <circle class="mark" cx="230" cy="164" r="1.9"/>
+      <circle class="mark" cx="230" cy="146" r="1.9"/>
+      <circle class="mark" cx="230" cy="128" r="1.9"/>
+      <circle class="mark" cx="248" cy="182" r="1.9"/>
+      <circle class="mark" cx="248" cy="164" r="1.9"/>
+      <circle class="mark" cx="248" cy="146" r="1.9"/>
+      <circle class="mark" cx="266" cy="182" r="1.9"/>
+      <circle class="mark" cx="266" cy="164" r="1.9"/>
+      <circle class="mark" cx="284" cy="182" r="1.9"/>
+      <circle class="dot" cx="158" cy="38" r="3.6"/>
+      <circle class="dot" cx="176" cy="56" r="3.6"/>
+      <circle class="dot" cx="176" cy="38" r="3.6"/>
+      <circle class="dot" cx="194" cy="74" r="3.6"/>
+      <circle class="dot" cx="194" cy="56" r="3.6"/>
+      <circle class="dot" cx="194" cy="38" r="3.6"/>
+      <circle class="dot" cx="212" cy="92" r="3.6"/>
+      <circle class="dot" cx="212" cy="74" r="3.6"/>
+      <circle class="dot" cx="212" cy="56" r="3.6"/>
+      <circle class="dot" cx="212" cy="38" r="3.6"/>
+      <circle class="dot" cx="230" cy="110" r="3.6"/>
+      <circle class="dot" cx="230" cy="92" r="3.6"/>
+      <circle class="dot" cx="230" cy="74" r="3.6"/>
+      <circle class="dot" cx="230" cy="56" r="3.6"/>
+      <circle class="dot" cx="230" cy="38" r="3.6"/>
+      <circle class="dot" cx="248" cy="128" r="3.6"/>
+      <circle class="dot" cx="248" cy="110" r="3.6"/>
+      <circle class="dot" cx="248" cy="92" r="3.6"/>
+      <circle class="dot" cx="248" cy="74" r="3.6"/>
+      <circle class="dot" cx="248" cy="56" r="3.6"/>
+      <circle class="dot" cx="248" cy="38" r="3.6"/>
+      <circle class="dot" cx="266" cy="146" r="3.6"/>
+      <circle class="dot" cx="266" cy="128" r="3.6"/>
+      <circle class="dot" cx="266" cy="110" r="3.6"/>
+      <circle class="dot" cx="266" cy="92" r="3.6"/>
+      <circle class="dot" cx="266" cy="74" r="3.6"/>
+      <circle class="dot" cx="266" cy="56" r="3.6"/>
+      <circle class="dot" cx="266" cy="38" r="3.6"/>
+      <circle class="dot" cx="284" cy="164" r="3.6"/>
+      <circle class="dot" cx="284" cy="146" r="3.6"/>
+      <circle class="dot" cx="284" cy="128" r="3.6"/>
+      <circle class="dot" cx="284" cy="110" r="3.6"/>
+      <circle class="dot" cx="284" cy="92" r="3.6"/>
+      <circle class="dot" cx="284" cy="74" r="3.6"/>
+      <circle class="dot" cx="284" cy="56" r="3.6"/>
+      <circle class="dot" cx="284" cy="38" r="3.6"/>
+      <text class="label" x="284" y="206" style="text-anchor:middle">N</text>
+      <text class="label" x="212" y="206" style="text-anchor:middle">N/2</text>
+      <text class="label" x="128" y="43" style="text-anchor:end">N</text>
+      <text class="label" x="128" y="115" style="text-anchor:end">N/2</text>
+    </svg>
+    <figcaption>The complementary triangle (green) is outside of the smaller square.</figcaption>
+  </figure>
+
+      <ol class="ledger">
+        <li><span class="step">Limit</span><span class="work">The sums of \(|a_kb_m|\) over both squares converge to the same limit \(\left(\sum|a_k|\right)\left(\sum|b_m|\right)\), which is finite. So, their difference tends to \(0\).</span></li>
+        <li><span class="step">Absolute</span><span class="work">It remains to prove that \(\sum|c_n|\) converges. By the triangle inequality, \[\sum_{n=0}^N|c_n| \le \sum_{k+m\le N}|a_kb_m|\]\[\le \left(\sum_{k=0}^\infty|a_k|\right)\left(\sum_{m=0}^\infty|b_m|\right)\]so the partial sums are bounded.</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <!-- ADDED: this problem. It justifies the series for the square of e, which was used in Section 3.8. -->
+  <div class="problem">
+    <p>We used the series \[e^2 = \sum_{n=0}^\infty\frac{2^n}{n!}\]when proving that <a href="mat601-3-8-irrational-sums-number-e.html#number-e">\(e^2\) is irrational</a>. Derive it from \(e = \sum_{k=0}^\infty\frac1{k!}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The series for \(e\) has positive terms, so it converges absolutely. Therefore, \(e \cdot e\) is the sum of its Cauchy product with itself. Here \[c_n = \sum_{k=0}^n\frac1{k!\,(n - k)!} = \frac1{n!}\sum_{k=0}^n\binom nk\]The sum of binomial coefficients is \((1 + 1)^n = 2^n\), by the binomial formula. So, \(c_n = \frac{2^n}{n!}\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="mertens">
+  <h2><span class="marker">3.13 &middot; Theorem</span>A more general theorem</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem (Mertens)</p>
+    <p>If <strong>one</strong> of two series converges absolutely, and the other simply converges, then their Cauchy product converges. Its sum is the product of their sums.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show idea of the proof</summary>
+    <div class="sol-body">
+  <p>The difference (square &minus; triangle) consists of vertical segments \(\sum_ma_kb_m = a_k\sum_mb_m\), each of which is positioned either</p>
+
+  <ul>
+    <li>far to the right (so \(a_k\) is small), or</li>
+    <li>high (so the sum of \(b_m\) is small, by the Cauchy criterion).</li>
+  </ul>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 218" role="img" aria-label="The points above the diagonal of a square grid are grouped in vertical segments. The short ones on the left are high, the long ones are far to the right">
+      <path class="axis" d="M132 182L318 182M310.8 178.5L318 182L310.8 185.5"/>
+      <path class="axis" d="M140 190L140 8M136.5 15.2L140 8L143.5 15.2"/>
+      <text class="label" x="326" y="187">k</text>
+      <text class="label" x="132" y="12" style="text-anchor:end">m</text>
+      <path class="curve" d="M176 56V38"/>
+      <path class="curve" d="M194 74V38"/>
+      <path class="curve" d="M212 92V38"/>
+      <path class="curve" d="M230 110V38"/>
+      <path class="curve" d="M248 128V38"/>
+      <path class="curve" d="M266 146V38"/>
+      <path class="curve" d="M284 164V38"/>
+      <circle class="mark" cx="158" cy="38" r="3"/>
+      <circle class="mark" cx="176" cy="56" r="3"/>
+      <circle class="mark" cx="176" cy="38" r="3"/>
+      <circle class="mark" cx="194" cy="74" r="3"/>
+      <circle class="mark" cx="194" cy="56" r="3"/>
+      <circle class="mark" cx="194" cy="38" r="3"/>
+      <circle class="mark" cx="212" cy="92" r="3"/>
+      <circle class="mark" cx="212" cy="74" r="3"/>
+      <circle class="mark" cx="212" cy="56" r="3"/>
+      <circle class="mark" cx="212" cy="38" r="3"/>
+      <circle class="mark" cx="230" cy="110" r="3"/>
+      <circle class="mark" cx="230" cy="92" r="3"/>
+      <circle class="mark" cx="230" cy="74" r="3"/>
+      <circle class="mark" cx="230" cy="56" r="3"/>
+      <circle class="mark" cx="230" cy="38" r="3"/>
+      <circle class="mark" cx="248" cy="128" r="3"/>
+      <circle class="mark" cx="248" cy="110" r="3"/>
+      <circle class="mark" cx="248" cy="92" r="3"/>
+      <circle class="mark" cx="248" cy="74" r="3"/>
+      <circle class="mark" cx="248" cy="56" r="3"/>
+      <circle class="mark" cx="248" cy="38" r="3"/>
+      <circle class="mark" cx="266" cy="146" r="3"/>
+      <circle class="mark" cx="266" cy="128" r="3"/>
+      <circle class="mark" cx="266" cy="110" r="3"/>
+      <circle class="mark" cx="266" cy="92" r="3"/>
+      <circle class="mark" cx="266" cy="74" r="3"/>
+      <circle class="mark" cx="266" cy="56" r="3"/>
+      <circle class="mark" cx="266" cy="38" r="3"/>
+      <circle class="mark" cx="284" cy="164" r="3"/>
+      <circle class="mark" cx="284" cy="146" r="3"/>
+      <circle class="mark" cx="284" cy="128" r="3"/>
+      <circle class="mark" cx="284" cy="110" r="3"/>
+      <circle class="mark" cx="284" cy="92" r="3"/>
+      <circle class="mark" cx="284" cy="74" r="3"/>
+      <circle class="mark" cx="284" cy="56" r="3"/>
+      <circle class="mark" cx="284" cy="38" r="3"/>
+      <path class="helper" d="M221 188L221 18"/>
+      <text class="label" x="284" y="206" style="text-anchor:middle">N</text>
+      <text class="label" x="221" y="206" style="text-anchor:middle">N/2</text>
+      <text class="label" x="128" y="43" style="text-anchor:end">N</text>
+      <text class="label-soft" x="177.8" y="108.2" style="text-anchor:middle">high</text>
+      <text class="label-soft" x="296" y="106">far to the right</text>
+    </svg>
+    <figcaption>The complementary triangle consists of vertical segments.</figcaption>
+  </figure>
+
+  <p>To add up these estimates, we need \(\sum|a_k| &lt; \infty\).</p>
+
+    </div>
+  </details>
+
+  <!-- ADDED: a complete proof. The class notes give the idea, and refer to the book for the proof. -->
+  <details class="sol" open>
+    <summary>Show complete proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(\sum a_k\) converges absolutely. We need to show that \[D_N = \sum_{k=1}^Na_k\left(\sum_{m=N-k+1}^Nb_m\right)\]tends to \(0\) as \(N \to \infty\). Here \(D_N\) is the difference between the sums over the square and over the triangle.</p>
+
+  <p>The partial sums of \(\sum b_m\) are bounded. So, there is \(M\) such that all sums of consecutive terms \(b_m\) are at most \(M\) in absolute value. Given \(\epsilon &gt; 0\), use the Cauchy criterion to find \(N_0\) such that the sums of consecutive terms \(b_m\) with \(m \ge N_0\) are less than \(\epsilon\) in absolute value.</p>
+
+      <ol class="ledger">
+        <li><span class="step">High</span><span class="work">Suppose \(N \ge 2N_0\) and \(k \le N/2\). Then \(N - k + 1 &gt; N/2 \ge N_0\), so the inner sum is less than \(\epsilon\) in absolute value.</span></li>
+        <li><span class="step">Right</span><span class="work">For \(k &gt; N/2\), the inner sum is at most \(M\) in absolute value.</span></li>
+        <li><span class="step">Total</span><span class="work">Therefore, \[|D_N| \le \epsilon\sum_{k=1}^\infty|a_k| + M\sum_{k&gt;N/2}|a_k|\]The last sum tends to \(0\) as \(N \to \infty\), because it is the remainder of a convergent series. Since \(\epsilon\) was arbitrary, \(D_N \to 0\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <!-- ADDED: this remark. -->
+  <p>What if neither series converges absolutely, but their Cauchy product converges anyway? Then its sum is still the product of their sums. This is a theorem of Abel (Theorem 3.51 in the book), which will be easier to prove later, using power series.</p>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">3.13 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>Cauchy products are used to study sums of integers. Let \(A\) be a set of nonnegative integers, and consider the power series \[f(z) = \sum_{a\in A}z^a\]Its Cauchy product with itself is \(\sum_{n=0}^\infty r(n)z^n\), where \(r(n)\) is the number of ways to write \(n\) as the sum of two elements of \(A\) (the order of summands matters). For example, if \(A\) contains all nonnegative integers, then \(r(n) = n + 1\).</p>
+
+  <ul>
+    <li>Suppose \(r(n) &gt; 0\) for all sufficiently large \(n\). Does it follow that \(\{r(n)\}\) is unbounded? P. Erd&#337;s and P. Tur&aacute;n conjectured this in 1941. This is still an <a href="https://www.erdosproblems.com/28">open problem</a> as of December 2026. The author of the website with Erd&#337;s problems placed it among <a href="https://www.erdosproblems.com/forum/thread/blog:5">the top 10 problems</a>.</li>
+    <li>The sequence \(\{r(n)\}\) can grow very slowly. In 1956 Erd&#337;s proved that there is a set \(A\) for which \(r(n)\) is between \(c\ln n\) and \(C\ln n\) for all large \(n\), with some constants \(0 &lt; c &lt; C\).</li>
+    <li>With negative integers, the situation is completely different. M. Nathanson constructed a set \(A\) of integers such that every integer can be written as \(a + b\) with \(a, b \in A\), \(a \le b\), in exactly one way: <a href="https://arxiv.org/abs/math/0202137">Unique representation bases for the integers</a> (2003). How fast such sets can grow is still being studied, see Y. Ding and J. Wang, <a href="https://arxiv.org/abs/2602.07743">Note on unique representation bases</a> (2026).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 3.13</p>
+</footer>
+
+</div>
+</body>
+</html>

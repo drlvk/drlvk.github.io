@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 4.4 &mdash; Continuity and connectedness</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Continuity and connectedness</h1>
+  <p class="standfirst">Section 4.4. Continuous functions preserve connectedness, which implies the Intermediate Value Theorem.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#images">Images</a>
+  <a href="#preimages">Preimages</a>
+  <a href="#converse">Converse</a>
+  <a href="#intermediate-values">Intermediate values</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="images">
+  <h2><span class="marker">4.4 &middot; Theorem</span>Images of connected sets</h2>
+
+  <p>In the <a href="mat601-4-3-continuity-and-compactness.html#compact-sets">previous section</a> we found that if open sets can be pulled back, then compact sets can be pushed forward. To test \(f(K)\) for compactness, we pull back the test, and apply it to \(K\), which passes. The same works for connected sets.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If \(f : X \to Y\) is continuous and \(C \subset X\) is connected, then \(f(C)\) is connected.</p>
+  </div>
+
+  <p>Recall that \(C\) is <a href="mat601-2-4-perfect-sets-connected-sets.html#connected">connected</a> if it cannot be written as a disjoint union of two nonempty sets that are open in \(C\). Anything outside of \(C\) is irrelevant: the openness is with respect to \(C\). So, we treat \(C\) as a metric space.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(D = f(C)\), also a metric space. Suppose it is not connected. Then \(D = A \cup B\), where \(A\), \(B\) are nonempty, disjoint, and open in \(D\). Consider their preimages \(f^{-1}(A)\) and \(f^{-1}(B)\) under \(f : C \to D\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 164" role="img" aria-label="A set C is divided in two parts, which are the preimages of two parts of its image">
+      <path class="box" d="M62 40H186L168 122H44Z"/>
+      <path class="curve" d="M112 40C104 58 124 70 114 86C106 100 122 108 118 122"/>
+      <text class="label" x="80" y="86" style="text-anchor:middle">f⁻¹(A)</text>
+      <text class="label" x="148" y="86" style="text-anchor:middle">f⁻¹(B)</text>
+      <text class="label-soft" x="115" y="150" style="text-anchor:middle">C</text>
+      <path class="axis" d="M204 82L262 82M254.8 78.5L262 82L254.8 85.5"/>
+      <text class="label" x="233" y="72" style="text-anchor:middle">f</text>
+      <path class="box" d="M284 46C304 50 316 26 336 34C358 44 378 50 398 46L402 84L424 110C396 116 372 120 350 134C330 120 304 118 282 120C288 96 288 70 284 46Z"/>
+      <path class="curve" d="M352 40C340 58 362 72 350 92C342 108 356 118 350 134"/>
+      <text class="label" x="316" y="88" style="text-anchor:middle">A</text>
+      <text class="label" x="380" y="88" style="text-anchor:middle">B</text>
+      <text class="label-soft" x="350" y="154" style="text-anchor:middle">D = f(C)</text>
+    </svg>
+    <figcaption>A partition of \(f(C)\) is pulled back to a partition of \(C\).</figcaption>
+  </figure>
+
+  <p>These preimages are:</p>
+
+  <ul>
+    <li>open in \(C\), since \(f\) is continuous;</li>
+    <li>nonempty, since \(A, B \subset f(C)\);</li>
+    <li>disjoint, as preimages of disjoint sets;</li>
+    <li>they cover \(C\): for every \(x \in C\) we have \(f(x) \in A\) or \(f(x) \in B\).</li>
+  </ul>
+
+  <p>Therefore, \(C\) is not connected, a contradiction.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="preimages">
+  <h2><span class="marker">4.4 &middot; Examples</span>What about preimages?</h2>
+
+  <p>The preimage of a connected set (under a continuous map) need not be connected.</p>
+
+  <div class="problem">
+    <p>Give an example.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(f(x) = x^2\) on \(\mathbb R\), and \(C = [1, 4]\), which is connected. Then \[f^{-1}(C) = [-2, -1] \cup [1, 2]\]is not connected.</p>
+
+    </div>
+  </details>
+
+  <h3>Pulling back separated sets</h3>
+
+  <p>The definition of connected sets in Rudin&rsquo;s book is based on separated sets. Recall that two sets \(A\) and \(B\) are <a href="mat601-2-4-perfect-sets-connected-sets.html#separated">separated</a> if each is disjoint from the closure of the other. In other words, every point of one set has a neighborhood that is disjoint from the other set. A set \(E\) is connected if it cannot be written as the union of two nonempty separated sets.</p>
+
+  <div class="problem">
+    <p><strong>Exercise.</strong> Adapt the logic from above to this definition of connected sets:</p>
+    <ol>
+      <li>Prove that if \(f : X \to Y\) is continuous and \(A, B \subset Y\) are separated, then \(f^{-1}(A)\) and \(f^{-1}(B)\) are separated.</li>
+      <li>Use this to prove that if \(f : X \to Y\) is continuous and \(E \subset X\) is connected, then \(f(E)\) is connected.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Summary</p>
+    <p>Under continuous functions, we can</p>
+  <ul>
+    <li><strong>pull back</strong> open and closed sets, and pairs of separated sets;</li>
+    <li><strong>push forward</strong> compact and connected sets.</li>
+  </ul>
+
+  </div>
+</section>
+
+<section id="converse">
+  <h2><span class="marker">4.4 &middot; Example</span>Is the converse true?</h2>
+
+  <p>One might ask if the converse is true.</p>
+
+  <div class="problem">
+    <p>If the image of every connected set under \(f\) is connected, is \(f\) continuous?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. Consider functions \(f : \mathbb R \to \mathbb R\), so that connected sets are intervals. Let \[f(x) = \begin{cases}\sin\frac1x, &amp; x \ne 0\\ 0, &amp; x = 0\end{cases}\]This function is not continuous at \(0\). Let \(I\) be an interval.</p>
+
+      <ol class="ledger">
+        <li><span class="step">Without zero</span><span class="work">If \(0 \notin I\), then \(f\) is continuous on \(I\), so \(f(I)\) is connected.</span></li>
+        <li><span class="step">With zero</span><span class="work">If \(0 \in I\) and \(I\) is nontrivial, then \(f(I) = [-1, 1]\). If \(I = \{0\}\), then \(f(I) = \{0\}\). In both cases \(f(I)\) is connected.</span></li>
+      </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 160" role="img" aria-label="The graph of sine of 1 over x, which oscillates infinitely many times near 0">
+      <path class="axis" d="M28 78L434 78M426.8 74.5L434 78L426.8 81.5"/>
+      <path class="axis" d="M228 150L228 8M224.5 15.2L228 8L231.5 15.2"/>
+      <path class="helper" d="M34 22L426 22"/>
+      <path class="helper" d="M34 134L426 134"/>
+      <path class="curve" d="M418 30.9L397.6 27.6L381.2 25L367.7 23.2L356.4 22.2L346.7 22L338.5 22.6L331.3 24L324.9 26.2L319.3 29.1L314.4 32.7L309.9 37L305.9 41.9L302.2 47.2L298.9 53.1L295.9 59.2L293.1 65.7L290.5 72.3L288.1 79L285.9 85.7L283.9 92.3L282 98.7L280.2 104.8L278.5 110.5L277 115.7L275.5 120.4L274.1 124.5L272.8 127.9L271.6 130.6L270.4 132.5L269.3 133.6L268.3 134L267.3 133.5L266.3 132.3L265.4 130.3L264.5 127.5L263.7 124L262.9 119.8L262.2 115.1L261.5 109.8L260.8 104L260.1 97.9L259.5 91.5L258.8 84.9L258.3 78.2L257.7 71.5L257.1 64.9L256.6 58.4L256.1 52.3L255.6 46.5L255.1 41.2L254.7 36.4L254.2 32.2L253.8 28.7L253.4 25.9L253 23.8L252.6 22.5L252.2 22L251.9 22.3L251.5 23.4L251.2 25.3L250.8 28L250.5 31.3L250.2 35.4L249.9 40L249.6 45.2L249.3 50.9L249 57L248.7 63.3L248.5 69.9L248.2 76.6L248 83.3L247.7 90L247.5 96.4L247.2 102.6L247 108.5L246.8 113.9L246.6 118.8L246.3 123.1L246.1 126.7L245.9 129.7L245.7 131.9L245.5 133.3L245.3 134L245.1 133.8L245 132.8L244.8 131.1L244.6 128.6L244.4 125.3L244.3 121.4L244.1 116.8L243.9 111.7L243.8 106.1L243.5 96L243.3 85.1L243 73.9L242.8 62.9L242.6 52.5L242.4 43.1L242.1 35.1L241.9 28.8L241.7 24.5L241.5 22.3L241.3 22.3L241.2 24.5L241 28.9L240.8 35.3L240.6 43.3L240.5 52.7L240.3 63.2L240.1 74.2L240 85.4L239.8 96.3L239.7 106.4L239.6 115.4L239.4 123L239.3 128.7L239.2 132.4L239 134L238.9 133.3L238.8 130.4L238.7 125.4L238.5 118.5L238.4 110.1L238.3 100.3L238.2 89.6L238.1 78.5L238 67.4L237.9 56.7L237.8 46.8L237.7 38.2L237.6 31.2L237.5 26L237.4 22.9L237.3 22L237.2 23.3L237.1 26.9L237 32.4L236.9 39.8L236.9 48.7L236.8 58.7L236.7 69.6L236.6 80.7L236.5 91.8L236.5 102.3L236.4 111.8L236.3 120L236.2 126.5L236.2 131.1L236.1 133.6L236 133.8L236 131.8L235.9 127.7L235.8 121.6L235.8 113.8L235.7 104.5L235.6 94.2L235.6 83.2L235.5 72L235.5 61.1L235.4 50.8L235.4 41.6L235.3 33.9L235.2 27.9L235.2 23.9L235.1 22.1L235.1 22.5L235 25.1L235 29.9L234.9 36.5L234.9 44.8L234.8 54.4L234.8 65L234.7 76.1L234.7 87.2L234.6 98L234.6 108L234.5 116.8L234.5 124.1L234.5 129.5L234.4 132.8L234.4 134L234.3 132.9L234.3 129.7L234.2 124.4L234.2 117.2L234.2 108.5L234.1 98.6L234.1 87.8L234 76.7L234 65.6L234 55L233.9 45.3L233.9 36.9L233.9 30.2L233.8 25.3L233.8 22.6L233.8 22.1L233.7 23.8L233.7 27.7L233.6 33.5L233.6 41.2L233.6 50.3L233.5 60.5L233.5 71.4L233.5 82.6L233.5 93.6L233.4 104L233.4 113.3L233.4 121.2L233.3 127.5L233.3 131.7L233.3 133.8L233.2 133.7L233.2 131.3L233.2 126.8L233.2 120.4L233.1 112.3L233.1 102.8L233.1 92.3L233 81.3L233 70.1L233 59.3L233 49.2L232.9 40.2L232.9 32.7L232.9 27.1L232.9 23.5L232.8 22L232.8 22.8L232.8 25.8L232.8 30.9L232.7 37.8L232.7 46.3L232.7 56.2L232.7 66.8L232.7 78L232.6 89.1L232.6 99.8L232.6 109.6L232.6 118.1L232.5 125.1L232.5 130.2L232.5 133.2L232.5 134L232.5 132.5L232.4 128.9L232.4 123.3L232.4 115.9L232.4 106.9L232.4 96.8L232.3 85.9L232.3 74.8L232.3 63.7L232.3 53.3L232.3 43.8L232.2 35.6L232.2 29.2L232.2 24.7L232.2 22.4L232.2 22.2L232.1 24.3L232.1 28.5L232.1 34.7L232.1 42.6L232.1 51.9L232.1 62.3L232 73.3L232 84.5L232 95.4L232 105.6L232 114.8L232 122.4L231.9 128.3L231.9 132.2L231.9 133.9L231.9 133.4L231.9 130.7L231.9 125.9L231.8 119.2L231.8 110.8L231.8 101.1L231.8 90.5L231.8 79.4L231.8 68.3L231.8 57.5L231.7 47.6L231.7 38.8L231.7 31.7L231.7 26.3L231.7 23.1L231.7 22L231.7 23.2L231.6 26.5L231.6 31.9L231.6 39.1L231.6 47.9L231.6 57.9L231.6 68.7L231.6 79.8L231.5 90.9L231.5 101.5L231.5 111.1L231.5 119.4L231.5 126.1L231.5 130.8L231.5 133.5L231.5 133.9L231.4 132.1L231.4 128.1L231.4 122.2L231.4 114.4L231.4 105.3L231.4 95L231.4 84.1L231.4 72.9L231.3 61.9L231.3 51.6L231.3 42.3L231.3 34.4L231.3 28.3L231.3 24.2L231.3 22.2L231.3 22.4L231.3 24.9L231.2 29.4L231.2 35.9L231.2 44.1L231.2 53.6L231.2 64.1L231.2 75.2L231.2 86.4L231.2 97.2L231.2 107.3L231.1 116.2L231.1 123.5L231.1 129.1L231.1 132.6L231.1 134L231.1 133.1L231.1 130L231.1 124.9"/>
+      <path class="curve" d="M38 125.1L58.4 128.4L74.8 131L88.3 132.8L99.6 133.8L109.3 134L117.5 133.4L124.7 132L131.1 129.8L136.7 126.9L141.6 123.3L146.1 119L150.1 114.1L153.8 108.8L157.1 102.9L160.1 96.8L162.9 90.3L165.5 83.7L167.9 77L170.1 70.3L172.1 63.7L174 57.3L175.8 51.2L177.5 45.5L179 40.3L180.5 35.6L181.9 31.5L183.2 28.1L184.4 25.4L185.6 23.5L186.7 22.4L187.7 22L188.7 22.5L189.7 23.7L190.6 25.7L191.5 28.5L192.3 32L193.1 36.2L193.8 40.9L194.5 46.2L195.2 52L195.9 58.1L196.5 64.5L197.2 71.1L197.7 77.8L198.3 84.5L198.9 91.1L199.4 97.6L199.9 103.7L200.4 109.5L200.9 114.8L201.3 119.6L201.8 123.8L202.2 127.3L202.6 130.1L203 132.2L203.4 133.5L203.8 134L204.1 133.7L204.5 132.6L204.8 130.7L205.2 128L205.5 124.7L205.8 120.6L206.1 116L206.4 110.8L206.7 105.1L207 99L207.3 92.7L207.5 86.1L207.8 79.4L208 72.7L208.3 66L208.5 59.6L208.8 53.4L209 47.5L209.2 42.1L209.4 37.2L209.7 32.9L209.9 29.3L210.1 26.3L210.3 24.1L210.5 22.7L210.7 22L210.9 22.2L211 23.2L211.2 24.9L211.4 27.4L211.6 30.7L211.7 34.6L211.9 39.2L212.1 44.3L212.2 49.9L212.5 60L212.7 70.9L213 82.1L213.2 93.1L213.4 103.5L213.6 112.9L213.9 120.9L214.1 127.2L214.3 131.5L214.5 133.7L214.7 133.7L214.8 131.5L215 127.1L215.2 120.7L215.4 112.7L215.5 103.3L215.7 92.8L215.9 81.8L216 70.6L216.2 59.7L216.3 49.6L216.4 40.6L216.6 33L216.7 27.3L216.8 23.6L217 22L217.1 22.7L217.2 25.6L217.3 30.6L217.5 37.5L217.6 45.9L217.7 55.7L217.8 66.4L217.9 77.5L218 88.6L218.1 99.3L218.2 109.2L218.3 117.8L218.4 124.8L218.5 130L218.6 133.1L218.7 134L218.8 132.7L218.9 129.1L219 123.6L219.1 116.2L219.1 107.3L219.2 97.3L219.3 86.4L219.4 75.3L219.5 64.2L219.5 53.7L219.6 44.2L219.7 36L219.8 29.5L219.8 24.9L219.9 22.4L220 22.2L220 24.2L220.1 28.3L220.2 34.4L220.2 42.2L220.3 51.5L220.4 61.8L220.4 72.8L220.5 84L220.5 94.9L220.6 105.2L220.6 114.4L220.7 122.1L220.8 128.1L220.8 132.1L220.9 133.9L220.9 133.5L221 130.9L221 126.1L221.1 119.5L221.1 111.2L221.2 101.6L221.2 91L221.3 79.9L221.3 68.8L221.4 58L221.4 48L221.5 39.2L221.5 31.9L221.5 26.5L221.6 23.2L221.6 22L221.7 23.1L221.7 26.3L221.8 31.6L221.8 38.8L221.8 47.5L221.9 57.4L221.9 68.2L222 79.3L222 90.4L222 101L222.1 110.7L222.1 119.1L222.1 125.8L222.2 130.7L222.2 133.4L222.2 133.9L222.3 132.2L222.3 128.3L222.4 122.5L222.4 114.8L222.4 105.7L222.5 95.5L222.5 84.6L222.5 73.4L222.5 62.4L222.6 52L222.6 42.7L222.6 34.8L222.7 28.5L222.7 24.3L222.7 22.2L222.8 22.3L222.8 24.7L222.8 29.2L222.8 35.6L222.9 43.7L222.9 53.2L222.9 63.7L223 74.7L223 85.9L223 96.7L223 106.8L223.1 115.8L223.1 123.3L223.1 128.9L223.1 132.5L223.2 134L223.2 133.2L223.2 130.2L223.2 125.1L223.3 118.2L223.3 109.7L223.3 99.8L223.3 89.2L223.3 78L223.4 66.9L223.4 56.2L223.4 46.4L223.4 37.9L223.5 30.9L223.5 25.8L223.5 22.8L223.5 22L223.5 23.5L223.6 27.1L223.6 32.7L223.6 40.1L223.6 49.1L223.6 59.2L223.7 70.1L223.7 81.2L223.7 92.3L223.7 102.7L223.7 112.2L223.8 120.4L223.8 126.8L223.8 131.3L223.8 133.6L223.8 133.8L223.9 131.7L223.9 127.5L223.9 121.3L223.9 113.4L223.9 104.1L223.9 93.7L224 82.7L224 71.5L224 60.6L224 50.4L224 41.2L224 33.6L224.1 27.7L224.1 23.8L224.1 22.1L224.1 22.6L224.1 25.3L224.1 30.1L224.2 36.8L224.2 45.2L224.2 54.9L224.2 65.5L224.2 76.6L224.2 87.7L224.2 98.5L224.3 108.4L224.3 117.2L224.3 124.3L224.3 129.7L224.3 132.9L224.3 134L224.3 132.8L224.4 129.5L224.4 124.1L224.4 116.9L224.4 108.1L224.4 98.1L224.4 87.3L224.4 76.2L224.5 65.1L224.5 54.5L224.5 44.9L224.5 36.6L224.5 29.9L224.5 25.2L224.5 22.5L224.5 22.1L224.6 23.9L224.6 27.9L224.6 33.8L224.6 41.6L224.6 50.7L224.6 61L224.6 71.9L224.6 83.1L224.7 94.1L224.7 104.4L224.7 113.7L224.7 121.6L224.7 127.7L224.7 131.8L224.7 133.8L224.7 133.6L224.7 131.1L224.8 126.6L224.8 120.1L224.8 111.9L224.8 102.4L224.8 91.9L224.8 80.8L224.8 69.6L224.8 58.8L224.8 48.7L224.9 39.8L224.9 32.5L224.9 26.9L224.9 23.4L224.9 22L224.9 22.9L224.9 26L224.9 31.1"/>
+      <circle class="dot" cx="228" cy="78" r="4.6"/>
+      <text class="label" x="26" y="27" style="text-anchor:end">1</text>
+      <text class="label" x="26" y="139" style="text-anchor:end">−1</text>
+    </svg>
+    <figcaption>The graph of \(\sin\frac1x\) on \([-1, 1]\), with the value \(0\) at \(x = 0\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>We also know that functions that push forward compact sets may be <a href="mat601-4-3-continuity-and-compactness.html#compact-sets">discontinuous</a>. But what if a function can do both?</p>
+
+  <!-- ADDED: this theorem and its proof are not in the class notes. -->
+  <div class="problem">
+    <p><strong>Challenge.</strong> Suppose \(f : \mathbb R \to \mathbb R\) is such that the image of every compact set is compact, and the image of every connected set is connected. Prove that \(f\) is continuous.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(f\) is not continuous at \(p\). Then there are \(\epsilon &gt; 0\) and a sequence \(x_n \to p\) such that \(|f(x_n) - f(p)| \ge \epsilon\) for all \(n\). By passing to a subsequence, and replacing \(f\) by \(-f\) if needed, we may assume \(f(x_n) \ge f(p) + \epsilon\) for all \(n\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Connected</span><span class="work">Consider the numbers \[c_n = f(p) + \frac{n\epsilon}{n + 1}\]which are between \(f(p)\) and \(f(p) + \epsilon\). Since \(f\) maps the closed interval between \(p\) and \(x_n\) onto a connected set, there is \(y_n\) in this interval such that \(f(y_n) = c_n\). Since \(|y_n - p| \le |x_n - p|\), we have \(y_n \to p\).</span></li>
+        <li><span class="step">Compact</span><span class="work">The set \(K = \{p, y_1, y_2, y_3, \dots\}\) is compact, because it consists of a convergent sequence and its limit. But its image \[f(K) = \{f(p), c_1, c_2, c_3, \dots\}\]is not closed: the numbers \(c_n\) converge to \(f(p) + \epsilon\), which is not in \(f(K)\). So, \(f(K)\) is not compact, a contradiction.</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="intermediate-values">
+  <h2><span class="marker">4.4 &middot; Theorem</span>Intermediate Value Theorem</h2>
+
+  <p>Recall that on the real line, the connected sets are precisely the <a href="mat601-2-4-perfect-sets-connected-sets.html#intervals">intervals</a>. Intervals are characterized by the property that if \(a, b \in I\) and \(a &lt; c &lt; b\), then \(c \in I\).</p>
+
+  <div class="card">
+    <p class="card-label">Intermediate Value Theorem</p>
+    <p>If \(E\) is a connected set and \(f : E \to \mathbb R\) is a continuous function which attains two values \(p\) and \(q\), then \(f\) also attains every value \(r\) such that \(p &lt; r &lt; q\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The set \(f(E) \subset \mathbb R\) is connected, hence an interval. Since it contains \(p\) and \(q\), it must also contain \(r\).</p>
+
+    </div>
+  </details>
+
+  <p>This theorem is often used in the special case \(E = [a, b]\) with \(p = f(a)\) and \(q = f(b)\). Note:</p>
+
+  <ul>
+    <li>The general form of the Intermediate Value Theorem applies on any connected set.</li>
+    <li>The general form of the <a href="mat601-4-3-continuity-and-compactness.html#extreme-values">Extreme Value Theorem</a> applies on any compact set.</li>
+  </ul>
+
+  <!-- ADDED: this problem. It uses the theorem on a connected set other than an interval. -->
+  <div class="problem">
+    <p>Let \(T\) be a continuous real-valued function on the unit circle \(C = \{z \in \mathbb C : |z| = 1\}\). Prove that there are two opposite points with the same value of \(T\). (For example, at any moment there are two opposite points on the equator with the same temperature.)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The circle \(C\) is connected, because it is the image of the interval \([0, 2\pi]\) under the continuous map \(t \mapsto (\cos t, \sin t)\). Let \(f(z) = T(z) - T(-z)\), which is a continuous function on \(C\).</p>
+
+  <p>Note that \(f(-z) = -f(z)\). So, either \(f(1) = 0\), or the numbers \(f(1)\) and \(f(-1)\) have different signs. In the second case, \(f\) attains the value \(0\) by the Intermediate Value Theorem. If \(f(z) = 0\), then \(T(z) = T(-z)\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">4.4 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <ul>
+    <li><strong>Functions that preserve compactness and connectedness.</strong> The result in the above challenge was rediscovered many times; the earliest known paper is from 1926. For which spaces \(X\) is it true that every such function \(f : X \to Y\) is continuous? According to the survey in <a href="https://arxiv.org/abs/1801.06212">On maps preserving connectedness and/or compactness</a> by I. Juh&aacute;sz and J. van Mill (2018), E. McMillan proved this in 1970 for a large class of spaces, including all <strong>locally connected</strong> metric spaces. But at that time the question was still open for some other topological spaces.</li>
+    <li><strong>Inscribed squares.</strong> Suppose that \(f : C \to \mathbb R^2\) is continuous and injective, where \(C\) is a circle. In 1911 O. Toeplitz asked if the curve \(f(C)\) always contains the vertices of some square. This is known for curves that are not too complicated. For example, T. Asano and Y. Ike proved it for all curves of finite length: <a href="https://arxiv.org/abs/2412.21057">The rectifiable rectangular peg problem</a> (2024). L. Valerio solved a related problem of T. Tao: <a href="https://arxiv.org/abs/2610.21076">A proof of the area vanishing square peg conjecture</a> (October 2026). But for general continuous curves, this is an open problem as of December 2026.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 4.4</p>
+</footer>
+
+</div>
+</body>
+</html>

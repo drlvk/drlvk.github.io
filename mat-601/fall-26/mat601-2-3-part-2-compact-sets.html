@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 2.3 &mdash; Compact sets, part 2</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Compact sets, part 2</h1>
+  <p class="standfirst">Section 2.3. Nested compact sets, compactness of closed bounded sets in Euclidean spaces, and a characterization of compactness by limit points.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#set-operations">Set operations</a>
+  <a href="#nested-intersection">Nested intersection</a>
+  <a href="#intervals">Intervals</a>
+  <a href="#higher-dimensions">Higher dimensions</a>
+  <a href="#limit-points">Limit points</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="set-operations">
+  <h2><span class="marker">2.3 &middot; Warm-up</span>Set operations with compact sets</h2>
+
+  <p>We start with set operations. What effect do they have on compactness?</p>
+
+  <div class="card">
+    <p class="card-label">Claim 1</p>
+    <p>If \(A\) and \(B\) are compact, then \(A \cup B\) is compact.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(\{G_\alpha : \alpha \in I\}\) be an open cover of \(A \cup B\). Then it is also an open cover of \(A\). Since \(A\) is compact, there are \(\alpha_1, \dots, \alpha_n\) such that \[A \subset \bigcup_{i=1}^nG_{\alpha_i}\]The same is true for \(B\): there are \(\beta_1, \dots, \beta_m\) such that \[B \subset \bigcup_{i=1}^mG_{\beta_i}\]Put these two finite covers together to get a finite cover of \(A \cup B\).</p>
+
+    </div>
+  </details>
+
+  <p>What about \(A \cap B\)? It is also compact, but there is a stronger statement.</p>
+
+  <div class="card">
+    <p class="card-label">Claim 2</p>
+    <p>If \(A\) is compact, and \(E \subset A\) is closed, then \(E\) is compact.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Take any open cover \(\{G_\alpha : \alpha \in I\}\) of \(E\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Add a set</span><span class="work">The set \(E^c\) is open. Include it in the collection: the sets \(E^c\) and \(G_\alpha\), \(\alpha \in I\), form an open cover of \(A\). Indeed, every \(x \in A\) is either in \(E\), which is covered by the sets \(G_\alpha\), or in \(E^c\).</span></li>
+        <li><span class="step">Use compactness</span><span class="work">Since \(A\) is compact, finitely many of these sets cover \(A\).</span></li>
+        <li><span class="step">Remove it</span><span class="work">Excluding \(E^c\) from them, we still have a finite cover of \(E\), which is a subcover of \(\{G_\alpha : \alpha \in I\}\).</span></li>
+      </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 168" role="img" aria-label="A parallelogram A with a smaller set E inside of it. The set E is covered by three open disks, and the rest of A is not covered by them">
+      <path class="box" d="M96 22H352L334 150H78Z"/>
+      <path class="axis" d="M176 58H282L272 114H166Z"/>
+      <text class="label" x="104" y="42">A</text>
+      <text class="label" x="202" y="91" style="text-anchor:middle">E</text>
+      <path class="curve-2" d="M152 86A40 40 0 1 1 232 86A40 40 0 1 1 152 86"/>
+      <path class="curve-2" d="M186 86A40 40 0 1 1 266 86A40 40 0 1 1 186 86"/>
+      <path class="curve-2" d="M218 86A40 40 0 1 1 298 86A40 40 0 1 1 218 86"/>
+    </svg>
+    <figcaption>The sets \(G_\alpha\) cover \(E\). The rest of \(A\) is covered by \(E^c\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>It follows that \(\bigcap_\alpha E_\alpha\) is compact if all the sets \(E_\alpha\) are closed and at least one of them is compact.</p>
+
+  <p><strong>Conclusion:</strong> finite unions and arbitrary intersections preserve compactness. This is the same as for closed sets.</p>
+</section>
+
+<section id="nested-intersection">
+  <h2><span class="marker">2.3 &middot; Theorem</span>The nested intersection property</h2>
+
+  <p>This is an often-used property of compact sets.</p>
+
+  <div class="card">
+    <p class="card-label">Nested Intersection Theorem</p>
+    <p>If \(K_1 \supset K_2 \supset K_3 \supset \cdots\) are nonempty compact sets, then their intersection is nonempty.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If not, then \(\{K_n^c : n \in \mathbb N\}\) is an open cover of \(K_1\) with no finite subcover. In detail:</p>
+
+      <ol class="ledger">
+        <li><span class="step">Cover</span><span class="work">Suppose \(\bigcap_{n=1}^\infty K_n = \varnothing\). Taking complements, we have \[\bigcup_{n=1}^\infty K_n^c = X \supset K_1\]The sets \(K_n^c\) are open, since compact sets are closed.</span></li>
+        <li><span class="step">Subcover</span><span class="work">Since \(K_1\) is compact, it is covered by finitely many of these sets. They are nested too: \(K_1^c \subset K_2^c \subset \cdots\) So, there is \(N\) such that \(K_1 \subset K_N^c\).</span></li>
+        <li><span class="step">Contradiction</span><span class="work">This means \(K_1 \cap K_N = \varnothing\). But \(K_1 \cap K_N = K_N\), which is nonempty.</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>This is not true for other kinds of sets. Give examples of nested nonempty sets with empty intersection, which are: (a) closed; (b) open; (c) dense in \(\mathbb R\).</p>
+  </div>
+
+  <!-- ADDED: part (c) refers to the example from the previous lectures. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+    <ul class="keys">
+      <li><strong>(a)</strong> \(\displaystyle\bigcap_{n=1}^\infty[n, \infty) = \varnothing\)</li>
+      <li><strong>(b)</strong> \(\displaystyle\bigcap_{n=1}^\infty\left(0, \frac1n\right) = \varnothing\)</li>
+      <li><strong>(c)</strong> Remove rational numbers from \(\mathbb Q\) one by one, as in <a href="mat601-2-2-part-2-metric-spaces.html#set-operations">Section 2.2, part 2</a>.</li>
+    </ul>
+    </div>
+  </details>
+</section>
+
+<section id="intervals">
+  <h2><span class="marker">2.3 &middot; Theorem</span>Closed intervals are compact</h2>
+
+  <p>So far we do not have many examples of compact sets. We need to prove that every closed bounded interval \([a, b]\) is compact.</p>
+
+  <div class="problem">
+    <p>How will this imply that every closed bounded subset of \(\mathbb R\) is compact?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>If \(E\) is bounded, then \(E \subset [-M, M]\) for some \(M\). If \(E\) is also closed, then it is a closed subset of a compact set. By Claim 2, \(E\) is compact.</p>
+
+    </div>
+  </details>
+
+  <p>The first step is to prove that closed bounded intervals have the nested intersection property.</p>
+
+  <div class="card">
+    <p class="card-label">Lemma</p>
+    <p>If \([a_n, b_n]\) are nonempty intervals such that \([a_{n+1}, b_{n+1}] \subset [a_n, b_n]\) for every \(n\), then \[\bigcap_{n=1}^\infty[a_n, b_n] \ne \varnothing\]</p>
+  </div>
+
+  <!-- ADDED: why a_n is at most b_m. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(x = \sup\{a_n : n \in \mathbb N\}\). We will show that \(x \in [a_n, b_n]\) for every \(n\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 98" role="img" aria-label="Three nested intervals. Their left endpoints a sub 1, a sub 2, a sub 3 move to the right, and their right endpoints b sub 1, b sub 2, b sub 3 move to the left. The point x is between them">
+      <path class="axis" d="M16 44L424 44"/>
+      <path class="curve" d="M51 26H44V62H51M393 26H400V62H393"/>
+      <text class="label" x="42" y="84" style="text-anchor:middle">a</text>
+      <text class="label sub" x="47" y="88">1</text>
+      <text class="label" x="398" y="84" style="text-anchor:middle">b</text>
+      <text class="label sub" x="403" y="88">1</text>
+      <path class="curve" d="M117 26H110V62H117M311 26H318V62H311"/>
+      <text class="label" x="108" y="84" style="text-anchor:middle">a</text>
+      <text class="label sub" x="113" y="88">2</text>
+      <text class="label" x="316" y="84" style="text-anchor:middle">b</text>
+      <text class="label sub" x="321" y="88">2</text>
+      <path class="curve" d="M165 26H158V62H165M255 26H262V62H255"/>
+      <text class="label" x="156" y="84" style="text-anchor:middle">a</text>
+      <text class="label sub" x="161" y="88">3</text>
+      <text class="label" x="260" y="84" style="text-anchor:middle">b</text>
+      <text class="label sub" x="265" y="88">3</text>
+      <circle class="dot" cx="196" cy="44" r="4.6"/>
+      <text class="label-key" x="196" y="84" style="text-anchor:middle">x</text>
+    </svg>
+    <figcaption>The left endpoints are on one side of \(x\), and the right endpoints are on the other.</figcaption>
+  </figure>
+
+      <ol class="ledger">
+        <li><span class="step">Upper bounds</span><span class="work">The set \(\{a_n : n \in \mathbb N\}\) has upper bounds: in fact, every \(b_m\) is an upper bound. To show that \(a_n \le b_m\) for all \(m, n\), let \(k = \max(m, n)\). Then \(a_n \le a_k \le b_k \le b_m\).</span></li>
+        <li><span class="step">Supremum</span><span class="work">So the supremum \(x\) exists, and \(x \le b_m\) for all \(m\), because \(x\) is the smallest upper bound.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Also, \(a_m \le x\) for all \(m\). Hence \(x \in [a_m, b_m]\) for all \(m\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Every closed bounded interval \([a, b]\) is compact.</p>
+  </div>
+
+  <!-- ADDED: the reasons why one of the halves is uncoverable, and why the last inclusion holds. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The proof is by contradiction. Suppose \(\{G_\alpha\}\) is an open cover of \([a, b]\) such that \([a, b]\) cannot be covered by finitely many sets \(G_\alpha\). Let&rsquo;s call such an interval &ldquo;uncoverable&rdquo;.</p>
+
+      <ol class="ledger">
+        <li><span class="step">Bisect</span><span class="work">Let \(c = (a + b)/2\), and observe that at least one of \([a, c]\) and \([c, b]\) is uncoverable. Otherwise, we could put two finite covers together.</span></li>
+        <li><span class="step">Repeat</span><span class="work">Continue this bisection process to obtain a nested sequence of uncoverable intervals \([a_n, b_n]\), where \(b_n - a_n = (b - a)/2^n\).</span></li>
+        <li><span class="step">Common point</span><span class="work">By the lemma, there is a point \(x\) that belongs to all of these intervals. Take \(\alpha\) such that \(x \in G_\alpha\). There is \(r &gt; 0\) such that \(N_r(x) \subset G_\alpha\).</span></li>
+        <li><span class="step">Contradiction</span><span class="work">When \(n\) is large enough, \((b - a)/2^n &lt; r\). Then \[[a_n, b_n] \subset N_r(x) \subset G_\alpha\]because \(x \in [a_n, b_n]\), and the length of this interval is less than \(r\). So, \([a_n, b_n]\) is covered by just one set \(G_\alpha\). This is a contradiction, because \([a_n, b_n]\) was uncoverable.</span></li>
+      </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 124" role="img" aria-label="The interval from a to b with the midpoint c, and below it three intervals, each of which is a half of the previous one">
+      <path class="curve" d="M30 36L410 36"/>
+      <path class="axis" d="M30 29L30 43"/>
+      <path class="axis" d="M410 29L410 43"/>
+      <path class="helper" d="M30 60L410 60"/>
+      <path class="curve" d="M30 60L220 60"/>
+      <path class="axis" d="M30 53L30 67"/>
+      <path class="axis" d="M220 53L220 67"/>
+      <path class="helper" d="M30 84L410 84"/>
+      <path class="curve" d="M125 84L220 84"/>
+      <path class="axis" d="M125 77L125 91"/>
+      <path class="axis" d="M220 77L220 91"/>
+      <path class="helper" d="M30 108L410 108"/>
+      <path class="curve" d="M125 108L172.5 108"/>
+      <path class="axis" d="M125 101L125 115"/>
+      <path class="axis" d="M172.5 101L172.5 115"/>
+      <path class="axis" d="M220 29L220 43"/>
+      <text class="label" x="30" y="20" style="text-anchor:middle">a</text>
+      <text class="label" x="410" y="20" style="text-anchor:middle">b</text>
+      <text class="label" x="220" y="20" style="text-anchor:middle">c</text>
+    </svg>
+    <figcaption>At each step we choose a half that is uncoverable.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="higher-dimensions">
+  <h2><span class="marker">2.3 &middot; Theorem</span>In higher dimensions</h2>
+
+  <p>A similar &ldquo;recursive subdivision&rdquo; argument works in higher dimensions.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Every closed &ldquo;box&rdquo; \(Q\) in \(\mathbb R^n\), that is, the set of all \(\mathbf x \in \mathbb R^n\) such that \[a_1 \le x_1 \le b_1, \ \dots, \ a_n \le x_n \le b_n\]is compact.</p>
+  </div>
+
+  <p>To describe the size of a set \(E\) in a metric space, we use its <strong>diameter</strong> \[\operatorname{diam}E = \sup\{d(x, y) : x, y \in E\}\]</p>
+
+  <!-- ADDED: the details of the proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Assume \(Q \subset \bigcup_\alpha G_\alpha\), with no finite subcover. We will build a nested sequence of shrinking uncoverable boxes.</p>
+
+      <ol class="ledger">
+        <li><span class="step">Subdivide</span><span class="work">Divide each side of \(Q\) in half. This divides \(Q\) into \(2^n\) smaller boxes. At least one of them is uncoverable. Repeat the process with this smaller box.</span></li>
+        <li><span class="step">Common point</span><span class="work">We get a nested sequence of uncoverable boxes \(Q_1 \supset Q_2 \supset Q_3 \supset \cdots\) Apply the lemma about nested intervals to each coordinate. We find a point \(\mathbf x\) that belongs to all of these boxes.</span></li>
+        <li><span class="step">Contradiction</span><span class="work">Some set \(G_\alpha\) contains \(\mathbf x\), together with a neighborhood \(N_r(\mathbf x)\). The diameter of the boxes is divided by \(2\) at each step. When \(\operatorname{diam}Q_k &lt; r\), we have \(Q_k \subset N_r(\mathbf x) \subset G_\alpha\), a contradiction.</span></li>
+      </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 160" role="img" aria-label="Two ways to subdivide a rectangle. On the left, each rectangle is divided into four equal parts, and one of the parts is divided again. On the right, each rectangle is divided in half by a vertical line, so the pieces become thin but not short">
+      <path class="axis" d="M22 16H206V128H22Z"/>
+      <path class="axis" d="M114 16L114 128"/>
+      <path class="axis" d="M22 72L206 72"/>
+      <path class="axis" d="M160 16L160 72"/>
+      <path class="axis" d="M114 44L206 44"/>
+      <path class="axis" d="M137 44L137 72"/>
+      <path class="axis" d="M114 58L160 58"/>
+      <path class="axis" d="M148.5 58L148.5 72"/>
+      <path class="axis" d="M137 65L160 65"/>
+      <path class="curve" d="M137 58H148.5V65H137Z"/>
+      <path class="axis" d="M236 16H420V128H236Z"/>
+      <path class="axis" d="M328 16L328 128"/>
+      <path class="axis" d="M282 16L282 128"/>
+      <path class="axis" d="M305 16L305 128"/>
+      <path class="axis" d="M293.5 16L293.5 128"/>
+      <path class="curve" d="M293.5 16H305V128H293.5Z"/>
+      <text class="label-key" x="114" y="150" style="text-anchor:middle">this works</text>
+      <text class="label-soft" x="328" y="150" style="text-anchor:middle">this does not work</text>
+    </svg>
+    <figcaption>We need the diameter of the pieces to be small. If we always divide by vertical lines, the diameter does not tend to \(0\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <!-- ADDED: the name of the theorem. -->
+  <div class="card">
+    <p class="card-label">Heine&ndash;Borel theorem</p>
+    <p>In Euclidean spaces, a set is compact if and only if it is closed and bounded.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We already know that compact sets are closed and bounded, in any metric space. Conversely, a closed bounded subset of \(\mathbb R^n\) is a closed subset of some box \(Q\), hence is compact by Claim 2.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="limit-points">
+  <h2><span class="marker">2.3 &middot; Theorem</span>Limit points and compactness</h2>
+
+  <p>Returning to abstract metric spaces, let us prove a limit point characterization of compactness.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>A metric space \(X\) is compact if and only if every infinite subset of \(X\) has a limit point.</p>
+  </div>
+
+  <div class="problem">
+    <p>This is phrased in terms of the space itself being compact. How can it be applied to subsets?</p>
+  </div>
+
+  <!-- ADDED: the answer to this question. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>A subset \(K\) can be considered as a metric space itself, and this does not affect its compactness. So, \(K\) is compact if and only if every infinite subset of \(K\) has a limit point <strong>in \(K\)</strong>.</p>
+
+    </div>
+  </details>
+
+  <p>One direction is easier to prove.</p>
+
+  <details class="sol" open>
+    <summary>Show proof that compact spaces have this property</summary>
+    <div class="sol-body">
+  <p>Suppose \(X\) is compact, and \(E \subset X\) has no limit points. We need to show that \(E\) is finite. For every \(x \in X\) there is a neighborhood \(N_r(x)\), with \(r\) depending on \(x\), such that \[N_r(x) \cap (E \setminus \{x\}) = \varnothing\]Such neighborhoods form an open cover of \(X\). Take a finite subcover. Each of its neighborhoods has at most one point of \(E\), so \(E\) is finite.</p>
+
+    </div>
+  </details>
+
+  <p>The other direction is more involved. Suppose that every infinite subset of \(X\) has a limit point. We will prove that \(X\) is compact in three steps.</p>
+
+  <h3>Step 1</h3>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>For every \(r &gt; 0\) one can cover \(X\) by finitely many \(r\)-neighborhoods.</p>
+  </div>
+
+  <!-- ADDED: how to choose the sequence, and why it has no limit points. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose not. Pick any \(x_1 \in X\). Since \(N_r(x_1)\) does not cover \(X\), there is \(x_2\) outside of it. Since \(N_r(x_1) \cup N_r(x_2)\) does not cover \(X\), there is \(x_3\) outside of this union. Continue in this way to get a sequence \(x_1, x_2, x_3, \dots\) such that \(d(x_k, x_j) \ge r\) for all \(k \ne j\).</p>
+
+  <p>The set \(\{x_n\}\) is infinite, so it has a limit point \(x\). Every neighborhood of \(x\) must contain infinitely many of the points \(x_n\). But \(N_{r/2}(x)\) has at most one of them, since the distance between any two points in it is less than \(r\). This is a contradiction.</p>
+
+    </div>
+  </details>
+
+  <h3>Step 2</h3>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>Nonempty closed subsets of \(X\) have the nested intersection property: if \(F_1 \supset F_2 \supset F_3 \supset \cdots\), then \(\bigcap_{n=1}^\infty F_n \ne \varnothing\).</p>
+  </div>
+
+  <!-- The proof of this step is assigned as homework in the class notes, so it is an exercise here. -->
+  <div class="problem">
+    <p><strong>Exercise.</strong> Prove this claim.</p>
+  </div>
+
+  <h3>Step 3</h3>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>\(X\) is compact.</p>
+  </div>
+
+  <!-- ADDED: the details of the subdivision. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(\{G_\alpha\}\) is an open cover of \(X\) with no finite subcover. We run a recursive subdivision similar to what we did for \([a, b]\), creating a nested sequence of &ldquo;uncoverable&rdquo; closed sets that shrink in size.</p>
+
+      <ol class="ledger">
+        <li><span class="step">Subdivide</span><span class="work">Let \(F_0 = X\). Suppose \(F_{n-1}\) is already chosen: it is closed and uncoverable. By Step 1, finitely many neighborhoods of radius \(\frac1n\) cover \(X\), so finitely many closed sets \[F_{n-1} \cap \left\{y : d(x_i, y) \le \tfrac1n\right\}\]cover \(F_{n-1}\). At least one of them is uncoverable; call it \(F_n\). Its diameter is at most \(\frac2n\).</span></li>
+        <li><span class="step">Common point</span><span class="work">The sets \(F_n\) are nonempty, because the empty set is coverable. By Step 2, there is a point \(x\) contained in all of them. Since their diameters tend to \(0\), there is only one such point.</span></li>
+        <li><span class="step">Contradiction</span><span class="work">The point \(x\) is contained in some set \(G_\alpha\), and \(N_r(x) \subset G_\alpha\) for some \(r &gt; 0\). When \(\frac2n &lt; r\), we have \(F_n \subset N_r(x) \subset G_\alpha\). But \(F_n\) was uncoverable.</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">2.3 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>A compact set in \(\mathbb R^n\) is called a <strong>Kakeya set</strong> if it contains a line segment of length \(1\) in every direction. For example, a disk of diameter \(1\) is a Kakeya set in the plane. How small can such sets be?</p>
+
+  <ul>
+    <li>In 1919 Besicovitch found Kakeya sets in the plane with area equal to \(0\). Such sets exist in higher dimensions too.</li>
+    <li>The <strong>Kakeya conjecture</strong> says that nevertheless, these sets cannot be too small: their dimension, defined in a certain way for all sets, must be equal to \(n\).</li>
+    <li>The conjecture was proved for \(n = 2\) in 1971, by Davies. In 2025 it was proved for \(n = 3\): see <a href="https://arxiv.org/abs/2502.17655">H. Wang and J. Zahl, Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions</a>. Hong Wang received the Fields Medal in 2026, in part for this work.</li>
+    <li>In October 2026, <a href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">OpenAI announced</a> a proof for all dimensions \(n\), produced by AI. As of January 2027, this proof is still being examined by experts.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 2.3, part 2</p>
+</footer>
+
+</div>
+</body>
+</html>

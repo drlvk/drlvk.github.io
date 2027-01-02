@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 4.1 &mdash; Limits of functions</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Limits of functions</h1>
+  <p class="standfirst">Section 4.1. Limits of functions between metric spaces, and their relation to limits of sequences.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#definition">Definition</a>
+  <a href="#non-existence">Non-existence</a>
+  <a href="#sequences">Sequences</a>
+  <a href="#sequential">Via sequences</a>
+  <a href="#images">Images</a>
+  <a href="#thomae">Limit 0 everywhere</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="definition">
+  <h2><span class="marker">4.1 &middot; Definition</span>The limit of a function</h2>
+
+  <p>We return to metric spaces \(X\) and \(Y\). Consider a function \(f : E \to Y\) where \(E \subset X\). So, \(E\) is the domain of \(f\).</p>
+
+  <p>We introduce the concept of the limit of \(f\) only at the limit points of \(E\). (This is the real meaning of &ldquo;limit&rdquo; in &ldquo;limit point&rdquo;: not a value of a limit, but a place where a limit might exist.)</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>Let \(p \in E^\prime\). Then \(\displaystyle\lim_{x\to p}f(x) = q\) if for every \(\epsilon &gt; 0\) there is \(\delta &gt; 0\) such that: if \(x \in E\) and \(0 &lt; d_X(x, p) &lt; \delta\), then \(d_Y(f(x), q) &lt; \epsilon\).</p>
+  </div>
+
+  <p>The inequality \(0 &lt; d_X(x, p)\) means that \(p\) itself is not considered. The value \(f(p)\) does not matter, it need not even be defined.</p>
+
+  <p>In set terms: for every \(\epsilon &gt; 0\) there is \(\delta &gt; 0\) such that \[f(E \cap N_\delta^*(p)) \subset N_\epsilon(q)\]Recall that \(N_\delta^*(p) = N_\delta(p) \setminus \{p\}\) is a <a href="mat601-2-2-part-1-metric-spaces.html#neighborhoods">punctured neighborhood</a>. Limits are all about punctured neighborhoods, not entire neighborhoods.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 166" role="img" aria-label="On the left, the set E and a circle of radius delta around its limit point p. On the right, the circle of radius epsilon around q contains the image of the part of E inside the first circle">
+      <path class="box" d="M40 120C33.3 108.7 31 90.7 36 78C41 65.3 57.3 47.7 70 44C82.7 40.3 101.7 48 112 56C122.3 64 132 80 132 92C132 104 121.3 119 112 128C102.7 137 88 147.3 76 146C64 144.7 46.7 131.3 40 120Z"/>
+      <path class="curve-2" d="M84 64A34 34 0 1 1 152 64A34 34 0 1 1 84 64"/>
+      <circle class="hole" cx="118" cy="64" r="4.4"/>
+      <text class="label" x="131" y="61">p</text>
+      <text class="label" x="64" y="104" style="text-anchor:middle">E</text>
+      <path class="curve-2" d="M296 90A42 42 0 1 1 380 90A42 42 0 1 1 296 90"/>
+      <path class="box" d="M306 90C305.7 82.7 311.7 72.7 318 68C324.3 63.3 335.7 60.7 344 62C352.3 63.3 363.7 69.7 368 76C372.3 82.3 373 93.3 370 100C367 106.7 358.3 114 350 116C341.7 118 327.3 116.3 320 112C312.7 107.7 306.3 97.3 306 90Z"/>
+      <circle class="dot" cx="338" cy="90" r="4"/>
+      <text class="label" x="349" y="95">q</text>
+      <text class="label-soft" x="158" y="34">radius δ</text>
+      <text class="label-soft" x="338" y="34" style="text-anchor:middle">radius ε</text>
+      <path class="axis" d="M176 90L272 90M264.8 86.5L272 90L264.8 93.5"/>
+      <text class="label" x="224" y="80" style="text-anchor:middle">f</text>
+    </svg>
+    <figcaption>The part of \(E\) that is near \(p\) is mapped into the neighborhood of \(q\). Here \(p\) is a limit point of \(E\) which is not in \(E\).</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Why do we require \(p \in E^\prime\)? For example, let \(f(n)\) be the sum of all divisors of \(n \in \mathbb N\), such as \[f(10) = 1 + 2 + 5 + 10 = 18\]What would \(\displaystyle\lim_{x\to10}f(x)\) be?</p>
+  </div>
+
+  <!-- ADDED: the explanation for this specific function. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>If we did not require \(p \in E^\prime\), then every \(q \in Y\) would qualify as \(\lim_{x\to p}f(x)\). Indeed, in this example the domain is \(\mathbb N\), and there are no \(x \in \mathbb N\) such that \(0 &lt; |x - 10| &lt; 1\). So, with \(\delta = 1\) there is nothing to check.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="non-existence">
+  <h2><span class="marker">4.1 &middot; Method</span>When there is no limit</h2>
+
+  <p>One way to show that a limit does not exist is to find points near \(p\) whose images are far from each other.</p>
+
+  <div class="card">
+    <p class="card-label">Criterion for non-existence</p>
+    <p>Suppose there is \(c &gt; 0\) such that for every \(\delta &gt; 0\) there are \(x, x^\prime \in E \cap N_\delta^*(p)\) with \[d_Y(f(x), f(x^\prime)) \ge c\]Then \(\displaystyle\lim_{x\to p}f(x)\) does not exist.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(\lim_{x\to p}f(x) = q\), then for every \(\epsilon &gt; 0\) there is \(\delta &gt; 0\) such that \[f(E \cap N_\delta^*(p)) \subset N_\epsilon(q)\]By the triangle inequality, the distance between any two points of the set on the left is less than \(2\epsilon\). When \(\epsilon = c/2\), this contradicts the assumption.</p>
+
+    </div>
+  </details>
+
+  <p>In other words, we estimate the diameter of the set \(f(E \cap N_\delta^*(p))\) from below by some number \(c &gt; 0\) which does not depend on \(\delta\).</p>
+
+  <div class="problem">
+    <p>Prove that the function \(f : \mathbb R \to \mathbb R\) defined by \[f(x) = \begin{cases}1, &amp; x \in \mathbb Q\\ 0, &amp; x \notin \mathbb Q\end{cases}\]does not have a limit at any point \(p \in \mathbb R\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Use the above with \(c = 1\). For every \(p \in \mathbb R\) and every \(\delta &gt; 0\), there are \(x, x^\prime \in N_\delta^*(p)\) such that \(x\) is rational and \(x^\prime\) is irrational. So, \(|f(x) - f(x^\prime)| = 1\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="sequences">
+  <h2><span class="marker">4.1 &middot; Examples</span>Sequences as functions</h2>
+
+  <div class="problem">
+    <p>Can we interpret limits of sequences as a special case of limits of functions? Remember that sequences are functions with domain \(\mathbb N\).</p>
+  </div>
+
+  <!-- ADDED: the formula for the angular distance from n to infinity. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes. We need a point called \(\infty\), and a metric such that \(\infty\) is a limit point of \(\mathbb N\).</p>
+
+  <p><strong>One way</strong> is to use the <a href="mat601-2-2-part-2-metric-spaces.html#more-metrics">angular metric</a>. In this metric, the distance from \(n\) to \(\infty\) is \(\frac\pi2 - \arctan n\), which tends to \(0\). So, for small \(\delta\) we have \[N_\delta^*(\infty) \cap \mathbb N = \{n : n \ge N\}\]where \(N\) depends on \(\delta\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 140" role="img" aria-label="Segments from the point (0, 1) to the points 1, 2, 3, and so on of the real line. Their directions approach the horizontal ray that represents infinity">
+      <path class="axis" d="M20 112L424 112"/>
+      <circle class="mark" cx="40" cy="26" r="4"/>
+      <text class="label" x="44" y="14" style="text-anchor:middle">(0, 1)</text>
+      <path class="helper" d="M40 26L412 26M404.8 22.5L412 26L404.8 29.5"/>
+      <text class="label-soft" x="420" y="31">∞</text>
+      <path class="curve" d="M40 26L86 112"/>
+      <circle class="dot" cx="86" cy="112" r="3.6"/>
+      <text class="label" x="86" y="132" style="text-anchor:middle">1</text>
+      <path class="curve" d="M40 26L132 112"/>
+      <circle class="dot" cx="132" cy="112" r="3.6"/>
+      <text class="label" x="132" y="132" style="text-anchor:middle">2</text>
+      <path class="curve" d="M40 26L178 112"/>
+      <circle class="dot" cx="178" cy="112" r="3.6"/>
+      <text class="label" x="178" y="132" style="text-anchor:middle">3</text>
+      <path class="curve" d="M40 26L224 112"/>
+      <circle class="dot" cx="224" cy="112" r="3.6"/>
+      <text class="label" x="224" y="132" style="text-anchor:middle">4</text>
+      <path class="curve" d="M40 26L270 112"/>
+      <circle class="dot" cx="270" cy="112" r="3.6"/>
+      <text class="label" x="270" y="132" style="text-anchor:middle">5</text>
+      <path class="curve" d="M40 26L316 112"/>
+      <circle class="dot" cx="316" cy="112" r="3.6"/>
+      <text class="label" x="316" y="132" style="text-anchor:middle">6</text>
+      <path class="curve" d="M40 26L362 112"/>
+      <circle class="dot" cx="362" cy="112" r="3.6"/>
+      <text class="label" x="362" y="132" style="text-anchor:middle">7</text>
+      <path class="curve" d="M40 26L408 112"/>
+      <circle class="dot" cx="408" cy="112" r="3.6"/>
+      <text class="label" x="408" y="132" style="text-anchor:middle">8</text>
+      <circle class="mark" cx="40" cy="112" r="3.4"/>
+      <text class="label" x="40" y="132" style="text-anchor:middle">0</text>
+    </svg>
+    <figcaption>The directions to natural numbers approach the direction to \(\infty\).</figcaption>
+  </figure>
+
+  <p><strong>Another way</strong> is to use the usual metric on \(\mathbb R\). Given a sequence \(\{x_n\}\), define a function by \[f\left(\frac1n\right) = x_n\]Its domain is \(E = \{\frac1n : n \in \mathbb N\}\), so \(0 \in E^\prime\), and \(\lim_{x\to0}f(x)\) makes sense. This is \(\lim_{n\to\infty}x_n\).</p>
+
+    </div>
+  </details>
+
+  <h3>The domain matters</h3>
+
+  <p>The domain \(E\) matters for the existence of the limit. It is sometimes important to indicate its role by writing \[\lim_{\substack{x\to p\\ x\in E}}f(x)\]For example, \(\lim_{x\to0}\frac x{|x|}\) does not exist, but if the domain is changed to \((0, \infty)\), then it does.</p>
+</section>
+
+<section id="sequential">
+  <h2><span class="marker">4.1 &middot; Theorem</span>Sequential characterization of limits</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Suppose \(p \in E^\prime\). Then \(\displaystyle\lim_{x\to p}f(x) = q\) if and only if for every sequence \(\{p_n\}\) such that \(p_n \in E \setminus \{p\}\) and \(p_n \to p\), we have \(f(p_n) \to q\).</p>
+  </div>
+
+  <!-- CORRECTED: f(p_n) is an element of the neighborhood of q (the class notes have a subset sign). -->
+  <!-- ADDED: why the second part is done contrapositively. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Limit</span><span class="work">Assume \(\lim_{x\to p}f(x) = q\). So, for every \(\epsilon &gt; 0\) there is \(\delta &gt; 0\) such that \[f(E \cap N_\delta^*(p)) \subset N_\epsilon(q)\]If \(p_n \to p\) and \(p_n \in E \setminus \{p\}\), then there is \(N\) such that \(p_n \in E \cap N_\delta^*(p)\) for all \(n \ge N\). (The definition of \(\lim p_n\) only says \(p_n \in N_\delta(p)\), but we also have \(p_n \in E \setminus \{p\}\).) Hence \(f(p_n) \in N_\epsilon(q)\) for \(n \ge N\), proving \(\lim f(p_n) = q\).</span></li>
+        <li><span class="step">Sequences</span><span class="work">We prove the converse contrapositively, because then we get to choose the sequence \(\{p_n\}\). Assume that \(\lim_{x\to p}f(x) = q\) is false. This means there is \(\epsilon &gt; 0\) such that for every \(\delta &gt; 0\) there is \(x \in E \cap N_\delta^*(p)\) with \(f(x) \notin N_\epsilon(q)\).</span></li>
+        <li><span class="step">Choice</span><span class="work">Use this with \(\delta = \frac1n\), and let \(p_n\) be this \(x\). Then \(p_n \to p\), since \(p_n \in N_{1/n}(p)\). Also, \(p_n \in E \setminus \{p\}\). And clearly \(f(p_n) \not\to q\), since \(f(p_n)\) is never in \(N_\epsilon(q)\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>This theorem provides a bridge between the limits of functions and limits of sequences. We can use it to show:</p>
+
+  <ul>
+    <li>The limit of a function is unique, when it exists.</li>
+    <li>When \(Y = \mathbb R\) or \(Y = \mathbb C\), limits of functions have the expected arithmetical properties (limit of a sum, etc).</li>
+  </ul>
+
+  <h3>Existence-only version</h3>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Suppose \(p \in E^\prime\). Then \(\displaystyle\lim_{x\to p}f(x)\) <strong>exists</strong> if and only if for every sequence \(\{p_n\}\) such that \(p_n \in E \setminus \{p\}\) and \(p_n \to p\), the limit of \(f(p_n)\) <strong>exists</strong>.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>One direction is already done. The other is also done, provided that \(\lim f(p_n)\) is the same for every such sequence. What if it is not?</p>
+
+  <p>Suppose \(f(p_n) \to q\) and \(f(p_n^\prime) \to q^\prime\), where \(q \ne q^\prime\). Interlace these sequences: \[p_1, \; p_1^\prime, \; p_2, \; p_2^\prime, \; p_3, \; p_3^\prime, \; \dots\]This sequence also converges to \(p\). But \[f(p_1), \; f(p_1^\prime), \; f(p_2), \; f(p_2^\prime), \; \dots\]does not have a limit. This violates the assumption.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="images">
+  <h2><span class="marker">4.1 &middot; Theorem</span>Images of neighborhoods</h2>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>If \(\displaystyle\lim_{x\to p}f(x) = q\), then \[\bigcap_{n=1}^\infty\overline{f(E \cap N_{1/n}^*(p))} = \{q\}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Inclusion</span><span class="work">We need to show that \(q \in \overline{f(E \cap N_{1/n}^*(p))}\) for every \(n\). That is, for every \(r &gt; 0\), \[N_r(q) \cap f(E \cap N_{1/n}^*(p)) \ne \varnothing\]We know there is \(\delta &gt; 0\) such that \(f(E \cap N_\delta^*(p)) \subset N_r(q)\). Make \(\delta\) smaller if needed, so that \(\delta &lt; \frac1n\). Then the set \(f(E \cap N_\delta^*(p))\) is contained in the above intersection. It is nonempty, because \(p \in E^\prime\).</span></li>
+        <li><span class="step">Nothing else</span><span class="work">Suppose \(q^\prime \ne q\). Let \(r = \frac12d_Y(q, q^\prime)\), so that \[N_r(q) \cap N_r(q^\prime) = \varnothing\]There is \(n\) such that \(f(E \cap N_{1/n}^*(p)) \subset N_r(q)\). This set is disjoint from \(N_r(q^\prime)\), so \(q^\prime\) is not in its closure.</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Is the converse true? Consider \[f(x) = \begin{cases}1/x, &amp; x &gt; 0\\ 0, &amp; x \le 0\end{cases}\]at the point \(p = 0\).</p>
+  </div>
+
+  <!-- ADDED: the computation of this intersection. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. In this example \[\overline{f(N_{1/n}^*(0))} = \{0\} \cup [n, \infty)\]The intersection of these sets is \(\{0\}\). But \(f\) does not have a limit at \(0\), because it is unbounded in every neighborhood of \(0\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 178" role="img" aria-label="The graph of the function that is zero for negative x, and 1/x for positive x">
+      <path class="axis" d="M20 150L430 150M422.8 146.5L430 150L422.8 153.5"/>
+      <path class="axis" d="M200 170L200 14M196.5 21.2L200 14L203.5 21.2"/>
+      <path class="curve" d="M20 150L200 150"/>
+      <path class="curve" d="M207 31.1L207.6 40L208.7 54.3L210.3 68.5L212.2 81.2L214.4 92.1L217.1 101.1L220.9 110L226.6 118.6L234.2 125.6L245.6 131.7L260.8 136.2L279.8 139.5L306.4 142.1L336.8 143.9L374.8 145.2L416.6 146.1"/>
+      <circle class="dot" cx="200" cy="150" r="4.4"/>
+      <text class="label" x="210" y="168">0</text>
+      <text class="label" x="252" y="104">1/x</text>
+      <text class="label" x="432" y="140" style="text-anchor:middle">x</text>
+    </svg>
+    <figcaption>The large values of \(f\) do not contribute anything to the intersection.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <!-- The class notes say: Homework: the converse holds under an additional assumption. ADDED: this specific assumption. -->
+  <div class="problem">
+    <p><strong>Exercise.</strong> Suppose \(Y\) is compact. Prove that if \[\bigcap_{n=1}^\infty\overline{f(E \cap N_{1/n}^*(p))} = \{q\}\]then \(\displaystyle\lim_{x\to p}f(x) = q\).</p>
+  </div>
+</section>
+
+<section id="thomae">
+  <h2><span class="marker">4.1 &middot; Example</span>Limit 0 everywhere</h2>
+
+  <p>This is an example of how limits work outside of calculus. Define a function \(f : \mathbb R \to \mathbb R\) as follows:</p>
+
+  <ul>
+    <li>If \(x \notin \mathbb Q\), then \(f(x) = 0\).</li>
+    <li>If \(x \in \mathbb Q\), let \(q\) be the smallest positive integer such that \(qx \in \mathbb Z\), and define \(f(x) = \frac1q\).</li>
+  </ul>
+
+  <p>In other words, \(f\left(\frac mq\right) = \frac1q\) when \(\frac mq\) is in lowest terms. It is known as Thomae&rsquo;s function.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 218" role="img" aria-label="The graph of Thomae’s function between 0 and 1. The points get denser near the horizontal axis">
+      <path class="axis" d="M30 190L424 190"/>
+      <path class="axis" d="M40 198L40 12M36.5 19.2L40 12L43.5 19.2"/>
+      <circle class="dot" cx="40" cy="24" r="3.6"/>
+      <circle class="dot" cx="410" cy="24" r="3.6"/>
+      <circle class="dot" cx="225" cy="107" r="3.6"/>
+      <circle class="dot" cx="163.3" cy="134.7" r="3.6"/>
+      <circle class="dot" cx="286.7" cy="134.7" r="3.6"/>
+      <circle class="dot" cx="132.5" cy="148.5" r="3.6"/>
+      <circle class="dot" cx="317.5" cy="148.5" r="3.6"/>
+      <circle class="dot" cx="114" cy="156.8" r="2.6"/>
+      <circle class="dot" cx="188" cy="156.8" r="2.6"/>
+      <circle class="dot" cx="262" cy="156.8" r="2.6"/>
+      <circle class="dot" cx="336" cy="156.8" r="2.6"/>
+      <circle class="dot" cx="101.7" cy="162.3" r="2.6"/>
+      <circle class="dot" cx="348.3" cy="162.3" r="2.6"/>
+      <circle class="dot" cx="92.9" cy="166.3" r="2.6"/>
+      <circle class="dot" cx="145.7" cy="166.3" r="2.6"/>
+      <circle class="dot" cx="198.6" cy="166.3" r="2.6"/>
+      <circle class="dot" cx="251.4" cy="166.3" r="2.6"/>
+      <circle class="dot" cx="304.3" cy="166.3" r="2.6"/>
+      <circle class="dot" cx="357.1" cy="166.3" r="2.6"/>
+      <circle class="dot" cx="86.2" cy="169.2" r="2.6"/>
+      <circle class="dot" cx="178.8" cy="169.2" r="2.6"/>
+      <circle class="dot" cx="271.2" cy="169.2" r="2.6"/>
+      <circle class="dot" cx="363.8" cy="169.2" r="2.6"/>
+      <circle class="dot" cx="81.1" cy="171.6" r="2.6"/>
+      <circle class="dot" cx="122.2" cy="171.6" r="2.6"/>
+      <circle class="dot" cx="204.4" cy="171.6" r="2.6"/>
+      <circle class="dot" cx="245.6" cy="171.6" r="2.6"/>
+      <circle class="dot" cx="327.8" cy="171.6" r="2.6"/>
+      <circle class="dot" cx="368.9" cy="171.6" r="2.6"/>
+      <circle class="dot" cx="77" cy="173.4" r="2.6"/>
+      <circle class="dot" cx="151" cy="173.4" r="2.6"/>
+      <circle class="dot" cx="299" cy="173.4" r="2.6"/>
+      <circle class="dot" cx="373" cy="173.4" r="2.6"/>
+      <circle class="dot" cx="73.6" cy="174.9" r="2.6"/>
+      <circle class="dot" cx="107.3" cy="174.9" r="2.6"/>
+      <circle class="dot" cx="140.9" cy="174.9" r="2.6"/>
+      <circle class="dot" cx="174.5" cy="174.9" r="2.6"/>
+      <circle class="dot" cx="208.2" cy="174.9" r="2.6"/>
+      <circle class="dot" cx="241.8" cy="174.9" r="2.6"/>
+      <circle class="dot" cx="275.5" cy="174.9" r="2.6"/>
+      <circle class="dot" cx="309.1" cy="174.9" r="2.6"/>
+      <circle class="dot" cx="342.7" cy="174.9" r="2.6"/>
+      <circle class="dot" cx="376.4" cy="174.9" r="2.6"/>
+      <circle class="dot" cx="70.8" cy="176.2" r="1.7"/>
+      <circle class="dot" cx="194.2" cy="176.2" r="1.7"/>
+      <circle class="dot" cx="255.8" cy="176.2" r="1.7"/>
+      <circle class="dot" cx="379.2" cy="176.2" r="1.7"/>
+      <circle class="dot" cx="68.5" cy="177.2" r="1.7"/>
+      <circle class="dot" cx="96.9" cy="177.2" r="1.7"/>
+      <circle class="dot" cx="125.4" cy="177.2" r="1.7"/>
+      <circle class="dot" cx="153.8" cy="177.2" r="1.7"/>
+      <circle class="dot" cx="182.3" cy="177.2" r="1.7"/>
+      <circle class="dot" cx="210.8" cy="177.2" r="1.7"/>
+      <circle class="dot" cx="239.2" cy="177.2" r="1.7"/>
+      <circle class="dot" cx="267.7" cy="177.2" r="1.7"/>
+      <circle class="dot" cx="296.2" cy="177.2" r="1.7"/>
+      <circle class="dot" cx="324.6" cy="177.2" r="1.7"/>
+      <circle class="dot" cx="353.1" cy="177.2" r="1.7"/>
+      <circle class="dot" cx="381.5" cy="177.2" r="1.7"/>
+      <circle class="dot" cx="66.4" cy="178.1" r="1.7"/>
+      <circle class="dot" cx="119.3" cy="178.1" r="1.7"/>
+      <circle class="dot" cx="172.1" cy="178.1" r="1.7"/>
+      <circle class="dot" cx="277.9" cy="178.1" r="1.7"/>
+      <circle class="dot" cx="330.7" cy="178.1" r="1.7"/>
+      <circle class="dot" cx="383.6" cy="178.1" r="1.7"/>
+      <circle class="dot" cx="64.7" cy="178.9" r="1.7"/>
+      <circle class="dot" cx="89.3" cy="178.9" r="1.7"/>
+      <circle class="dot" cx="138.7" cy="178.9" r="1.7"/>
+      <circle class="dot" cx="212.7" cy="178.9" r="1.7"/>
+      <circle class="dot" cx="237.3" cy="178.9" r="1.7"/>
+      <circle class="dot" cx="311.3" cy="178.9" r="1.7"/>
+      <circle class="dot" cx="360.7" cy="178.9" r="1.7"/>
+      <circle class="dot" cx="385.3" cy="178.9" r="1.7"/>
+      <circle class="dot" cx="63.1" cy="179.6" r="1.7"/>
+      <circle class="dot" cx="109.4" cy="179.6" r="1.7"/>
+      <circle class="dot" cx="155.6" cy="179.6" r="1.7"/>
+      <circle class="dot" cx="201.9" cy="179.6" r="1.7"/>
+      <circle class="dot" cx="248.1" cy="179.6" r="1.7"/>
+      <circle class="dot" cx="294.4" cy="179.6" r="1.7"/>
+      <circle class="dot" cx="340.6" cy="179.6" r="1.7"/>
+      <circle class="dot" cx="386.9" cy="179.6" r="1.7"/>
+      <circle class="dot" cx="61.8" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="83.5" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="105.3" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="127.1" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="148.8" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="170.6" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="192.4" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="214.1" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="235.9" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="257.6" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="279.4" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="301.2" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="322.9" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="344.7" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="366.5" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="388.2" cy="180.2" r="1.7"/>
+      <circle class="dot" cx="60.6" cy="180.8" r="1.7"/>
+      <circle class="dot" cx="142.8" cy="180.8" r="1.7"/>
+      <circle class="dot" cx="183.9" cy="180.8" r="1.7"/>
+      <circle class="dot" cx="266.1" cy="180.8" r="1.7"/>
+      <circle class="dot" cx="307.2" cy="180.8" r="1.7"/>
+      <circle class="dot" cx="389.4" cy="180.8" r="1.7"/>
+      <circle class="dot" cx="59.5" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="78.9" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="98.4" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="117.9" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="137.4" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="156.8" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="176.3" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="195.8" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="215.3" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="234.7" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="254.2" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="273.7" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="293.2" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="312.6" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="332.1" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="351.6" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="371.1" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="390.5" cy="181.3" r="1.7"/>
+      <circle class="dot" cx="58.5" cy="181.7" r="1.7"/>
+      <circle class="dot" cx="95.5" cy="181.7" r="1.7"/>
+      <circle class="dot" cx="169.5" cy="181.7" r="1.7"/>
+      <circle class="dot" cx="206.5" cy="181.7" r="1.7"/>
+      <circle class="dot" cx="243.5" cy="181.7" r="1.7"/>
+      <circle class="dot" cx="280.5" cy="181.7" r="1.7"/>
+      <circle class="dot" cx="354.5" cy="181.7" r="1.7"/>
+      <circle class="dot" cx="391.5" cy="181.7" r="1.7"/>
+      <circle class="dot" cx="57.6" cy="182.1" r="1.7"/>
+      <circle class="dot" cx="75.2" cy="182.1" r="1.7"/>
+      <circle class="dot" cx="110.5" cy="182.1" r="1.7"/>
+      <circle class="dot" cx="128.1" cy="182.1" r="1.7"/>
+      <circle class="dot" cx="181" cy="182.1" r="1.7"/>
+      <circle class="dot" cx="216.2" cy="182.1" r="1.7"/>
+      <circle class="dot" cx="233.8" cy="182.1" r="1.7"/>
+      <circle class="dot" cx="269" cy="182.1" r="1.7"/>
+      <circle class="dot" cx="321.9" cy="182.1" r="1.7"/>
+      <circle class="dot" cx="339.5" cy="182.1" r="1.7"/>
+      <circle class="dot" cx="374.8" cy="182.1" r="1.7"/>
+      <circle class="dot" cx="392.4" cy="182.1" r="1.7"/>
+      <circle class="dot" cx="56.8" cy="182.5" r="1.7"/>
+      <circle class="dot" cx="90.5" cy="182.5" r="1.7"/>
+      <circle class="dot" cx="124.1" cy="182.5" r="1.7"/>
+      <circle class="dot" cx="157.7" cy="182.5" r="1.7"/>
+      <circle class="dot" cx="191.4" cy="182.5" r="1.7"/>
+      <circle class="dot" cx="258.6" cy="182.5" r="1.7"/>
+      <circle class="dot" cx="292.3" cy="182.5" r="1.7"/>
+      <circle class="dot" cx="325.9" cy="182.5" r="1.7"/>
+      <circle class="dot" cx="359.5" cy="182.5" r="1.7"/>
+      <circle class="dot" cx="393.2" cy="182.5" r="1.7"/>
+      <circle class="dot" cx="56.1" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="72.2" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="88.3" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="104.3" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="120.4" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="136.5" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="152.6" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="168.7" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="184.8" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="200.9" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="217" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="233" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="249.1" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="265.2" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="281.3" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="297.4" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="313.5" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="329.6" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="345.7" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="361.7" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="377.8" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="393.9" cy="182.8" r="1.7"/>
+      <circle class="dot" cx="55.4" cy="183.1" r="1.7"/>
+      <circle class="dot" cx="117.1" cy="183.1" r="1.7"/>
+      <circle class="dot" cx="147.9" cy="183.1" r="1.7"/>
+      <circle class="dot" cx="209.6" cy="183.1" r="1.7"/>
+      <circle class="dot" cx="240.4" cy="183.1" r="1.7"/>
+      <circle class="dot" cx="302.1" cy="183.1" r="1.7"/>
+      <circle class="dot" cx="332.9" cy="183.1" r="1.7"/>
+      <circle class="dot" cx="394.6" cy="183.1" r="1.7"/>
+      <circle class="dot" cx="54.8" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="69.6" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="84.4" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="99.2" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="128.8" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="143.6" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="158.4" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="173.2" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="202.8" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="217.6" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="232.4" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="247.2" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="276.8" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="291.6" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="306.4" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="321.2" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="350.8" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="365.6" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="380.4" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="395.2" cy="183.4" r="1.7"/>
+      <circle class="dot" cx="54.2" cy="183.6" r="1.7"/>
+      <circle class="dot" cx="82.7" cy="183.6" r="1.7"/>
+      <circle class="dot" cx="111.2" cy="183.6" r="1.7"/>
+      <circle class="dot" cx="139.6" cy="183.6" r="1.7"/>
+      <circle class="dot" cx="168.1" cy="183.6" r="1.7"/>
+      <circle class="dot" cx="196.5" cy="183.6" r="1.7"/>
+      <circle class="dot" cx="253.5" cy="183.6" r="1.7"/>
+      <circle class="dot" cx="281.9" cy="183.6" r="1.7"/>
+      <circle class="dot" cx="310.4" cy="183.6" r="1.7"/>
+      <circle class="dot" cx="338.8" cy="183.6" r="1.7"/>
+      <circle class="dot" cx="367.3" cy="183.6" r="1.7"/>
+      <circle class="dot" cx="395.8" cy="183.6" r="1.7"/>
+      <circle class="dot" cx="53.7" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="67.4" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="94.8" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="108.5" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="135.9" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="149.6" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="177" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="190.7" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="218.1" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="231.9" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="259.3" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="273" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="300.4" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="314.1" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="341.5" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="355.2" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="382.6" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="396.3" cy="183.9" r="1.7"/>
+      <circle class="dot" cx="53.2" cy="184.1" r="1.7"/>
+      <circle class="dot" cx="79.6" cy="184.1" r="1.7"/>
+      <circle class="dot" cx="106.1" cy="184.1" r="1.7"/>
+      <circle class="dot" cx="158.9" cy="184.1" r="1.7"/>
+      <circle class="dot" cx="185.4" cy="184.1" r="1.7"/>
+      <circle class="dot" cx="211.8" cy="184.1" r="1.7"/>
+      <circle class="dot" cx="238.2" cy="184.1" r="1.7"/>
+      <circle class="dot" cx="264.6" cy="184.1" r="1.7"/>
+      <circle class="dot" cx="291.1" cy="184.1" r="1.7"/>
+      <circle class="dot" cx="343.9" cy="184.1" r="1.7"/>
+      <circle class="dot" cx="370.4" cy="184.1" r="1.7"/>
+      <circle class="dot" cx="396.8" cy="184.1" r="1.7"/>
+      <circle class="dot" cx="52.8" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="65.5" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="78.3" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="91" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="103.8" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="116.6" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="129.3" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="142.1" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="154.8" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="167.6" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="180.3" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="193.1" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="205.9" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="218.6" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="231.4" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="244.1" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="256.9" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="269.7" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="282.4" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="295.2" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="307.9" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="320.7" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="333.4" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="346.2" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="359" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="371.7" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="384.5" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="397.2" cy="184.3" r="1.7"/>
+      <circle class="dot" cx="52.3" cy="184.5" r="1.7"/>
+      <circle class="dot" cx="126.3" cy="184.5" r="1.7"/>
+      <circle class="dot" cx="175.7" cy="184.5" r="1.7"/>
+      <circle class="dot" cx="200.3" cy="184.5" r="1.7"/>
+      <circle class="dot" cx="249.7" cy="184.5" r="1.7"/>
+      <circle class="dot" cx="274.3" cy="184.5" r="1.7"/>
+      <circle class="dot" cx="323.7" cy="184.5" r="1.7"/>
+      <circle class="dot" cx="397.7" cy="184.5" r="1.7"/>
+      <circle class="dot" cx="51.9" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="63.9" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="75.8" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="87.7" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="99.7" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="111.6" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="123.5" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="135.5" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="147.4" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="159.4" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="171.3" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="183.2" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="195.2" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="207.1" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="219" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="231" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="242.9" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="254.8" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="266.8" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="278.7" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="290.6" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="302.6" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="314.5" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="326.5" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="338.4" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="350.3" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="362.3" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="374.2" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="386.1" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="398.1" cy="184.6" r="1.7"/>
+      <circle class="dot" cx="51.6" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="74.7" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="97.8" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="120.9" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="144.1" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="167.2" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="190.3" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="213.4" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="236.6" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="259.7" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="282.8" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="305.9" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="329.1" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="352.2" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="375.3" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="398.4" cy="184.8" r="1.7"/>
+      <circle class="dot" cx="51.2" cy="185" r="1.7"/>
+      <circle class="dot" cx="62.4" cy="185" r="1.7"/>
+      <circle class="dot" cx="84.8" cy="185" r="1.7"/>
+      <circle class="dot" cx="96.1" cy="185" r="1.7"/>
+      <circle class="dot" cx="118.5" cy="185" r="1.7"/>
+      <circle class="dot" cx="129.7" cy="185" r="1.7"/>
+      <circle class="dot" cx="152.1" cy="185" r="1.7"/>
+      <circle class="dot" cx="185.8" cy="185" r="1.7"/>
+      <circle class="dot" cx="197" cy="185" r="1.7"/>
+      <circle class="dot" cx="219.4" cy="185" r="1.7"/>
+      <circle class="dot" cx="230.6" cy="185" r="1.7"/>
+      <circle class="dot" cx="253" cy="185" r="1.7"/>
+      <circle class="dot" cx="264.2" cy="185" r="1.7"/>
+      <circle class="dot" cx="297.9" cy="185" r="1.7"/>
+      <circle class="dot" cx="320.3" cy="185" r="1.7"/>
+      <circle class="dot" cx="331.5" cy="185" r="1.7"/>
+      <circle class="dot" cx="353.9" cy="185" r="1.7"/>
+      <circle class="dot" cx="365.2" cy="185" r="1.7"/>
+      <circle class="dot" cx="387.6" cy="185" r="1.7"/>
+      <circle class="dot" cx="398.8" cy="185" r="1.7"/>
+      <circle class="dot" cx="50.9" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="72.6" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="94.4" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="116.2" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="137.9" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="159.7" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="181.5" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="203.2" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="246.8" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="268.5" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="290.3" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="312.1" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="333.8" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="355.6" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="377.4" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="399.1" cy="185.1" r="1.7"/>
+      <circle class="dot" cx="50.6" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="61.1" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="71.7" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="82.3" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="103.4" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="124.6" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="135.1" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="156.3" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="166.9" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="177.4" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="209.1" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="219.7" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="230.3" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="240.9" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="272.6" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="283.1" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="293.7" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="314.9" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="325.4" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="346.6" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="367.7" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="378.3" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="388.9" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="399.4" cy="185.3" r="1.7"/>
+      <circle class="dot" cx="50.3" cy="185.4" r="1.7"/>
+      <circle class="dot" cx="91.4" cy="185.4" r="1.7"/>
+      <circle class="dot" cx="111.9" cy="185.4" r="1.7"/>
+      <circle class="dot" cx="153.1" cy="185.4" r="1.7"/>
+      <circle class="dot" cx="173.6" cy="185.4" r="1.7"/>
+      <circle class="dot" cx="214.7" cy="185.4" r="1.7"/>
+      <circle class="dot" cx="235.3" cy="185.4" r="1.7"/>
+      <circle class="dot" cx="276.4" cy="185.4" r="1.7"/>
+      <circle class="dot" cx="296.9" cy="185.4" r="1.7"/>
+      <circle class="dot" cx="338.1" cy="185.4" r="1.7"/>
+      <circle class="dot" cx="358.6" cy="185.4" r="1.7"/>
+      <circle class="dot" cx="399.7" cy="185.4" r="1.7"/>
+      <circle class="dot" cx="50" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="60" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="70" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="80" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="90" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="100" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="110" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="120" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="130" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="140" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="150" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="160" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="170" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="180" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="190" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="200" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="210" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="220" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="230" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="240" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="250" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="260" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="270" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="280" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="290" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="300" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="310" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="320" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="330" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="340" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="350" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="360" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="370" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="380" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="390" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="400" cy="185.5" r="1.7"/>
+      <circle class="dot" cx="49.7" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="69.2" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="88.7" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="108.2" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="127.6" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="147.1" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="166.6" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="186.1" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="205.5" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="244.5" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="263.9" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="283.4" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="302.9" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="322.4" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="341.8" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="361.3" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="380.8" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="400.3" cy="185.6" r="1.7"/>
+      <circle class="dot" cx="49.5" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="59" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="77.9" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="87.4" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="106.4" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="115.9" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="134.9" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="144.4" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="172.8" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="191.8" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="201.3" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="220.3" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="229.7" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="248.7" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="258.2" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="277.2" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="305.6" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="315.1" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="334.1" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="343.6" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="362.6" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="372.1" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="391" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="400.5" cy="185.7" r="1.7"/>
+      <circle class="dot" cx="49.2" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="67.8" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="104.8" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="123.2" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="141.8" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="160.2" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="197.2" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="215.8" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="234.2" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="252.8" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="289.8" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="308.2" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="326.8" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="345.2" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="382.2" cy="185.8" r="1.7"/>
+      <circle class="dot" cx="400.8" cy="185.8" r="1.7"/>
+      <text class="label" x="40" y="210" style="text-anchor:middle">0</text>
+      <text class="label" x="410" y="210" style="text-anchor:middle">1</text>
+      <text class="label" x="225" y="210" style="text-anchor:middle">1/2</text>
+      <text class="label" x="30" y="29" style="text-anchor:end">1</text>
+      <text class="label" x="30" y="112" style="text-anchor:end">1/2</text>
+      <text class="label" x="163.3" y="210" style="text-anchor:middle">1/3</text>
+      <text class="label" x="286.7" y="210" style="text-anchor:middle">2/3</text>
+    </svg>
+    <figcaption>The graph of \(f\) over rational numbers with denominators up to \(40\).</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>The function \(f\) has limit \(0\) at every point of \(\mathbb R\).</p>
+  </div>
+
+  <!-- ADDED: the case of irrational p. The class notes consider only rational p. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rational</span><span class="work">Suppose \(p = \frac ab\) is a fixed rational number, \(b &gt; 0\). If \(\frac mq \ne \frac ab\), then \[\left|\frac ab - \frac mq\right| \ge \frac1{bq}\](we used this to prove the <a href="mat601-3-8-irrational-sums-number-e.html#irrationality">irrationality</a> of some numbers). For this to tend to \(0\), we need \(q \to \infty\), and therefore \(f\left(\frac mq\right) = \frac1q \to 0\). To be precise, \(\delta = \epsilon/b\) works: if \(0 &lt; |x - p| &lt; \delta\) and \(x = \frac mq\), then \(\frac1q \le b|x - p| &lt; \epsilon\).</span></li>
+        <li><span class="step">Irrational</span><span class="work">Suppose \(p\) is irrational. Given \(\epsilon &gt; 0\), consider all rational numbers in the interval \((p - 1, p + 1)\) whose denominators are at most \(\frac1\epsilon\). There are finitely many of them, and none of them is equal to \(p\). Choose \(\delta \in (0, 1)\) that is smaller than the distance from \(p\) to any of these numbers. If \(|x - p| &lt; \delta\), then either \(x\) is irrational, or its denominator is greater than \(\frac1\epsilon\). In both cases \(0 \le f(x) &lt; \epsilon\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">4.1 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>We proved that an irrational number \(p\) cannot be approximated by fractions with bounded denominators. What if the denominators are allowed to grow? This is the subject of <strong>Diophantine approximation</strong>.</p>
+
+  <ul>
+    <li>In 1842 P. G. L. Dirichlet proved that every irrational number \(p\) satisfies the inequality \[\left|p - \frac mq\right| &lt; \frac1{q^2}\]for infinitely many fractions \(\frac mq\) in lowest terms.</li>
+    <li>What if we replace \(\frac1{q^2}\) by some other numbers \(\frac{\psi(q)}q\) with \(\psi(q) \ge 0\)? In 1941 R. J. Duffin and A. C. Schaeffer conjectured that everything depends on the series \[\sum_{q=1}^\infty\frac{\varphi(q)\psi(q)}q\]where \(\varphi(q)\) is the number of fractions with denominator \(q\) in lowest terms, between \(0\) and \(1\). If this series diverges, then almost every number \(p\) has infinitely many such approximations. If it converges, then almost every number has only finitely many.</li>
+    <li>This was proved by D. Koukoulopoulos and J. Maynard in 2020. In 2024, together with D. Yang, they found how many such approximations with denominators up to \(Q\) there are, with a very small error: <a href="https://arxiv.org/abs/2404.14628">An almost sharp quantitative version of the Duffin&ndash;Schaeffer conjecture</a>.</li>
+  </ul>
+
+  <p>Here &ldquo;almost every&rdquo; means: except for a set of measure zero.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 4.1</p>
+</footer>
+
+</div>
+</body>
+</html>

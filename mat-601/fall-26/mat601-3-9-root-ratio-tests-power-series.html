@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 3.9 &mdash; Root and ratio tests, power series</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Root and ratio tests, power series</h1>
+  <p class="standfirst">Sections 3.9 and 3.10. Comparison to a geometric series shows that a power series converges inside of some circle and diverges outside of it.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#root-test">Root Test</a>
+  <a href="#power-series">Power series</a>
+  <a href="#exponents">Other exponents</a>
+  <a href="#radius-examples">Examples</a>
+  <a href="#ratio-test">Ratio Test</a>
+  <a href="#ratio-examples">Factorials</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="root-test">
+  <h2><span class="marker">3.9 &middot; Theorem</span>The Root Test</h2>
+
+  <p>The Root Test for a series \(\sum a_n\) involves the quantity \(\alpha = \limsup|a_n|^{1/n}\). It is based on the comparison to a geometric series: if \(a_n = cr^n\) with \(c \ne 0\) and \(r &gt; 0\), then \[|a_n|^{1/n} = |c|^{1/n}r \to r\]</p>
+
+  <div class="card">
+    <p class="card-label">Root Test</p>
+    <p>Let \(\alpha = \limsup|a_n|^{1/n}\).</p>
+  <ul>
+    <li>If \(\alpha &lt; 1\), then \(\sum a_n\) converges.</li>
+    <li>If \(\alpha &gt; 1\), then \(\sum a_n\) diverges, simply because its terms do not tend to \(0\).</li>
+  </ul>
+
+    <p>The test gives no conclusion when \(\alpha = 1\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Recall that \(\alpha\) is the infimum of the set of <a href="mat601-3-4-upper-and-lower-limits.html#eventual-bounds">eventual upper bounds</a> for \(|a_n|^{1/n}\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Converges</span><span class="work">Let \(\alpha &lt; r &lt; 1\). Then \(r\) is an eventual upper bound for \(|a_n|^{1/n}\). This means there is \(N\) such that \(|a_n|^{1/n} \le r\) for all \(n \ge N\). Hence \(|a_n| \le r^n\), and the comparison to \(\sum r^n\) applies.</span></li>
+        <li><span class="step">Diverges</span><span class="work">Let \(1 &lt; \beta &lt; \alpha\). Note that \(\beta\) is <strong>not</strong> an eventual upper bound. So, there is a subsequence \(\{a_{n_k}\}\) such that \[|a_{n_k}|^{1/n_k} &gt; \beta \quad \text{for all } k\]Since \(|a_{n_k}| &gt; 1\), the terms do not tend to \(0\), and the series diverges.</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>The second part of the proof involves the negation of a statement with quantifiers:</p>
+
+  <ul>
+    <li>\(\beta\) is an eventual upper bound for \(\{x_n\}\): \(\exists N\;\forall n \ge N\;\; x_n \le \beta\).</li>
+    <li>\(\beta\) is not an eventual upper bound: \(\forall N\;\exists n \ge N\;\; x_n &gt; \beta\).</li>
+  </ul>
+
+  <p>The inconclusive case \(\alpha = 1\) occurs often. For example, all \(p\)-series \(\sum\frac1{n^p}\) have \[\left(\frac1{n^p}\right)^{1/n} = \frac1{(n^{1/n})^p} \to 1\]whether they converge or not.</p>
+
+  <!-- ADDED: the reason in the second item. -->
+  <p>Two facts are useful for computing \(\alpha\):</p>
+
+  <ul>
+    <li>\(|p(n)|^{1/n} \to 1\) for any polynomial \(p\) that is not identically zero (<a href="mat601-3-5-evaluating-limits.html#roots">proved earlier</a>).</li>
+    <li>If \(x_n \le y_n\) for all \(n\), then \(\limsup x_n \le \limsup y_n\), because every eventual upper bound for \(\{y_n\}\) is also an eventual upper bound for \(\{x_n\}\).</li>
+  </ul>
+</section>
+
+<section id="power-series">
+  <h2><span class="marker">3.10 &middot; Theorem</span>Power series and their radius</h2>
+
+  <div class="card">
+    <p class="card-label">Power series</p>
+    <p>A <strong>power series</strong> has the form \[\sum_{n=0}^\infty c_nz^n\]where \(z\) is a variable, possibly complex. The series may converge for some \(z\) and not for others. Its sum is a function of \(z\).</p>
+  </div>
+
+  <!-- ADDED: the explanation of the case a = b = 0. -->
+  <p>The convention \(0^0 = 1\) is used here, and not just here. In general, \(a^b\) is the number of functions from a set of \(b\) elements to a set of \(a\) elements. There is exactly one function from the empty set to itself.</p>
+
+  <p>Applying the Root Test to a power series, we are led to \[\alpha = \limsup\left(|c_n|^{1/n}|z|\right)\]\[= |z|\limsup|c_n|^{1/n}\]Therefore, \(\alpha &lt; 1\) if \(|z| &lt; R\), and \(\alpha = 1\) if \(|z| = R\), and \(\alpha &gt; 1\) if \(|z| &gt; R\), where \(R\) is defined as follows.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Let \[R = \frac1{\limsup|c_n|^{1/n}}\]with the convention \(\frac10 = \infty\) and \(\frac1\infty = 0\). Then \(\sum_{n=0}^\infty c_nz^n\) converges when \(|z| &lt; R\), and diverges when \(|z| &gt; R\).</p>
+  </div>
+
+  <p>The number \(R\) is called the <strong>radius of convergence</strong> of the power series.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 210" role="img" aria-label="A circle of radius R centered at 0. The series converges inside and diverges outside. The points R and negative R are marked on the circle">
+      <path class="curve" d="M138 108A82 82 0 1 1 302 108A82 82 0 1 1 138 108"/>
+      <circle class="mark" cx="138" cy="108" r="4"/>
+      <circle class="mark" cx="302" cy="108" r="4"/>
+      <circle class="mark" cx="220" cy="108" r="2.5"/>
+      <text class="label" x="220" y="126" style="text-anchor:middle">0</text>
+      <text class="label-key" x="220" y="86" style="text-anchor:middle">converges</text>
+      <text class="label-soft" x="330" y="38">diverges</text>
+      <text class="label" x="128" y="113" style="text-anchor:end">−R</text>
+      <text class="label" x="312" y="113">R</text>
+      <text class="label-soft" x="22" y="38">critical circle</text>
+      <path class="helper" d="M94 40L152.9 52.5M146.5 47.6L152.9 52.5L145.1 54.4"/>
+    </svg>
+    <figcaption>The Root Test says nothing about the points of the critical circle \(|z| = R\).</figcaption>
+  </figure>
+
+  <p>The behavior on the <strong>critical circle</strong> \(|z| = R\) can be complicated. There is no known characterization of the sets that can be the set of convergence of some power series (see <a href="#recent-results">below</a>). Unlike in real analysis, it is not just a matter of checking \(z = R\) and \(z = -R\).</p>
+</section>
+
+<section id="exponents">
+  <h2><span class="marker">3.10 &middot; Theorem</span>Series with other exponents</h2>
+
+  <p>The formula for \(R\) was derived for power series of the standard form \(\sum c_nz^n\).</p>
+
+  <div class="problem">
+    <p>What if we have a series like \(\displaystyle\sum_{n=0}^\infty c_nz^{2n+1}\)?</p>
+    <ul>
+      <li>Is it even a power series?</li>
+      <li>Does the formula for the radius \(R\) apply?</li>
+      <li>If not, what do we do?</li>
+    </ul>
+  </div>
+
+  <!-- ADDED: the answer to the first two questions, and the last formula. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>It is a power series in which the even powers of \(z\) have zero coefficients. The formula does not apply as written, because there \(c_n\) means the coefficient of \(z^n\), and here the coefficient of \(z^n\) is something else.</p>
+
+  <p>To see what to do, consider a <strong>lacunary</strong> series (a series with large gaps between exponents) such as \[\sum_{k=0}^\infty z^{2^k} = z^1 + z^2 + z^4 + z^8 + \cdots\]Imagine renumbering the terms: \[0z^0 + 1z^1 + 1z^2 + 0z^3\]\[+\; 1z^4 + 0z^5 + \cdots\]Now they are indexed by the exponent of \(z\). In general, the term \(c_kz^{n_k}\) is indexed by \(n_k\): we put it in the spot number \(n_k\). So, the root of degree \(n_k\) should be used.</p>
+
+  <p>For \(\sum c_nz^{2n+1}\) this means \[R = \frac1{\limsup|c_n|^{1/(2n+1)}}\]</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">General exponents</p>
+    <p>The radius of convergence of \(\displaystyle\sum_{k=0}^\infty c_kz^{n_k}\), where \(n_0 &lt; n_1 &lt; n_2 &lt; \cdots\), is \[R = \frac1{\limsup|c_k|^{1/n_k}}\]</p>
+  </div>
+</section>
+
+<section id="radius-examples">
+  <h2><span class="marker">3.10 &middot; Examples</span>Examples: the Root Test</h2>
+
+  <p>For each of the following series, determine the radius of convergence, and also the <strong>set of convergence</strong> \(\{z \in \mathbb C : \text{the series converges}\}\).</p>
+
+  <div class="problem">
+    <p>\[\sum_{n=0}^\infty\frac{z^n}{n^2 + 1}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The radius is \[R = \frac1{\limsup\left(\frac1{n^2+1}\right)^{1/n}} = 1\]because \((n^2 + 1)^{1/n} \to 1\), as the \(n\)th root of a polynomial. The limit exists here. In general, for positive numbers we have \(\limsup\frac1{x_n} = \frac1{\liminf x_n}\), and so on.</p>
+
+  <p>When \(|z| = 1\), \[\left|\frac{z^n}{n^2 + 1}\right| = \frac1{n^2 + 1} \le \frac1{n^2}\]for all \(n \ge 1\). So, the series converges by comparison.</p>
+
+  <p><strong>Answer:</strong> \(R = 1\), the set of convergence is \(\{z : |z| \le 1\}\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>\[\sum_{n=0}^\infty\frac{z^{3n}}{2^n + n^4}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The exponent is \(3n\), so we need the root of degree \(3n\): \[(2^n + n^4)^{1/(3n)}\]\[= (2^n)^{1/(3n)}\left(1 + \frac{n^4}{2^n}\right)^{1/(3n)}\]In the second factor, the base tends to \(1\) and the exponent tends to \(0\). So, this factor tends to \(1^0 = 1\), and the product tends to \(2^{1/3}\). Hence \(R = 2^{1/3}\).</p>
+
+  <p>On the critical circle \(|z| = 2^{1/3}\), \[\left|\frac{z^{3n}}{2^n + n^4}\right| = \frac{2^n}{2^n + n^4}\]\[= \frac1{1 + n^4/2^n} \to 1\]The terms do not tend to \(0\), so the series diverges.</p>
+
+  <p><strong>Answer:</strong> \(R = 2^{1/3}\), the set of convergence is \(\{z : |z| &lt; 2^{1/3}\}\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>\[\sum_{n=0}^\infty\frac{z^{n^3}}{5^n + 1}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Here we need the root of degree \(n^3\): \[(5^n + 1)^{1/n^3} = \left[(5^n + 1)^{1/n}\right]^{1/n^2}\]The expression in brackets tends to \(5\), and the exponent \(1/n^2\) tends to \(0\). So, the limit is \(5^0 = 1\), and \(R = 1\).</p>
+
+  <p>On the critical circle \(|z| = 1\), \[\left|\frac{z^{n^3}}{5^n + 1}\right| = \frac1{5^n + 1} \le \frac1{5^n}\]so the series converges by comparison.</p>
+
+  <p><strong>Answer:</strong> \(R = 1\), the set of convergence is \(\{z : |z| \le 1\}\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="ratio-test">
+  <h2><span class="marker">3.9 &middot; Theorem</span>The Ratio Test</h2>
+
+  <p>The Ratio Test for \(\sum a_n\) (with nonzero terms) involves \[\beta = \limsup\frac{|a_{n+1}|}{|a_n|}\]As with the Root Test, \(\beta &lt; 1\) implies convergence. We already <a href="mat601-3-8-irrational-sums-number-e.html#remainder">proved this</a> for series with positive terms.</p>
+
+  <p>Unlike the Root Test, \(\beta &gt; 1\) <strong>does not</strong> imply divergence.</p>
+
+  <div class="problem">
+    <p>Show this using the example \(a_n = \left(3 + (-1)^n\right)^{-n}\), \(n \ge 1\).</p>
+  </div>
+
+  <!-- ADDED: the computation of ratios and the comparison. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The series is \[\frac1{2^1} + \frac1{4^2} + \frac1{2^3} + \frac1{4^4} + \frac1{2^5} + \cdots\]It converges by comparison, since \(0 &lt; a_n \le 2^{-n}\). But when \(n\) is even, \[\frac{a_{n+1}}{a_n} = \frac{4^n}{2^{n+1}} = 2^{n-1}\]This is unbounded, so \(\beta = \infty\).</p>
+
+    </div>
+  </details>
+
+  <p>In practice, one would not use the Ratio Test if \(|a_{n+1}|/|a_n|\) does not have a limit as \(n \to \infty\). When the limit exists, the test looks the same as the Root Test.</p>
+
+  <div class="card">
+    <p class="card-label">Ratio Test</p>
+    <p>Suppose \(a_n \ne 0\), and \(\dfrac{|a_{n+1}|}{|a_n|} \to \beta\) as \(n \to \infty\).</p>
+  <ul>
+    <li>If \(\beta &lt; 1\), then \(\sum a_n\) converges.</li>
+    <li>If \(\beta &gt; 1\), then \(\sum a_n\) diverges.</li>
+  </ul>
+
+    <p>There is no conclusion when \(\beta = 1\).</p>
+  </div>
+
+  <!-- ADDED: the second part of the proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Converges</span><span class="work">Take \(\beta &lt; r &lt; 1\). There is \(N\) such that \(\frac{|a_{n+1}|}{|a_n|} \le r\) for all \(n \ge N\). By multiplying these inequalities we get \[\frac{|a_{N+k}|}{|a_N|} \le r^k\]So, \(\sum_{k=0}^\infty a_{N+k}\) converges by comparison to \(\sum r^k\). This is the same series as \(\sum a_n\), except for finitely many terms.</span></li>
+        <li><span class="step">Diverges</span><span class="work">If \(\beta &gt; 1\), then there is \(N\) such that \(|a_{n+1}| &gt; |a_n|\) for all \(n \ge N\). Hence \(|a_n| \ge |a_N| &gt; 0\) for \(n \ge N\), and the terms do not tend to \(0\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="ratio-examples">
+  <h2><span class="marker">3.9 &middot; Examples</span>Examples: the Ratio Test</h2>
+
+  <p>The Ratio Test is convenient for series with factorials. Determine the set of convergence (in the complex plane) of the following series.</p>
+
+  <!-- ADDED: the solutions of the first and third problems are blank in the class notes. -->
+  <div class="problem">
+    <p>\[\sum_{n=0}^\infty\frac{5^nz^n}{n!}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The series converges when \(z = 0\). For \(z \ne 0\), the ratio of consecutive terms has the absolute value \[\frac{5^{n+1}|z|^{n+1}}{(n + 1)!} \cdot \frac{n!}{5^n|z|^n} = \frac{5|z|}{n + 1} \to 0\]So, the series converges for all \(z \in \mathbb C\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>\[\sum_{n=0}^\infty\frac{n!\,z^n}{(2n)!}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>For \(z \ne 0\), the ratio of consecutive terms has the absolute value \[\frac{(n + 1)!}{n!} \cdot \frac{|z|^{n+1}}{|z|^n} \cdot \frac{(2n)!}{(2n + 2)!}\]\[= \frac{(n + 1)|z|}{(2n + 1)(2n + 2)} \to 0\]So, the series converges for all \(z \in \mathbb C\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>\[\sum_{n=0}^\infty\frac{z^{3n+2}}{2^n}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>For \(z \ne 0\), the ratio of consecutive terms has the absolute value \[\frac{|z|^{3n+5}}{2^{n+1}} \cdot \frac{2^n}{|z|^{3n+2}} = \frac{|z|^3}2\]It does not depend on \(n\). The series converges when \(|z|^3 &lt; 2\), and diverges when \(|z|^3 &gt; 2\).</p>
+
+  <p>When \(|z|^3 = 2\), all terms have the same absolute value \(|z|^2 \ne 0\), so the series diverges. The set of convergence is \(\{z : |z| &lt; 2^{1/3}\}\).</p>
+
+  <p>The Ratio Test takes care of unusual exponents by itself. In this example we could also recognize a geometric series with the common ratio \(z^3/2\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">3.10 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>Suppose a power series has the radius of convergence \(1\). What can its set of convergence on the circle \(|z| = 1\) look like?</p>
+
+  <ul>
+    <li>F. Herzog and G. Piranian proved in 1949 that every countable union of closed subsets of the circle is the set of convergence of some power series. Later P. Erd&#337;s joined them in the study of <a href="https://users.renyi.hu/~p_erdos/1954-07.pdf">sets of divergence of Taylor series</a> (1954). On the other hand, Lukashenko proved in 1978 that some countable intersections of open sets are not sets of convergence.</li>
+    <li>What if we choose the signs of the coefficients at random, as in \(\sum\pm c_nz^n\)? A. Dvoretzky and P. Erd&#337;s (1959) proved that if \(|c_n| \ge \frac1{\sqrt n}\), then with probability \(1\) the series diverges at <strong>every</strong> point of the circle. In 1961 Erd&#337;s asked if this is sharp. The answer came in 2025 from M. Michelen and M. Sawhney: <a href="https://arxiv.org/abs/2509.02729">Convergent points for random power series on the unit circle</a>. If \(\sqrt n\,c_n \to 0\), then with probability \(1\) there are many points of convergence: they form a set of Hausdorff dimension \(1\), the same as the dimension of the circle.</li>
+  </ul>
+
+  <p>For specific examples of what happens on the critical circle, see the <a href="mat601-3-11-summation-by-parts-dirichlet-test.html#critical-circle">Dirichlet test</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Sections 3.9&ndash;3.10</p>
+</footer>
+
+</div>
+</body>
+</html>

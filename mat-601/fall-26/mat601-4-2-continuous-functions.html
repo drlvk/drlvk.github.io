@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 4.2 &mdash; Continuous functions</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Continuous functions</h1>
+  <p class="standfirst">Section 4.2. Continuity can be described in terms of &epsilon; and &delta;, or limits, or open sets.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#definition">Definition</a>
+  <a href="#quantifiers">Quantifiers</a>
+  <a href="#neighborhoods">Neighborhoods</a>
+  <a href="#open-sets">Open sets</a>
+  <a href="#lipschitz">Lipschitz property</a>
+  <a href="#remarks">More facts</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="definition">
+  <h2><span class="marker">4.2 &middot; Definition</span>Continuity at a point</h2>
+
+  <p>As before, \(X\) and \(Y\) are metric spaces, and \(f : E \to Y\) is a function with domain \(E \subset X\). The <strong>limit</strong> of \(f(x)\) as \(x \to p\) was <a href="mat601-4-1-limits-of-functions.html#definition">introduced</a> for \(p \in E^\prime\). Such points may or may not belong to \(E\).</p>
+
+  <p>For example, if \(f : (a, b) \to Y\), then the limits \(\lim_{x\to a}f(x)\) and \(\lim_{x\to b}f(x)\) may exist. They are one-sided automatically, since we have \(E \cap N_\delta^*(p)\) in the definition, and \(E = (a, b)\).</p>
+
+  <p>In contrast, the <strong>continuity</strong> of \(f\) is considered at the points of \(E\) itself. So, continuity is not quite the same as saying \(\lim_{x\to p}f(x) = f(p)\).</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>A function \(f : E \to Y\) is <strong>continuous at</strong> \(p \in E\) if for every \(\epsilon &gt; 0\) there is \(\delta &gt; 0\) such that: if \(x \in E\) and \(d_X(x, p) &lt; \delta\), then \(d_Y(f(x), f(p)) &lt; \epsilon\).</p>
+  </div>
+
+  <p>In set terms: for every \(\epsilon &gt; 0\) there is \(\delta &gt; 0\) such that \[f(E \cap N_\delta(p)) \subset N_\epsilon(f(p))\]</p>
+
+  <!-- ADDED: the reason why the two versions are equivalent. -->
+  <p>This could be equivalently stated with the punctured neighborhood \(N_\delta^*(p)\), because \(f(p) \in N_\epsilon(f(p))\) anyway. Compare to the definition of \(\lim_{x\to p}f(x) = q\): \[f(E \cap N_\delta^*(p)) \subset N_\epsilon(q)\]The only change is \(f(p)\) instead of \(q\).</p>
+
+  <div class="problem">
+    <p>What does continuity mean at the limit points of \(E\)? And at the isolated points of \(E\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>When \(p \in E^\prime\), the definition of continuity says that \(\lim_{x\to p}f(x) = f(p)\).</p>
+
+  <p>When \(p\) is an isolated point of \(E\), continuity holds, although there is no limit. Indeed, there is \(\delta &gt; 0\) such that \(E \cap N_\delta(p) = \{p\}\). Then \[f(E \cap N_\delta(p)) = \{f(p)\} \subset N_\epsilon(f(p))\]for every \(\epsilon &gt; 0\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 204" role="img" aria-label="The graph of x squared over the integers from negative 3 to 3 consists of separate points">
+      <path class="axis" d="M24 176L424 176M416.8 172.5L424 176L416.8 179.5"/>
+      <path class="axis" d="M220 190L220 14M216.5 21.2L220 14L223.5 21.2"/>
+      <circle class="dot" cx="88" cy="32" r="4.6"/>
+      <text class="label" x="88" y="196" style="text-anchor:middle">−3</text>
+      <path class="axis" d="M88 172L88 180"/>
+      <circle class="dot" cx="132" cy="112" r="4.6"/>
+      <text class="label" x="132" y="196" style="text-anchor:middle">−2</text>
+      <path class="axis" d="M132 172L132 180"/>
+      <circle class="dot" cx="176" cy="160" r="4.6"/>
+      <text class="label" x="176" y="196" style="text-anchor:middle">−1</text>
+      <path class="axis" d="M176 172L176 180"/>
+      <circle class="dot" cx="220" cy="176" r="4.6"/>
+      <text class="label" x="210" y="196" style="text-anchor:middle">0</text>
+      <circle class="dot" cx="264" cy="160" r="4.6"/>
+      <text class="label" x="264" y="196" style="text-anchor:middle">1</text>
+      <path class="axis" d="M264 172L264 180"/>
+      <circle class="dot" cx="308" cy="112" r="4.6"/>
+      <text class="label" x="308" y="196" style="text-anchor:middle">2</text>
+      <path class="axis" d="M308 172L308 180"/>
+      <circle class="dot" cx="352" cy="32" r="4.6"/>
+      <text class="label" x="352" y="196" style="text-anchor:middle">3</text>
+      <path class="axis" d="M352 172L352 180"/>
+    </svg>
+    <figcaption>The function \(f(x) = x^2\) with domain \(\mathbb Z\) is continuous at every point, as is any other function on \(\mathbb Z\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="quantifiers">
+  <h2><span class="marker">4.2 &middot; Example</span>Exchange of quantifiers</h2>
+
+  <p>The order of quantifiers is important.</p>
+
+  <div class="problem">
+    <p>Suppose \(f : \mathbb R \to \mathbb R\) has the following property: for every \(p \in \mathbb R\) there is \(\delta &gt; 0\) such that for every \(\epsilon &gt; 0\), \[f(N_\delta(p)) \subset N_\epsilon(f(p))\]What can we say about \(f\)?</p>
+  </div>
+
+  <!-- ADDED: why the sets A and B are open. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>If a set \(W\) is contained in \(N_\epsilon(f(p))\) for every \(\epsilon &gt; 0\), then \[W \subset \bigcap_{\epsilon&gt;0}N_\epsilon(f(p)) = \{f(p)\}\]So, for every \(p\) there is \(\delta &gt; 0\) such that \(f(x) = f(p)\) for all \(x \in N_\delta(p)\). Such a function is called <strong>locally constant</strong>.</p>
+
+  <p><strong>Claim:</strong> \(f\) is constant. Let \[A = \{x : f(x) = f(0)\}\]\[B = \{x : f(x) \ne f(0)\}\]Then \(A \cup B = \mathbb R\) and \(A \cap B = \varnothing\). Both sets are open: if one of them contains \(p\), then it also contains the neighborhood of \(p\) in which \(f(x) = f(p)\). Since \(\mathbb R\) is <a href="mat601-2-4-perfect-sets-connected-sets.html#connected">connected</a>, either \(A\) or \(B\) is empty. But \(0 \in A\), so \(B = \varnothing\). Hence \(f(x) = f(0)\) for all \(x \in \mathbb R\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="neighborhoods">
+  <h2><span class="marker">4.2 &middot; Lemma</span>Neighborhood-based approach</h2>
+
+  <p>The points of \(X \setminus E\) play no role in the continuity of \(f\). So, we may restrict attention to \(E\) as its own metric space. Or just relabel it as \(X\), and work with a function defined on the entire metric space \(X\). For example, if \(f : [a, b] \to \mathbb R\), let \(X = [a, b]\).</p>
+
+  <div class="card">
+    <p class="card-label">Lemma</p>
+    <p>A function \(f : X \to Y\) is continuous at \(p\) if and only if, whenever a set \(B \subset Y\) contains a neighborhood of \(f(p)\), its preimage \(f^{-1}(B)\) contains a neighborhood of \(p\).</p>
+  </div>
+
+  <p>Here \(f^{-1}(B) = \{x \in X : f(x) \in B\}\) is the notation for the <strong>preimage</strong> of \(B\). We do not assume that \(f\) has an inverse.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 160" role="img" aria-label="On the left, the preimage of B contains a neighborhood of p. On the right, the set B contains a neighborhood of f(p)">
+      <path class="box" d="M36 52C43.3 41.7 62.7 36 78 34C93.3 32 114.3 35.3 128 40C141.7 44.7 157.7 52.3 160 62C162.3 71.7 150 87.7 142 98C134 108.3 125.7 119 112 124C98.3 129 73 132.7 60 128C47 123.3 38 108.7 34 96C30 83.3 28.7 62.3 36 52Z"/>
+      <path class="box" d="M286 72C287.3 58.3 307.7 41.7 322 36C336.3 30.3 357 33 372 38C387 43 406.7 55 412 66C417.3 77 412.3 94 404 104C395.7 114 377 123.7 362 126C347 128.3 326.7 127 314 118C301.3 109 284.7 85.7 286 72Z"/>
+      <path class="curve-2" d="M63 82A29 29 0 1 1 121 82A29 29 0 1 1 63 82"/>
+      <circle class="dot" cx="92" cy="82" r="4"/>
+      <text class="label" x="92" y="71" style="text-anchor:middle">p</text>
+      <path class="curve-2" d="M319 82A31 31 0 1 1 381 82A31 31 0 1 1 319 82"/>
+      <circle class="dot" cx="350" cy="82" r="4"/>
+      <text class="label" x="350" y="71" style="text-anchor:middle">f(p)</text>
+      <text class="label" x="92" y="150" style="text-anchor:middle">preimage of B</text>
+      <text class="label" x="350" y="150" style="text-anchor:middle">B</text>
+      <path class="axis" d="M186 82L266 82M258.8 78.5L266 82L258.8 85.5"/>
+      <text class="label" x="226" y="72" style="text-anchor:middle">f</text>
+    </svg>
+    <figcaption>If \(B\) contains a neighborhood of \(f(p)\), then \(f^{-1}(B)\) contains a neighborhood of \(p\).</figcaption>
+  </figure>
+
+  <p>The lemma says that the points near \(p\) go to the same set where \(p\) goes. Formally: if \(f(p)\) is in the <a href="mat601-2-2-part-2-metric-spaces.html#interior">interior</a> of \(B\), then \(p\) is in the interior of \(f^{-1}(B)\).</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Continuous</span><span class="work">Suppose \(f\) is continuous at \(p\). Given \(B\), take \(\epsilon &gt; 0\) such that \(N_\epsilon(f(p)) \subset B\). Then there is \(\delta &gt; 0\) such that \[f(N_\delta(p)) \subset N_\epsilon(f(p)) \subset B\]So, \(N_\delta(p) \subset f^{-1}(B)\).</span></li>
+        <li><span class="step">Converse</span><span class="work">Given \(\epsilon &gt; 0\), let \(B = N_\epsilon(f(p))\). By assumption, there is \(\delta &gt; 0\) such that \(N_\delta(p) \subset f^{-1}(B)\). But this means \(f(N_\delta(p)) \subset N_\epsilon(f(p))\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>This does not work in the forward direction. If \(f(x) = 0\) for all \(x \in \mathbb R\), then \(f(N_\delta(p)) = \{0\}\) does not contain any neighborhood.</p>
+</section>
+
+<section id="open-sets">
+  <h2><span class="marker">4.2 &middot; Theorem</span>Topological characterization of continuity</h2>
+
+  <p>When a function is continuous at every point of its domain, we simply say that it is <strong>continuous</strong>. The above lemma describes the continuity <strong>at a point</strong> in topological terms. The following theorem describes the functions that are continuous on the entire space \(X\).</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>A function \(f : X \to Y\) is continuous on \(X\) if and only if the preimage of every open set in \(Y\) is open in \(X\).</p>
+  </div>
+
+  <!-- CORRECTED: the conclusion of the second part. The class notes end with: So f^{-1}(B) is open. It should be: f is continuous at p. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Continuous</span><span class="work">Suppose \(f\) is continuous, and \(B \subset Y\) is open. For every \(p \in f^{-1}(B)\), the point \(f(p)\) is an interior point of \(B\). By the lemma, \(p\) is an interior point of \(f^{-1}(B)\). So, \(f^{-1}(B)\) is open.</span></li>
+        <li><span class="step">Converse</span><span class="work">For every \(p \in X\) and every \(\epsilon &gt; 0\), let \(B = N_\epsilon(f(p))\), which is an open set. Then \(f^{-1}(B)\) is open, so there is \(\delta &gt; 0\) such that \(N_\delta(p) \subset f^{-1}(B)\). This means \[f(N_\delta(p)) \subset N_\epsilon(f(p))\]so \(f\) is continuous at \(p\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>In short: we can pull back open sets under continuous functions.</p>
+
+  <div class="problem">
+    <p>What does this say about the composition of continuous functions?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The composition of continuous functions is continuous. If \(f : X \to Y\) and \(g : Y \to Z\) are continuous, and \(W \subset Z\) is open, then \(g^{-1}(W)\) is open in \(Y\), and \(f^{-1}(g^{-1}(W))\) is open in \(X\). This is the preimage of \(W\) under \(g \circ f\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 174" role="img" aria-label="Three spaces X, Y, and Z. An open set in Z is pulled back to two open sets in Y, and these are pulled back to four open sets in X">
+      <path class="box" d="M126 78C126 92.6 118.9 111.5 109.6 121.8C100.3 132.2 83.2 140 70 140C56.8 140 39.7 132.2 30.4 121.8C21.1 111.5 14 92.6 14 78C14 63.4 21.1 44.5 30.4 34.2C39.7 23.8 56.8 16 70 16C83.2 16 100.3 23.8 109.6 34.2C118.9 44.5 126 63.4 126 78Z"/>
+      <path class="box" d="M278 78C278 91.2 271.4 108.3 262.8 117.6C254.1 126.9 238.3 134 226 134C213.7 134 197.9 126.9 189.2 117.6C180.6 108.3 174 91.2 174 78C174 64.8 180.6 47.7 189.2 38.4C197.9 29.1 213.7 22 226 22C238.3 22 254.1 29.1 262.8 38.4C271.4 47.7 278 64.8 278 78Z"/>
+      <path class="box" d="M422 78C422 89.8 416.2 105 408.5 113.4C400.9 121.7 386.8 128 376 128C365.2 128 351.1 121.7 343.5 113.4C335.8 105 330 89.8 330 78C330 66.2 335.8 51 343.5 42.6C351.1 34.3 365.2 28 376 28C386.8 28 400.9 34.3 408.5 42.6C416.2 51 422 66.2 422 78Z"/>
+      <path class="curve" d="M394 78C394 81.3 391.7 85.6 388.7 87.9C385.7 90.2 380.2 92 376 92C371.8 92 366.3 90.2 363.3 87.9C360.3 85.6 358 81.3 358 78C358 74.7 360.3 70.4 363.3 68.1C366.3 65.8 371.8 64 376 64C380.2 64 385.7 65.8 388.7 68.1C391.7 70.4 394 74.7 394 78Z"/>
+      <path class="curve" d="M225 58C225 60.6 223.1 63.9 220.6 65.8C218.1 67.6 213.5 69 210 69C206.5 69 201.9 67.6 199.4 65.8C196.9 63.9 195 60.6 195 58C195 55.4 196.9 52.1 199.4 50.2C201.9 48.4 206.5 47 210 47C213.5 47 218.1 48.4 220.6 50.2C223.1 52.1 225 55.4 225 58Z"/>
+      <path class="curve" d="M257 98C257 100.8 254.9 104.5 252 106.5C249.2 108.5 244 110 240 110C236 110 230.8 108.5 228 106.5C225.1 104.5 223 100.8 223 98C223 95.2 225.1 91.5 228 89.5C230.8 87.5 236 86 240 86C244 86 249.2 87.5 252 89.5C254.9 91.5 257 95.2 257 98Z"/>
+      <path class="curve" d="M62 48C62 49.9 60.7 52.3 59.1 53.7C57.4 55 54.4 56 52 56C49.6 56 46.6 55 44.9 53.7C43.3 52.3 42 49.9 42 48C42 46.1 43.3 43.7 44.9 42.3C46.6 41 49.6 40 52 40C54.4 40 57.4 41 59.1 42.3C60.7 43.7 62 46.1 62 48Z"/>
+      <path class="curve" d="M102 56C102 58.4 100.7 61.4 99.1 63.1C97.4 64.7 94.4 66 92 66C89.6 66 86.6 64.7 84.9 63.1C83.3 61.4 82 58.4 82 56C82 53.6 83.3 50.6 84.9 48.9C86.6 47.3 89.6 46 92 46C94.4 46 97.4 47.3 99.1 48.9C100.7 50.6 102 53.6 102 56Z"/>
+      <path class="curve" d="M57 90C57 92.1 55.6 94.9 53.8 96.4C51.9 97.9 48.6 99 46 99C43.4 99 40.1 97.9 38.2 96.4C36.4 94.9 35 92.1 35 90C35 87.9 36.4 85.1 38.2 83.6C40.1 82.1 43.4 81 46 81C48.6 81 51.9 82.1 53.8 83.6C55.6 85.1 57 87.9 57 90Z"/>
+      <path class="curve" d="M99 104C99 106.1 97.4 108.9 95.2 110.4C93 111.9 89.1 113 86 113C82.9 113 79 111.9 76.8 110.4C74.6 108.9 73 106.1 73 104C73 101.9 74.6 99.1 76.8 97.6C79 96.1 82.9 95 86 95C89.1 95 93 96.1 95.2 97.6C97.4 99.1 99 101.9 99 104Z"/>
+      <path class="axis" d="M132 78L168 78M160.8 74.5L168 78L160.8 81.5"/>
+      <path class="axis" d="M284 78L324 78M316.8 74.5L324 78L316.8 81.5"/>
+      <text class="label" x="150" y="66" style="text-anchor:middle">f</text>
+      <text class="label" x="304" y="66" style="text-anchor:middle">g</text>
+      <text class="label" x="70" y="164" style="text-anchor:middle">X</text>
+      <text class="label" x="226" y="164" style="text-anchor:middle">Y</text>
+      <text class="label" x="376" y="164" style="text-anchor:middle">Z</text>
+    </svg>
+    <figcaption>Pulling back an open set twice.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What about the preimages of closed sets?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>We can pull back closed sets, too. If \(C \subset Y\) is closed, then \[f^{-1}(C) = X \setminus f^{-1}(Y \setminus C)\]Here \(Y \setminus C\) is open, so its preimage is open. Hence \(f^{-1}(C)\) is closed.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="lipschitz">
+  <h2><span class="marker">4.2 &middot; Examples</span>Distance function and the Lipschitz property</h2>
+
+  <p>On any metric space \(X\) we can construct a continuous function \(f : X \to \mathbb R\) by fixing a point \(a\) and letting \(f(x) = d(x, a)\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 206" role="img" aria-label="The graph of the distance to a point a of the plane is a cone with the vertex at a">
+      <path class="axis" d="M110 128L414 128M406.8 124.5L414 128L406.8 131.5"/>
+      <path class="axis" d="M110 128L40 192M47.7 189.7L40 192L43 184.6"/>
+      <path class="axis" d="M110 128L110 14M106.5 21.2L110 14L113.5 21.2"/>
+      <path class="curve" d="M250 158L150 38"/>
+      <path class="curve" d="M250 158L350 38"/>
+      <path class="curve" d="M150 38A100 16 0 1 0 350 38A100 16 0 1 0 150 38"/>
+      <path class="helper" d="M183.3 78A66.7 10.5 0 1 0 316.7 78A66.7 10.5 0 1 0 183.3 78"/>
+      <path class="helper" d="M216.7 118A33.3 5.5 0 1 0 283.3 118A33.3 5.5 0 1 0 216.7 118"/>
+      <circle class="dot" cx="250" cy="158" r="4"/>
+      <text class="label" x="262" y="170">a</text>
+      <text class="label" x="420" y="120" style="text-anchor:middle">y</text>
+      <text class="label" x="54" y="198">x</text>
+      <text class="label-soft" x="362" y="46">distance</text>
+      <text class="label-soft" x="362" y="62">from a</text>
+    </svg>
+    <figcaption>When \(X = \mathbb R^2\), the graph of this function is a cone.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Why is this function continuous?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The triangle inequality says \(d(x, a) \le d(x, y) + d(y, a)\), so \(f(x) - f(y) \le d(x, y)\). Interchange \(x\) and \(y\) to get \[|f(x) - f(y)| \le d(x, y)\]for all \(x, y \in X\). So, \(\delta = \epsilon\) works in the definition of continuity.</p>
+
+    </div>
+  </details>
+
+  <p>This can be generalized.</p>
+
+  <div class="card">
+    <p class="card-label">Lipschitz property</p>
+    <p>A function \(f : X \to Y\) has the <strong>Lipschitz property</strong> if there exists a constant \(L\) such that \[d_Y(f(p), f(q)) \le L\,d_X(p, q)\]for all \(p, q \in X\).</p>
+  </div>
+
+  <p>This implies continuity: \(\delta = \epsilon/L\) works (we can always take \(L &gt; 0\)). Not every continuous function has this property. But for those that do, it is a relatively easy way to prove continuity: an inequality without any &ldquo;there exists \(\delta\)&rdquo;.</p>
+
+  <div class="problem">
+    <p>Give an example of a continuous function \(f : \mathbb R \to \mathbb R\) without the Lipschitz property.</p>
+  </div>
+
+  <!-- ADDED: the specific points in the solution. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Consider \(f(x) = e^x\). The Lipschitz property says that the slopes of secant lines \[\frac{f(p) - f(q)}{p - q}\]are bounded by \(L\) in absolute value. But for \(p = n + 1\) and \(q = n\) the slope is \(e^{n+1} - e^n = (e - 1)e^n\), which tends to \(\infty\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 172" role="img" aria-label="The graphs of the exponential function and of the natural logarithm">
+      <path class="axis" d="M16 150L204 150M196.8 146.5L204 150L196.8 153.5"/>
+      <path class="axis" d="M96 166L96 12M92.5 19.2L96 12L99.5 19.2"/>
+      <path class="axis" d="M236 88L428 88M420.8 84.5L428 88L420.8 91.5"/>
+      <path class="axis" d="M252 166L252 12M248.5 19.2L252 12L255.5 19.2"/>
+      <path class="curve" d="M20.4 148.3L25.8 148L31.2 147.7L36.6 147.3L42 146.9L47.4 146.4L52.8 145.8L58.2 145.1L63.6 144.3L69 143.4L74.4 142.3L79.8 141.1L85.2 139.6L90.6 138L96 136L101.4 133.7L106.8 131.1L112.2 128L117.6 124.5L123 120.4L128.4 115.6L133.8 110L139.2 103.5L144.6 96L150 87.3L155.4 77.1L160.8 65.3L166.2 51.6L171.6 35.7L177 17.2"/>
+      <path class="curve" d="M254.4 162.5L255.1 155.4L256.1 147.4L257.4 139.3L259.5 130.4L262.2 121.7L265.6 113.7L270.7 104.7L277.5 96.1L286 88L299.6 78.6L316.6 70L337 62.3L360.8 55.4L388 49.2L418.6 43.5"/>
+      <text class="label" x="138" y="52" style="text-anchor:end">eˣ</text>
+      <text class="label" x="372" y="40" style="text-anchor:middle">ln x</text>
+    </svg>
+    <figcaption>The slopes of secant lines are unbounded for \(e^x\) on \(\mathbb R\), and also for \(\ln x\) on \((0, \infty)\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="remarks">
+  <h2><span class="marker">4.2 &middot; Remarks</span>Additional remarks</h2>
+
+  <p>When \(Y = \mathbb R\) or \(Y = \mathbb C\), we can consider the sum, product, quotient of continuous functions, with expected results. Continuity is preserved by the properties of limits. (At isolated points of \(X\) all functions are continuous, so there is nothing to prove.) For the quotient, we need the denominator to be nonzero.</p>
+
+  <p>A vector-valued function (\(Y = \mathbb R^n\)) is continuous if and only if each of its components is continuous. This is because limits in \(\mathbb R^n\) are <a href="mat601-3-1-convergent-sequences-subsequences.html#coordinates">coordinate-wise</a>.</p>
+
+  <h3>The set of continuity</h3>
+
+  <div class="problem">
+    <p>For which \(p \in \mathbb R\) is <a href="mat601-4-1-limits-of-functions.html#thomae">Thomae&rsquo;s function</a> continuous at \(p\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>We know \(\lim_{x\to p}f(x) = 0\) for all \(p\), but \(f(p) = 0\) only for \(p \in \mathbb R \setminus \mathbb Q\). So, the function is continuous at every irrational number, and discontinuous at every rational number. Its set of continuity is \(\mathbb R \setminus \mathbb Q\).</p>
+
+    </div>
+  </details>
+
+  <p>Fun fact: there is no function on \(\mathbb R\) for which the set of continuity is \(\mathbb Q\).</p>
+
+  <!-- ADDED: the proof of this fact is not in the class notes. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(f\) is continuous at every rational number. We will find an irrational number at which \(f\) is continuous. The idea is to remove rational numbers one by one. Let \(r_1, r_2, \dots\) be a sequence that contains all rational numbers, and let \(I_0 = [0, 1]\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Next interval</span><span class="work">Given \(I_{n-1}\), pick a rational number \(p \ne r_n\) in its interior. Since \(f\) is continuous at \(p\), there is a closed interval \(I_n\) centered at \(p\), so small that it is contained in the interior of \(I_{n-1}\), does not contain \(r_n\), and \[|f(x) - f(y)| &lt; \frac1n \quad \text{for all } x, y \in I_n\]</span></li>
+        <li><span class="step">Common point</span><span class="work">By the <a href="mat601-2-3-part-2-compact-sets.html#intervals">theorem on nested intervals</a>, there is a point \(z\) that belongs to all \(I_n\). It is irrational, since \(z \ne r_n\) for all \(n\).</span></li>
+        <li><span class="step">Continuity</span><span class="work">Given \(\epsilon &gt; 0\), take \(n &gt; \frac1\epsilon\). The point \(z\) is in the interior of \(I_n\), because \(z \in I_{n+1}\). So, there is \(\delta &gt; 0\) such that \(N_\delta(z) \subset I_n\). If \(x \in N_\delta(z)\), then \(|f(x) - f(z)| &lt; \frac1n &lt; \epsilon\). Thus, \(f\) is continuous at \(z\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">4.2 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>We know that the sums and compositions of continuous functions are continuous. In 1957 A. Kolmogorov, building on the work of his student V. Arnold, found a converse of sorts: every continuous function of several variables can be written using only addition and continuous functions of <strong>one</strong> variable. For example, if \(f : [0, 1]^2 \to \mathbb R\) is continuous, then \[f(x, y) = \sum_{k=1}^5g_k\big(u_k(x) + v_k(y)\big)\]with some continuous functions \(g_k, u_k, v_k\) of one variable. This theorem is related to one of D. Hilbert&rsquo;s problems (the 13th).</p>
+
+  <ul>
+    <li>The functions in this formula cannot be very nice. A. Vitushkin proved that even if \(f\) is continuously differentiable, it may be impossible to make all of these functions continuously differentiable. But for some purposes an approximate formula is enough. L. Song, Z. Cheng, J. D. Toscano, and L.-L. Wang found one with twice continuously differentiable functions: <a href="https://arxiv.org/abs/2508.04392">Explicit construction of approximate Kolmogorov superpositions with \(C^2\)-smoothness</a> (2026).</li>
+    <li>In 2024 this theorem became popular among computer scientists, when Z. Liu, M. Tegmark, and others used it as a model for a new kind of neural networks: <a href="https://arxiv.org/abs/2404.19756">KAN: Kolmogorov&ndash;Arnold networks</a>.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 4.2</p>
+</footer>
+
+</div>
+</body>
+</html>

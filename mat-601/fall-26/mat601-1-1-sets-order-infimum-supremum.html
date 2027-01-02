@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 1.1, 1.2 &mdash; Sets, order, infimum, supremum</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Sets, order, infimum, supremum</h1>
+  <p class="standfirst">Sections 1.1 and 1.2. The real line has several structures, and order is one of them. We consider ordered sets in general, and define the supremum and infimum of a subset.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#real-line">The real line</a>
+  <a href="#ordered-sets">Ordered sets</a>
+  <a href="#pairs">Order on pairs</a>
+  <a href="#non-examples">Non-examples</a>
+  <a href="#bounds">Upper and lower bounds</a>
+  <a href="#supremum">Supremum and infimum</a>
+  <a href="#example">Example</a>
+  <a href="#summary">Summary</a>
+  <a href="#recent-results">Recent results</a>
+  <a href="#sample-exam">Sample exam</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="real-line">
+  <h2><span class="marker">1.1 &middot; Introduction</span>Structures of the real line</h2>
+
+  <p>We start with a refresher on real numbers. The real line \(\mathbb R\) has at least five different kinds of structures.</p>
+
+  <div class="card">
+    <p class="card-label">Five structures</p>
+    <ul class="keys">
+      <li><strong>Set:</strong> it consists of elements called real numbers. It has subsets.</li>
+      <li><strong>Arithmetic:</strong> four basic operations with the usual properties, such as \(4/3 = 1.333\ldots\)</li>
+      <li><strong>Order:</strong> a binary relation between numbers, such as \(4.8 &lt; 7.2\) or \(-3 &lt; -2.8\).</li>
+      <li><strong>Distance:</strong> the distance between \(4.8\) and \(7.2\) is \[d(4.8, 7.2) = |4.8 - 7.2| = 2.4\]</li>
+      <li><strong>Length:</strong> some subsets of \(\mathbb R\), such as intervals, have length.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>What is the length of the set \(E = \{x \in \mathbb R : 1 &lt; |x - 5| &lt; 3\}\)?</p>
+  </div>
+
+  <!-- ADDED: the class notes have the picture, but not the number. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The set \(E\) consists of two intervals, \((2, 4)\) and \((6, 8)\). Its length is \(2 + 2 = 4\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 68" role="img" aria-label="Number line with the point 5 marked, and the set E shown as two open intervals: from 2 to 4 and from 6 to 8">
+      <path class="axis" d="M14 34H414M405 28L415 34L405 40"/>
+      <path class="band" d="M75 34H165"/>
+      <circle class="hole" cx="75" cy="34" r="4.6"/>
+      <circle class="hole" cx="165" cy="34" r="4.6"/>
+      <text class="label-key" x="120" y="20" style="text-anchor:middle">E</text>
+      <path class="band" d="M255 34H345"/>
+      <circle class="hole" cx="255" cy="34" r="4.6"/>
+      <circle class="hole" cx="345" cy="34" r="4.6"/>
+      <text class="label-key" x="300" y="20" style="text-anchor:middle">E</text>
+      <circle class="mark" cx="210" cy="34" r="3.6"/>
+      <text class="label" x="75" y="58" style="text-anchor:middle">2</text>
+      <text class="label" x="165" y="58" style="text-anchor:middle">4</text>
+      <text class="label" x="210" y="58" style="text-anchor:middle">5</text>
+      <text class="label" x="255" y="58" style="text-anchor:middle">6</text>
+      <text class="label" x="345" y="58" style="text-anchor:middle">8</text>
+    </svg>
+    <figcaption>The points whose distance from 5 is between 1 and 3.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>To move beyond the real line, one should recognize that these structures can exist independently of one another, and look for them elsewhere. This leads in various directions.</p>
+
+  <ul class="ledger">
+    <li><span class="step">Set</span><span class="work">Set theory</span></li>
+    <li><span class="step">Arithmetic</span><span class="work">Groups, rings, fields: see MAT 631 and 632</span></li>
+    <li><span class="step">Order</span><span class="work">Ordered sets: the topic of this lecture</span></li>
+    <li><span class="step">Distance</span><span class="work">Metric spaces: much of MAT 601</span></li>
+    <li><span class="step">Length</span><span class="work">Measure spaces: see MAT 701</span></li>
+  </ul>
+</section>
+
+<section id="ordered-sets">
+  <h2><span class="marker">1.2 &middot; Definition</span>Ordered sets</h2>
+
+  <div class="card">
+    <p class="card-label">Order</p>
+    <p>An <strong>order</strong> (some will say, <em>total order</em>) on a set \(X\) is a binary relation, denoted \(&lt;\), which satisfies two properties:</p>
+    <ul class="keys">
+      <li><strong>Trichotomy:</strong> for any \(x, y \in X\), exactly one of the following is true: \[x &lt; y, \qquad y &lt; x, \qquad x = y\]</li>
+      <li><strong>Transitivity:</strong> if \(x &lt; y\) and \(y &lt; z\), then \(x &lt; z\).</li>
+    </ul>
+  </div>
+
+  <p>Here \(x = y\) means that \(x\) and \(y\) are the same thing. It is not a special &ldquo;order&rdquo; relation.</p>
+
+  <p>One can write \(\prec\) instead of \(&lt;\) to avoid confusion with the usual inequalities.</p>
+
+  <p>Once we have \(&lt;\), the signs \(&gt;\), \(\le\), \(\ge\) are introduced as convenient elements of notation. Their meaning is based on \(&lt;\). For example, \(x \le y\) means that \(x &lt; y\) or \(x = y\).</p>
+
+  <p>The sets \(\mathbb N = \{1, 2, \dots\}\), \(\mathbb Z\), and \(\mathbb Q\) are ordered sets with the usual meaning of \(&lt;\). So is \(\mathbb R\), but technically we have not introduced it yet.</p>
+</section>
+
+<section id="pairs">
+  <h2><span class="marker">1.2 &middot; Examples</span>How to order pairs of integers</h2>
+
+  <p>Consider the set of pairs \(\mathbb N^2 = \{(m, n) : m, n \in \mathbb N\}\).</p>
+
+  <div class="problem">
+    <p>What would be an order on \(\mathbb N^2\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>There are many. Here are four ways to define \((m, n) &lt; (p, q)\).</p>
+
+      <ul class="keys">
+        <li><strong>(a)</strong> \(m &lt; p\), or (\(m = p\) and \(n &lt; q\)). This is the <strong>dictionary order</strong>, also called lexicographic.</li>
+        <li><strong>(b)</strong> \(n &lt; q\), or (\(n = q\) and \(m &lt; p\)).</li>
+        <li><strong>(c)</strong> \(m^2 + n^2 &lt; p^2 + q^2\), or (\(m^2 + n^2 = p^2 + q^2\) and \(m &lt; p\)).</li>
+        <li><strong>(d)</strong> \(m + n &lt; p + q\), or (\(m + n = p + q\) and \(m &lt; p\)).</li>
+      </ul>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>In each of these orders, does every pair \((m, n)\) have an <strong>immediate successor</strong>? For example, what comes right after \((3, 7)\)?</p>
+  </div>
+
+  <!-- ADDED: the explanation for (c). The class notes consider only (a), (b), (d) here. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes, in all four.</p>
+
+      <ul class="keys">
+        <li><strong>(a)</strong> The next pair is \((m, n + 1)\). After \((3, 7)\) comes \((3, 8)\).</li>
+        <li><strong>(b)</strong> The next pair is \((m + 1, n)\). After \((3, 7)\) comes \((4, 7)\).</li>
+        <li><strong>(c)</strong> There is no simple formula. But only finitely many pairs precede any given pair, so there is a smallest one among the pairs greater than \((m, n)\). After \((3, 7)\) comes \((7, 3)\).</li>
+        <li><strong>(d)</strong> The next pair is \((m + 1, n - 1)\) if \(n &gt; 1\), and \((1, m + n)\) if \(n = 1\). After \((3, 7)\) comes \((4, 6)\).</li>
+      </ul>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Does every pair except \((1, 1)\) have an <strong>immediate predecessor</strong>?</p>
+  </div>
+
+  <!-- ADDED: the remark about (b), and the reason why (c) and (d) work. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p><strong>The dictionary order fails:</strong> \((2, 1)\) has no immediate predecessor. Indeed, \[(1, 1) &lt; (1, 2) &lt; (1, 3) &lt; \cdots\]are infinitely many pairs, all of them less than \((2, 1)\), and there is no last one. Order (b) fails in the same way, at the pair \((1, 2)\).</p>
+
+  <p><strong>Orders (c) and (d) work,</strong> because only finitely many pairs precede any given pair. Listing all pairs in this order, we get a <strong>bijection between \(\mathbb N\) and \(\mathbb N \times \mathbb N\)</strong>.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 282" role="img" aria-label="Pairs of positive integers m and n shown as circles with numbers from 1 to 15. The numbers follow the diagonals on which m plus n is constant. Each diagonal is traced by arrows from its upper left end to its lower right end: 1, then 2 and 3, then 4, 5, 6, and so on">
+      <path class="axis" d="M118 14V254H374"/>
+      <path class="curve" d="M159.3 189.3L183.3 213.3M176.3 213.3H183.3V206.3"/>
+      <path class="curve" d="M159.3 141.3L183.3 165.3M176.3 165.3H183.3V158.3"/>
+      <path class="curve" d="M207.3 189.3L231.3 213.3M224.3 213.3H231.3V206.3"/>
+      <path class="curve" d="M159.3 93.3L183.3 117.3M176.3 117.3H183.3V110.3"/>
+      <path class="curve" d="M207.3 141.3L231.3 165.3M224.3 165.3H231.3V158.3"/>
+      <path class="curve" d="M255.3 189.3L279.3 213.3M272.3 213.3H279.3V206.3"/>
+      <path class="curve" d="M159.3 45.3L183.3 69.3M176.3 69.3H183.3V62.3"/>
+      <path class="curve" d="M207.3 93.3L231.3 117.3M224.3 117.3H231.3V110.3"/>
+      <path class="curve" d="M255.3 141.3L279.3 165.3M272.3 165.3H279.3V158.3"/>
+      <path class="curve" d="M303.3 189.3L327.3 213.3M320.3 213.3H327.3V206.3"/>
+      <circle class="box" cx="148" cy="226" r="12"/>
+      <text class="node" x="148" y="230" style="text-anchor:middle">1</text>
+      <circle class="box" cx="148" cy="178" r="12"/>
+      <text class="node" x="148" y="182" style="text-anchor:middle">2</text>
+      <circle class="box" cx="196" cy="226" r="12"/>
+      <text class="node" x="196" y="230" style="text-anchor:middle">3</text>
+      <circle class="box" cx="148" cy="130" r="12"/>
+      <text class="node" x="148" y="134" style="text-anchor:middle">4</text>
+      <circle class="box" cx="196" cy="178" r="12"/>
+      <text class="node" x="196" y="182" style="text-anchor:middle">5</text>
+      <circle class="box" cx="244" cy="226" r="12"/>
+      <text class="node" x="244" y="230" style="text-anchor:middle">6</text>
+      <circle class="box" cx="148" cy="82" r="12"/>
+      <text class="node" x="148" y="86" style="text-anchor:middle">7</text>
+      <circle class="box" cx="196" cy="130" r="12"/>
+      <text class="node" x="196" y="134" style="text-anchor:middle">8</text>
+      <circle class="box" cx="244" cy="178" r="12"/>
+      <text class="node" x="244" y="182" style="text-anchor:middle">9</text>
+      <circle class="box" cx="292" cy="226" r="12"/>
+      <text class="node" x="292" y="230" style="text-anchor:middle">10</text>
+      <circle class="box" cx="148" cy="34" r="12"/>
+      <text class="node" x="148" y="38" style="text-anchor:middle">11</text>
+      <circle class="box" cx="196" cy="82" r="12"/>
+      <text class="node" x="196" y="86" style="text-anchor:middle">12</text>
+      <circle class="box" cx="244" cy="130" r="12"/>
+      <text class="node" x="244" y="134" style="text-anchor:middle">13</text>
+      <circle class="box" cx="292" cy="178" r="12"/>
+      <text class="node" x="292" y="182" style="text-anchor:middle">14</text>
+      <circle class="box" cx="340" cy="226" r="12"/>
+      <text class="node" x="340" y="230" style="text-anchor:middle">15</text>
+      <text class="label-soft" x="148" y="272" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="106" y="230" style="text-anchor:end">1</text>
+      <text class="label-soft" x="196" y="272" style="text-anchor:middle">2</text>
+      <text class="label-soft" x="106" y="182" style="text-anchor:end">2</text>
+      <text class="label-soft" x="244" y="272" style="text-anchor:middle">3</text>
+      <text class="label-soft" x="106" y="134" style="text-anchor:end">3</text>
+      <text class="label-soft" x="292" y="272" style="text-anchor:middle">4</text>
+      <text class="label-soft" x="106" y="86" style="text-anchor:end">4</text>
+      <text class="label-soft" x="340" y="272" style="text-anchor:middle">5</text>
+      <text class="label-soft" x="106" y="38" style="text-anchor:end">5</text>
+      <text class="label" x="384" y="258">m</text>
+      <text class="label" x="100" y="16" style="text-anchor:end">n</text>
+    </svg>
+    <figcaption>Order (d). On each diagonal the sum \(m + n\) is constant. We go down one diagonal, then start at the top of the next one.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <!-- Left without a solution, as in the class notes. -->
+  <div class="problem">
+    <p><strong>Challenge:</strong> define a similar order on the set of <strong>triples</strong> of positive integers.</p>
+  </div>
+</section>
+
+<section id="non-examples">
+  <h2><span class="marker">1.2 &middot; Non-examples</span>Relations that are not orders</h2>
+
+  <div class="problem">
+    <p>Why are these relations not orders?</p>
+    <ol>
+      <li>\(\mathbb N^2\) with the relation \((m, n) &lt; (p, q)\) if \(m + n &lt; p + q\).</li>
+      <li>The set of positive integers ordered by divisibility.</li>
+      <li>The set of all triangles ordered by area: \(T_1 &lt; T_2\) if the area of \(T_1\) is less than the area of \(T_2\).</li>
+    </ol>
+  </div>
+
+  <!-- ADDED: the class notes list these non-examples without the reasons. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>All three relations are transitive, but trichotomy fails.</p>
+
+      <ol>
+        <li>None of \((1, 2) &lt; (2, 1)\), \((2, 1) &lt; (1, 2)\), \((1, 2) = (2, 1)\) is true.</li>
+        <li>Neither of the numbers \(2\) and \(3\) divides the other, and they are not equal.</li>
+        <li>Two different triangles can have the same area.</li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="bounds">
+  <h2><span class="marker">1.2 &middot; Definition</span>Upper and lower bounds</h2>
+
+  <div class="card">
+    <p class="card-label">Bounds</p>
+    <p>Let \(X\) be an ordered set and \(A\) its subset. An element \(x \in X\) is</p>
+    <ul class="keys">
+      <li>an <strong>upper bound</strong> for \(A\) if \(x \ge a\) for all \(a \in A\);</li>
+      <li>a <strong>lower bound</strong> for \(A\) if \(x \le a\) for all \(a \in A\).</li>
+    </ul>
+    <p>A set is called <strong>bounded above</strong> if it has an upper bound, and <strong>bounded below</strong> if it has a lower bound. If it has both, then it is a <strong>bounded</strong> set.</p>
+  </div>
+
+  <p>Some sets have many upper or lower bounds, some have none.</p>
+
+  <div class="problem">
+    <p>Let \(X\) be the hyperbola \(\{(x, y) : xy = 1\}\), with its points ordered by their \(x\)-coordinate. Which of its two branches have upper bounds or lower bounds?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <!-- ADDED: the first sentence. -->
+  <p>This is an order on \(X\), since different points of the hyperbola have different \(x\)-coordinates.</p>
+
+      <ul class="keys">
+        <li><strong>The positive branch</strong> has no upper bound. It has lower bounds, such as \((-1, -1)\).</li>
+        <li><strong>The negative branch</strong> has upper bounds, such as \((1, 1)\), \((3, 1/3)\), \((0.1, 10)\). It has no lower bound.</li>
+      </ul>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 292" role="img" aria-label="The hyperbola xy = 1. The points (1, 1) and (3, 1/3) are marked on its positive branch, and the point (negative 1, negative 1) is marked on its negative branch">
+      <path class="axis" d="M18 146H422M220 8V284"/>
+      <path class="curve" d="M233 10.5L233.9 19.3L234.9 27.5L235.9 35.2L237 42.4L238.2 49.2L239.5 55.4L240.8 61.3L242.3 66.8L243.8 72L245.5 76.8L247.3 81.3L249.1 85.5L251.2 89.4L253.3 93.1L255.7 96.5L258.1 99.7L260.8 102.7L263.6 105.6L266.6 108.2L269.9 110.6L273.3 112.9L277.1 115.1L281 117.1L285.3 119L289.8 120.7L294.6 122.4L299.8 123.9L305.4 125.3L311.3 126.7L317.6 127.9L324.4 129.1L331.7 130.2L339.4 131.2L347.7 132.2L356.6 133.1L366.1 133.9L376.2 134.7L387.1 135.4L398.7 136.1L411.1 136.8"/>
+      <path class="curve" d="M207 281.5L206.1 272.7L205.1 264.5L204.1 256.8L203 249.6L201.8 242.8L200.5 236.6L199.2 230.7L197.7 225.2L196.2 220L194.5 215.2L192.7 210.7L190.9 206.5L188.8 202.6L186.7 198.9L184.3 195.5L181.9 192.3L179.2 189.3L176.4 186.4L173.4 183.8L170.1 181.4L166.7 179.1L162.9 176.9L159 174.9L154.7 173L150.2 171.3L145.4 169.6L140.2 168.1L134.6 166.7L128.7 165.3L122.4 164.1L115.6 162.9L108.3 161.8L100.6 160.8L92.3 159.8L83.4 158.9L73.9 158.1L63.8 157.3L52.9 156.6L41.3 155.9L28.9 155.2"/>
+      <circle class="dot" cx="262" cy="104" r="4.2"/>
+      <circle class="dot" cx="346" cy="132" r="4.2"/>
+      <circle class="dot" cx="178" cy="188" r="4.2"/>
+      <text class="label-key" x="271" y="98">(1, 1)</text>
+      <text class="label-key" x="346" y="121" style="text-anchor:middle">(3, 1/3)</text>
+      <text class="label-key" x="169" y="204" style="text-anchor:end">(−1, −1)</text>
+      <text class="label-soft" x="252" y="34">positive branch</text>
+      <text class="label-soft" x="188" y="268" style="text-anchor:end">negative branch</text>
+    </svg>
+    <figcaption>In this ordered set, \(&lt;\) means &ldquo;to the left of&rdquo;. Every point of the negative branch is less than every point of the positive branch.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>The set \(\mathbb N = \{1, 2, \dots\}\) has no upper bound among real numbers. This is the <strong>Archimedean property</strong> of integers: one can find an integer greater than any given real number. We will discuss <a href="mat601-1-3-field-of-real-numbers.html#real-field">real numbers</a> later.</p>
+</section>
+
+<section id="supremum">
+  <h2><span class="marker">1.2 &middot; Definition</span>Supremum and infimum</h2>
+
+  <div class="card">
+    <p class="card-label">Supremum</p>
+    <p>An element \(s \in X\) is the <strong>supremum</strong> of \(A\), denoted \(s = \sup A\), if:</p>
+    <ol>
+      <li>\(s\) is an upper bound for \(A\).</li>
+      <li>There is no smaller upper bound for \(A\). That is, if \(c &lt; s\), then \(c\) is <strong>not</strong> an upper bound for \(A\).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Infimum</p>
+    <p>An element \(t \in X\) is the <strong>infimum</strong> of \(A\), denoted \(t = \inf A\), if:</p>
+    <ol>
+      <li>\(t\) is a lower bound for \(A\).</li>
+      <li>There is no greater lower bound for \(A\). That is, if \(c &gt; t\), then \(c\) is <strong>not</strong> a lower bound for \(A\).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>If \(\sup A\) exists, then it is unique.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(s\) is a supremum of \(A\), and \(s^{\prime}\) is another one. By trichotomy, \(s &lt; s^{\prime}\) or \(s^{\prime} &lt; s\). In either case, the smaller of the two is an upper bound for \(A\), which contradicts part 2 of the definition for the greater one.</p>
+
+    </div>
+  </details>
+
+  <h3>Examples</h3>
+
+  <p>Each of the intervals \((3, 7)\) and \([4, 7]\) has supremum \(7\). One contains its supremum, the other does not.</p>
+
+  <div class="problem">
+    <p>Why is \(7\) the supremum of \((3, 7)\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>It is an upper bound. And if \(c &lt; 7\), then there is \(x \in (3, 7)\) such that \(x &gt; c\), so \(c\) is not an upper bound.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 68" role="img" aria-label="Number line with the open interval from 3 to 7. A point c is inside the interval, and another point x is between c and 7">
+      <path class="axis" d="M20 34H410"/>
+      <path class="band" d="M100 34H340"/>
+      <circle class="hole" cx="100" cy="34" r="4.6"/>
+      <circle class="hole" cx="340" cy="34" r="4.6"/>
+      <circle class="mark" cx="256" cy="34" r="4"/>
+      <circle class="mark" cx="304" cy="34" r="4"/>
+      <text class="label" x="100" y="58" style="text-anchor:middle">3</text>
+      <text class="label" x="340" y="58" style="text-anchor:middle">7</text>
+      <text class="label" x="256" y="58" style="text-anchor:middle">c</text>
+      <text class="label" x="304" y="58" style="text-anchor:middle">x</text>
+    </svg>
+    <figcaption>However close \(c\) is to 7, there is still room for \(x\) between them.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>When \(\sup A\) happens to be contained in \(A\), as for the interval \([4, 7]\), the second part of the definition becomes trivial. Indeed, if \(s = \sup A \in A\), then every \(c &lt; s\) fails to be an upper bound, because \(s\) itself is an element of \(A\) greater than \(c\).</p>
+
+  <div class="problem">
+    <p>Show that the negative branch of the hyperbola is bounded above, but has no supremum.</p>
+  </div>
+
+  <!-- ADDED: the class notes state this fact without the proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Upper bounds</span><span class="work">A point of the negative branch is not an upper bound, since there are other points of this branch to the right of it. So, the upper bounds are exactly the points of the positive branch.</span></li>
+        <li><span class="step">No smallest one</span><span class="work">Let \((c, 1/c)\) be an upper bound, \(c &gt; 0\). Then \((c/2, 2/c)\) is a smaller upper bound.</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="example">
+  <h2><span class="marker">1.2 &middot; Example</span>Finding the supremum and infimum</h2>
+
+  <div class="problem">
+    <p>Find the supremum and infimum of the set \[A = \left\{\frac{2n + 5}{n} : n \in \mathbb N\right\}\]considered as a subset of the ordered set \(\mathbb Q\) (all rational numbers).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Rewrite</span><span class="work">\[A = \left\{2 + \frac5n : n \in \mathbb N\right\}\]</span></li>
+        <li><span class="step">Supremum</span><span class="work">\(\sup A = 7\). This is an upper bound because \(\frac5n \le 5\). There is no smaller upper bound because \(7 \in A\), the easy case.</span></li>
+        <li><span class="step">Infimum</span><span class="work">\(\inf A = 2\). This is a lower bound because \(\frac5n &gt; 0\). To show there is no greater lower bound, we need to prove that for every \(c &gt; 2\) there is \(n\) such that \[2 + \frac5n &lt; c\]</span></li>
+        <!-- ADDED: the reference to the Archimedean property. -->
+        <li><span class="step">Why is that?</span><span class="work">Take \(n &gt; \dfrac{5}{c - 2}\), which is a positive number. Such \(n\) exists by the Archimedean property. Then \[n(c - 2) &gt; 5\]\[c - 2 &gt; \frac5n\]\[c &gt; 2 + \frac5n\]</span></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<section id="summary">
+  <h2><span class="marker">1.2 &middot; Summary</span>Does the supremum exist?</h2>
+
+  <ul>
+    <li>If an upper bound for a set is contained in that set, it is the supremum.</li>
+    <li>In general, the supremum does not have to be contained in the set. This makes the proofs more complicated, as we saw above.</li>
+    <li>The same is true for lower bounds and infimum.</li>
+  </ul>
+
+  <p>In general, neither supremum nor infimum is guaranteed to exist. There are two possible reasons for the supremum to fail to exist, and the hyperbola \(xy = 1\), ordered by the \(x\)-coordinate, helps visualize both.</p>
+
+  <div class="card">
+    <p class="card-label">Why there may be no supremum</p>
+    <ul class="keys">
+      <li><strong>The set has no upper bound.</strong> Example: the positive branch.</li>
+      <li><strong>The set has upper bounds, but there is no smallest one:</strong> no matter what upper bound we take, there is a smaller one. Example: the negative branch.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Consider \(\mathbb N \times \mathbb N\) with the dictionary order (a). Is there a set that is bounded above, but has no supremum?</p>
+  </div>
+
+  <!-- ADDED: the class notes have this question without the answer. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. Suppose \(A\) is bounded above, and let \(B\) be the set of all its upper bounds. Since \(B\) is nonempty, it has a smallest element: among the elements of \(B\), consider those with the smallest first coordinate, and from them choose the one with the smallest second coordinate. This is the smallest upper bound for \(A\), that is, \(\sup A\).</p>
+
+  <p>For example, the set \(\{(1, n) : n \in \mathbb N\}\) has supremum \((2, 1)\), which is not contained in the set.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">1.2 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <ul>
+    <li>Order (d) numbers the pairs by a polynomial: the pair \((m, n)\) gets the number \[\frac{(m + n - 1)(m + n - 2)}{2} + m\]Fueter and P&oacute;lya proved in 1923 that this polynomial and the one with \(m\) and \(n\) switched are the only quadratic polynomials that give a bijection from \(\mathbb N \times \mathbb N\) to \(\mathbb N\). They conjectured that there are no others, of any degree. For an elementary proof of the theorem see <a href="https://arxiv.org/abs/1512.08261">M. Nathanson, Cantor polynomials and the Fueter&ndash;P&oacute;lya theorem</a> (American Mathematical Monthly, 2016).</li>
+    <li>What about rational numbers? Is there a polynomial with rational coefficients that gives a bijection from \(\mathbb Q \times \mathbb Q\) to \(\mathbb Q\)? The answer is no if one assumes the Bombieri&ndash;Lang conjecture from number theory: see <a href="https://arxiv.org/abs/2101.01090">G. Bresciani, A higher dimensional Hilbert irreducibility theorem</a> (American Journal of Mathematics, 2025). Under the same assumption, there is an injective polynomial: see <a href="https://arxiv.org/abs/0902.3961">B. Poonen, Multivariable polynomial injections on rational numbers</a> (Acta Arithmetica, 2010).</li>
+  </ul>
+</section>
+
+<section id="sample-exam">
+  <h2><span class="marker">A look ahead</span>Sample preliminary exam</h2>
+
+  <p>The main topics of MAT 601 are metric spaces, the real line, continuity, derivatives, infinite sequences and series. Here is the preliminary exam from August 2021.</p>
+
+  <!-- From the class notes, where it comes first. No solutions on purpose. -->
+  <ol>
+    <li>Let \((X, d)\) be a metric space. Prove that for any nonempty subset \(A \subset X\), the set \(G = \{x \in X : \exists\, a \in A\) such that \(1 &lt; d(x, a) &lt; 2\}\) is open.</li>
+    <li>Suppose that \(G\) is a nonempty bounded open subset of \(\mathbb R\). Prove that \(\sup(G \cap \mathbb Q) = \sup G\), where \(\mathbb Q\) is the set of all rational numbers.</li>
+    <li>Suppose that \(f\colon \mathbb R \to \mathbb R\) is a continuous function such that \(|f|\) is uniformly continuous on \(\mathbb R\). Prove that \(f\) is uniformly continuous on \(\mathbb R\).</li>
+    <li>Suppose that \(f\colon \mathbb R \to (0, \infty)\) has derivatives of all orders and satisfies \(f^{\prime\prime}(x) \ge 1\) for all \(x \in \mathbb R\). Prove that the series \(\sum_{k=1}^\infty 1/f(k)\) converges.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Sections 1.1, 1.2</p>
+</footer>
+
+</div>
+</body>
+</html>

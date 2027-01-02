@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 5.6 &mdash; Taylor&rsquo;s theorem</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Taylor&rsquo;s theorem</h1>
+  <p class="standfirst">Section 5.6. Approximation of functions by polynomials.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#taylor-polynomials">Taylor polynomials</a>
+  <a href="#taylor-series">Taylor series</a>
+  <a href="#peano">Peano&rsquo;s form</a>
+  <a href="#lagrange">Lagrange&rsquo;s form</a>
+  <a href="#applications">Using the theorem</a>
+  <a href="#uniqueness">Approximation</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="taylor-polynomials">
+  <h2><span class="marker">5.6 &middot; Definition</span>Taylor polynomials</h2>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>The <strong>Taylor polynomials</strong> of a function \(f\) at a point \(a\) (the &ldquo;base point&rdquo;) are \[T_n(x) = \sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x - a)^k\]The polynomial \(T_n\) is defined provided that \(f^{(n)}(a)\) exists.</p>
+  </div>
+
+  <p>Note that \(T_n^{(k)}(a) = f^{(k)}(a)\) for \(k = 0, \dots, n\). Here \(T_0\) is a constant, and the graph of \(T_1\) is the tangent line. So, \(T_2\) could be called &ldquo;tangent parabola&rdquo;, and so on.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 194" role="img" aria-label="The graph of f, its tangent line at a, and the parabola which approximates f near a">
+      <path class="axis" d="M24 168L424 168M416.8 164.5L424 168L416.8 171.5"/>
+      <path class="curve-2" d="M154.8 101L264 35.3"/>
+      <path class="band" d="M144.4 121.5L149.3 116.4L154.3 111.4L159.2 106.7L164.2 102.1L169.1 97.6L174 93.4L179 89.3L183.9 85.4L188.9 81.7L193.8 78.2L198.7 74.8L203.7 71.7L208.6 68.7L213.6 65.8L218.5 63.2L223.4 60.7L228.4 58.5L233.3 56.4L238.3 54.4L243.2 52.7L248.1 51.1L253.1 49.7L258 48.5L263 47.5L267.9 46.6L272.8 46L277.8 45.5L282.7 45.2L287.7 45L292.6 45.1L297.5 45.3L302.5 45.7L307.4 46.3L312.4 47L317.3 48L322.2 49.1L327.2 50.4L332.1 51.8L337.1 53.5L342 55.3"/>
+      <path class="curve" d="M56 138.8L60 138.4L63.9 138L67.9 137.6L71.9 137L75.9 136.5L79.8 135.9L83.8 135.2L87.8 134.4L91.8 133.6L95.7 132.7L99.7 131.7L103.7 130.6L107.6 129.4L111.6 128.1L115.6 126.6L119.6 125.1L123.5 123.4L127.5 121.6L131.5 119.7L135.5 117.6L139.4 115.5L143.4 113.2L147.4 110.7L151.4 108.2L155.3 105.6L159.3 102.9L163.3 100.1L167.2 97.2L171.2 94.4L175.2 91.4L179.2 88.5L183.1 85.7L187.1 82.8L191.1 80L195.1 77.3L199 74.6L203 72.1L207 69.6L210.9 67.3L214.9 65.1L218.9 63L222.9 61.1L226.8 59.3L230.8 57.6L234.8 56L238.8 54.5L242.7 53.2L246.7 52L250.7 50.8L254.7 49.8L258.6 48.9L262.6 48L266.6 47.3L270.5 46.6L274.5 45.9L278.5 45.4L282.5 44.8L286.4 44.4L290.4 44L294.4 43.6L298.4 43.3L302.3 43L306.3 42.7L310.3 42.4L314.2 42.2L318.2 42L322.2 41.9L326.2 41.7L330.1 41.6L334.1 41.4L338.1 41.3L342.1 41.2L346 41.1L350 41.1L354 41L358 40.9L361.9 40.9L365.9 40.8L369.9 40.8L373.8 40.7L377.8 40.7L381.8 40.7L385.8 40.6L389.7 40.6L393.7 40.6L397.7 40.6L401.7 40.5L405.6 40.5L409.6 40.5"/>
+      <path class="helper" d="M206.8 168L206.8 69.7"/>
+      <circle class="dot" cx="206.8" cy="69.7" r="4.6"/>
+      <text class="label" x="206.8" y="187" style="text-anchor:middle">a</text>
+      <text class="label" x="272" y="39.3">T₁</text>
+      <text class="label-key" x="350" y="59.3">T₂</text>
+      <text class="label" x="398" y="28.6" style="text-anchor:middle">f</text>
+    </svg>
+    <figcaption>The graphs of \(f\), \(T_1\), and \(T_2\).</figcaption>
+  </figure>
+
+  <p>In general, the degree of \(T_n\) may be less than \(n\), but it is often called &ldquo;degree \(n\) Taylor polynomial&rdquo; anyway.</p>
+
+  <div class="problem">
+    <p>For \(f(x) = \sqrt{1 + x}\), find \(T_2\) and \(T_3\) with \(a = 0\).</p>
+  </div>
+
+  <!-- CORRECTED: the class notes have f double prime(0) = -3/4 and hence -3/8 x^2 in T_2. The correct value is (1/2)(-1/2) = -1/4, which gives -1/8 x^2. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The derivatives are \[f^\prime(x) = \tfrac12(1 + x)^{-1/2}\]\[f^{\prime\prime}(x) = \tfrac12 \cdot \left(-\tfrac12\right)(1 + x)^{-3/2}\]\[f^{\prime\prime\prime}(x) = \tfrac12 \cdot \left(-\tfrac12\right) \cdot \left(-\tfrac32\right)(1 + x)^{-5/2}\]The coefficients are <a href="mat601-5-5-higher-order-derivatives.html#examples">falling factorials</a> of \(\frac12\). So, \(f^\prime(0) = \frac12\), \(f^{\prime\prime}(0) = -\frac14\), \(f^{\prime\prime\prime}(0) = \frac38\). Therefore, \[T_2(x) = 1 + \frac12x - \frac14 \cdot \frac{x^2}2\]\[= 1 + \frac x2 - \frac{x^2}8\]\[T_3(x) = T_2(x) + \frac38 \cdot \frac{x^3}6\]\[= 1 + \frac x2 - \frac{x^2}8 + \frac{x^3}{16}\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>For \(f(x) = \cos x\), find \(T_4\) with \(a = 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The functions \(f, f^\prime, f^{\prime\prime}, f^{\prime\prime\prime}, f^{(4)}\) are \[\cos x,\ -\sin x,\ -\cos x,\ \sin x,\ \cos x\]Their values at \(0\) are \(1, 0, -1, 0, 1\). So, \[T_4(x) = 1 - \frac{x^2}2 + \frac{x^4}{24}\]</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="taylor-series">
+  <h2><span class="marker">5.6 &middot; Examples</span>Taylor series may fail to represent the function</h2>
+
+  <p>In general it is not true that \(f(x) = \lim_{n\to\infty}T_n(x)\), even near \(a\).</p>
+
+  <div class="problem">
+    <p>Recall the <a href="mat601-5-5-higher-order-derivatives.html#flat-function">half-constant function</a> \[f(x) = \begin{cases}e^{-1/x}, &amp; x &gt; 0\\ 0, &amp; x \le 0\end{cases}\]What are its Taylor polynomials with the base point \(0\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Since \(f^{(n)}(0) = 0\) for all \(n\), we have \(T_n(x) = 0\) for all \(n\) and all \(x\). So, \(T_n(x) \not\to f(x)\) when \(x &gt; 0\).</p>
+
+    </div>
+  </details>
+
+  <p>It is also possible for the <strong>Taylor series</strong> \[\sum_{k=0}^\infty\frac{f^{(k)}(a)}{k!}(x - a)^k\]to diverge for all \(x \ne a\).</p>
+
+  <!-- ADDED: the name of this theorem. -->
+  <p>Fun fact (Borel&rsquo;s theorem): for every sequence of real numbers \(\{c_k\}\) there exists an infinitely differentiable function \(f\) with \(f^{(k)}(0) = c_k\) for all \(k = 0, 1, 2, \dots\)</p>
+
+  <div class="problem">
+    <p>Use this fact to show that there is an infinitely differentiable function for which the Taylor series with the base point \(0\) diverges for all \(x \ne 0\).</p>
+  </div>
+
+  <!-- ADDED: the reason for divergence. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Let \(f^{(k)}(0) = (k!)^2\). The Taylor series is \[\sum_{k=0}^\infty\frac{f^{(k)}(0)}{k!}x^k = \sum_{k=0}^\infty k!\,x^k\]It diverges for all \(x \ne 0\) by the <a href="mat601-3-9-root-ratio-tests-power-series.html#ratio-test">Ratio Test</a>: the ratio \(\frac{(k + 1)!\,|x|^{k+1}}{k!\,|x|^k} = (k + 1)|x|\) tends to \(\infty\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="peano">
+  <h2><span class="marker">5.6 &middot; Theorem</span>Peano&rsquo;s form of Taylor&rsquo;s theorem</h2>
+
+  <div class="card">
+    <p class="card-label">Taylor&rsquo;s theorem, Peano&rsquo;s form</p>
+    <p>Let \(n \ge 1\). If \(f^{(n)}(a)\) exists, then \[\lim_{x\to a}\frac{f(x) - T_n(x)}{(x - a)^n} = 0\]</p>
+  </div>
+
+  <p>Some people like the notation \[f(x) = T_n(x) + o((x - a)^n)\]as \(x \to a\). The case \(n = 1\) is the familiar <a href="mat601-5-1-derivative.html#linear-approximation">linear approximation</a> \[f(x) = f(a) + f^\prime(a)(x - a) + o(x - a)\]</p>
+
+  <!-- ADDED: why L'Hospital's rule applies. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>By induction on \(n\). The base case \(n = 1\) amounts to \[\lim_{x\to a}\frac{f(x) - f(a) - f^\prime(a)(x - a)}{x - a} = 0\]which is true by the definition of derivative.</p>
+
+  <p>Let \(n \ge 2\), and suppose the theorem is true for \(n - 1\). Since \(f^{(n)}(a)\) exists, \(f^\prime\) exists in a neighborhood of \(a\), and we can use <a href="mat601-5-4-lhospital-rule.html">L&rsquo;Hospital&rsquo;s rule</a>. The derivative of \(T_n\) is \[\sum_{k=1}^n\frac{f^{(k)}(a)}{(k - 1)!}(x - a)^{k-1}\]\[= \sum_{j=0}^{n-1}\frac{f^{(j+1)}(a)}{j!}(x - a)^j\]This is the Taylor polynomial of order \(n - 1\) for the function \(f^\prime\). Denote it by \(\widehat T_{n-1}\).</p>
+
+  <p>So, the ratio of derivatives is \[\frac{f^\prime(x) - \widehat T_{n-1}(x)}{n(x - a)^{n-1}}\]which tends to \(0\) by the inductive hypothesis, applied to \(f^\prime\). By L&rsquo;Hospital&rsquo;s rule, \(\frac{f(x) - T_n(x)}{(x - a)^n}\) tends to \(0\) as well.</p>
+
+    </div>
+  </details>
+
+  <p>Peano&rsquo;s form is best for computing limits.</p>
+
+  <div class="problem">
+    <p>Find \(\displaystyle\lim_{x\to0}\frac{e^{x^2} + 2\cos x - 3}{\sin(x^4)}\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>We have \[e^x = 1 + x + \frac{x^2}2 + o(x^2)\]Substitute \(x^2\) for \(x\): \[e^{x^2} = 1 + x^2 + \frac{x^4}2 + o(x^4)\]Also, \[\cos x = 1 - \frac{x^2}2 + \frac{x^4}{24} + o(x^4)\]Since \(\sin x = x + o(x)\), \[\sin(x^4) = x^4 + o(x^4)\]</p>
+
+  <p>The numerator is \[\left(1 + x^2 + \frac{x^4}2\right)\]\[+ \left(2 - x^2 + \frac{x^4}{12}\right) - 3 + o(x^4)\]\[= \frac7{12}x^4 + o(x^4)\]So, the limit is \[\lim_{x\to0}\frac{\frac7{12} + \frac{o(x^4)}{x^4}}{1 + \frac{o(x^4)}{x^4}} = \frac7{12}\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What would happen if we used L&rsquo;Hospital&rsquo;s rule here?</p>
+  </div>
+
+  <!-- CORRECTED: in the class notes the coefficient of x^8 cos(x^4) is -576. It should be -1152. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>We would have to use it four times. The result is a fraction with the numerator \[12e^{x^2} + 48x^2e^{x^2} + 16x^4e^{x^2}\]\[+ 2\cos x\]and the denominator \[24\cos(x^4) - 816x^4\sin(x^4)\]\[- 1152x^8\cos(x^4)\]\[+ 256x^{12}\sin(x^4)\]Plug in \(x = 0\) to get \(\frac{14}{24} = \frac7{12}\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="lagrange">
+  <h2><span class="marker">5.6 &middot; Theorem</span>Lagrange&rsquo;s form of Taylor&rsquo;s theorem</h2>
+
+  <p>Peano&rsquo;s form does not provide any estimate for the difference between a function and its Taylor polynomial. Lagrange&rsquo;s form does. This is the version in Rudin&rsquo;s book.</p>
+
+  <div class="card">
+    <p class="card-label">Taylor&rsquo;s theorem, Lagrange&rsquo;s form</p>
+    <p>Suppose that on the interval between \(a\) and \(x\)</p>
+  <ul>
+    <li>\(f^{(n)}\) is continuous, with the endpoints included;</li>
+    <li>\(f^{(n+1)}\) exists, except possibly at the endpoints.</li>
+  </ul>
+
+    <p>Then there exists \(c\) between \(a\) and \(x\) such that \[f(x) - T_n(x) = \frac{f^{(n+1)}(c)}{(n + 1)!}(x - a)^{n+1}\]</p>
+  </div>
+
+  <p>Note that the derivative is taken at \(c\), not at \(a\). These assumptions are stronger than just the existence of \(f^{(n)}(a)\). A way to remember them: \(f^{(n)}\) must satisfy the assumptions of the <a href="mat601-5-2-mean-value-theorems.html#mean-value-theorem">Mean Value Theorem</a> on the interval between \(a\) and \(x\). Indeed, if \(n = 0\), then \(T_0(x) = f(a)\), and the theorem says \[f(x) - f(a) = f^\prime(c)(x - a)\]which is MVT.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(x &gt; a\); the other case is the same. Let \(M\) be the number such that \[f(x) - T_n(x) = M(x - a)^{n+1}\]Consider the function \[g(t) = f(t) - T_n(t) - M(t - a)^{n+1}\]</p>
+
+      <ol class="ledger">
+        <li><span class="step">Zeros at the base point</span><span class="work">We have \(g(a) = 0\). Also, \(g^\prime(a) = 0\), \(g^{\prime\prime}(a) = 0\), and so on, up to \(g^{(n)}(a) = 0\). This is because \(f\) and \(T_n\) have the same derivatives at \(a\) up to the order \(n\), and the derivatives of \((t - a)^{n+1}\) up to the order \(n\) are equal to \(0\) at \(a\).</span></li>
+        <li><span class="step">Rolle&rsquo;s theorem</span><span class="work">By the choice of \(M\), \(g(x) = 0\). Since \(g(a) = g(x) = 0\), by Rolle&rsquo;s theorem there is \(c_1 \in (a, x)\) such that \(g^\prime(c_1) = 0\).</span></li>
+        <li><span class="step">Repeat</span><span class="work">Since \(g^\prime(a) = g^\prime(c_1) = 0\), there is \(c_2 \in (a, c_1)\) such that \(g^{\prime\prime}(c_2) = 0\). Continue in this way. Rolle&rsquo;s theorem can be applied \(n + 1\) times, producing a point \(c \in (a, x)\) such that \(g^{(n+1)}(c) = 0\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Since \(T_n\) is a polynomial of degree at most \(n\), its derivative of order \(n + 1\) is \(0\). Therefore \[g^{(n+1)}(t) = f^{(n+1)}(t) - M(n + 1)!\]Let \(t = c\) to get \(M = \frac{f^{(n+1)}(c)}{(n + 1)!}\), as claimed.</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>One can say that \(g\) has \(n + 2\) zeros (if counted with multiplicity), and Rolle&rsquo;s theorem implies that the derivative of a function with \(N\) zeros has at least \(N - 1\) zeros.</p>
+</section>
+
+<section id="applications">
+  <h2><span class="marker">5.6 &middot; Practice</span>Using Taylor&rsquo;s theorem</h2>
+
+  <div class="problem">
+    <p>If \(f^{\prime\prime} \ge 0\) on some interval \(I\), what do we conclude about \(f\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(a, x \in I\). Use Lagrange&rsquo;s form with \(n = 1\): \[f(x) = f(a) + f^\prime(a)(x - a)\]\[+ \frac{f^{\prime\prime}(c)}2(x - a)^2\]The last term is nonnegative, hence \[f(x) \ge f(a) + f^\prime(a)(x - a)\]That is, the graph of \(f\) lies on or above each of its tangent lines.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 176" role="img" aria-label="The graph of a function that bends upward, and its tangent line, which is below the graph">
+      <path class="axis" d="M24 150L424 150M416.8 146.5L424 150L416.8 153.5"/>
+      <path class="curve" d="M60 105.1L65.8 106.9L71.7 108.7L77.5 110.4L83.3 112.1L89.2 113.7L95 115.2L100.8 116.6L106.6 117.9L112.5 119.2L118.3 120.4L124.1 121.4L130 122.4L135.8 123.3L141.6 124.1L147.5 124.8L153.3 125.4L159.1 125.8L164.9 126.2L170.8 126.4L176.6 126.6L182.4 126.6L188.3 126.5L194.1 126.2L199.9 125.9L205.8 125.4L211.6 124.7L217.4 124L223.3 123.1L229.1 122L234.9 120.8L240.7 119.5L246.6 118L252.4 116.3L258.2 114.5L264.1 112.5L269.9 110.4L275.7 108.1L281.6 105.6L287.4 103L293.2 100.1L299.1 97.2L304.9 94L310.7 90.6L316.5 87.1L322.4 83.3L328.2 79.4L334 75.3L339.9 71L345.7 66.4L351.5 61.7L357.4 56.8L363.2 51.6L369 46.3L374.8 40.7L380.7 34.9L386.5 28.9L392.3 22.7L398.2 16.2L404 9.5"/>
+      <path class="curve-2" d="M164 154L408 53.8"/>
+      <path class="helper" d="M276 150L276 108"/>
+      <circle class="dot" cx="276" cy="108" r="4.6"/>
+      <text class="label" x="276" y="169" style="text-anchor:middle">a</text>
+      <text class="label" x="372" y="29.6" style="text-anchor:end">f</text>
+      <text class="label-soft" x="410" y="88.8" style="text-anchor:end">tangent</text>
+    </svg>
+    <figcaption>The tangent line is below the graph.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Suppose that \(f : \mathbb R \to (0, \infty)\) satisfies \(f^{\prime\prime\prime} \ge 1\) on \(\mathbb R\). Prove that \[\sum_{k=1}^\infty\frac k{f(k)}\]converges.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(x &gt; 0\). By Lagrange&rsquo;s form with \(n = 2\) and \(a = 0\), there is \(c \in (0, x)\) such that \[f(x) = T_2(x) + \frac{f^{\prime\prime\prime}(c)}6x^3\]where \(T_2(x) = f(0) + f^\prime(0)x + \frac{f^{\prime\prime}(0)}2x^2\). Hence \[\frac{f(x)}{x^3} \ge \frac{T_2(x)}{x^3} + \frac16\]</p>
+
+  <p>Since \(T_2\) is a polynomial of degree at most \(2\), we have \(\frac{T_2(x)}{x^3} \to 0\) as \(x \to \infty\). So, \(\frac{f(x)}{x^3} \ge \frac17\) for large enough \(x\). It follows that \[0 &lt; \frac k{f(k)} \le \frac7{k^2}\]for all sufficiently large \(k\). The series converges by the <a href="mat601-3-6-series-comparison-test.html#comparison">Comparison Test</a>.</p>
+
+    </div>
+  </details>
+
+  <p>The same method works for the <a href="mat601-5-5-higher-order-derivatives.html#series">similar problem</a> with \(f^{\prime\prime} \ge 1\).</p>
+</section>
+
+<section id="uniqueness">
+  <h2><span class="marker">5.6 &middot; Theorem</span>Approximating polynomial is the Taylor polynomial</h2>
+
+  <p>Suppose \(P\) is a polynomial of degree at most \(n\) such that \[\lim_{x\to a}\frac{f(x) - P(x)}{(x - a)^n} = 0\]or, in other notation, \(f(x) = P(x) + o((x - a)^n)\) as \(x \to a\). Does it follow that \(P\) is \(T_n\)?</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Yes, if \(T_n\) exists. That is, if \(f^{(n)}(a)\) exists, then \(P = T_n\).</p>
+  </div>
+
+  <!-- ADDED: the details of the proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>By Peano&rsquo;s form, \(f(x) = T_n(x) + o((x - a)^n)\). Subtract to get \[\lim_{x\to a}\frac{T_n(x) - P(x)}{(x - a)^n} = 0\]Expand the difference in terms of \(x - a\): \[T_n(x) - P(x) = \sum_{k=0}^nc_k(x - a)^k\]We need to show that \(c_k = 0\) for all \(k\).</p>
+
+  <p>Suppose not. Let \(m\) be the smallest index such that \(c_m \ne 0\). Then \[\frac{T_n(x) - P(x)}{(x - a)^m} \to c_m\]as \(x \to a\). On the other hand, this fraction is equal to \[\frac{T_n(x) - P(x)}{(x - a)^n} \cdot (x - a)^{n-m}\]which tends to \(0\), a contradiction.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Give an example where such \(P\) exists, but \(T_n\) does not.</p>
+  </div>
+
+  <!-- ADDED: this problem. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(f(x) = x^3\) if \(x\) is rational, and \(f(x) = 0\) otherwise. Since \(|f(x)| \le |x|^3\), we have \(f(x) = o(x^2)\) as \(x \to 0\). So, \(P = 0\) works with \(n = 2\) and \(a = 0\). But \(f\) is discontinuous at all points except \(0\). So, \(f^\prime\) exists only at \(0\), and \(f^{\prime\prime}(0)\) does not exist.</p>
+
+    </div>
+  </details>
+
+  <p>The theorem means that if we find a polynomial \(P\) as above, by any means available, then that is the Taylor polynomial.</p>
+
+  <div class="problem">
+    <p>Find \(T_4\) (based at \(0\)) for \(\sqrt{\cos x}\).</p>
+  </div>
+
+  <!-- CORRECTED: the class notes use the coefficient -3/8 instead of -1/8 for sqrt(1+u), and have the opposite signs in the expansion of u. ADDED: the computation of P. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Write \(\sqrt{\cos x} = \sqrt{1 + u}\) where \[u = \cos x - 1\]\[= -\frac{x^2}2 + \frac{x^4}{24} + o(x^4)\]Plug this into \[\sqrt{1 + u} = 1 + \frac u2 - \frac{u^2}8 + o(u^2)\]Since \(u^2 = \frac{x^4}4 + o(x^4)\), we get \[1 - \frac{x^2}4 + \frac{x^4}{48} - \frac{x^4}{32} + o(x^4)\]\[= 1 - \frac{x^2}4 - \frac{x^4}{96} + o(x^4)\]So, \[T_4(x) = 1 - \frac{x^2}4 - \frac{x^4}{96}\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What about \(T_4\) for \(\cos\sqrt{|x|}\), based at \(0\)?</p>
+  </div>
+
+  <!-- ADDED: the reason for non-differentiability, and for the existence of derivatives of the other function. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>This function is not differentiable at \(0\), so \(T_4\) does not exist. Indeed, \[\cos\sqrt{|x|} = 1 - \frac{|x|}2 + o(x)\]as \(x \to 0\).</p>
+
+  <p>However, \(\cos\sqrt x\) is differentiable, and has \[T_4(x) = 1 - \frac x2 + \frac{x^2}{24}\]\[- \frac{x^3}{720} + \frac{x^4}{40320}\]This can be found by plugging \(\sqrt x\) into the Taylor polynomial of \(\cos\).</p>
+
+  <p>What does \(\cos\sqrt x\) mean when \(x &lt; 0\)? In this case \(\sqrt x\) is imaginary, but \(\cos\sqrt x\) is real. Indeed, \[\cos t = \frac{e^{it} + e^{-it}}2\]With \(t = \sqrt x = i\sqrt{-x}\) we get \[\cos\sqrt x = \frac{e^{-\sqrt{-x}} + e^{\sqrt{-x}}}2\]for \(x &lt; 0\).</p>
+
+  <p>For all real \(x\), this function is the sum of the power series \[\sum_{k=0}^\infty\frac{(-1)^kx^k}{(2k)!}\]which converges everywhere. It is known that the sums of power series are infinitely differentiable. This is why \(T_4\) exists.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">5.6 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>Suppose that \(f\) is defined only on some compact set \(E \subset \mathbb R\). How can we tell if it has an extension \(F : \mathbb R \to \mathbb R\) such that \(F \in C^m\)? This is the <strong>Whitney extension problem</strong>. If \(E\) has isolated points, we cannot even talk about the derivatives of \(f\) there. The idea is to look for a polynomial at every point of \(E\), which would be the Taylor polynomial of \(F\). These polynomials must be consistent with one another, as Taylor&rsquo;s theorem requires.</p>
+
+  <p>H. Whitney solved this problem in 1934. He also asked about functions of several variables, which turned out to be much harder. G. Glaeser found the answer for \(m = 1\) in 1958. The problem was solved for all \(m\) and all dimensions by C. Fefferman in 2006.</p>
+
+  <p>There are still many open questions of this kind. For example, suppose that the function \(f\) is <em>semialgebraic</em>, which means its graph is described by polynomial equations and inequalities. If it has a \(C^m\) extension, does it also have a semialgebraic \(C^m\) extension? C. Fefferman and G. Luli proved this for subsets of the plane. In the October 2026 preprint <a href="https://arxiv.org/abs/2610.07210">\(C^m\) solutions of semialgebraic equations on curves</a>, E. Bierstone and J.-B. Campesato prove it for one-dimensional subsets of \(\mathbb R^n\). The general case remains open. Another preprint from 2026, <a href="https://arxiv.org/abs/2611.10216">The Whitney extension problem in Carnot groups</a> by M. Drake, A. Israel, and S. Zimmerman, studies the case \(m = 1\) in a different geometry, in which only some directions of motion are allowed.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 5.6</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 4.3 &mdash; Continuity and compactness</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Continuity and compactness</h1>
+  <p class="standfirst">Section 4.3. Continuous functions on compact sets are bounded, attain their extreme values, and are uniformly continuous.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#images">Images and preimages</a>
+  <a href="#compact-sets">Compact sets</a>
+  <a href="#extreme-values">Extreme values</a>
+  <a href="#uniform-continuity">Uniform continuity</a>
+  <a href="#lipschitz">Lipschitz property</a>
+  <a href="#combining">Combining</a>
+  <a href="#sequences">Sequences</a>
+  <a href="#compactness-uniform">Compactness</a>
+  <a href="#extension">Extension</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="images">
+  <h2><span class="marker">4.3 &middot; Examples</span>Images and preimages</h2>
+
+  <p>We know that under continuous functions, <a href="mat601-4-2-continuous-functions.html#open-sets">preimages of open sets are open</a>. This does not work for images. For compact sets, the opposite holds: preimages are not compact in general, but images are. Here is a summary for continuous functions:</p>
+
+  <ul>
+    <li>things we can <strong>pull back</strong>: open sets, closed sets;</li>
+    <li>things we can <strong>push forward</strong>: compact sets, and also <a href="mat601-4-4-continuity-and-connectedness.html#images">connected sets</a>.</li>
+  </ul>
+
+  <p>Some things cannot be moved in one or both of these directions. Give examples of continuous functions which show the following.</p>
+
+  <div class="problem">
+    <p>The image of an open set may be not open. The image of a closed set may be not closed.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The function \(f(x) = x^2\) has \(f((-2, 2)) = [0, 4)\), which is not open.</p>
+
+  <p>For closed sets, take \(f(x) = e^x\) or \(f(x) = \arctan x\) on the real line (\(\mathbb R\) is a closed subset of itself). We can also use \((-\infty, 0]\), which is closed too. Its image under \(f(x) = e^x\) is \((0, 1]\), which is not closed.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Bounded sets go in neither direction.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>For preimages: if \(f(x) = 0\) for all \(x \in \mathbb R\), then \(f^{-1}(\{0\}) = \mathbb R\) is unbounded.</p>
+
+  <p>For images: \(f(x) = \tan x\) on \((-\frac\pi2, \frac\pi2)\) has unbounded image, although its domain is bounded.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What about dense sets?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>They go in neither direction.</p>
+
+  <ul>
+    <li>Not push-forward: under the constant map \(f : \mathbb R \to \mathbb R\), \(f(x) = 0\) for all \(x\), the set \(\mathbb Q\) goes to a single point, which is not dense.</li>
+    <li>Not pull-back: under the constant map \(f : \mathbb R \to \mathbb R\), \(f(x) = \pi\) for all \(x\), the preimage of \(\mathbb Q\) is the empty set, which is not dense.</li>
+  </ul>
+
+    </div>
+  </details>
+</section>
+
+<section id="compact-sets">
+  <h2><span class="marker">4.3 &middot; Theorem</span>Image of a compact set</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If \(f : X \to Y\) is continuous and \(K \subset X\) is compact, then \(f(K)\) is compact.</p>
+  </div>
+
+  <p>The idea: compactness is tested by open sets. These &ldquo;tests&rdquo; move in one direction, so the property they define moves in the other.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Consider an <a href="mat601-2-3-part-1-compact-sets.html#compactness">open cover</a> of \(f(K)\), say \(\{G_\alpha\}_{\alpha\in I}\). Then \[\{f^{-1}(G_\alpha) : \alpha \in I\}\]is an open cover of \(K\). Take a finite subcover of \(K\), say \[\{f^{-1}(G_{\alpha_i}) : i = 1, \dots, n\}\]Then \(\{G_{\alpha_i} : i = 1, \dots, n\}\) is a finite subcover of \(f(K)\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 160" role="img" aria-label="A rectangle K is covered by circles. Its image is covered by three circles">
+      <path class="box" d="M60 62H152V104H60Z"/>
+      <path class="curve" d="M44 76A30 30 0 1 1 104 76A30 30 0 1 1 44 76"/>
+      <path class="curve" d="M75 92A31 31 0 1 1 137 92A31 31 0 1 1 75 92"/>
+      <path class="curve" d="M83 66A29 29 0 1 1 141 66A29 29 0 1 1 83 66"/>
+      <path class="curve" d="M111 84A31 31 0 1 1 173 84A31 31 0 1 1 111 84"/>
+      <path class="curve" d="M50 98A26 26 0 1 1 102 98A26 26 0 1 1 50 98"/>
+      <path class="box" d="M394 84C394 88.7 387.7 94.8 379.4 98.1C371 101.5 355.8 104 344 104C332.2 104 317 101.5 308.6 98.1C300.3 94.8 294 88.7 294 84C294 79.3 300.3 73.2 308.6 69.9C317 66.5 332.2 64 344 64C355.8 64 371 66.5 379.4 69.9C387.7 73.2 394 79.3 394 84Z"/>
+      <path class="curve" d="M282 84A30 30 0 1 1 342 84A30 30 0 1 1 282 84"/>
+      <path class="curve" d="M313 84A31 31 0 1 1 375 84A31 31 0 1 1 313 84"/>
+      <path class="curve" d="M348 84A30 30 0 1 1 408 84A30 30 0 1 1 348 84"/>
+      <path class="axis" d="M196 84L262 84M254.8 80.5L262 84L254.8 87.5"/>
+      <text class="label" x="229" y="74" style="text-anchor:middle">f</text>
+      <text class="label-soft" x="106" y="150" style="text-anchor:middle">K and the preimages</text>
+      <text class="label-soft" x="344" y="150" style="text-anchor:middle">f(K) and its open cover</text>
+    </svg>
+    <figcaption>A cover of \(f(K)\) is pulled back to a cover of \(K\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Recall that the property of pulling back open sets was a characterization of continuity. Does pushing forward compact sets also characterize continuity?</p>
+  </div>
+
+  <!-- ADDED: why functions with a finite range have this property. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. Any function with a finite range has this property, because all finite sets are compact. Recall the Dirichlet function \[f(x) = \begin{cases}1, &amp; x \in \mathbb Q\\ 0, &amp; x \in \mathbb R \setminus \mathbb Q\end{cases}\]It is not continuous at any point.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="extreme-values">
+  <h2><span class="marker">4.3 &middot; Theorem</span>Extreme Value Theorem</h2>
+
+  <div class="card">
+    <p class="card-label">Extreme Value Theorem</p>
+    <p>Let \(K\) be a compact set, and let \(f : K \to Y\) be continuous.</p>
+  <ul>
+    <li><strong>(a)</strong> \(f\) is bounded, meaning that \(f(K)\) is a bounded set.</li>
+    <li><strong>(b)</strong> If also \(Y = \mathbb R\) and \(K \ne \varnothing\), then \(f\) attains \(\sup_Kf\) and \(\inf_Kf\).</li>
+  </ul>
+
+  </div>
+
+  <p>Part (a) holds because \(f(K)\) is compact. Part (b) is based on the following fact.</p>
+
+  <div class="problem">
+    <p><strong>Exercise.</strong> Prove that a nonempty compact subset of \(\mathbb R\) contains its infimum and supremum.</p>
+  </div>
+
+  <p>Since \(f(K)\) contains its supremum and infimum, they are attained. Here is an example of use.</p>
+
+  <div class="problem">
+    <p>Suppose \(K\) is compact, \(f : K \to \mathbb R\) is continuous, and \(f(x) &gt; 0\) for all \(x \in K\). Prove that there is \(\epsilon &gt; 0\) such that \(f(x) \ge \epsilon\) for all \(x \in K\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We may assume \(K \ne \varnothing\). Just let \(\epsilon = \inf f(K)\). This number is contained in \(f(K)\), hence \(\epsilon &gt; 0\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that this may fail without compactness.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Consider \(f(x) = e^x\) on \(\mathbb R\), or \(f(x) = x\) on \((0, 1)\). Both functions are positive, and their infimum is \(0\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="uniform-continuity">
+  <h2><span class="marker">4.3 &middot; Definition</span>Uniform continuity</h2>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>A function \(f : X \to Y\) is <strong>uniformly continuous</strong> on a set \(A \subset X\) if for every \(\epsilon &gt; 0\) there is \(\delta &gt; 0\) such that: if \(x, y \in A\) and \(d_X(x, y) &lt; \delta\), then \(d_Y(f(x), f(y)) &lt; \epsilon\).</p>
+  </div>
+
+  <p>A function may be uniformly continuous on <strong>a set</strong>, which is usually specified, unless it is the entire domain of \(f\). We do not say &ldquo;\(f\) is uniformly continuous at a point \(p\)&rdquo;.</p>
+
+  <p>Compare to: \(f\) is <strong>continuous</strong> on \(A\) if for every \(y \in A\) and every \(\epsilon &gt; 0\) there is \(\delta &gt; 0\) such that: if \(x \in A\) and \(d_X(x, y) &lt; \delta\), then \(d_Y(f(x), f(y)) &lt; \epsilon\).</p>
+
+  <p>The difference is that in uniform continuity we choose \(\delta\) based on \(\epsilon\) only. Continuity allows it to also depend on a point.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 208" role="img" aria-label="The parabola y equals x squared. Two intervals of the same length delta on the horizontal axis correspond to a short interval and a long interval on the vertical axis">
+      <path class="axis" d="M20 182L424 182M416.8 178.5L424 182L416.8 185.5"/>
+      <path class="axis" d="M120 196L120 10M116.5 17.2L120 10L123.5 17.2"/>
+      <path class="curve" d="M27.2 155.9L33 159.1L38.8 162L44.6 164.8L50.4 167.3L56.2 169.7L62 171.8L67.8 173.7L73.6 175.5L79.4 177L85.2 178.3L91 179.4L96.8 180.4L102.6 181.1L108.4 181.6L114.2 181.9L120 182L125.8 181.9L131.6 181.6L137.4 181.1L143.2 180.4L149 179.4L154.8 178.3L160.6 177L166.4 175.5L172.2 173.7L178 171.8L183.8 169.7L189.6 167.3L195.4 164.8L201.2 162L207 159.1L212.8 155.9L218.6 152.5L224.4 149L230.2 145.2L236 141.2L241.8 137L247.6 132.6L253.4 128L259.2 123.2L265 118.2L270.8 113L276.6 107.6L282.4 102L288.2 96.2L294 90.2L299.8 84L305.6 77.6L311.4 70.9L317.2 64.1L323 57.1L328.8 49.8L334.6 42.4L340.4 34.7L346.2 26.9L352 18.8"/>
+      <path class="helper" d="M149 182L149 179.4"/>
+      <path class="helper" d="M178 182L178 171.8"/>
+      <path class="helper" d="M120 179.4L149 179.4"/>
+      <path class="helper" d="M120 171.8L178 171.8"/>
+      <path class="band" d="M149 182L178 182"/>
+      <path class="band" d="M120 179.4L120 171.8"/>
+      <text class="label" x="163.5" y="200" style="text-anchor:middle">δ</text>
+      <path class="helper" d="M311.4 182L311.4 70.9"/>
+      <path class="helper" d="M340.4 182L340.4 34.7"/>
+      <path class="helper" d="M120 70.9L311.4 70.9"/>
+      <path class="helper" d="M120 34.7L340.4 34.7"/>
+      <path class="band" d="M311.4 182L340.4 182"/>
+      <path class="band" d="M120 70.9L120 34.7"/>
+      <text class="label" x="325.9" y="200" style="text-anchor:middle">δ</text>
+    </svg>
+    <figcaption>For \(f(x) = x^2\), intervals of the same length \(\delta\) have images of very different sizes.</figcaption>
+  </figure>
+
+  <p>Here are some functions that are continuous but not uniformly continuous:</p>
+
+  <ul>
+    <li>\(f(x) = x^2\) on \(\mathbb R\)</li>
+    <li>\(f(x) = \frac1x\) on \((0, 1]\)</li>
+    <li>\(f(x) = \sin\frac1x\) on \((0, 1]\)</li>
+  </ul>
+
+  <div class="problem">
+    <p>Prove that they are not uniformly continuous, by finding two points which are very close to each other, while the values of \(f\) are at some distance \(c &gt; 0\).</p>
+  </div>
+
+  <!-- ADDED: this problem and its solution. The class notes have only pictures. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <ul>
+    <li>For \(x^2\), take \(x = n\) and \(y = n + \frac1n\), where \(n \in \mathbb N\). Then \(|x - y| = \frac1n\), but \[|f(x) - f(y)| = 2 + \frac1{n^2} &gt; 2\]</li>
+    <li>For \(\frac1x\), take \(x = \frac1n\) and \(y = \frac1{n+1}\). Then \(|x - y| &lt; \frac1n\), but \(|f(x) - f(y)| = 1\).</li>
+    <li>For \(\sin\frac1x\), take \(\frac1x = 2\pi n\) and \(\frac1y = 2\pi n + \frac\pi2\). Then \(|x - y| &lt; \frac1{2\pi n}\), but \(|f(x) - f(y)| = 1\).</li>
+  </ul>
+
+  <p>In each case, no \(\delta &gt; 0\) works for \(\epsilon = 1\), since \(n\) can be arbitrarily large.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="lipschitz">
+  <h2><span class="marker">4.3 &middot; Examples</span>Uniform continuity and the Lipschitz property</h2>
+
+  <p>In many cases one can get uniform continuity from the stronger <a href="mat601-4-2-continuous-functions.html#lipschitz">Lipschitz property</a>: there is \(L\) such that \[d_Y(f(p), f(q)) \le L\,d_X(p, q)\]for all \(p, q \in X\). This property implies uniform continuity: \(\delta = \epsilon/L\) works.</p>
+
+  <div class="problem">
+    <p>Show that the converse is not true: the function \(f(x) = \sqrt x\) on \([0, 1]\) is uniformly continuous, but does not have the Lipschitz property.</p>
+  </div>
+
+  <!-- ADDED: the proof of the inequality. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The slope of the secant line between \(0\) and \(x\) is \(\frac{\sqrt x}x = \frac1{\sqrt x}\). This is unbounded, so the Lipschitz property fails.</p>
+
+  <p>But \(\delta = \epsilon^2\) works. Indeed, suppose \(0 \le y \le x\). Then \[(\sqrt x - \sqrt y)^2 \le (\sqrt x - \sqrt y)(\sqrt x + \sqrt y)\]\[= x - y\]So, \(|x - y| &lt; \epsilon^2\) implies \(|\sqrt x - \sqrt y| &lt; \epsilon\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 204" role="img" aria-label="The graph of the square root function. A short interval of length delta near 0 on the horizontal axis corresponds to a longer interval of length epsilon on the vertical axis">
+      <path class="axis" d="M40 176L430 176M422.8 172.5L430 176L422.8 179.5"/>
+      <path class="axis" d="M70 192L70 8M66.5 15.2L70 8L73.5 15.2"/>
+      <path class="curve" d="M70 176L70.2 172.2L70.8 168.5L71.9 164.8L73.3 161L75.2 157.2L77.4 153.5L80.1 149.8L83.2 146L86.7 142.2L90.6 138.5L95 134.8L99.7 131L104.9 127.2L110.4 123.5L116.4 119.8L122.8 116L129.6 112.2L136.8 108.5L144.5 104.8L152.5 101L161 97.2L169.8 93.5L179.1 89.8L188.8 86L198.9 82.2L209.4 78.5L220.4 74.8L231.7 71L243.5 67.2L255.6 63.5L268.2 59.8L281.2 56L294.6 52.2L308.4 48.5L322.7 44.8L337.3 41L352.4 37.2L367.8 33.5L383.7 29.8L400 26"/>
+      <path class="helper" d="M99.7 176L99.7 131"/>
+      <path class="helper" d="M70 131L99.7 131"/>
+      <path class="band" d="M70 176L99.7 176"/>
+      <path class="band" d="M70 176L70 131"/>
+      <text class="label" x="90.8" y="196" style="text-anchor:middle">δ</text>
+      <text class="label" x="56" y="158.5" style="text-anchor:middle">ε</text>
+      <text class="label" x="400" y="196" style="text-anchor:middle">1</text>
+      <text class="label" x="56" y="31" style="text-anchor:middle">1</text>
+      <path class="axis" d="M400 172L400 180"/>
+      <path class="axis" d="M66 26L74 26"/>
+    </svg>
+    <figcaption>Near \(0\) the graph is steep. The worst case is when one of the points is \(0\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>For example, \(f(x) = \max(x, 0)\) is a Lipschitz function on \(\mathbb R\) with \(L = 1\). Hence it is uniformly continuous. This is a special case of the following fact.</p>
+
+  <div class="problem">
+    <p>Suppose that real-valued functions \(f\) and \(g\) on \(X\) have the Lipschitz property. Prove that \(h = \max(f, g)\) has it, too.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(L\) be the larger of two constants, so that \[|f(x) - f(y)| \le L\,d(x, y)\]\[|g(x) - g(y)| \le L\,d(x, y)\]Given \(x, y\), we may assume \(h(x) = f(x)\) (if \(h(x) = g(x)\), the argument is the same). Since \(h(y) \ge f(y)\), \[h(x) - h(y) \le f(x) - f(y)\]\[\le L\,d(x, y)\]Interchange \(x\) and \(y\) to get \(|h(x) - h(y)| \le L\,d(x, y)\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="combining">
+  <h2><span class="marker">4.3 &middot; Theorems</span>Combining uniformly continuous functions</h2>
+
+  <div class="problem">
+    <p>Is the composition of uniformly continuous functions uniformly continuous?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes. Suppose \(f : X \to Y\) and \(g : Y \to Z\) are uniformly continuous. Given \(\epsilon &gt; 0\), choose \(\delta_Y &gt; 0\) for the function \(g\). Then use \(\delta_Y\) in the role of \(\epsilon\), and choose \(\delta_X &gt; 0\) for the function \(f\). We get \[d_X(x, y) &lt; \delta_X\]\[\implies d_Y(f(x), f(y)) &lt; \delta_Y\]\[\implies d_Z(g(f(x)), g(f(y))) &lt; \epsilon\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>If \(f_1, \dots, f_n\) are uniformly continuous functions from \(X\) to \(\mathbb R\), is the vector function \(\mathbf f = (f_1, \dots, f_n)\) uniformly continuous? Here \(\mathbf f : X \to \mathbb R^n\).</p>
+  </div>
+
+  <!-- ADDED: the details. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes, by the triangle inequality: \[|\mathbf f(x) - \mathbf f(y)| \le \sum_{k=1}^n|f_k(x) - f_k(y)|\]Given \(\epsilon &gt; 0\), choose \(\delta_k\) for each \(f_k\) with \(\epsilon/n\) instead of \(\epsilon\). Then \(\delta = \min(\delta_1, \dots, \delta_n)\) works.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>When uniformly continuous functions \(f\) and \(g\) take values in \(\mathbb R\), can we conclude that \(f + g\), \(f - g\), \(fg\), \(f/g\) are uniformly continuous?</p>
+  </div>
+
+  <!-- ADDED: the examples, and the sufficient conditions at the end. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>This is related to the uniform continuity (or lack of it) of &ldquo;arithmetic&rdquo; functions \(\mathbb R^2 \to \mathbb R\), namely</p>
+
+  <ul>
+    <li>\((u, v) \mapsto u + v\)</li>
+    <li>\((u, v) \mapsto u - v\)</li>
+    <li>\((u, v) \mapsto uv\)</li>
+    <li>\((u, v) \mapsto u/v\) (defined where \(v \ne 0\))</li>
+  </ul>
+
+  <p>For example, \(f + g\) is the composition of \((f, g) : X \to \mathbb R^2\) with the first of these functions. The first two functions have the Lipschitz property, so \(f + g\) and \(f - g\) are uniformly continuous.</p>
+
+  <p>The last two are not uniformly continuous on all of \(\mathbb R^2\), only on some subsets. Indeed, \(fg\) and \(f/g\) may fail to be uniformly continuous: consider \(x \cdot x = x^2\) on \(\mathbb R\), and \(\frac1x\) on \((0, 1]\).</p>
+
+  <p>If \(f\) and \(g\) are bounded, then \(fg\) is uniformly continuous, since the function \((u, v) \mapsto uv\) has the Lipschitz property on bounded sets. If also \(|g| \ge c\) for some \(c &gt; 0\), then \(f/g\) is uniformly continuous as well.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="sequences">
+  <h2><span class="marker">4.3 &middot; Theorem</span>Relation to sequences</h2>
+
+  <p>If \(f : X \to Y\) is continuous and \(x_n \to x\) in \(X\), then \(f(x_n) \to f(x)\) in \(Y\). This is from the <a href="mat601-4-1-limits-of-functions.html#sequential">sequential characterization</a> of limits. For uniformly continuous functions we also have something else.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If \(f : X \to Y\) is uniformly continuous and \(\{x_n\}\) is a Cauchy sequence in \(X\), then \(\{f(x_n)\}\) is a Cauchy sequence in \(Y\).</p>
+  </div>
+
+  <!-- ADDED: the proof and counterexamples, which are blank in the class notes. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Given \(\epsilon &gt; 0\), choose \(\delta &gt; 0\) from the definition of uniform continuity. Since \(\{x_n\}\) is Cauchy, there is \(N\) such that \(d_X(x_n, x_m) &lt; \delta\) for all \(m, n \ge N\). Hence \(d_Y(f(x_n), f(x_m)) &lt; \epsilon\) for all \(m, n \ge N\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that this is not true if \(f\) is only continuous on \(X\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(f(x) = \frac1x\) on \((0, 1]\). The sequence \(x_n = \frac1n\) is Cauchy, but \(f(x_n) = n\) is not.</p>
+
+  <p>Another example with the same \(x_n\): if \(f(x) = \cos\frac\pi x\), then \(f(x_n) = (-1)^n\).</p>
+
+    </div>
+  </details>
+
+  <p>Unfortunately, this does not give us a sequential characterization of uniform continuity: the converse fails.</p>
+
+  <div class="problem">
+    <p>Find a function \(f\) which sends every Cauchy sequence to a Cauchy sequence, but is not uniformly continuous.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(f(x) = x^2\) on \(\mathbb R\). Since \(\mathbb R\) is <a href="mat601-3-3-cauchy-sequences-complete-spaces.html#complete">complete</a>, every Cauchy sequence \(\{x_n\}\) converges. Since \(f\) is continuous, \(\{f(x_n)\}\) converges too, so it is Cauchy. The same argument applies to every continuous function on a complete space.</p>
+
+    </div>
+  </details>
+
+  <p>The correct sequential characterization of uniform continuity is the following.</p>
+
+  <div class="problem">
+    <p><strong>Exercise.</strong> Prove that \(f : X \to Y\) is uniformly continuous if and only if for any two sequences \(\{a_n\}\) and \(\{b_n\}\) in \(X\) such that \(d_X(a_n, b_n) \to 0\), we have \[d_Y(f(a_n), f(b_n)) \to 0\]</p>
+  </div>
+</section>
+
+<section id="compactness-uniform">
+  <h2><span class="marker">4.3 &middot; Theorem</span>Compactness and uniform continuity</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>A continuous function on a compact set is uniformly continuous.</p>
+  </div>
+
+  <!-- In step 2 the class notes choose a second convergent subsequence, from q_{n_k}. This is not needed, since q_{n_k} is close to p_{n_k}. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>By contradiction. Suppose \(f : K \to Y\) is continuous, \(K\) is compact, but \(f\) is not uniformly continuous. That is, there is \(\epsilon &gt; 0\) such that for every \(\delta &gt; 0\) there exist \(p, q \in K\) with \(d_X(p, q) &lt; \delta\) but \(d_Y(f(p), f(q)) \ge \epsilon\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Two sequences</span><span class="work">Take \(\delta = \frac1n\). We get \(p_n, q_n \in K\) such that \(d_X(p_n, q_n) &lt; \frac1n\) but \[d_Y(f(p_n), f(q_n)) \ge \epsilon\]</span></li>
+        <li><span class="step">Subsequences</span><span class="work">Since \(K\) is compact, there is a <a href="mat601-3-1-convergent-sequences-subsequences.html#compactness">convergent subsequence</a> \(p_{n_k} \to p\), where \(p \in K\). Since \[d_X(p_{n_k}, q_{n_k}) &lt; \frac1{n_k} \to 0\]we see that \(q_{n_k} \to p\), too.</span></li>
+        <li><span class="step">Contradiction</span><span class="work">By the continuity of \(f\), both \(f(p_{n_k})\) and \(f(q_{n_k})\) converge to \(f(p)\). So, the distance between them tends to \(0\). This contradicts \(d_Y(f(p_{n_k}), f(q_{n_k})) \ge \epsilon\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>For example, this gives another proof that \(\sqrt x\) is uniformly continuous on \([0, 1]\).</p>
+</section>
+
+<section id="extension">
+  <h2><span class="marker">4.3 &middot; Theorem</span>Uniform continuity when the domain is not compact</h2>
+
+  <p>Suppose we have a continuous function \(f : E \to Y\) and want to prove that it is uniformly continuous. But its domain \(E\) (a subset of some metric space \(X\)) is <strong>not</strong> compact. What to do?</p>
+
+  <div class="card">
+    <p class="card-label">Extension to the closure</p>
+    <p>If the following hold, then \(f\) is uniformly continuous. Recall that \(\overline E\) is the <a href="mat601-2-2-part-2-metric-spaces.html#closure">closure</a> of \(E\).</p>
+  <ul>
+    <li><strong>(a)</strong> \(\overline E\) is compact;</li>
+    <li><strong>(b)</strong> \(f\) has a continuous extension \(F : \overline E \to Y\).</li>
+  </ul>
+
+  </div>
+
+  <!-- ADDED: the reason for the statement about compact supersets. -->
+  <details class="sol" open>
+    <summary>Show reason</summary>
+    <div class="sol-body">
+  <p>By the theorem above, \(F\) is uniformly continuous. And \(f\) is the restriction of \(F\) to \(E\). The restriction of a uniformly continuous function is uniformly continuous, with the same \(\delta\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Why do we consider the closure of \(E\), and not some other compact set that contains \(E\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>If \(\overline E\) is not compact, then there is no compact set \(K \supset E\) at all. Indeed, \(K\) would be closed, hence \(\overline E \subset K\). Being a closed subset of a compact set, \(\overline E\) would be compact.</p>
+
+    </div>
+  </details>
+
+  <p>There is only one way to define a continuous extension. Of course, \(F(x) = f(x)\) when \(x \in E\). The other points of \(\overline E\) are limit points of \(E\), so we must have \[F(x) = \lim_{y\to x}f(y)\]when \(x \in \overline E \setminus E\).</p>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>Suppose \(f : E \to Y\) is continuous. If this limit exists for all \(x \in \overline E \setminus E\), then \(F\) is continuous on \(\overline E\).</p>
+  </div>
+
+  <!-- ADDED: the case when x is in E. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We use <a href="mat601-4-1-limits-of-functions.html#sequential">sequences</a>. Let \(x_n \to x\), where \(x_n \in \overline E\) and \(x_n \ne x\). We need to show that \(F(x_n) \to F(x)\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Move into E</span><span class="work">If \(x_n \in E\), let \(z_n = x_n\). If \(x_n \notin E\), then \(F(x_n)\) is the limit of \(f(y)\) as \(y \to x_n\). So we can choose a point \(y_n \in E\) such that \[d(x_n, y_n) &lt; \tfrac1n\]\[d(F(x_n), f(y_n)) &lt; \tfrac1n\]and let \(z_n = y_n\).</span></li>
+        <li><span class="step">Limit</span><span class="work">We have \(z_n \in E\) and \(z_n \to x\). Therefore, \(f(z_n) \to F(x)\). If \(x \notin E\), this is the definition of \(F(x)\). If \(x \in E\), this is the continuity of \(f\) at \(x\).</span></li>
+        <li><span class="step">Return</span><span class="work">Since \(d(F(x_n), f(z_n)) &lt; \frac1n\) for all \(n\), it follows that \(F(x_n) \to F(x)\).</span></li>
+      </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 172" role="img" aria-label="A region E with two points x and x sub n on its boundary. A point y sub n is inside of the region, near x sub n">
+      <path class="box" d="M150 26C167.3 16.3 198.3 17.7 222 20C245.7 22.3 276.3 28 292 40C307.7 52 317.3 75.3 316 92C314.7 108.7 302.3 130 284 140C265.7 150 230 153.3 206 152C182 150.7 154.7 144.3 140 132C125.3 119.7 116.3 95.7 118 78C119.7 60.3 132.7 35.7 150 26Z"/>
+      <path class="curve" d="M150 26C167.3 16.3 198.3 17.7 222 20C245.7 22.3 276.3 28 292 40C307.7 52 317.3 75.3 316 92C314.7 108.7 302.3 130 284 140C265.7 150 230 153.3 206 152C182 150.7 154.7 144.3 140 132C125.3 119.7 116.3 95.7 118 78C119.7 60.3 132.7 35.7 150 26Z"/>
+      <text class="label" x="190" y="92" style="text-anchor:middle">E</text>
+      <circle class="dot" cx="316" cy="92" r="4.6"/>
+      <text class="label" x="330" y="97">x</text>
+      <circle class="dot" cx="292" cy="40" r="4.6"/>
+      <text class="label" x="303" y="34">xₙ</text>
+      <circle class="mark" cx="272" cy="54" r="4"/>
+      <text class="label" x="252" y="60" style="text-anchor:middle">yₙ</text>
+    </svg>
+    <figcaption>The points \(x_n\) that are not in \(E\) are replaced by nearby points \(y_n \in E\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>If a continuous function \(f : (a, b) \to \mathbb R\) has finite limits at \(a\) and \(b\), then it is uniformly continuous on \((a, b)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Here \(a\) and \(b\) are real numbers, so \([a, b]\) is compact. In terms of <a href="mat601-4-5-discontinuities.html#one-sided-limits">one-sided limits</a>, the extension is \[F(x) = \begin{cases}f(x), &amp; a &lt; x &lt; b\\ f(a+), &amp; x = a\\ f(b-), &amp; x = b\end{cases}\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that \(f(x) = x\sin\dfrac1x\) is uniformly continuous on \((0, 1)\).</p>
+  </div>
+
+  <!-- ADDED: the squeeze inequality. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>We have \(f(1-) = \sin 1\), since \(f\) is continuous at \(1\). Also, \(f(0+) = 0\) by the <a href="mat601-3-5-evaluating-limits.html#squeeze">Squeeze Theorem</a>, since \(-x \le f(x) \le x\) for all \(x &gt; 0\).</p>
+
+    </div>
+  </details>
+
+  <!-- ADDED: the converse of the corollary. -->
+  <div class="problem">
+    <p>The converse is true, too. Prove that every uniformly continuous function \(f : (a, b) \to \mathbb R\) has finite limits at \(a\) and \(b\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Consider the limit at \(a\). Let \(\{x_n\}\) be any sequence in \((a, b)\) such that \(x_n \to a\). It is a Cauchy sequence, hence \(\{f(x_n)\}\) is Cauchy, too. So, \(\{f(x_n)\}\) converges in \(\mathbb R\).</p>
+
+  <p>Could the limit depend on the sequence? If also \(y_n \to a\), then the sequence \(x_1, y_1, x_2, y_2, \dots\) converges to \(a\) as well. By the above, \[f(x_1), f(y_1), f(x_2), f(y_2), \dots\]converges. Its subsequences \(\{f(x_n)\}\) and \(\{f(y_n)\}\) must have the same limit.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">4.3 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>Suppose a function \(f\) is defined only on some subset \(A\) of a metric space \(X\), and has the Lipschitz property with a constant \(L\). Can we extend \(f\) to all of \(X\), preserving this property? For real-valued functions, E. J. McShane found a simple formula in 1934: \[F(x) = \inf_{a\in A}\big(f(a) + L\,d(x, a)\big)\]It works for the same reason as the maximum of two functions above: each of the functions under the infimum has the Lipschitz property with the constant \(L\). But for functions with values in other spaces, this is a difficult subject.</p>
+
+  <ul>
+    <li>Suppose \(f : A \to Z\), where \(A \subset \mathbb R^n\) and \(Z\) is any complete normed vector space. W. Johnson, J. Lindenstrauss, and G. Schechtman proved in 1986 that an extension exists, but with a greater constant: at most \(CnL\), where \(C\) does not depend on anything.</li>
+    <li>How does the best constant grow with \(n\)? A. Naor studies this in the book-length paper <a href="https://arxiv.org/abs/2112.11523">Extension, separation and isomorphic reverse isoperimetry</a>. If the distance in \(\mathbb R^n\) is measured by \(\max_k|x_k - y_k|\), then the best constant is of order \(\sqrt n\,L\). Surprisingly, for the usual Euclidean distance the answer is still unknown as of December 2026.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 4.3</p>
+</footer>
+
+</div>
+</body>
+</html>

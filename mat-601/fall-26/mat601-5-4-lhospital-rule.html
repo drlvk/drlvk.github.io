@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 5.4 &mdash; L&rsquo;Hospital&rsquo;s rule</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>L&rsquo;Hospital&rsquo;s rule</h1>
+  <p class="standfirst">Section 5.4. Computing the limits of quotients with the help of derivatives.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#statement">Statement</a>
+  <a href="#warm-up">Warm-up</a>
+  <a href="#zero-over-zero">0/0 case</a>
+  <a href="#infinity">&infin; case</a>
+  <a href="#problem">A problem</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="statement">
+  <h2><span class="marker">5.4 &middot; Theorem</span>L&rsquo;Hospital&rsquo;s rule</h2>
+
+  <p>The name of this rule is also spelled &ldquo;L&rsquo;H&ocirc;pital&rdquo;. It deals with the limits of quotients \(f/g\).</p>
+
+  <!-- ADDED: the precise assumptions on f and g. The class notes only say: if the ratio of derivatives tends to L, then f/g tends to L, provided that either f and g tend to 0, or g tends to infinity. -->
+  <div class="card">
+    <p class="card-label">L&rsquo;Hospital&rsquo;s rule</p>
+    <p>Suppose that \(f\) and \(g\) are differentiable on \((a, b)\), and \(g^\prime(x) \ne 0\) for all \(x \in (a, b)\). If \[\frac{f^\prime(x)}{g^\prime(x)} \to L\]as \(x \to a+\), where \(L\) is an extended real number, then \[\frac{f(x)}{g(x)} \to L\]as \(x \to a+\), provided that either</p>
+  <ul>
+    <li>\(f(x) \to 0\) and \(g(x) \to 0\), or</li>
+    <li>\(g(x) \to \infty\)</li>
+  </ul>
+
+  </div>
+
+  <p>This works for limits at finite points (one-sided or not) and at infinity. In short, we need either \(\frac00\) or \(\frac*\infty\), where \(*\) indicates that we do not assume anything about the limit of \(f\).</p>
+
+  <p>The implication goes only one way: from \(\frac{f^\prime}{g^\prime} \to L\) to \(\frac fg \to L\).</p>
+
+  <div class="problem">
+    <p>Give an example where \(f(x) \to 0\) and \(g(x) \to 0\) as \(x \to 0+\), and \(\frac fg\) has a limit, but \(\frac{f^\prime}{g^\prime}\) does not.</p>
+  </div>
+
+  <!-- ADDED: the example. The class notes have only the statement and a picture. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(f(x) = x^2\sin\frac1x\) and \(g(x) = x\). Then \(\frac{f(x)}{g(x)} = x\sin\frac1x \to 0\). But \[\frac{f^\prime(x)}{g^\prime(x)} = 2x\sin\frac1x - \cos\frac1x\]<a href="mat601-5-3-continuity-of-derivatives.html#order-of-limits">has no limit</a> as \(x \to 0+\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="warm-up">
+  <h2><span class="marker">5.4 &middot; Problem</span>A special case</h2>
+
+  <div class="problem">
+    <p>Assume instead that \(f(a) = g(a) = 0\), and \(\dfrac{f^\prime(a)}{g^\prime(a)} = L\), a real number. Prove that \(\dfrac{f(x)}{g(x)} \to L\) as \(x \to a\).</p>
+  </div>
+
+  <p>Note: this is different from L&rsquo;Hospital&rsquo;s rule because we do not assume even the existence of derivatives outside of the point \(a\), let alone the limit of \(f^\prime/g^\prime\).</p>
+
+  <!-- ADDED: why g(x) is not zero. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>For \(x \ne a\) we have \[\frac{f(x)}{g(x)} = \frac{f(x) - f(a)}{g(x) - g(a)}\]\[= \frac{f(x) - f(a)}{x - a} \cdot \frac{x - a}{g(x) - g(a)}\]The first factor tends to \(f^\prime(a)\), and the second tends to \(\frac1{g^\prime(a)}\). So, the product tends to \(\frac{f^\prime(a)}{g^\prime(a)} = L\).</p>
+
+  <p>Here \(g(x) \ne 0\) when \(x\) is close to \(a\) (and \(x \ne a\)), because \(\frac{g(x) - g(a)}{x - a}\) tends to \(g^\prime(a) \ne 0\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="zero-over-zero">
+  <h2><span class="marker">5.4 &middot; Proof</span>The 0/0 case</h2>
+
+  <h3>Reduction to a finite point</h3>
+
+  <p>It is enough to prove L&rsquo;Hospital&rsquo;s rule at a finite point, because if \(x \to \infty\), we can substitute \(u = \frac1x\) and consider \(u \to 0+\).</p>
+
+  <div class="problem">
+    <p>Check that this substitution preserves the limit of the ratio of derivatives.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Let \(F(u) = f(\frac1u)\) and \(G(u) = g(\frac1u)\). By the chain rule, \[\frac{F^\prime(u)}{G^\prime(u)} = \frac{-\frac1{u^2}f^\prime(\frac1u)}{-\frac1{u^2}g^\prime(\frac1u)} = \frac{f^\prime(\frac1u)}{g^\prime(\frac1u)}\]As \(u \to 0+\), this has the same limit as \(\frac{f^\prime}{g^\prime}\) at \(\infty\).</p>
+
+    </div>
+  </details>
+
+  <p>The limit as \(x \to -\infty\) is similar. Also, a two-sided limit at a finite point can be considered as two one-sided limits.</p>
+
+  <h3>Proof in the 0/0 case</h3>
+
+  <div class="problem">
+    <p>Suppose \(f(x) \to 0\) and \(g(x) \to 0\) as \(x \to a+\), and \(\frac{f^\prime(x)}{g^\prime(x)} \to L\) as \(x \to a+\). Prove that \(\frac{f(x)}{g(x)} \to L\).</p>
+  </div>
+
+  <!-- ADDED: why g(x) - g(a) is not zero. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Extend \(f\) and \(g\) by \(f(a) = 0\) and \(g(a) = 0\). The extended functions are continuous on \([a, x]\) for every \(x \in (a, b)\). By the <a href="mat601-5-2-mean-value-theorems.html#generalized">Generalized Mean Value Theorem</a> on \([a, x]\), there is \(c_x \in (a, x)\) such that \[\frac{f(x) - f(a)}{g(x) - g(a)} = \frac{f^\prime(c_x)}{g^\prime(c_x)}\]Since \(f(a) = g(a) = 0\), the left side is \(\frac{f(x)}{g(x)}\).</p>
+
+  <p>Can we divide by \(g(x) - g(a)\)? Yes: if \(g(x) = g(a)\), then by Rolle&rsquo;s theorem \(g^\prime\) would be \(0\) somewhere in \((a, x)\), which contradicts our assumption.</p>
+
+  <p>As \(x \to a+\), we have \(c_x \to a+\), so the right side tends to \(L\). Hence \(\frac{f(x)}{g(x)} \to L\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="infinity">
+  <h2><span class="marker">5.4 &middot; Proof</span>The case when g tends to infinity</h2>
+
+  <div class="problem">
+    <p>Suppose \(g(x) \to \infty\) as \(x \to a+\), and \(\frac{f^\prime(x)}{g^\prime(x)} \to L\) as \(x \to a+\). Prove that \(\frac{f(x)}{g(x)} \to L\).</p>
+  </div>
+
+  <p>The idea: take two points \(x\), \(y\) such that \(a &lt; x &lt; y\), and \(\frac{f^\prime}{g^\prime}\) is close to \(L\) on \((a, y)\). Keep \(y\) fixed, and let \(x \to a+\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 112" role="img" aria-label="Points a, x, c sub x, and y on the real line, from left to right. The interval from x to y is marked">
+      <path class="axis" d="M24 70L424 70M416.8 66.5L424 70L416.8 73.5"/>
+      <path class="band" d="M110 70L340 70"/>
+      <circle class="mark" cx="60" cy="70" r="4.6"/>
+      <text class="label" x="60" y="96" style="text-anchor:middle">a</text>
+      <circle class="mark" cx="110" cy="70" r="4.6"/>
+      <text class="label" x="110" y="96" style="text-anchor:middle">x</text>
+      <circle class="dot" cx="190" cy="70" r="4.6"/>
+      <text class="label" x="190" y="96" style="text-anchor:middle">cₓ</text>
+      <circle class="mark" cx="340" cy="70" r="4.6"/>
+      <text class="label" x="340" y="96" style="text-anchor:middle">y</text>
+      <text class="label-key" x="225" y="46" style="text-anchor:middle">apply GMVT here</text>
+    </svg>
+    <figcaption>The ratio \(\frac{f^\prime}{g^\prime}\) is close to \(L\) everywhere between \(a\) and \(y\).</figcaption>
+  </figure>
+
+  <!-- ADDED: the estimates with epsilon, and the case of infinite L. The class notes say: as x tends to a+, the right hand side stays close to L. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose first that \(L\) is a real number. Let \(\epsilon &gt; 0\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Second point</span><span class="work">Choose \(y \in (a, b)\) such that \(\left|\frac{f^\prime}{g^\prime} - L\right| &lt; \epsilon\) on \((a, y)\).</span></li>
+        <li><span class="step">Ratio</span><span class="work">For every \(x \in (a, y)\) there exists \(c_x \in (x, y)\) such that \[\frac{f(x) - f(y)}{g(x) - g(y)} = \frac{f^\prime(c_x)}{g^\prime(c_x)}\]So, this ratio is between \(L - \epsilon\) and \(L + \epsilon\).</span></li>
+        <li><span class="step">Rearrange</span><span class="work">We need to get rid of the terms with \(y\) here. Rearrange \(\frac fg\) as \[\frac{f(x)}{g(x)} = \frac{f(x) - f(y)}{g(x)} + \frac{f(y)}{g(x)}\]\[= \frac{f(x) - f(y)}{g(x) - g(y)} \cdot \frac{g(x) - g(y)}{g(x)}\]\[+ \frac{f(y)}{g(x)}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">As \(x \to a+\), while \(y\) is fixed, \[\frac{g(x) - g(y)}{g(x)} = 1 - \frac{g(y)}{g(x)} \to 1\]\[\frac{f(y)}{g(x)} \to 0\]Since the ratio in the previous step is between \(L - \epsilon\) and \(L + \epsilon\), it follows that \(\left|\frac{f(x)}{g(x)} - L\right| &lt; 2\epsilon\) when \(x\) is close enough to \(a\). Since \(\epsilon\) was arbitrary, \(\frac{f(x)}{g(x)} \to L\).</span></li>
+      </ol>
+
+  <p>If \(L = \infty\), then for every \(M &gt; 0\) we can choose \(y\) such that \(\frac{f^\prime}{g^\prime} &gt; M\) on \((a, y)\). The same argument shows that \(\frac{f(x)}{g(x)} &gt; M - 1\) when \(x\) is close enough to \(a\). Since \(M\) was arbitrary, \(\frac{f(x)}{g(x)} \to \infty\). The case \(L = -\infty\) is similar.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>We can also write \[\frac{f(x) - f(y)}{g(x) - g(y)} = \frac{f(x)}{g(x)} \cdot \frac{1 - \frac{f(y)}{f(x)}}{1 - \frac{g(y)}{g(x)}}\]Can we use this to get rid of the terms with \(y\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>This works if both \(f\) and \(g\) tend to \(\infty\) as \(x \to a+\), because then the last fraction tends to \(1\). But we do not assume this about \(f\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="problem">
+  <h2><span class="marker">5.4 &middot; Practice</span>Practice problem</h2>
+
+  <div class="problem">
+    <p>Suppose \(f(0) = f^\prime(0) = 0\), and \(f^{\prime\prime}(0)\) exists. Find \[\lim_{x\to0}\frac{f(x + f(x)) - f(x)}{x^2}\]</p>
+  </div>
+
+  <p>Since \(f^{\prime\prime}(0)\) is the limit of \(\frac{f^\prime(t) - f^\prime(0)}{t - 0}\) as \(t \to 0\), we know that \(f^\prime\) exists in some neighborhood of \(0\). But we only have \(f^{\prime\prime}(0)\), not \(f^{\prime\prime}(x)\) for \(x \ne 0\). So, L&rsquo;Hospital&rsquo;s rule cannot be used twice.</p>
+
+  <!-- ADDED: why u_x is not zero. -->
+  <details class="sol" open>
+    <summary>Show solution with L&rsquo;Hospital&rsquo;s rule</summary>
+    <div class="sol-body">
+  <p>This is the \(\frac00\) case. The ratio of derivatives is \[\frac{f^\prime(x + f(x)) \cdot (1 + f^\prime(x)) - f^\prime(x)}{2x}\]Consider its parts as \(x \to 0\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Last term</span><span class="work">By the definition of \(f^{\prime\prime}(0)\), \[\frac{f^\prime(x)}{2x} = \frac12 \cdot \frac{f^\prime(x) - f^\prime(0)}{x - 0} \to \frac12f^{\prime\prime}(0)\]</span></li>
+        <li><span class="step">Factor</span><span class="work">\(1 + f^\prime(x) \to 1 + f^\prime(0) = 1\), because \(f^\prime\) is differentiable at \(0\), hence continuous at \(0\).</span></li>
+        <li><span class="step">First term</span><span class="work">Let \(u_x = x + f(x)\). Then \[\frac{u_x}x = 1 + \frac{f(x) - f(0)}{x - 0}\]\[\to 1 + f^\prime(0) = 1\]In particular, \(u_x \to 0\), and \(u_x \ne 0\) when \(x \ne 0\) is close to \(0\). So \[\frac{f^\prime(u_x)}{2x} = \frac12 \cdot \frac{f^\prime(u_x)}{u_x} \cdot \frac{u_x}x\]\[\to \frac12f^{\prime\prime}(0)\]</span></li>
+      </ol>
+
+  <p>Hence the answer is \[\frac12f^{\prime\prime}(0) \cdot 1 - \frac12f^{\prime\prime}(0) = 0\]</p>
+
+    </div>
+  </details>
+
+  <h3>Do we need L&rsquo;Hospital&rsquo;s rule here?</h3>
+
+  <p>The Mean Value Theorem gives a shorter solution.</p>
+
+  <!-- ADDED: the trivial case f(x) = 0. -->
+  <details class="sol" open>
+    <summary>Show solution with the Mean Value Theorem</summary>
+    <div class="sol-body">
+  <p>By the Mean Value Theorem, \[f(x + f(x)) - f(x) = f^\prime(c_x)f(x)\]where \(c_x\) is between \(x\) and \(x + f(x)\). (If \(f(x) = 0\), then let \(c_x = x\).) So, we need the limit of \[f^\prime(c_x) \cdot \frac{f(x)}{x^2}\]</p>
+
+  <p>As \(x \to 0\), we have \(c_x \to 0\), so \(f^\prime(c_x) \to f^\prime(0) = 0\) because \(f^\prime\) is continuous at \(0\). It remains to show that the other factor is bounded. This can be done in two ways.</p>
+
+  <ul>
+    <li>With L&rsquo;Hospital&rsquo;s rule: \(\frac{f(x)}{x^2}\) has the same limit as \(\frac{f^\prime(x)}{2x}\), which is \(\frac12f^{\prime\prime}(0)\).</li>
+    <li>Without it: by MVT on the interval between \(0\) and \(x\), we have \(f(x) = f^\prime(b_x)x\), where \(b_x\) is between \(0\) and \(x\). So \[\frac{f(x)}{x^2} = \frac{f^\prime(b_x)}x = \frac{f^\prime(b_x)}{b_x} \cdot \frac{b_x}x\]The first factor tends to \(f^{\prime\prime}(0)\), and the second is between \(0\) and \(1\).</li>
+  </ul>
+
+  <p>Either way, the limit is \(0\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">5.4 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>L&rsquo;Hospital&rsquo;s rule is about limits. In 1993, while working on quasiconformal maps, G. Anderson, M. Vamanamurthy, and M. Vuorinen discovered that there is a similar rule for <strong>monotonicity</strong>. It has become a popular tool for proving inequalities.</p>
+
+  <div class="card">
+    <p class="card-label">L&rsquo;Hospital&rsquo;s monotone rule</p>
+    <p>Suppose that \(f\) and \(g\) are continuous on \([a, b]\), differentiable on \((a, b)\), and \(g^\prime(x) \ne 0\) for all \(x \in (a, b)\). If \(\dfrac{f^\prime}{g^\prime}\) is increasing on \((a, b)\), then \[\frac{f(x) - f(a)}{g(x) - g(a)}\]is also increasing on \((a, b)\). The same is true with &ldquo;decreasing&rdquo;.</p>
+  </div>
+
+  <div class="problem">
+    <p>Use this rule to prove that \(\dfrac{\sin x}x\) is decreasing on \((0, \frac\pi2)\). Conclude that \(\sin x \ge \frac2\pi x\) for \(0 \le x \le \frac\pi2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Let \(f(x) = \sin x\), \(g(x) = x\), and \(a = 0\). The ratio of derivatives is \(\frac{\cos x}1\), which is decreasing on \((0, \frac\pi2)\). Hence \(\frac{\sin x}x\) is decreasing. Its limit at \(\frac\pi2\) is \(\frac1{\pi/2} = \frac2\pi\), so \(\frac{\sin x}x \ge \frac2\pi\). When \(x = 0\), the inequality is obvious.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>Challenge.</strong> Prove L&rsquo;Hospital&rsquo;s monotone rule.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(r(x) = \frac{f(x) - f(a)}{g(x) - g(a)}\). By the quotient rule, \[r^\prime = \frac{f^\prime(g - g(a)) - g^\prime(f - f(a))}{(g - g(a))^2}\]\[= \frac{g^\prime}{g - g(a)}\left(\frac{f^\prime}{g^\prime} - r\right)\]</p>
+
+  <p>The first factor is positive. Indeed, \(g^\prime\) has the same sign on all of \((a, b)\), since it has the <a href="mat601-5-3-continuity-of-derivatives.html#intermediate-values">Intermediate Value Property</a> and is never \(0\). By the Mean Value Theorem, \(g(x) - g(a)\) has the same sign as \(g^\prime\).</p>
+
+  <p>By the Generalized Mean Value Theorem, \(r(x) = \frac{f^\prime(c)}{g^\prime(c)}\) for some \(c \in (a, x)\). Since \(\frac{f^\prime}{g^\prime}\) is increasing, \(\frac{f^\prime(x)}{g^\prime(x)} \ge r(x)\). Thus \(r^\prime(x) \ge 0\).</p>
+
+    </div>
+  </details>
+
+  <p>A similar statement about the ratio of integrals appeared earlier, in the work of M. Gromov on Riemannian geometry. A common generalization, with derivatives and integrals of higher order, was published in 2024 by V. Bitsouni, N. Gialelis, and D. Marinescu: see <a href="https://link.springer.com/article/10.1007/s10958-024-06970-z">Generalized fraction rules for monotonicity with higher antiderivatives and derivatives</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 5.4</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 4.7 &mdash; Extended notions of limit</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Extended notions of limit</h1>
+  <p class="standfirst">Section 4.7. Limits at infinity, infinite limits, and what they have in common with other limits.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#general-scheme">General scheme</a>
+  <a href="#at-infinity">Limits at infinity</a>
+  <a href="#infinite-limits">Infinite limits</a>
+  <a href="#arithmetic">Arithmetic</a>
+  <a href="#problems">Practice problems</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="general-scheme">
+  <h2><span class="marker">4.7 &middot; Definition</span>What is common to all limits</h2>
+
+  <p>There are several variations of the concept of a limit. They all involve the following:</p>
+
+  <ul>
+    <li>A function \(f : E \to Y\), where \(E \subset X\)</li>
+    <li>A family of sets \(U_\delta \subset X\), for \(\delta &gt; 0\)</li>
+    <li>A family of sets \(V_\epsilon \subset Y\), for \(\epsilon &gt; 0\)</li>
+  </ul>
+
+  <div class="card">
+    <p class="card-label">General definition of limit</p>
+    <p>For every \(\epsilon &gt; 0\) there is \(\delta &gt; 0\) such that \[f(E \cap U_\delta) \subset V_\epsilon\]</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 160" role="img" aria-label="The function f sends a small set in X into a small set in Y">
+      <path class="axis" d="M26 82A66 66 0 1 1 158 82A66 66 0 1 1 26 82"/>
+      <path class="axis" d="M274 82A66 66 0 1 1 406 82A66 66 0 1 1 274 82"/>
+      <path class="helper" d="M68 98A36 36 0 1 1 140 98A36 36 0 1 1 68 98"/>
+      <path class="curve" d="M82 98A22 22 0 1 1 126 98A22 22 0 1 1 82 98"/>
+      <path class="helper" d="M290 100A36 36 0 1 1 362 100A36 36 0 1 1 290 100"/>
+      <path class="band" d="M302 100A24 24 0 1 1 350 100A24 24 0 1 1 302 100"/>
+      <path class="axis" d="M176 60L256 60M248.8 56.5L256 60L248.8 63.5"/>
+      <text class="label" x="216" y="48" style="text-anchor:middle">f</text>
+      <text class="label" x="46" y="24" style="text-anchor:middle">X</text>
+      <text class="label" x="394" y="24" style="text-anchor:middle">Y</text>
+      <text class="label-key" x="104" y="103" style="text-anchor:middle">U<tspan dy="4" style="font-size:11px">δ</tspan></text>
+      <text class="label-key" x="326" y="105" style="text-anchor:middle">V<tspan dy="4" style="font-size:11px">ε</tspan></text>
+    </svg>
+    <figcaption>The image of \(U_\delta\) is contained in \(V_\epsilon\).</figcaption>
+  </figure>
+
+  <p>Informally: the values of \(f\) in a &ldquo;small&rdquo; neighborhood are contained in a &ldquo;small&rdquo; set.</p>
+
+  <p>The <a href="mat601-4-1-limits-of-functions.html#definition">standard definition</a> of limit has \(U_\delta = N_\delta^*(p)\) and \(V_\epsilon = N_\epsilon(q)\). This choice of \(U_\delta\) translates into &ldquo;\(x \to p\)&rdquo;, and the choice of \(V_\epsilon\) means &ldquo;\(f(x) \to q\)&rdquo;.</p>
+
+  <!-- ADDED: the condition that the intersection is not empty. -->
+  <p>As with the standard limit, this makes sense only if \(E \cap U_\delta \ne \varnothing\) for every \(\delta &gt; 0\).</p>
+
+  <h3>An abstract example</h3>
+
+  <!-- ADDED: the specific function f. The class notes have only the picture of a tree. -->
+  <p>Let \(X\) be the set of all vertices of the infinite binary tree. Choose a branch, which is an infinite path \(v_0, v_1, v_2, \dots\) going down from the root \(v_0\). For \(\frac1{n+1} &lt; \delta \le \frac1n\), let \(U_\delta\) consist of \(v_n\) and all of its descendants. (When \(\delta &gt; 1\), let \(U_\delta = X\).) This describes the limit <strong>along the branch</strong>.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 206" role="img" aria-label="A binary tree with a path going down from the root. All descendants of the vertex v sub 2 are in the shaded region">
+      <path class="box" d="M170 76C196 78 219.5 146 221.5 200H118.5C120.5 146 144 78 170 76Z"/>
+      <path class="curve" d="M220 22L120 58"/>
+      <path class="axis" d="M220 22L320 58"/>
+      <path class="axis" d="M120 58L70 94"/>
+      <path class="curve" d="M120 58L170 94"/>
+      <path class="axis" d="M320 58L270 94"/>
+      <path class="axis" d="M320 58L370 94"/>
+      <path class="axis" d="M70 94L45 130"/>
+      <path class="axis" d="M70 94L95 130"/>
+      <path class="curve" d="M170 94L145 130"/>
+      <path class="axis" d="M170 94L195 130"/>
+      <path class="axis" d="M270 94L245 130"/>
+      <path class="axis" d="M270 94L295 130"/>
+      <path class="axis" d="M370 94L345 130"/>
+      <path class="axis" d="M370 94L395 130"/>
+      <path class="axis" d="M45 130L32.5 166"/>
+      <path class="axis" d="M45 130L57.5 166"/>
+      <path class="axis" d="M95 130L82.5 166"/>
+      <path class="axis" d="M95 130L107.5 166"/>
+      <path class="axis" d="M145 130L132.5 166"/>
+      <path class="curve" d="M145 130L157.5 166"/>
+      <path class="axis" d="M195 130L182.5 166"/>
+      <path class="axis" d="M195 130L207.5 166"/>
+      <path class="axis" d="M245 130L232.5 166"/>
+      <path class="axis" d="M245 130L257.5 166"/>
+      <path class="axis" d="M295 130L282.5 166"/>
+      <path class="axis" d="M295 130L307.5 166"/>
+      <path class="axis" d="M345 130L332.5 166"/>
+      <path class="axis" d="M345 130L357.5 166"/>
+      <path class="axis" d="M395 130L382.5 166"/>
+      <path class="axis" d="M395 130L407.5 166"/>
+      <path class="helper" d="M32.5 166L26.5 184"/>
+      <path class="helper" d="M32.5 166L38.5 184"/>
+      <path class="helper" d="M57.5 166L51.5 184"/>
+      <path class="helper" d="M57.5 166L63.5 184"/>
+      <path class="helper" d="M82.5 166L76.5 184"/>
+      <path class="helper" d="M82.5 166L88.5 184"/>
+      <path class="helper" d="M107.5 166L101.5 184"/>
+      <path class="helper" d="M107.5 166L113.5 184"/>
+      <path class="helper" d="M132.5 166L126.5 184"/>
+      <path class="helper" d="M132.5 166L138.5 184"/>
+      <path class="helper" d="M157.5 166L151.5 184"/>
+      <path class="helper" d="M157.5 166L163.5 184"/>
+      <path class="helper" d="M182.5 166L176.5 184"/>
+      <path class="helper" d="M182.5 166L188.5 184"/>
+      <path class="helper" d="M207.5 166L201.5 184"/>
+      <path class="helper" d="M207.5 166L213.5 184"/>
+      <path class="helper" d="M232.5 166L226.5 184"/>
+      <path class="helper" d="M232.5 166L238.5 184"/>
+      <path class="helper" d="M257.5 166L251.5 184"/>
+      <path class="helper" d="M257.5 166L263.5 184"/>
+      <path class="helper" d="M282.5 166L276.5 184"/>
+      <path class="helper" d="M282.5 166L288.5 184"/>
+      <path class="helper" d="M307.5 166L301.5 184"/>
+      <path class="helper" d="M307.5 166L313.5 184"/>
+      <path class="helper" d="M332.5 166L326.5 184"/>
+      <path class="helper" d="M332.5 166L338.5 184"/>
+      <path class="helper" d="M357.5 166L351.5 184"/>
+      <path class="helper" d="M357.5 166L363.5 184"/>
+      <path class="helper" d="M382.5 166L376.5 184"/>
+      <path class="helper" d="M382.5 166L388.5 184"/>
+      <path class="helper" d="M407.5 166L401.5 184"/>
+      <path class="helper" d="M407.5 166L413.5 184"/>
+      <circle class="dot" cx="220" cy="22" r="4"/>
+      <circle class="dot" cx="120" cy="58" r="4"/>
+      <circle class="dot" cx="170" cy="94" r="4"/>
+      <circle class="dot" cx="145" cy="130" r="4"/>
+      <circle class="dot" cx="157.5" cy="166" r="4"/>
+      <text class="label" x="232" y="18">v₀</text>
+      <text class="label" x="108" y="56" style="text-anchor:end">v₁</text>
+      <text class="label" x="198" y="84">v₂</text>
+    </svg>
+    <figcaption>The set \(U_\delta\) for \(\frac13 &lt; \delta \le \frac12\) is shaded.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Label the vertices of the \(n\)th level by binary words \(b_1b_2\dots b_n\), where each \(b_k\) is \(0\) (the left edge was chosen) or \(1\) (the right edge). Let \[f(b_1b_2\dots b_n) = \sum_{k=1}^n2^{-k}b_k\]What is the limit of \(f\) along a branch?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>An infinite sequence \(b_1, b_2, b_3, \dots\) determines the branch. The limit is the number \[q = \sum_{k=1}^\infty2^{-k}b_k\]which has the binary representation \(0.b_1b_2b_3\dots\)</p>
+
+  <p>Indeed, all descendants of the vertex \(b_1b_2\dots b_n\) have the same first \(n\) digits. So the values of \(f\) on \(U_\delta\) differ from \(f(v_n)\) by at most \(\sum_{k&gt;n}2^{-k} = 2^{-n}\). The same is true for \(q\). Hence \(|f - q| \le 2 \cdot 2^{-n}\) on \(U_\delta\), which is less than \(\epsilon\) when \(n\) is large enough.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="at-infinity">
+  <h2><span class="marker">4.7 &middot; Definition</span>Limits at infinity</h2>
+
+  <p>We can define other kinds of limits by changing the sets \(U_\delta \subset X\) and \(V_\epsilon \subset Y\), while keeping the requirement: for every \(\epsilon &gt; 0\) there is \(\delta &gt; 0\) such that \(f(E \cap U_\delta) \subset V_\epsilon\).</p>
+
+  <p>First, let us keep \(V_\epsilon = N_\epsilon(q)\) and change \(U_\delta\). Here \(E \subset \mathbb R\). We already have <a href="mat601-4-5-discontinuities.html#one-sided-limits">one-sided limits</a>:</p>
+
+  <ul>
+    <li>Limit as \(x \to p+\): \(U_\delta = (p, p + \delta)\)</li>
+    <li>Limit as \(x \to p-\): \(U_\delta = (p - \delta, p)\)</li>
+  </ul>
+
+  <p>And two new variations:</p>
+
+  <ul>
+    <li>Limit as \(x \to +\infty\): \(U_\delta = (\frac1\delta, \infty)\), or \((M, \infty)\)</li>
+    <li>Limit as \(x \to -\infty\): \(U_\delta = (-\infty, -\frac1\delta)\), or \((-\infty, -M)\)</li>
+  </ul>
+
+  <p>Another letter, like \(M &gt; 0\), is normally used instead of \(\delta\) here, so that we can keep thinking of \(\delta\) as small.</p>
+
+  <div class="problem">
+    <p>Prove that \(\displaystyle\lim_{x\to\infty}\frac1{x^2 + 1} = 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We need to show that for every \(\epsilon &gt; 0\) there is \(M\) such that if \(x \in (M, \infty)\), then \(|f(x)| &lt; \epsilon\). Let \(M = \frac1{\sqrt\epsilon}\). If \(x &gt; M\), then \(x^2 &gt; \frac1\epsilon\), hence \(x^2 + 1 &gt; \frac1\epsilon\), and \[0 &lt; \frac1{x^2 + 1} &lt; \epsilon\]</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="infinite-limits">
+  <h2><span class="marker">4.7 &middot; Definition</span>Infinite limits</h2>
+
+  <p>How to express the concepts \(f(x) \to +\infty\) and \(f(x) \to -\infty\)? We need to replace \(V_\epsilon\) (compare to <a href="mat601-3-4-upper-and-lower-limits.html#infinite-limits">infinite limits of sequences</a>):</p>
+
+  <ul>
+    <li>\(V_\epsilon = (\frac1\epsilon, \infty)\) for \(\lim f = \infty\)</li>
+    <li>\(V_\epsilon = (-\infty, -\frac1\epsilon)\) for \(\lim f = -\infty\)</li>
+  </ul>
+
+  <p>Again, we use \(M\) for \(\frac1\epsilon\). For example, \(\lim_{x\to p}f(x) = \infty\) means: for every \(M &gt; 0\) there is \(\delta &gt; 0\) such that \(f(x) &gt; M\) for all \(x \in E \cap N_\delta^*(p)\).</p>
+
+  <div class="problem">
+    <p>Prove that \(\displaystyle\lim_{x\to0+}\frac1x = \infty\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Need: for every \(M &gt; 0\) there is \(\delta &gt; 0\) such that if \(x \in (0, \delta)\), then \(f(x) \in (M, \infty)\). Take \(\delta = \frac1M\). If \(0 &lt; x &lt; \delta\), then \[\frac1x &gt; \frac1\delta = M\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove that \(\displaystyle\lim_{x\to0-}\frac{-1}{\sqrt{-x}} = -\infty\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Need: for every \(M &gt; 0\) there is \(\delta &gt; 0\) such that if \(x \in (-\delta, 0)\), then \(f(x) \in (-\infty, -M)\). Choose \(\delta = \frac1{M^2}\). If \(-\delta &lt; x &lt; 0\), then \(0 &lt; -x &lt; \delta\), hence \[0 &lt; \sqrt{-x} &lt; \sqrt\delta\]\[\frac1{\sqrt{-x}} &gt; \frac1{\sqrt\delta} = M\]So, \(\frac{-1}{\sqrt{-x}} &lt; -M\).</p>
+
+    </div>
+  </details>
+
+  <p>Here is a harder example.</p>
+
+  <div class="problem">
+    <p>Prove that \(\displaystyle\lim_{x\to+\infty}(x^2 - x^3) = -\infty\).</p>
+  </div>
+
+  <!-- CORRECTED: the class notes have -A^3/2 = -M at the end. This should be an inequality since A may be equal to 2. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The term \(x^3\) should dominate. When \(x &gt; 2\), we have \(x^2 &lt; \frac12x^3\), so \[x^2 - x^3 &lt; -\frac12x^3\]We want \(-\frac12x^3 \le -M\), which means \(x^3 \ge 2M\).</p>
+
+  <p>Given \(M &gt; 0\), let \(A = \max\big((2M)^{1/3}, 2\big)\). If \(x &gt; A\), then \(x &gt; 2\), so \[x^2 - x^3 &lt; -\frac12x^3 &lt; -\frac12A^3 \le -M\]</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="arithmetic">
+  <h2><span class="marker">4.7 &middot; Properties</span>Arithmetic properties</h2>
+
+  <p>Modifications in the domain (different \(U_\delta\)) do not change anything in what we expect from the values of \(f\), so the arithmetic properties of limits remain the same. They only depend on the properties of \(V_\epsilon\). For example, the rule for \(\lim(f + g)\) is based on the following: if \(y_1 \in N_{\epsilon/2}(q_1)\) and \(y_2 \in N_{\epsilon/2}(q_2)\), then \(y_1 + y_2 \in N_\epsilon(q_1 + q_2)\). So, \[\lim_{x\to\infty}(f + g) = \lim_{x\to\infty}f + \lim_{x\to\infty}g\]if both limits on the right exist and are finite.</p>
+
+  <p>Modifications of \(V_\epsilon\) (infinite limits) need more attention.</p>
+
+  <!-- CORRECTED: the class notes have x to p for f and g, and x to infinity for f+g. -->
+  <div class="problem">
+    <p>Suppose \(\displaystyle\lim_{x\to p}f(x) = \infty\) and \(\displaystyle\lim_{x\to p}g(x) = -\infty\). What can be said about \(\displaystyle\lim_{x\to p}(f + g)\)?</p>
+  </div>
+
+  <!-- ADDED: the examples. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Nothing. We know that \(f(x) \in (M_1, \infty)\) and \(g(x) \in (-\infty, -M_2)\) when \(x\) is close to \(p\). But the sum of two such numbers can be anything.</p>
+
+  <p>For example, let \(p = 0\) and \(g(x) = -\frac1{x^2}\).</p>
+
+  <ul>
+    <li>If \(f(x) = \frac1{x^2} + A\), then \(\lim(f + g) = A\).</li>
+    <li>If \(f(x) = \frac2{x^2}\), then \(\lim(f + g) = \infty\).</li>
+    <li>If \(f(x) = \frac1{x^2} + \sin\frac1x\), then \(f + g\) has no limit.</li>
+  </ul>
+
+    </div>
+  </details>
+
+  <p>The <a href="mat601-1-5-extended-real-numbers-complex-numbers.html#extended">conventions</a> that for all \(A \in \mathbb R\) we have \[A + \infty = \infty\]\[\frac A{\pm\infty} = 0\]and a few others are designed to work with this extended notion of limits, providing some arithmetic properties. For example, the first one works because</p>
+
+  <p>(neighborhood of a finite number) \(+\) (neighborhood of \(\infty\)) \(\subset\) (neighborhood of \(\infty\))</p>
+
+  <p>where \(+\) is the addition of sets: \[S + T = \{x + y : x \in S,\ y \in T\}\]</p>
+
+  <!-- ADDED: the explicit form of the inclusion, and the values of A times infinity, which are blank in the class notes. -->
+  <div class="problem">
+    <p>Make this precise: given \(A \in \mathbb R\) and \(M &gt; 0\), find \(M_1\) such that \[N_1(A) + (M_1, \infty) \subset (M, \infty)\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(M_1 = M - A + 1\). If \(x &gt; A - 1\) and \(y &gt; M_1\), then \(x + y &gt; M\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What should \(A \cdot (\pm\infty)\) be?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>If \(A &gt; 0\), then \(A \cdot (\pm\infty) = \pm\infty\). If \(A &lt; 0\), then \(A \cdot (\pm\infty) = \mp\infty\).</p>
+
+  <p>There is no such rule for \(A = 0\). Indeed, as \(x \to \infty\), we have \(x \to \infty\) and \(\frac cx \to 0\), but their product is \(c\), which can be any number.</p>
+
+    </div>
+  </details>
+
+  <p>The quotient \(A/0\) does not quite work for us, because we distinguish positive and negative infinities. If \(y_1\) is close to \(A \ne 0\) and \(y_2\) is close to \(0\), then \(y_1/y_2\) may be close to either of them. For example, \(\lim_{x\to0}\frac1x\) does not exist even in the extended sense.</p>
+
+  <div class="problem">
+    <p>Prove that if \(\displaystyle\lim_{x\to p}f(x) = +\infty\) and \(\displaystyle\lim_{x\to p}g(x) = A\), where \(0 &lt; A &lt; \infty\), then \(\displaystyle\lim_{x\to p}f(x)g(x) = +\infty\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We want: for every \(M &gt; 0\) there is \(\delta &gt; 0\) such that \(f(x)g(x) &gt; M\) for all \(x \in N_\delta^*(p)\), where \(f\) and \(g\) are defined.</p>
+
+      <ol class="ledger">
+        <li><span class="step">One function</span><span class="work">Choose \(\delta_1\) such that if \(x \in N_{\delta_1}^*(p)\), then \(|g(x) - A| &lt; \frac A2\). This implies \[g(x) &gt; \frac A2\]</span></li>
+        <li><span class="step">The other</span><span class="work">Choose \(\delta_2\) such that if \(x \in N_{\delta_2}^*(p)\), then \[f(x) &gt; \frac{2M}A\]</span></li>
+        <li><span class="step">Both</span><span class="work">Let \(\delta = \min(\delta_1, \delta_2)\). For \(x \in N_\delta^*(p)\), both inequalities hold. Multiply them to get \(f(x)g(x) &gt; M\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="problems">
+  <h2><span class="marker">4.7 &middot; Practice</span>Practice problems</h2>
+
+  <div class="problem">
+    <p>Suppose that \(f : \mathbb R \to \mathbb R\) is a function such that for every convergent series \(\sum_{k=1}^\infty a_k\), the series \(\sum_{k=1}^\infty f(a_k)\) also converges. Prove that \(\displaystyle\lim_{x\to0}f(x) = 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Assume the contrary: there is \(\epsilon &gt; 0\) such that for every \(\delta &gt; 0\) there exists \(x \in N_\delta^*(0)\) with \(|f(x)| \ge \epsilon\). For \(k \in \mathbb N\), use \(\delta = 2^{-k}\) to get \(a_k\) such that \[0 &lt; |a_k| &lt; 2^{-k}\]\[|f(a_k)| \ge \epsilon\]</p>
+
+  <p>Then \(\sum a_k\) converges by the <a href="mat601-3-6-series-comparison-test.html#comparison">Comparison Test</a>, and \(\sum f(a_k)\) diverges by the <a href="mat601-3-6-series-comparison-test.html#series">Test for Divergence</a>. This is a contradiction.</p>
+
+    </div>
+  </details>
+
+  <p>In fact, the only such functions are \(f(x) = cx\) for small \(x\), where \(c\) is a constant. This was proved by R. Rado in 1960.</p>
+
+  <!-- ADDED: the class notes state this fact without a proof. -->
+  <div class="problem">
+    <p><strong>Challenge.</strong> Prove that for every function \(f\) from the previous problem, there are numbers \(b &gt; 0\) and \(c\) such that \(f(x) = cx\) when \(|x| \le b\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Zero sums</span><span class="work">We claim that there is \(r &gt; 0\) such that \[f(x) + f(y) + f(-x - y) = 0\]when \(|x| &lt; r\) and \(|y| &lt; r\). Suppose not. Then for each \(n \in \mathbb N\) there are \(x_n\) and \(y_n\) such that \(|x_n| &lt; 2^{-n}\), \(|y_n| &lt; 2^{-n}\), and the number \[s_n = f(x_n) + f(y_n) + f(-x_n - y_n)\]is not \(0\).</span></li>
+        <li><span class="step">Repetition</span><span class="work">Choose \(k_n \in \mathbb N\) such that \(k_n|s_n| \ge 1\). Consider the series in which \(x_1, y_1, -x_1 - y_1\) is repeated \(k_1\) times, then \(x_2, y_2, -x_2 - y_2\) is repeated \(k_2\) times, and so on. It converges to \(0\): each triple adds up to \(0\), so the partial sums within the \(n\)th block are at most \(2 \cdot 2^{-n}\) in absolute value.</span></li>
+        <li><span class="step">Contradiction</span><span class="work">Apply \(f\) to all terms of this series. The sum of the \(n\)th block becomes \(k_ns_n\), which is at least \(1\) in absolute value. This contradicts the <a href="mat601-3-3-cauchy-sequences-complete-spaces.html#cauchy">Cauchy property</a> of partial sums. So, the claim is proved.</span></li>
+        <li><span class="step">Additivity</span><span class="work">The series \(0 + 0 + 0 + \cdots\) converges, hence \(f(0) + f(0) + \cdots\) converges, and so \(f(0) = 0\). Use this with \(y = 0\) in the claim: \(f(-x) = -f(x)\) when \(|x| &lt; r\). Therefore \[f(x + y) = f(x) + f(y)\]when \(x\), \(y\), and \(x + y\) are all in \((-r, r)\).</span></li>
+        <li><span class="step">Continuity</span><span class="work">From the previous problem, \(f(y) \to 0\) as \(y \to 0\). So \(f(x + y) \to f(x)\) as \(y \to 0\), which means \(f\) is continuous on \((-r, r)\).</span></li>
+        <li><span class="step">Linearity</span><span class="work">Let \(b = \frac r2\) and \(c = \frac{f(b)}b\). If \(m, n \in \mathbb N\) and \(m \le n\), then by additivity \[f(b) = nf\left(\tfrac bn\right)\]\[f\left(\tfrac{mb}n\right) = mf\left(\tfrac bn\right) = \tfrac mnf(b)\]That is, \(f(x) = cx\) when \(x = \frac mnb\). By continuity this holds for all \(x \in [0, b]\). Since \(f(-x) = -f(x)\), it holds on \([-b, b]\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Suppose that \(f : \mathbb R \to \mathbb R\) is a strictly increasing continuous function. Prove that there exists \(c \in \mathbb R \setminus \{0\}\) such that \(f(c) = 1/c\).</p>
+  </div>
+
+  <!-- ADDED: why x f(x) tends to 0 and f(x) is positive. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We want to show that the graph of \(f\) intersects the curve \(y = \frac1x\). This calls for the <a href="mat601-4-4-continuity-and-connectedness.html#intermediate-values">Intermediate Value Theorem</a>.</p>
+
+  <p><strong>Case 1:</strong> \(f(0) \ge 0\). Then \(f(x) &gt; 0\) for all \(x &gt; 0\), since \(f\) is strictly increasing. Since \(f\) is continuous, \[\lim_{x\to0+}xf(x) = 0 \cdot f(0) = 0\]So there is \(x_1 &gt; 0\) such that \(x_1f(x_1) &lt; 1\), which means \[0 &lt; f(x_1) &lt; \frac1{x_1}\]Now pick \(x_2 &gt; x_1\) such that \[\frac1{x_2} &lt; f(x_1) &lt; f(x_2)\]The function \(f(x) - \frac1x\) is continuous on \([x_1, x_2]\), negative at \(x_1\) and positive at \(x_2\). So there is \(c \in (x_1, x_2)\) such that \(f(c) - \frac1c = 0\).</p>
+
+  <p><strong>Case 2:</strong> \(f(0) &lt; 0\). Let \(g(x) = -f(-x)\), which is also strictly increasing and continuous. Since \(g(0) &gt; 0\), by Case 1 there is \(c\) such that \(g(c) = \frac1c\). This means \(f(-c) = \frac1{-c}\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 232" role="img" aria-label="The graph of an increasing function intersects the hyperbola y equals 1 over x at a point between x sub 1 and x sub 2">
+      <path class="axis" d="M20 120L424 120M416.8 116.5L424 120L416.8 123.5"/>
+      <path class="axis" d="M180 226L180 8M176.5 15.2L180 8L183.5 15.2"/>
+      <path class="curve" d="M193.9 16.6L194.7 22.2L195.6 27.6L196.5 32.7L197.5 37.5L198.5 42L199.5 46.3L200.7 50.4L201.9 54.2L203.2 57.8L204.5 61.2L205.9 64.5L207.4 67.5L209 70.4L210.7 73.1L212.5 75.7L214.4 78.1L216.4 80.4L218.5 82.6L220.8 84.7L223.1 86.6L225.6 88.4L228.3 90.2L231.1 91.8L234.1 93.4L237.2 94.8L240.5 96.2L244.1 97.5L247.8 98.8L251.7 99.9L255.9 101L260.3 102.1L265 103.1L269.9 104L275.2 104.9L280.7 105.7L286.6 106.5L292.8 107.2L299.3 107.9L306.3 108.6L313.6 109.2L321.4 109.8L329.6 110.4L338.3 110.9L347.5 111.4L357.3 111.9L367.6 112.3L378.5 112.7L390.1 113.1L402.3 113.5L415.2 113.9"/>
+      <path class="curve" d="M165.1 216.8L164.4 212.4L163.7 208.1L162.9 204.1L162.1 200.3L161.2 196.6L160.3 193.1L159.4 189.8L158.4 186.6L157.3 183.6L156.3 180.7L155.1 177.9L153.9 175.3L152.7 172.7L151.4 170.3L150 168L148.6 165.9L147.1 163.8L145.5 161.8L143.9 159.9L142.1 158L140.3 156.3L138.4 154.6L136.5 153.1L134.4 151.6L132.2 150.1L129.9 148.7L127.5 147.4L125 146.2L122.4 145L119.6 143.8L116.7 142.8L113.7 141.7L110.5 140.7L107.2 139.8L103.7 138.9L100.1 138L96.3 137.2L92.3 136.4L88.1 135.7L83.7 135L79.1 134.3L74.3 133.6L69.2 133L63.9 132.4L58.4 131.8L52.6 131.3L46.5 130.8L40.1 130.3L33.4 129.8L26.4 129.4"/>
+      <path class="band" d="M112.8 113.1L117.6 112.8L122.4 112.4L127.2 112L132 111.6L136.8 111.2L141.6 110.7L146.4 110.3L151.2 109.8L156 109.3L160.8 108.8L165.6 108.2L170.4 107.7L175.2 107.1L180 106.5L184.8 105.9L189.6 105.3L194.4 104.6L199.2 104L204 103.3L208.8 102.6L213.6 101.9L218.4 101.1L223.2 100.4L228 99.6L232.8 98.8L237.6 98L242.4 97.2L247.2 96.3L252 95.5L256.8 94.6L261.6 93.7L266.4 92.8L271.2 91.9L276 90.9L280.8 89.9L285.6 88.9L290.4 87.9L295.2 86.9L300 85.9L304.8 84.8L309.6 83.7L314.4 82.6L319.2 81.5L324 80.4L328.8 79.3L333.6 78.1L338.4 76.9L343.2 75.7L348 74.5L352.8 73.2L357.6 72L362.4 70.7L367.2 69.4"/>
+      <path class="helper" d="M206.4 120L206.4 65.5"/>
+      <path class="helper" d="M319.2 120L319.2 81.5"/>
+      <circle class="dot" cx="242.8" cy="97.1" r="4.6"/>
+      <text class="label" x="206.4" y="139" style="text-anchor:middle">x₁</text>
+      <text class="label" x="319.2" y="139" style="text-anchor:middle">x₂</text>
+      <text class="label" x="242.8" y="139" style="text-anchor:middle">c</text>
+      <path class="helper" d="M242.8 120L242.8 97.1"/>
+      <text class="label" x="218" y="30">y = 1/x</text>
+      <text class="label" x="377.2" y="57.4" style="text-anchor:middle">y = f(x)</text>
+    </svg>
+    <figcaption>The graph of \(f\) is below the curve \(y = \frac1x\) at \(x_1\), and above it at \(x_2\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">4.7 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>The families of sets \(U_\delta\) and \(V_\epsilon\) are a version of the concept of a <strong>filter</strong>, introduced by H. Cartan in 1937. A filter on a set \(X\) is a nonempty collection \(\mathcal F\) of subsets of \(X\) such that</p>
+
+  <ul>
+    <li>if \(A \in \mathcal F\) and \(A \subset B \subset X\), then \(B \in \mathcal F\);</li>
+    <li>if \(A, B \in \mathcal F\), then \(A \cap B \in \mathcal F\).</li>
+  </ul>
+
+  <p>For example, all sets that contain some interval \((M, \infty)\) form a filter on \(\mathbb R\), which represents &ldquo;\(x \to \infty\)&rdquo;. If \(\mathcal F\) is a filter on \(X\) and \(\mathcal G\) is a filter on \(Y\), then the limit statement for \(f : X \to Y\) is: \(f^{-1}(V) \in \mathcal F\) for every \(V \in \mathcal G\).</p>
+
+  <p>This is how limits are defined in Mathlib, the library of mathematics written in the language of the proof assistant Lean. There is just one definition, called <code>Tendsto</code>. The reason is practical. The textbook <a href="https://leanprover-community.github.io/mathematics_in_lean/">Mathematics in Lean</a> counts \(13\) different ways in which a real variable can approach something: \(x \to p\), \(x \to p+\), \(x \to \infty\), and so on. With separate definitions, the theorem about the limit of a composition would require \(13 \cdot 13 \cdot 13 = 2197\) versions.</p>
+
+  <p>A recent achievement of this approach to analysis is a computer-verified proof of the theorem of L. Carleson (1966): the Fourier series of a continuous function converges at almost every point. It was completed in 2025 by a large team. See <a href="https://arxiv.org/abs/2609.31334">Formalizing Carleson&rsquo;s theorem in Lean</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 4.7</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 1.5, 1.6 &mdash; Extended real numbers; complex numbers</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Extended real numbers; complex numbers</h1>
+  <p class="standfirst">Sections 1.5 and 1.6. The extended real line has an order but is not a field. The complex numbers are a field but have no suitable order.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#extended">Extended real line</a>
+  <a href="#infinite-arithmetic">Arithmetic with infinities</a>
+  <a href="#complex">Complex numbers</a>
+  <a href="#no-order">No order</a>
+  <a href="#triangle">Triangle inequality</a>
+  <a href="#matrices">Matrix representation</a>
+  <a href="#geometry">Geometry</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="extended">
+  <h2><span class="marker">1.5 &middot; Definition</span>The extended real line</h2>
+
+  <p>Having considered the ordered field structure of \(\mathbb R\) at length, we take a look at two important objects that have only one of these two structures.</p>
+
+  <ul>
+    <li>The extended real line \(\overline{\mathbb R}\) is an ordered set, but is not a field.</li>
+    <li>The field of complex numbers \(\mathbb C\) is not an ordered field.</li>
+  </ul>
+
+  <div class="card">
+    <p class="card-label">Extended real line</p>
+    <p>By definition, \[\overline{\mathbb R} = \mathbb R \cup \{-\infty, \infty\}\]is ordered so that \(-\infty &lt; x &lt; \infty\) for all \(x \in \mathbb R\), and the usual order between real numbers is used.</p>
+  </div>
+
+  <div class="problem">
+    <p>By including infinities, we lose the field structure. Why?</p>
+  </div>
+
+  <!-- ADDED: the class notes have only the question "3 + infinity = infinity?" -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>What would \(3 + \infty\) be? The natural choice is \(3 + \infty = \infty\). But in a field we could subtract \(\infty\) from both sides, and get \(3 = 0\).</p>
+
+    </div>
+  </details>
+
+  <p>What we gain is the existence of \(\sup A\) and \(\inf A\) for <strong>every</strong> set \(A \subset \overline{\mathbb R}\).</p>
+
+  <div class="problem">
+    <p>Why does \(\sup A\) exist for every \(A \subset \overline{\mathbb R}\)? Even for the empty set?</p>
+  </div>
+
+  <!-- ADDED: the cases when A contains infinities. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>So far we have \(\sup A\) when \(A\) is a nonempty set of real numbers that is bounded above. Here are the remaining cases.</p>
+
+      <ol class="ledger">
+        <li><span class="step">Not bounded</span><span class="work">If no real number is an upper bound for \(A\), then \(\infty\) is the only upper bound. So, \(\sup A = \infty\) in the extended sense.</span></li>
+        <li><span class="step">Empty</span><span class="work">If \(A = \varnothing\), then any \(u \in \overline{\mathbb R}\) is an upper bound. The smallest of them is \(-\infty\), hence \(\sup\varnothing = -\infty\).</span></li>
+        <li><span class="step">Minus infinity</span><span class="work">If \(-\infty \in A\), we can remove it from \(A\) without changing the set of upper bounds. What remains is one of the sets considered above.</span></li>
+      </ol>
+
+  <p>For the same reason \(\inf A\) always exists, and \(\inf\varnothing = \infty\).</p>
+
+    </div>
+  </details>
+
+  <p>For a set \(A \subset \mathbb R\), writing \(\sup A = \infty\) is a short way to say that \(A\) is not bounded above.</p>
+</section>
+
+<section id="infinite-arithmetic">
+  <h2><span class="marker">1.5 &middot; Conventions</span>Arithmetic with infinities</h2>
+
+  <p>For many purposes, it is convenient to use the following conventions.</p>
+
+  <div class="card">
+    <p class="card-label">Conventions</p>
+    <ul class="keys">
+      <li>If \(a &gt; 0\), then \(a\cdot\infty = \infty\) and \(a\cdot(-\infty) = -\infty\).</li>
+      <li>If \(a &lt; 0\), then \(a\cdot\infty = -\infty\) and \(a\cdot(-\infty) = \infty\).</li>
+      <li>For any \(a \in \mathbb R\), \(a + \infty = \infty\) and \(a - \infty = -\infty\).</li>
+      <li>For any \(a \in \mathbb R\), \(\dfrac{a}{\infty} = \dfrac{a}{-\infty} = 0\).</li>
+    </ul>
+  </div>
+
+  <p>All of these conventions are consistent with the properties of limits. If some sequences of real numbers have these limits, and we multiply, add, or divide the sequences, the result looks like the above.</p>
+
+  <p>This is also why we leave \[0\cdot\infty, \qquad \frac{\infty}{\infty}, \qquad \infty - \infty\]undefined.</p>
+
+  <div class="problem">
+    <p>Give examples showing that there is no reasonable choice for \(0\cdot\infty\).</p>
+  </div>
+
+  <!-- ADDED: this example is not in the class notes. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(a_n = \frac1n\), which tends to \(0\). If \(b_n = n\), then \(b_n \to \infty\) and \(a_nb_n \to 1\). If \(b_n = n^2\), then \(b_n \to \infty\) and \(a_nb_n \to \infty\). If \(b_n = \sqrt n\), then \(b_n \to \infty\) and \(a_nb_n \to 0\).</p>
+
+    </div>
+  </details>
+
+  <p>A curious edge case: in measure theory (MAT 701) you will often see the convention \(0\cdot\infty = 0\), which makes perfect sense <strong>there</strong>, but not here.</p>
+</section>
+
+<section id="complex">
+  <h2><span class="marker">1.6 &middot; Definition</span>Complex numbers</h2>
+
+  <div class="card">
+    <p class="card-label">Complex numbers</p>
+    <p>Formally, a complex number is an ordered pair \((a, b)\) of real numbers. Here \(a\) is the <strong>real part</strong> and \(b\) is the <strong>imaginary part</strong>. The more convenient notation is \(a + ib\), where \(i\) is the imaginary unit, \(i^2 = -1\).</p>
+  </div>
+
+  <p>This notation naturally leads to addition and multiplication rules.</p>
+
+  <div class="problem">
+    <p>Find the sum and the product: \[(4 + 2i) + \left(3 - \frac i2\right)\]\[(3 - 2i)(7 + 4i)\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Sum</span><span class="work">We add complex numbers as two-dimensional vectors: \[(4, 2) + \left(3, -\tfrac12\right) = \left(7, \tfrac32\right)\]The answer is \(7 + \frac32i\).</span></li>
+        <li><span class="step">Product</span><span class="work">This is <strong>not</strong> like vectors. Expand and use \(i^2 = -1\): \[21 + 12i - 14i + 8 = 29 - 2i\]</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>In general, \[(a + ib)(c + id) = (ac - bd) + i(ad + bc)\]</p>
+
+  <h3>Inverse, conjugate, absolute value</h3>
+
+  <p>The zero \(0\) is represented by \(a = b = 0\). All other complex numbers have a multiplicative inverse, because \[(a + ib)(a - ib) = a^2 - (ib)^2\]\[= a^2 + b^2 &gt; 0\]which gives \[(a + ib)^{-1} = \frac{a - ib}{a^2 + b^2}\]</p>
+
+  <div class="card">
+    <p class="card-label">Notation</p>
+    <p>For \(z = a + ib\), we write</p>
+    <ul class="keys">
+      <li>\(\operatorname{Re}z = a\) and \(\operatorname{Im}z = b\) for the real and imaginary parts;</li>
+      <li>\(\overline z = a - ib\) for the <strong>conjugate</strong> of \(z\);</li>
+      <li>\(|z| = \sqrt{a^2 + b^2}\) for the <strong>absolute value</strong> of \(z\). This is the same as the norm of a vector in \(\mathbb R^2\).</li>
+    </ul>
+  </div>
+
+  <p>In this notation, \[z\overline z = |z|^2, \qquad z^{-1} = \frac{\overline z}{|z|^2}\]</p>
+
+  <p>Unfortunately, the commands <code>\Re</code> and <code>\Im</code> in LaTeX by default produce \(\Re z\) and \(\Im z\).</p>
+</section>
+
+<section id="no-order">
+  <h2><span class="marker">1.6 &middot; Order</span>Complex numbers are not ordered</h2>
+
+  <p>The set of complex numbers, denoted \(\mathbb C\), is a field. But it does not have any natural order to begin with, and cannot be given one that is compatible with the field structure.</p>
+
+  <div class="problem">
+    <p>Prove that \(\mathbb C\) cannot be an ordered field.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We would have either \(i &gt; 0\) or \(-i &gt; 0\). By the axioms of ordered field, either one leads to \(-1 &gt; 0\), since \[i\cdot i = (-i)\cdot(-i) = -1\]But we already know that \(1 &gt; 0\) in any ordered field (<a href="mat601-1-3-field-of-real-numbers.html#inequalities">Claim 4 in Section 1.3</a>). Adding \(-1\) to both sides, we get \(0 &gt; -1\), a contradiction.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="triangle">
+  <h2><span class="marker">1.6 &middot; Inequalities</span>Inequalities with absolute value</h2>
+
+  <p>However, complex numbers often appear in inequalities within absolute value signs. The most important of these is the triangle inequality.</p>
+
+  <div class="card">
+    <p class="card-label">Triangle inequality</p>
+    <p>For all \(z, w \in \mathbb C\), \[|z + w| \le |z| + |w|\]</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 166" role="img" aria-label="A triangle formed by three vectors. The vector w starts at the end of the vector z, and the vector z plus w goes from the start of z to the end of w">
+      <path class="axis" d="M90 140L250 128M242.6 125.1L250 128L243.1 132"/>
+      <path class="axis" d="M250 128L330 36M322.6 39.2L330 36L327.9 43.7"/>
+      <path class="curve" d="M90 140L326 39M316 38.5L326 39L319.4 46.5"/>
+      <text class="label" x="170" y="154" style="text-anchor:middle">z</text>
+      <text class="label" x="304" y="92">w</text>
+      <text class="label-key" x="190" y="82" style="text-anchor:middle">z + w</text>
+    </svg>
+    <figcaption>This is the same as the triangle inequality for vectors.</figcaption>
+  </figure>
+
+  <p>To prove it, we first establish a property of absolute value.</p>
+
+  <div class="card">
+    <p class="card-label">Absolute value is multiplicative</p>
+    <p>For all \(z, w \in \mathbb C\), \[|zw| = |z|\,|w|\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We use the fact that \(\overline{zw} = \overline z\,\overline w\), which one can check from the definition of multiplication. \[|zw|^2 = (zw)(\overline{zw}) = (z\overline z)(w\overline w)\]\[= |z|^2|w|^2\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove the triangle inequality.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Expand</span><span class="work">\[|z + w|^2 = (z + w)(\overline z + \overline w)\]\[= |z|^2 + |w|^2 + w\overline z + z\overline w\]</span></li>
+        <li><span class="step">Goal</span><span class="work">We want to get to \[(|z| + |w|)^2 = |z|^2 + |w|^2 + 2|z|\,|w|\]</span></li>
+        <li><span class="step">Real part</span><span class="work">Note that \(w\overline z\) is the conjugate of \(z\overline w\). So, their sum is \[w\overline z + z\overline w = 2\operatorname{Re}(z\overline w)\]</span></li>
+        <li><span class="step">Estimate</span><span class="work">\[2\operatorname{Re}(z\overline w) \le 2|z\overline w|\]\[= 2|z|\,|\overline w| = 2|z|\,|w|\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Thus \(|z + w|^2 \le (|z| + |w|)^2\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Reverse triangle inequality</p>
+    <p>For all \(z, w \in \mathbb C\), \[|z \pm w| \ge \bigl||z| - |w|\bigr|\]</p>
+  </div>
+
+  <!-- ADDED: the class notes have the first step of this proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>By the triangle inequality, \[|z| = |z - w + w| \le |z - w| + |w|\]Hence \(|z - w| \ge |z| - |w|\). Switching \(z\) and \(w\), we get \(|z - w| \ge |w| - |z|\). One of these two differences is \(\bigl||z| - |w|\bigr|\). To get the same result for \(|z + w|\), replace \(w\) with \(-w\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Given that \(|z| = 2\), estimate \(|3z + 8 - 5i|\) from above and from below.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">From above</span><span class="work">\[|3z + (8 - 5i)| \le |3z| + |8 - 5i|\]\[= 6 + \sqrt{64 + 25} = 6 + \sqrt{89}\]</span></li>
+        <li><span class="step">From below</span><span class="work">\[|3z + (8 - 5i)| \ge |8 - 5i| - |3z|\]\[= \sqrt{89} - 6\]</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Are these bounds sharp (best possible)?</p>
+  </div>
+
+  <!-- CORRECTED: the class notes have 6 + sqrt(89) in the denominator of z, but then |z| is not 2. ADDED: the case of equality in the lower bound. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes. First, \(|z + w| = |z| + |w|\) when \(w\) is a nonnegative multiple of \(z\). Indeed, if \(w = cz\) with \(c \ge 0\), then \[|z + cz| = (1 + c)|z| = |z| + |cz|\]</p>
+
+  <p>So, the upper bound is attained when \(z\) is a positive multiple of \(8 - 5i\). Since \(|z| = 2\), this means \[z = \frac{2}{\sqrt{89}}(8 - 5i)\]The lower bound is attained when \(z\) is the opposite of this number.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="matrices">
+  <h2><span class="marker">1.6 &middot; Optional</span>Matrix representation of complex numbers</h2>
+
+  <p>Consider matrices of the form \[\begin{pmatrix} a &amp; -b \\ b &amp; a \end{pmatrix}\]where \(a, b \in \mathbb R\). This set of matrices is closed under addition and subtraction.</p>
+
+  <div class="problem">
+    <p>Show that this set is closed under matrix multiplication, and that every nonzero matrix in it has an inverse.</p>
+  </div>
+
+  <!-- ADDED: the class notes leave the product to the reader. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Product</span><span class="work">\[\begin{pmatrix} a &amp; -b \\ b &amp; a \end{pmatrix}\begin{pmatrix} c &amp; -d \\ d &amp; c \end{pmatrix}\]\[= \begin{pmatrix} ac - bd &amp; -(ad + bc) \\ ad + bc &amp; ac - bd \end{pmatrix}\]</span></li>
+        <li><span class="step">Inverse</span><span class="work">The determinant is \(a^2 + b^2\), which is nonzero except for the zero matrix. The inverse is \[\frac{1}{a^2 + b^2}\begin{pmatrix} a &amp; b \\ -b &amp; a \end{pmatrix}\]</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>These matrices behave just like complex numbers: if we focus on the first column, we see the same operations. This immediately tells us several things.</p>
+
+  <ul>
+    <li>Multiplication of complex numbers is associative. This is not so easy to see from the definition.</li>
+    <li>The absolute value is multiplicative, \(|zw| = |z|\,|w|\), because the determinant is multiplicative, and here it is equal to \(|z|^2\).</li>
+    <li>Multiplication distributes over addition.</li>
+  </ul>
+
+  <p>One thing we <strong>do not</strong> get easily is that multiplication is commutative. One has to look at the formula to check this.</p>
+
+  <p>One more thing: conjugation is transpose. Hence it distributes over addition and multiplication: the conjugates of \(z + w\) and \(zw\) are \(\overline z + \overline w\) and \(\overline z\,\overline w\).</p>
+</section>
+
+<section id="geometry">
+  <h2><span class="marker">1.6 &middot; Geometry</span>Geometry of complex numbers</h2>
+
+  <p>We visualize \(\mathbb C\) as a plane, with \(z = a + ib\) being the point with coordinates \((a, b)\). The absolute value \(|z|\) is the distance from \(z\) to \(0\), and \(|z - w|\) is the distance between \(z\) and \(w\).</p>
+
+  <div class="problem">
+    <p>What sets in the plane are given by the equations \(|z| = 2\) and \(|z - i| = 1\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>They are circles: the first one is centered at \(0\) and has radius \(2\), the second one is centered at \(i\) and has radius \(1\). With \(\le\) instead of \(=\) we would have disks.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 222" role="img" aria-label="Two coordinate planes. On the left, a circle of radius 2 centered at the origin. On the right, a circle of radius 1 centered at the point i, passing through the origin">
+      <path class="axis" d="M14 112L214 112M207.7 109L214 112L207.7 115"/>
+      <path class="axis" d="M112 212L112 10M109 16.3L112 10L115 16.3"/>
+      <path class="curve" d="M36 112A76 76 0 1 1 188 112A76 76 0 1 1 36 112"/>
+      <path class="helper" d="M112 112L165.7 58.3"/>
+      <text class="label" x="130" y="78" style="text-anchor:middle">2</text>
+      <circle class="mark" cx="112" cy="112" r="3"/>
+      <path class="axis" d="M238 150L430 150M423.7 147L430 150L423.7 153"/>
+      <path class="axis" d="M330 212L330 10M327 16.3L330 10L333 16.3"/>
+      <path class="curve" d="M292 112A38 38 0 1 1 368 112A38 38 0 1 1 292 112"/>
+      <circle class="mark" cx="330" cy="112" r="3.4"/>
+      <text class="label" x="322" y="106" style="text-anchor:end">i</text>
+      <path class="helper" d="M330 112L362.9 131"/>
+      <text class="label" x="350" y="115" style="text-anchor:middle">1</text>
+      <text class="label-key" x="174" y="46">|z| = 2</text>
+      <text class="label-key" x="364" y="80">|z − i| = 1</text>
+    </svg>
+    <figcaption>The second circle passes through \(0\), because \(|0 - i| = 1\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <h3>Multiplication and angles</h3>
+
+  <!-- ADDED: the explanation by matrices. The class notes have only the picture. -->
+  <p>When complex numbers are multiplied, their absolute values are multiplied, and their <strong>angles are added</strong>. Here the angle of \(z \ne 0\) is measured from the positive real axis to \(z\), counterclockwise.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 172" role="img" aria-label="On the left, two vectors z and w that make angles alpha and beta with the horizontal axis. On the right, the vector zw that makes the angle alpha plus beta">
+      <path class="helper" d="M24 150L190 150"/>
+      <path class="helper" d="M246 150L414 150"/>
+      <path class="curve" d="M40 150L138.9 117.9M129 116.5L138.9 117.9L131.7 124.8"/>
+      <path class="curve" d="M40 150L116.4 68.1M107.1 71.7L116.4 68.1L113.4 77.6"/>
+      <path class="curve" d="M262 150L319.9 25.8M312.2 32.2L319.9 25.8L320 35.8"/>
+      <path class="axis" d="M102 150A62 62 0 0 0 99 130.8"/>
+      <path class="axis" d="M76 150A36 36 0 0 0 64.6 123.7"/>
+      <path class="axis" d="M302 150A40 40 0 0 0 278.9 113.7"/>
+      <text class="label" x="146.9" y="121.9">z</text>
+      <text class="label" x="123.4" y="70.1">w</text>
+      <text class="label" x="327.9" y="31.8">zw</text>
+      <text class="label-key" x="110" y="144">α</text>
+      <text class="label-key" x="80" y="122">β</text>
+      <text class="label-key" x="308" y="126">α + β</text>
+    </svg>
+    <figcaption>Multiplication of complex numbers adds their angles.</figcaption>
+  </figure>
+
+  <p>One way to see this is to use matrices. If \(z\) has angle \(\alpha\), then its matrix is \[|z|\begin{pmatrix} \cos\alpha &amp; -\sin\alpha \\ \sin\alpha &amp; \cos\alpha \end{pmatrix}\]which is rotation by \(\alpha\) combined with scaling by \(|z|\). To multiply by \(z\) means to rotate and scale.</p>
+
+  <h3>Powers and roots of unity</h3>
+
+  <!-- ADDED: the class notes have only the headings "Powers" and "Roots of unity". -->
+  <p>It follows that if \(z\) has absolute value \(r\) and angle \(\alpha\), then \(z^n\) has absolute value \(r^n\) and angle \(n\alpha\).</p>
+
+  <div class="problem">
+    <p>Find \((1 + i)^8\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The number \(1 + i\) has absolute value \(\sqrt2\) and angle \(45^\circ\). So, \((1 + i)^8\) has absolute value \((\sqrt2)^8 = 16\) and angle \(360^\circ\), which is the same as \(0^\circ\). The answer is \(16\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let \(n\) be a positive integer. Find all solutions of \(z^n = 1\). They are called the <strong>roots of unity</strong>.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>If \(z^n = 1\), then \(|z|^n = 1\), so \(|z| = 1\). The angle \(\alpha\) of \(z\) must be such that \(n\alpha\) is a multiple of \(360^\circ\). So, there are \(n\) solutions, with angles \[\frac{360^\circ k}{n}, \qquad k = 0, 1, \dots, n - 1\]They are the vertices of a regular polygon with \(n\) sides, inscribed in the unit circle.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 224" role="img" aria-label="The unit circle with an inscribed regular pentagon. One of its vertices is at the point 1">
+      <path class="axis" d="M104 112L336 112"/>
+      <path class="axis" d="M220 8L220 216"/>
+      <path class="helper" d="M138 112A82 82 0 1 1 302 112A82 82 0 1 1 138 112"/>
+      <path class="curve" d="M302 112L245.3 34L153.7 63.8L153.7 160.2L245.3 190Z"/>
+      <circle class="dot" cx="302" cy="112" r="5"/>
+      <circle class="dot" cx="245.3" cy="34" r="5"/>
+      <circle class="dot" cx="153.7" cy="63.8" r="5"/>
+      <circle class="dot" cx="153.7" cy="160.2" r="5"/>
+      <circle class="dot" cx="245.3" cy="190" r="5"/>
+      <text class="label" x="311" y="106">1</text>
+    </svg>
+    <figcaption>The roots of unity for \(n = 5\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">1.6 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>Here is a question about distances between complex numbers, which was open for more than 60 years. Let \(p\) be a polynomial of degree \(n \ge 2\), and suppose that all of its zeros are in the disk \(|z| \le 1\). <strong>Sendov&rsquo;s conjecture</strong> says that for every zero \(a\) of \(p\), the derivative \(p^{\prime}\) has a zero \(\zeta\) such that \[|a - \zeta| \le 1\]</p>
+
+  <p>For example, if \(p(z) = z^n - 1\), then the zeros of \(p\) are the roots of unity, and the only zero of \(p^{\prime}\) is \(0\). The distance between them is equal to \(1\). So, one cannot replace \(1\) with a smaller number.</p>
+
+  <p>In August 2026, Lech Mazur proved the conjecture with the help of AI. The proof was verified by a computer, using the proof assistant Lean. For an exposition and the history of the problem, see <a href="https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/">T. Tao, A digestion of the proof of Sendov&rsquo;s conjecture</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Sections 1.5, 1.6</p>
+</footer>
+
+</div>
+</body>
+</html>

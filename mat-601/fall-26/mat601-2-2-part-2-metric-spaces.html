@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 2.2 &mdash; Metric spaces, part 2</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Metric spaces, part 2</h1>
+  <p class="standfirst">Section 2.2. Set operations with open and closed sets; the closure, interior, and boundary of a set.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#more-metrics">More metrics</a>
+  <a href="#set-operations">Set operations</a>
+  <a href="#closure">Closure</a>
+  <a href="#interior">Interior and boundary</a>
+  <a href="#remarks">Remarks</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="more-metrics">
+  <h2><span class="marker">2.2 &middot; Examples</span>A metric on the extended real line</h2>
+
+  <p>We saw that the sets \(\mathbb R\), \(\mathbb C\), \(\mathbb R^n\) have a natural metric \(d(x, y) = |x - y|\). And for their subsets we get a metric (<strong>induced metric</strong>) just by restricting the function \(d\).</p>
+
+  <p>What metric could we put on the extended real line \(\overline{\mathbb R}\)? Since \(d(x, y)\) must be finite, the formula \(d(x, y) = |x - y|\) does not work here.</p>
+
+  <h3>Truncation</h3>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>If \(d\) is a metric on any set, then so is its truncation \[\hat d(x, y) = \min(d(x, y), 1)\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The triangle inequality is the only nontrivial part. We need to prove that \[\min(d(x, y), 1)\]\[\le \min(d(x, z), 1) + \min(d(z, y), 1)\]</p>
+
+      <ol class="ledger">
+        <li><span class="step">Easy case</span><span class="work">If either of the terms on the right is equal to \(1\), we are done, because the left side is at most \(1\).</span></li>
+        <li><span class="step">Otherwise</span><span class="work">The right side is equal to \(d(x, z) + d(z, y)\), which is at least \(d(x, y)\), which is at least the left side.</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <!-- ADDED: what to do with infinite values of |x-y|. -->
+  <p>So we could use \[\hat d(x, y) = \min(|x - y|, 1)\]on the extended real line, with the usual conventions about infinities.</p>
+
+  <div class="problem">
+    <p>Does the proof still work when \(|x - y| = \infty\) for some points?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes. The inequality \(|x - y| \le |x - z| + |z - y|\) remains true with infinite distances, once we agree that the distance from \(\infty\) to \(\infty\) is \(0\), and the same for \(-\infty\).</p>
+
+    </div>
+  </details>
+
+  <h3>Angular metric</h3>
+
+  <p>There are reasons to use the angular metric \(\alpha(x, y)\) instead.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 138" role="img" aria-label="The real line and the point (0, 1) above it. The angle alpha is formed by the segments from this point to x and to y. A horizontal ray from the same point goes to infinity, and makes a right angle with the direction to 0">
+      <path class="axis" d="M20 112L410 112"/>
+      <path class="curve" d="M228 26L70 112"/>
+      <path class="curve" d="M228 26L178 112"/>
+      <path class="helper" d="M228 26L228 112"/>
+      <path class="helper" d="M228 26L404 26M397.7 23L404 26L397.7 29"/>
+      <circle class="dot" cx="70" cy="112" r="4"/>
+      <circle class="dot" cx="178" cy="112" r="4"/>
+      <circle class="mark" cx="228" cy="112" r="3.6"/>
+      <circle class="mark" cx="228" cy="26" r="4"/>
+      <path class="axis" d="M192.9 45.1A40 40 0 0 0 207.9 60.6"/>
+      <path class="axis" d="M228 48A22 22 0 0 0 250 26"/>
+      <text class="label-key" x="183" y="68" style="text-anchor:middle">α</text>
+      <text class="label" x="70" y="132" style="text-anchor:middle">x</text>
+      <text class="label" x="178" y="132" style="text-anchor:middle">y</text>
+      <text class="label" x="228" y="132" style="text-anchor:middle">0</text>
+      <text class="label" x="228" y="14" style="text-anchor:middle">(0, 1)</text>
+      <text class="label-soft" x="414" y="31">∞</text>
+      <text class="label" x="424" y="117" style="text-anchor:middle">ℝ</text>
+      <text class="label-soft" x="250" y="58">π/2</text>
+    </svg>
+    <figcaption>The angle \(\alpha(x, y)\) is measured at the point \((0, 1)\). The horizontal ray represents \(\infty\).</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Compare \(\hat d(n, \infty)\) and \(\alpha(n, \infty)\), where \(n \in \mathbb N\).</p>
+  </div>
+
+  <!-- ADDED: the conclusion. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>We have \(\hat d(n, \infty) = 1\) for all \(n\), but \(\alpha(n, \infty) \to 0\) as \(n \to \infty\). With the angular metric, large numbers are close to \(\infty\), as they should be.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="set-operations">
+  <h2><span class="marker">2.2 &middot; Theorems</span>Set operations</h2>
+
+  <p>What effect do set operations (union, intersection, complement) have on the properties of being open or closed?</p>
+
+  <div class="card">
+    <p class="card-label">Theorem 1</p>
+    <ul class="keys">
+      <li><strong>(a)</strong> Any union of open sets is open.</li>
+      <li><strong>(b)</strong> A finite intersection of open sets is open.</li>
+    </ul>
+    <p>By recalling that a set is closed if and only if its complement is open, we get analogous statements about closed sets:</p>
+    <ul class="keys">
+      <li><strong>(a&prime;)</strong> Any intersection of closed sets is closed.</li>
+      <li><strong>(b&prime;)</strong> A finite union of closed sets is closed.</li>
+    </ul>
+  </div>
+
+  <!-- ADDED: the last part, about closed sets. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Union</span><span class="work">Suppose \(A = \bigcup_{\alpha \in I}A_\alpha\), where each \(A_\alpha\) is open. For every \(x \in A\) there is \(\alpha \in I\) such that \(x \in A_\alpha\). Since \(A_\alpha\) is open, there is \(r &gt; 0\) such that \(N_r(x) \subset A_\alpha \subset A\).</span></li>
+        <li><span class="step">Intersection</span><span class="work">Suppose \(A = \bigcap_{k=1}^nA_k\), where each \(A_k\) is open. Let \(x \in A\). For every \(k\) we have \(x \in A_k\), and since \(A_k\) is open, there is \(r_k &gt; 0\) such that \(N_{r_k}(x) \subset A_k\). Let \[r = \min(r_1, \dots, r_n) &gt; 0\]Then \(N_r(x) \subset A_k\) for all \(k\), which means \(N_r(x) \subset A\).</span></li>
+        <li><span class="step">Closed sets</span><span class="work">The complement of an intersection is the union of complements. The complement of a union is the intersection of complements.</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Give an example of an infinite intersection of open sets that is not open.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>\[\bigcap_{n=1}^\infty\left(-\frac1n,\ \frac1n\right) = \{0\}\]is not open in \(\mathbb R\).</p>
+
+    </div>
+  </details>
+
+  <h3>Neighborhoods are open</h3>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <ul class="keys">
+      <li>Every neighborhood is an open set.</li>
+      <li>A set is open if and only if it can be written as a union of neighborhoods.</li>
+    </ul>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>To prove that \(N_r(x)\) is open, consider any \(y \in N_r(x)\). We need \(\rho &gt; 0\) such that \(N_\rho(y) \subset N_r(x)\). Let \[\rho = r - d(x, y)\]For every \(z \in N_\rho(y)\), \[d(z, x) \le d(z, y) + d(y, x)\]\[&lt; \rho + d(y, x) = r\]</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 192" role="img" aria-label="A neighborhood of x with radius r, and a smaller neighborhood of a point y inside of it">
+      <path class="curve-2" d="M66 96A84 84 0 1 1 234 96A84 84 0 1 1 66 96"/>
+      <path class="curve-2" d="M73.1 70A32.9 32.9 0 1 1 138.9 70A32.9 32.9 0 1 1 73.1 70"/>
+      <path class="axis" d="M150 96L209.4 36.6"/>
+      <path class="helper" d="M150 96L106 70"/>
+      <circle class="dot" cx="150" cy="96" r="4"/>
+      <circle class="dot" cx="106" cy="70" r="4"/>
+      <text class="label" x="158" y="113" style="text-anchor:middle">x</text>
+      <text class="label" x="96" y="85" style="text-anchor:middle">y</text>
+      <text class="label" x="186" y="76">r</text>
+      <text class="label-soft" x="264" y="88">The radius of the small</text>
+      <text class="label-soft" x="264" y="106">neighborhood is r − d(x, y)</text>
+    </svg>
+    <figcaption>The neighborhood \(N_\rho(y)\) fits inside \(N_r(x)\).</figcaption>
+  </figure>
+
+  <p>It follows from Theorem 1 that any union of neighborhoods is open. Conversely, if \(A\) is open, then for every \(x \in A\) there is \(r_x &gt; 0\) such that \(N_{r_x}(x) \subset A\). Hence \[A = \bigcup_{x \in A}N_{r_x}(x)\]</p>
+
+    </div>
+  </details>
+
+  <p>Caution: in general, it may need to be an infinite, even uncountable union, and the neighborhoods need not be disjoint. But even so, this fact may be useful.</p>
+
+  <h3>What about dense sets?</h3>
+
+  <div class="problem">
+    <p>Suppose \(A_1 \supset A_2 \supset A_3 \supset \cdots\), and each of these sets is dense in \(X\). Does it follow that \(\bigcap_{n=1}^\infty A_n\) is dense?</p>
+  </div>
+
+  <!-- ADDED: the class notes have this question without the answer. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. Let \(X = \mathbb R\). The set of rational numbers is countable, so we can list all of them: \(q_1, q_2, q_3, \dots\) Let \[A_n = \mathbb Q \setminus \{q_1, \dots, q_n\}\]Each \(A_n\) is dense, because every interval contains infinitely many rational numbers. But the intersection of all these sets is empty.</p>
+
+  <p>The situation is different for sets that are both open and dense. In \(\mathbb R\), the intersection of any sequence of open dense sets is dense. This is a special case of the <strong>Baire category theorem</strong>.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="closure">
+  <h2><span class="marker">2.2 &middot; Theorems</span>The closure of a set</h2>
+
+  <div class="card">
+    <p class="card-label">Closure</p>
+    <p>For any subset \(E\) of a metric space \(X\), we can consider:</p>
+    <ul class="keys">
+      <li>\(E^{\prime}\), the set of all limit points of \(E\);</li>
+      <li>\(\overline E = E \cup E^{\prime}\), the <strong>closure</strong> of \(E\).</li>
+    </ul>
+  </div>
+
+  <p>It is usually better to work with the following description of \(\overline E\) instead of the definition. (The definition often leads one to consider two cases unnecessarily.)</p>
+
+  <div class="card">
+    <p class="card-label">Theorem 2</p>
+    <p>The closure \(\overline E\) consists of all points \(x \in X\) such that \[N_r(x) \cap E \ne \varnothing \quad \text{for every } r &gt; 0\]</p>
+  </div>
+
+  <!-- ADDED: the reason in the last sentence. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(F\) be the set of all such points. Observe that \(E \subset F\) and \(E^{\prime} \subset F\), hence \(\overline E \subset F\).</p>
+
+  <p>Conversely, if \(x \in F\), then either \(x \in E\) or \(x \notin E\). In the latter case we get \(x \in E^{\prime}\), because the points in \(N_r(x) \cap E\) are different from \(x\).</p>
+
+    </div>
+  </details>
+
+  <p>Note that a subset of \(X\) is dense if and only if its closure is \(X\).</p>
+
+  <div class="problem">
+    <p>Using the standard metric of \(\mathbb R\), find the closure of:</p>
+    <ol>
+      <li>\(E = (-1, 1)\)</li>
+      <li>\(E = \mathbb Q\)</li>
+      <li>\(E = \left\{\frac1n : n \in \mathbb N\right\}\)</li>
+      <li>\(E = \mathbb Z\)</li>
+    </ol>
+  </div>
+
+  <!-- ADDED: the answers in parts 2-4, and the assumption r < 2 in part 1. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <ol>
+    <li>\(\overline E = [-1, 1]\). Let \(x \in [-1, 1]\). For every \(r \in (0, 2)\), the set \((x - r, x + r) \cap (-1, 1)\) is nonempty: it contains \[\left(1 - \frac r2\right)x = x - \frac r2x\]Conversely, if \(x \notin [-1, 1]\), let \(r = |x| - 1\). Then \(N_r(x) \cap (-1, 1) = \varnothing\).</li>
+    <li>\(\overline E = \mathbb R\), because \(\mathbb Q\) is dense in \(\mathbb R\).</li>
+    <li>\(\overline E = E \cup \{0\}\), because \(0\) is the only limit point of \(E\).</li>
+    <li>\(\overline E = \mathbb Z\), because \(\mathbb Z\) has no limit points.</li>
+  </ol>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Theorem 3</p>
+    <ul class="keys">
+      <li><strong>(a)</strong> The closure of any set is closed.</li>
+      <li><strong>(b)</strong> If \(E \subset F\) and \(F\) is closed, then \(\overline E \subset F\).</li>
+    </ul>
+    <p>Thus, \(\overline E\) is the smallest closed set containing \(E\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">We prove that the complement of \(\overline E\) is open. By Theorem 2, it consists of all points \(x\) for which there is \(r &gt; 0\) such that \[N_r(x) \cap E = \varnothing\]Given such \(x\) and \(r\), consider any \(y \in N_r(x)\). Since \(N_r(x)\) is open, there is \(\rho &gt; 0\) such that \(N_\rho(y) \subset N_r(x)\). Then \(N_\rho(y) \cap E = \varnothing\), which means \(y\) is also in the complement of \(\overline E\). So, \(N_r(x)\) is contained in this complement.</span></li>
+        <li><span class="step">Part (b)</span><span class="work">The closure of a closed set is the same set: \(\overline F = F\). Indeed, if \(x \notin F\), then \(x\) has a neighborhood disjoint from \(F\), because \(F^c\) is open. By Theorem 2, \(x \notin \overline F\). It remains to observe that \(E \subset F\) implies \(\overline E \subset \overline F = F\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="interior">
+  <h2><span class="marker">2.2 &middot; Definitions</span>Interior, exterior, and boundary</h2>
+
+  <p>In an abstract set \(X\) there are only two possible relations between a point \(x\) and a set \(E\): either \(x \in E\) or \(x \in E^c\). But in a metric space \(X\) there are three.</p>
+
+  <div class="card">
+    <p class="card-label">Interior, exterior, boundary</p>
+    <ul class="keys">
+      <li>If some neighborhood of \(x\) is contained in \(E\), then \(x\) is in the <strong>interior</strong> of \(E\).</li>
+      <li>If some neighborhood of \(x\) is contained in \(E^c\), then \(x\) is in the <strong>exterior</strong> of \(E\).</li>
+      <li>If neither of the above is true, that is, every neighborhood of \(x\) intersects both \(E\) and \(E^c\), then \(x\) is in the <strong>boundary</strong> of \(E\).</li>
+    </ul>
+  </div>
+
+  <p>The entire metric space \(X\) is divided into these three parts.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 200" role="img" aria-label="A region E and three points with their neighborhoods. The neighborhood of x is contained in E. The neighborhood of y is partly in E and partly outside. The neighborhood of z is disjoint from E">
+      <path class="box" d="M70 44C73.3 37 117.3 65.7 140 62C162.7 58.3 187.3 24.7 206 22C224.7 19.3 242.7 34.3 252 46C261.3 57.7 254 77 262 92C270 107 300 123.3 300 136C300 148.7 276.3 165.7 262 168C247.7 170.3 228.3 147 214 150C199.7 153 188.3 186 176 186C163.7 186 149.3 163.7 140 150C130.7 136.3 131.7 121.7 120 104C108.3 86.3 66.7 51 70 44Z"/>
+      <text class="label" x="176" y="76" style="text-anchor:middle">E</text>
+      <path class="curve-2" d="M183 108A23 23 0 1 1 229 108A23 23 0 1 1 183 108"/>
+      <circle class="dot" cx="206" cy="108" r="3.8"/>
+      <text class="label" x="198" y="123" style="text-anchor:middle">x</text>
+      <path class="curve-2" d="M277 136A23 23 0 1 1 323 136A23 23 0 1 1 277 136"/>
+      <circle class="mark" cx="300" cy="136" r="3.8"/>
+      <text class="label" x="309" y="149" style="text-anchor:middle">y</text>
+      <path class="curve-2" d="M31 140A23 23 0 1 1 77 140A23 23 0 1 1 31 140"/>
+      <circle class="dot" cx="54" cy="140" r="3.8"/>
+      <text class="label" x="46" y="155" style="text-anchor:middle">z</text>
+      <text class="label-key" x="206" y="144" style="text-anchor:middle">interior</text>
+      <text class="label-key" x="330" y="132">boundary</text>
+      <text class="label-key" x="54" y="178" style="text-anchor:middle">exterior</text>
+    </svg>
+    <figcaption>Three relations between a point and a set.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Properties</p>
+    <p>For any set \(E\):</p>
+    <ul class="keys">
+      <li><strong>(a)</strong> The closure of \(E\) is the union of its interior and boundary.</li>
+      <li><strong>(b)</strong> The exterior of \(E\) is the complement of \(\overline E\).</li>
+      <li><strong>(c)</strong> The exterior of \(E\) is the interior of \(E^c\).</li>
+      <li><strong>(d)</strong> The interior and exterior are open; the boundary is closed.</li>
+      <li><strong>(e)</strong> A set is open if and only if it is equal to its interior.</li>
+      <li><strong>(f)</strong> A set is closed if and only if it is equal to its closure.</li>
+    </ul>
+  </div>
+
+  <!-- ADDED: the class notes have this list without proofs. -->
+  <details class="sol" open>
+    <summary>Show proofs</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">(b)</span><span class="work">By Theorem 2, \(x \notin \overline E\) means that some neighborhood of \(x\) is disjoint from \(E\). This is the definition of exterior.</span></li>
+        <li><span class="step">(a)</span><span class="work">Follows from (b), since the closure consists of all points that are not in the exterior.</span></li>
+        <li><span class="step">(c)</span><span class="work">This is the definition of exterior.</span></li>
+        <li><span class="step">(d)</span><span class="work">The exterior is open by (b) and Theorem 3. The interior of \(E\) is the exterior of \(E^c\), so it is open too. The boundary is what remains after removing these two open sets from \(X\), so it is closed.</span></li>
+        <li><span class="step">(e)</span><span class="work">To be open means that every point is interior.</span></li>
+        <li><span class="step">(f)</span><span class="work">To be closed means that \(E^{\prime} \subset E\), which is equivalent to \(E \cup E^{\prime} = E\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="remarks">
+  <h2><span class="marker">2.2 &middot; Remarks</span>Open and closed at once</h2>
+
+  <p>A set may be both open and closed, or neither open nor closed. Remember that these words describe the membership status of the boundary points of the set:</p>
+
+  <ul>
+    <li>an open set contains <strong>none</strong> of its boundary points;</li>
+    <li>a closed set contains <strong>all</strong> of its boundary points.</li>
+  </ul>
+
+  <p>If a set contains <strong>some</strong> of its boundary points but not all, it is neither open nor closed. A &ldquo;typical&rdquo; set is like this.</p>
+
+  <p>Being both open and closed means there are no boundary points. This is less usual. In any space, \(\varnothing\) and \(X\) are both open and closed.</p>
+
+  <div class="problem">
+    <p>Find more interesting examples of sets that are both open and closed in the spaces \(X = \mathbb R \setminus \{0\}\), \(X = \mathbb Z\), and \(X = \mathbb R \setminus \mathbb Z\).</p>
+  </div>
+
+  <!-- ADDED: the answers for the second and third spaces. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+    <ul class="keys">
+      <li>In \(\mathbb R \setminus \{0\}\), the set of all positive numbers is both open and closed. Its only boundary point in \(\mathbb R\) is \(0\), which is not in the space.</li>
+      <li>In \(\mathbb Z\), every subset is both open and closed, because \(N_1(x) = \{x\}\).</li>
+      <li>In \(\mathbb R \setminus \mathbb Z\), each interval \((n, n + 1)\) with \(n \in \mathbb Z\) is both open and closed, as is any union of such intervals.</li>
+    </ul>
+    </div>
+  </details>
+
+  <p>Open sets tend to be &ldquo;simpler&rdquo; (have less structure) than other sets, because they only have one kind of points: interior ones. A concrete example: in \(\mathbb R\), every open set can be written as an at most countable union of disjoint open intervals. (The proof is a useful exercise, if a tedious one.)</p>
+
+  <p>But a closed set can be more complicated than a countable union of closed intervals.</p>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">2.2 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>The word &ldquo;boundary&rdquo; suggests a curve which has the set on one side, and something else on the other. So it may be surprising that there are three disjoint open connected sets in the plane that have <strong>the same boundary</strong>. (&ldquo;Connected&rdquo; means, roughly, that the set consists of one piece.) Such sets are called <strong>Lakes of Wada</strong>, and were discovered more than 100 years ago.</p>
+
+  <p>Recently, they were found in the dynamics of complex functions. Given a differentiable function \(f\colon \mathbb C \to \mathbb C\), consider the sequence \(z, f(z), f(f(z)), \dots\) The set of initial points \(z\) where the behavior of this sequence is stable under small changes of \(z\) is called the Fatou set of \(f\). It is an open set, and it often consists of infinitely many connected pieces. David Mart&iacute;-Pete, Lasse Rempe, and James Waterman constructed \(f\) for which infinitely many of these pieces have the same boundary: see <a href="https://arxiv.org/abs/2108.10256">Eremenko&rsquo;s conjecture, wandering Lakes of Wada, and maverick points</a> (Journal of the American Mathematical Society, 2025).</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 2.2, part 2</p>
+</footer>
+
+</div>
+</body>
+</html>

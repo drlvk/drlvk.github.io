@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 5.7 &mdash; Derivatives of complex and vector-valued functions</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Derivatives of complex and vector-valued functions</h1>
+  <p class="standfirst">Section 5.7. Most facts about derivatives hold in this generality, but the Mean Value Theorem becomes an inequality.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#definition">Definition</a>
+  <a href="#rules">Rules</a>
+  <a href="#mvt-fails">MVT fails</a>
+  <a href="#mean-value-inequality">Mean Value Inequality</a>
+  <a href="#lhospital-fails">L&rsquo;Hospital&rsquo;s rule fails</a>
+  <a href="#construction">Construction</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="definition">
+  <h2><span class="marker">5.7 &middot; Definition</span>Derivatives of complex and vector-valued functions</h2>
+
+  <p>Here we consider functions \(f : I \to \mathbb C\), where \(I\) is an interval, or more generally \(f : I \to \mathbb R^n\).</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>The definition of derivative stays exactly the same: \[f^\prime(x) = \lim_{t\to x}\frac{f(t) - f(x)}{t - x}\]</p>
+  </div>
+
+  <p>In practice, the derivative is taken component-wise, because <a href="mat601-3-1-convergent-sequences-subsequences.html#coordinates">limits</a> in \(\mathbb R^n\) are taken component-wise. That is, if \(f = (f_1, \dots, f_n)\), then \[f^\prime = (f_1^\prime, \dots, f_n^\prime)\]The same applies to complex-valued functions: the derivative is taken for the real part and for the imaginary part.</p>
+
+  <div class="problem">
+    <p>Find the derivative of \(f(t) = e^{it}\) in two ways.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <ol>
+    <li>Separate the real and imaginary parts: \(f(t) = \cos t + i\sin t\). The component-wise derivative is \[f^\prime(t) = -\sin t + i\cos t\]</li>
+    <li>Work with the original form of \(f\): \[(e^{it})^\prime = ie^{it}\]</li>
+  </ol>
+
+  <p>The result is the same: \(i(\cos t + i\sin t) = -\sin t + i\cos t\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="rules">
+  <h2><span class="marker">5.7 &middot; Properties</span>Rules of differentiation</h2>
+
+  <p>The proofs of <a href="mat601-5-1-derivative.html#arithmetic">arithmetic properties</a> work for complex-valued functions just as for real-valued ones. They use only the properties that \(\mathbb C\) has as well: it is a field, and the limits agree with the arithmetic operations.</p>
+
+  <p>For vector-valued functions, we still have \((f \pm g)^\prime = f^\prime \pm g^\prime\). The product is the inner product, and the quotient does not make sense.</p>
+
+  <div class="card">
+    <p class="card-label">Product rule</p>
+    <p>If \(f, g : I \to \mathbb R^n\) are differentiable, then \[(f \cdot g)^\prime = f^\prime \cdot g + f \cdot g^\prime\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Since \(f \cdot g = \sum_{k=1}^nf_kg_k\), the product rule for real-valued functions gives \[(f \cdot g)^\prime = \sum_{k=1}^nf_k^\prime g_k + \sum_{k=1}^nf_kg_k^\prime\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find \((f \cdot g)^\prime\) for \[f(t) = (t\cos t,\ t\sin t,\ 3t)\]\[g(t) = (e^t,\ e^{-t},\ t^2)\]</p>
+  </div>
+
+  <!-- ADDED: the computation. The class notes have only the formulas for f and g. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The derivatives are \[f^\prime(t) = (\cos t - t\sin t,\]\[\sin t + t\cos t,\ 3)\]\[g^\prime(t) = (e^t,\ -e^{-t},\ 2t)\]Therefore, \[f^\prime \cdot g = (\cos t - t\sin t)e^t\]\[+ (\sin t + t\cos t)e^{-t} + 3t^2\]\[f \cdot g^\prime = te^t\cos t - te^{-t}\sin t + 6t^2\]The derivative of \(f \cdot g\) is the sum of these.</p>
+
+    </div>
+  </details>
+
+  <h3>What about the chain rule?</h3>
+
+  <p>We cannot compose two such functions with each other without considering functions whose <strong>domain</strong> has more than one dimension. Those are very different, and are studied in other courses: functions on \(\mathbb R^n\) in MAT 602, and functions on \(\mathbb C\) in MAT 513 or MAT 712.</p>
+
+  <!-- ADDED: this case of the chain rule. It is used below for the function exp(i/x^2). -->
+  <p>But we can compose \(f : I \to \mathbb R^n\) with a real-valued function \(\varphi : J \to I\). In this case the chain rule holds, because it holds for each component: \[(f \circ \varphi)^\prime(x) = \varphi^\prime(x)f^\prime(\varphi(x))\]</p>
+</section>
+
+<section id="mvt-fails">
+  <h2><span class="marker">5.7 &middot; Example</span>Mean Value Theorem fails</h2>
+
+  <p>The proof of the <a href="mat601-5-2-mean-value-theorems.html#mean-value-theorem">Mean Value Theorem</a> was based on the consideration of points of extremum. This concept requires order, so it does not apply to complex or vector-valued functions. The proof does not work anymore. And indeed, the statement fails.</p>
+
+  <div class="problem">
+    <p>Give an example of a differentiable function \(f : [a, b] \to \mathbb C\) such that \(f(a) = f(b)\), but \(f^\prime\) is never \(0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The function \(f(x) = e^{ix} = \cos x + i\sin x\) on the interval \([0, 2\pi]\) has \(f(0) = f(2\pi) = 1\). But \[f^\prime(x) = ie^{ix} = -\sin x + i\cos x\]is never \(0\). Indeed, \[|f^\prime(x)| = \sqrt{\sin^2x + \cos^2x} = 1\]for all \(x\).</p>
+
+  <p>Geometric explanation: in more than one dimension, there is room to loop around without ever stopping. On a line, one has to stop in order to turn back.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 174" role="img" aria-label="On the left, a point moves along a line segment and returns. It has to stop at the other end. On the right, a point moves around a circle and returns without stopping">
+      <path class="curve" d="M50 84L170 84"/>
+      <path class="curve" d="M117.9 80.1L126 84L117.9 87.9"/>
+      <path class="curve" d="M102.1 87.9L94 84L102.1 80.1"/>
+      <circle class="dot" cx="50" cy="84" r="4.6"/>
+      <circle class="mark" cx="170" cy="84" r="4.6"/>
+      <text class="label" x="50" y="112" style="text-anchor:middle">f(a) = f(b)</text>
+      <text class="label" x="170" y="62" style="text-anchor:middle">f′ = 0</text>
+      <path class="curve" d="M278 84A52 52 0 1 1 382 84A52 52 0 1 1 278 84"/>
+      <circle class="dot" cx="330" cy="136" r="4.6"/>
+      <text class="label" x="330" y="162" style="text-anchor:middle">f(a) = f(b)</text>
+      <path class="curve" d="M378.1 92.1L382 84L385.9 92.1"/>
+      <path class="curve" d="M338.1 35.9L330 32L338.1 28.1"/>
+      <path class="curve" d="M281.9 75.9L278 84L274.1 75.9"/>
+    </svg>
+    <figcaption>Returning to the same point on a line, and in the plane.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="mean-value-inequality">
+  <h2><span class="marker">5.7 &middot; Theorem</span>Mean Value Inequality</h2>
+
+  <div class="card">
+    <p class="card-label">Mean Value Inequality</p>
+    <p>Suppose \(f : [a, b] \to \mathbb R^n\) is continuous on \([a, b]\), differentiable on \((a, b)\), and \(|f^\prime| \le M\) on \((a, b)\). Then \[|f(b) - f(a)| \le M(b - a)\]</p>
+  </div>
+
+  <p>This applies to complex-valued functions, too, because \(\mathbb C\) can be treated as \(\mathbb R^2\) as long as we do not multiply or divide complex numbers by each other.</p>
+
+  <p>The idea is to replace \(f\) by a real-valued function: its scalar projection onto the line through \(f(a)\) and \(f(b)\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 176" role="img" aria-label="A curve with loops from the point f of a to the point f of b, and the line through these points with a unit vector u on it">
+      <path class="axis" d="M39 148.8L395.6 44.4M387.7 43.1L395.6 44.4L389.7 49.8"/>
+      <path class="curve" d="M110 128L117.7 125.2L125.3 122.9L132.8 121L140.1 119.5L147.3 118.4L154.3 117.5L161 116.9L167.4 116.7L173.5 116.7L179.2 116.9L184.5 117.4L189.3 118.2L193.8 119.1L197.7 120.3L201.1 121.6L204.1 123.1L206.5 124.7L208.4 126.4L209.8 128.2L210.7 130.1L211 132L210.9 134L210.3 135.9L209.2 137.8L207.7 139.6L205.8 141.3L203.4 142.9L200.8 144.4L197.8 145.7L194.5 146.9L191 147.8L187.2 148.5L183.3 149L179.3 149.2L175.2 149.2L171.1 148.9L167.1 148.3L163 147.4L159.1 146.2L155.3 144.8L151.7 143L148.4 140.9L145.3 138.6L142.5 135.9L140 133L137.9 129.9L136.2 126.5L135 122.9L134.1 119L133.7 115L133.8 110.8L134.3 106.5L135.3 102.1L136.8 97.6L138.8 93.1L141.3 88.5L144.2 83.9L147.5 79.4L151.3 74.9L155.5 70.5L160 66.2L164.9 62L170.1 58.1L175.6 54.3L181.4 50.7L187.4 47.4L193.5 44.4L199.8 41.7L206.1 39.2L212.5 37.1L218.9 35.3L225.2 33.9L231.5 32.8L237.6 32.1L243.6 31.7L249.4 31.7L254.9 32.1L260.1 32.8L265 33.9L269.5 35.3L273.7 37.1L277.5 39.1L280.8 41.5L283.7 44.2L286.2 47.1L288.2 50.2L289.7 53.6L290.7 57.2L291.2 60.9L291.3 64.7L290.9 68.7L290 72.7L288.8 76.8L287.1 80.9L285 85L282.5 89.1L279.7 93L276.6 96.9L273.3 100.7L269.7 104.3L265.9 107.7L262 110.9L257.9 113.9L253.9 116.7L249.8 119.2L245.7 121.4L241.7 123.4L237.8 125L234 126.3L230.5 127.3L227.2 128L224.2 128.4L221.6 128.5L219.2 128.2L217.3 127.6L215.8 126.7L214.7 125.5L214.1 124.1L214 122.4L214.3 120.4L215.2 118.2L216.6 115.8L218.5 113.2L220.9 110.5L223.9 107.6L227.3 104.6L231.2 101.5L235.7 98.4L240.5 95.3L245.8 92.1L251.5 89L257.6 85.9L264 82.9L270.7 80.1L277.7 77.4L284.9 74.9L292.2 72.6L299.7 70.7L307.3 69.1L315 68"/>
+      <path class="band" d="M110 128L159.9 113.4M151 111.9L159.9 113.4L153.2 119.4"/>
+      <circle class="mark" cx="110" cy="128" r="4.6"/>
+      <circle class="mark" cx="315" cy="68" r="4.6"/>
+      <text class="label" x="104" y="152" style="text-anchor:middle">f(a)</text>
+      <text class="label" x="325" y="92" style="text-anchor:middle">f(b)</text>
+      <text class="label-key" x="150.4" y="102.8" style="text-anchor:middle">u</text>
+    </svg>
+    <figcaption>The unit vector \(u\) points from \(f(a)\) to \(f(b)\).</figcaption>
+  </figure>
+
+  <!-- ADDED: the trivial case f(a) = f(b). -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(f(a) = f(b)\), there is nothing to prove. Otherwise, let \(u\) be the unit vector in the direction of \(f(b) - f(a)\). Then \[|f(b) - f(a)| = (f(b) - f(a)) \cdot u\]</p>
+
+  <p>Apply the Mean Value Theorem to the real-valued function \(g(x) = f(x) \cdot u\). Since \(g^\prime(x) = f^\prime(x) \cdot u\), the Cauchy&ndash;Schwarz inequality yields \[|g^\prime(x)| \le |f^\prime(x)||u| = |f^\prime(x)| \le M\]By MVT for \(g\), \[|g(b) - g(a)| \le M(b - a)\]But \(g(b) - g(a) = (f(b) - f(a)) \cdot u = |f(b) - f(a)|\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>If \(f : I \to \mathbb R^n\) is continuous on an interval \(I\), and \(f^\prime\) is bounded in the interior of \(I\), then \(f\) is uniformly continuous on \(I\).</p>
+  </div>
+
+  <p>To be precise, \(f\) has the <a href="mat601-4-3-continuity-and-compactness.html#lipschitz">Lipschitz property</a>.</p>
+
+  <!-- ADDED: this problem. -->
+  <div class="problem">
+    <p>Which forms of <a href="mat601-5-6-taylor-theorem.html">Taylor&rsquo;s theorem</a> work for vector-valued functions: Peano&rsquo;s, Lagrange&rsquo;s, or both?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Only Peano&rsquo;s form. It is a statement about limits, so we can use it for each component of \(f\). Lagrange&rsquo;s form with \(n = 0\) is the Mean Value Theorem, which fails. If we use it for each component of \(f\), the point \(c\) will be different for different components.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="lhospital-fails">
+  <h2><span class="marker">5.7 &middot; Example</span>L&rsquo;Hospital&rsquo;s rule fails</h2>
+
+  <p>For vector-valued functions, <a href="mat601-5-4-lhospital-rule.html">L&rsquo;Hospital&rsquo;s rule</a> does not make sense, since we cannot divide vectors. For complex-valued functions it makes sense, but is not a true statement. Since this rule was based on the Generalized Mean Value Theorem, its proof does not work for complex-valued functions.</p>
+
+  <p>The idea of a counterexample: adding &ldquo;small loops&rdquo; to \(g\) can make \(g^\prime\) huge without much effect on \(f/g\).</p>
+
+  <div class="problem">
+    <p>Let \(f(x) = x\) and \[g(x) = x + x^2e^{i/x^2}\]Show that, as \(x \to 0\), \[\frac{f(x)}{g(x)} \to 1\]but \[\frac{f^\prime(x)}{g^\prime(x)} \to 0\]</p>
+  </div>
+
+  <!-- CORRECTED: in the class notes the product rule is applied with x^2 instead of 2x as the derivative of x^2, which leads to x^3 - 2i in the denominator. It should be 2x^2 - 2i. The conclusion is the same. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Note that \[e^{i/x^2} = \cos\frac1{x^2} + i\sin\frac1{x^2}\]has absolute value \(1\). Therefore, \[\frac{f(x)}{g(x)} = \frac x{x + x^2e^{i/x^2}}\]\[= \frac1{1 + xe^{i/x^2}} \to 1\]</p>
+
+  <p>The derivative of \(g\) is \[g^\prime(x) = 1 + 2xe^{i/x^2} + x^2\left(-\frac{2i}{x^3}\right)e^{i/x^2}\]\[= 1 + \left(2x - \frac{2i}x\right)e^{i/x^2}\]Since \(f^\prime(x) = 1\), \[\frac{f^\prime(x)}{g^\prime(x)} = \frac x{x + (2x^2 - 2i)e^{i/x^2}}\]As \(x \to 0\), the absolute value of the denominator tends to \(2\), because \(|2ie^{i/x^2}| = 2\). Hence, the fraction tends to \(0\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 262" role="img" aria-label="A curve that moves along the real axis toward 0 while making smaller and smaller loops around it">
+      <path class="axis" d="M14 136L428 136M420.8 132.5L428 136L420.8 139.5"/>
+      <path class="curve" d="M208.3 230.6L218.8 236.8L229.6 241.1L240.5 243.7L251.3 244.6L261.9 243.9L272.1 241.6L281.6 237.9L290.5 232.9L298.5 226.7L305.6 219.5L311.6 211.4L316.5 202.6L320.3 193.2L322.8 183.3L324.2 173.2L324.4 162.9L323.3 152.7L321.1 142.6L317.8 132.8L313.5 123.4L308.1 114.6L301.9 106.4L294.9 98.9L287.2 92.3L278.9 86.5L270.1 81.6L260.9 77.7L251.5 74.8L242 72.8L232.5 71.9L223.1 72L214 72.9L205.1 74.8L196.7 77.5L188.8 81L181.4 85.2L174.8 90.1L168.8 95.4L163.6 101.3L159.2 107.4L155.7 113.9L152.9 120.4L151.1 127.1L150 133.7L149.7 140.1L150.3 146.4L151.5 152.3L153.4 157.8L156 162.9L159.1 167.5L162.7 171.5L166.7 174.8L171 177.5L175.6 179.6L180.3 180.9L185.1 181.6L189.8 181.6L194.5 180.9L199 179.5L203.3 177.5L207.3 175L210.8 171.9L214 168.4L216.6 164.5L218.8 160.2L220.4 155.7L221.4 150.9L221.8 146L221.6 141.1L220.9 136.2L219.5 131.4L217.7 126.7L215.2 122.3L212.3 118.2L209 114.4L205.2 111L201.1 108L196.7 105.5L192 103.5L187.2 102L182.3 101L177.4 100.6L172.4 100.7L167.6 101.3L162.9 102.4L158.4 104L154.2 106.1L150.3 108.5L146.8 111.4L143.6 114.5L140.9 117.9L138.6 121.6L136.8 125.3L135.5 129.2L134.6 133.1L134.3 137L134.4 140.9L135 144.6L136 148.1L137.4 151.4L139.2 154.4L141.3 157.1L143.7 159.4L146.4 161.3L149.3 162.9L152.3 164L155.4 164.7L158.5 165L161.6 164.8L164.7 164.2L167.6 163.2L170.3 161.8L172.9 160L175.2 158L177.2 155.6L178.9 152.9L180.3 150L181.3 147L181.9 143.9L182.1 140.6L181.9 137.4L181.3 134.1L180.3 131L179 127.9L177.3 125L175.3 122.3L173 119.9L170.4 117.7L167.6 115.8L164.6 114.2L161.4 113L158.2 112.1L154.9 111.6L151.5 111.5L148.2 111.7L145 112.3L141.8 113.2L138.9 114.5L136.1 116.1L133.5 117.9L131.2 120L129.2 122.3L127.5 124.8L126.1 127.4L125 130.1L124.3 132.9L123.9 135.7L123.9 138.5L124.2 141.2L124.8 143.8L125.7 146.2L126.9 148.5L128.4 150.5L130.1 152.4L132 153.9L134 155.2L136.2 156.2L138.5 156.8L140.8 157.2L143.1 157.2L145.4 156.9L147.7 156.3L149.8 155.5L151.8 154.3L153.7 152.9L155.3 151.2L156.7 149.3L157.9 147.3L158.8 145.1L159.4 142.8L159.8 140.4L159.8 137.9L159.6 135.5L159 133.1L158.2 130.8L157.1 128.5L155.7 126.4L154.1 124.5L152.3 122.7L150.3 121.2L148.1 119.9L145.8 118.8L143.4 118L140.9 117.5L138.4 117.3L135.8 117.3L133.4 117.6L131 118.2L128.6 119.1L126.5 120.2L124.4 121.5L122.6 123L121 124.7L119.6 126.6L118.4 128.6L117.5 130.7L116.8 132.8L116.4 135L116.3 137.1L116.5 139.2L116.9 141.3L117.5 143.3L118.4 145.1L119.4 146.8L120.7 148.3L122.2 149.6L123.7 150.7L125.4 151.6L127.2 152.2L129.1 152.6L130.9 152.8L132.8 152.6L134.6 152.3L136.4 151.7L138 150.9L139.6 149.8L141 148.6L142.2 147.2L143.2 145.6L144.1 143.9L144.7 142.1L145.1 140.2L145.2 138.3L145.2 136.3L144.8 134.4L144.3 132.5L143.5 130.7L142.5 128.9L141.4 127.3L140 125.8L138.4 124.5L136.8 123.4L135 122.4L133.1 121.7L131.1 121.2L129.1 120.9L127.1 120.8L125.1 121L123.1 121.4L121.2 122L119.4 122.8L117.7 123.8L116.2 125L114.8 126.3L113.6 127.8L112.6 129.3L111.8 131L111.1 132.7L110.8 134.5L110.6 136.3L110.6 138L110.9 139.7L111.3 141.4L112 142.9L112.8 144.4L113.8 145.7L114.9 146.8L116.2 147.8L117.6 148.6L119 149.2L120.6 149.6L122.1 149.8L123.7 149.8L125.2 149.6L126.7 149.2L128.1 148.6L129.4 147.8L130.7 146.8L131.8 145.7L132.7 144.5L133.5 143.1L134.1 141.6L134.5 140.1L134.7 138.5L134.8 136.9L134.6 135.3L134.2 133.7L133.7 132.1L132.9 130.6L132 129.2L131 127.9L129.7 126.8L128.4 125.8L126.9 124.9L125.4 124.2L123.8 123.7L122.1 123.4L120.4 123.3L118.8 123.3L117.1 123.6L115.5 124L114 124.6L112.5 125.4L111.2 126.3L110 127.4L108.9 128.6L108 129.9L107.2 131.2L106.6 132.7L106.2 134.2L106 135.7L106 137.1L106.1 138.6L106.5 140L107 141.4L107.6 142.6L108.4 143.8L109.3 144.8L110.4 145.7L111.5 146.5L112.8 147.1L114 147.5L115.3 147.7L116.7 147.8L118 147.7L119.3 147.4L120.5 147L121.7 146.3L122.8 145.6L123.8 144.7L124.7 143.7L125.4 142.5L126 141.3L126.4 140L126.7 138.7L126.8 137.3L126.7 135.9L126.5 134.5L126.1 133.2L125.6 131.9L124.8 130.6L124 129.5L123 128.4L121.9 127.5L120.7 126.7L119.4 126.1L118 125.6L116.6 125.2L115.2 125L113.7 125L112.3 125.2L110.9 125.5L109.6 126L108.3 126.6L107.1 127.3L106 128.2L105 129.2L104.2 130.3L103.5 131.4L102.9 132.7L102.5 133.9L102.3 135.2L102.2 136.5L102.3 137.8L102.5 139L102.9 140.2L103.4 141.4L104.1 142.4L104.8 143.4L105.7 144.2L106.7 144.9L107.7 145.4L108.8 145.9L110 146.1L111.1 146.3L112.3 146.2L113.4 146L114.6 145.7L115.6 145.2L116.6 144.6L117.5 143.9L118.3 143L119 142.1L119.6 141L120 139.9L120.3 138.8L120.5 137.6L120.5 136.4L120.4 135.1L120.1 133.9L119.6 132.8L119.1 131.7L118.4 130.6L117.6 129.7L116.6 128.8L115.6 128.1L114.5 127.5L113.3 127L112.1 126.6L110.9 126.4L109.6 126.4L108.4 126.4L107.1 126.6L105.9 127L104.8 127.5L103.7 128.1L102.7 128.8L101.8 129.7L101 130.6L100.4 131.6L99.8 132.6L99.4 133.7L99.2 134.9L99.1 136L99.1 137.2L99.2 138.3L99.5 139.4L99.9 140.4L100.5 141.3L101.1 142.2L101.9 143L102.7 143.6L103.6 144.2L104.5 144.6L105.6 144.9L106.6 145.1L107.6 145.1L108.6 145L109.7 144.7L110.6 144.4L111.5 143.9L112.4 143.2L113.1 142.5L113.8 141.7L114.3 140.8L114.8 139.9L115.1 138.9L115.3 137.8L115.4 136.7L115.3 135.6L115.1 134.6L114.8 133.5L114.3 132.5L113.7 131.6L113.1 130.7L112.3 129.9L111.4 129.2L110.5 128.6L109.4 128.1L108.4 127.8L107.3 127.5L106.2 127.4L105 127.4L103.9 127.6L102.9 127.8L101.8 128.2L100.8 128.7L99.9 129.3L99.1 130L98.4 130.8L97.7 131.7L97.2 132.6L96.8 133.6L96.5 134.6L96.4 135.6L96.3 136.7L96.4 137.7L96.6 138.6L97 139.6L97.4 140.5L98 141.3L98.6 142L99.3 142.6L100.1 143.2L101 143.6L101.8 143.9L102.8 144.1L103.7 144.2L104.6 144.1L105.5 143.9L106.4 143.6L107.3 143.2L108.1 142.7L108.8 142.1L109.4 141.4L109.9 140.6L110.4 139.8L110.7 138.9L110.9 138L111.1 137L111 136L110.9 135.1L110.7 134.1L110.3 133.2L109.8 132.3L109.3 131.5L108.6 130.8L107.8 130.1L107 129.5L106.1 129L105.2 128.7L104.2 128.4L103.2 128.3L102.2 128.2L101.2 128.3L100.2 128.5L99.3 128.8L98.3 129.3L97.5 129.8L96.7 130.4L96 131.1L95.4 131.8L94.9 132.6L94.5 133.5L94.2 134.4L94 135.3L94 136.2L94 137.2L94.2 138.1L94.4 138.9L94.8 139.8L95.3 140.5L95.8 141.2L96.4 141.8L97.1 142.3L97.9 142.8L98.7 143.1L99.5 143.3L100.3 143.4L101.2 143.4L102 143.3L102.9 143L103.6 142.7L104.4 142.3L105.1 141.8L105.7 141.2L106.2 140.5L106.6 139.8L107 139L107.2 138.1L107.4 137.3L107.4 136.4L107.3 135.5L107.1 134.6L106.9 133.8L106.5 133L106 132.2L105.4 131.5L104.8 130.8L104 130.3L103.2 129.8L102.4 129.4L101.5 129.2L100.6 129L99.7 128.9L98.8 129L97.9 129.1L97 129.4L96.2 129.7L95.4 130.1L94.7 130.7L94 131.3L93.4 131.9L92.9 132.6L92.5 133.4L92.2 134.2L92 135.1L91.9 135.9L91.9 136.8L92 137.6L92.2 138.4L92.5 139.2L92.9 139.9L93.4 140.5L93.9 141.1L94.5 141.6L95.2 142L95.9 142.4L96.7 142.6L97.5 142.7L98.2 142.8L99 142.7L99.8 142.5L100.5 142.3L101.2 141.9L101.8 141.5L102.4 141L102.9 140.4L103.4 139.7L103.7 139L104 138.2L104.2 137.4L104.2 136.6L104.2 135.8L104.1 135L103.8 134.2L103.5 133.5L103.1 132.8L102.6 132.1L102.1 131.5L101.4 130.9L100.7 130.5L100 130.1L99.2 129.8L98.4 129.6L97.5 129.5L96.7 129.5L95.9 129.6L95 129.8L94.3 130.1L93.5 130.4L92.8 130.9L92.2 131.4L91.6 132L91.1 132.7L90.7 133.4L90.4 134.1L90.2 134.9L90.1 135.6L90 136.4L90.1 137.2L90.3 137.9L90.5 138.6L90.8 139.3L91.3 139.9L91.7 140.5L92.3 141L92.9 141.4L93.5 141.8L94.2 142L94.9 142.2L95.6 142.2L96.3 142.2L97.1 142.1L97.7 141.9L98.4 141.6L99 141.2L99.6 140.8L100.1 140.2L100.5 139.6L100.9 139L101.1 138.3L101.3 137.6L101.4 136.9L101.5 136.1L101.4 135.4L101.2 134.6L100.9 133.9L100.6 133.3L100.2 132.6L99.7 132L99.1 131.5L98.5 131.1L97.8 130.7L97.1 130.4L96.3 130.2L95.6 130L94.8 130L94 130L93.3 130.2L92.5 130.4L91.8 130.7L91.2 131.1L90.6 131.6L90 132.1L89.6 132.7L89.2 133.3L88.8 134L88.6 134.7L88.5 135.4L88.4 136.1L88.4 136.8L88.5 137.5L88.7 138.2L89 138.8L89.4 139.4L89.8 140L90.3 140.5L90.8 140.9L91.4 141.2L92 141.5L92.7 141.7L93.3 141.8L94 141.8L94.7 141.7L95.3 141.5L95.9 141.3L96.5 141L97.1 140.6L97.6 140.1L98 139.6L98.3 139L98.6 138.4L98.8 137.7L99 137.1L99 136.4L99 135.7L98.8 135L98.6 134.3L98.3 133.7L98 133.1L97.5 132.5L97 132L96.5 131.6L95.9 131.2L95.2 130.9L94.5 130.6L93.8 130.5L93.1 130.4L92.4 130.4L91.7 130.5L91 130.7L90.3 131L89.7 131.3L89.1 131.7L88.6 132.2L88.1 132.7L87.7 133.3L87.4 133.9L87.2 134.5L87 135.2L86.9 135.8L86.9 136.5L87 137.2L87.1 137.8L87.4 138.4L87.7 139L88 139.5L88.5 140L89 140.4L89.5 140.8L90.1 141L90.7 141.2L91.3 141.4L91.9 141.4L92.5 141.4L93.1 141.2L93.7 141L94.3 140.8L94.8 140.4L95.3 140L95.7 139.5L96.1 139L96.4 138.5L96.6 137.9L96.7 137.2L96.8 136.6L96.8 135.9L96.7 135.3L96.6 134.7L96.3 134.1L96 133.5L95.6 132.9L95.2 132.4L94.7 132L94.1 131.6L93.5 131.3L92.9 131.1L92.3 130.9L91.6 130.8L90.9 130.8L90.3 130.8L89.6 131L89 131.2L88.4 131.5L87.8 131.8L87.3 132.3L86.8 132.7L86.4 133.2L86.1 133.8L85.9 134.4L85.7 135L85.6 135.6L85.5 136.2L85.6 136.9L85.7 137.5L85.9 138.1L86.1 138.6L86.5 139.1L86.9 139.6L87.3 140L87.8 140.3L88.3 140.6L88.8 140.8L89.4 141L90 141L90.6 141L91.2 141L91.7 140.8L92.3 140.6L92.8 140.3L93.2 139.9L93.7 139.5L94 139L94.3 138.5L94.6 138L94.7 137.4L94.8 136.8L94.8 136.2L94.8 135.6L94.7 135L94.5 134.4L94.2 133.8L93.9 133.3L93.5 132.8L93 132.4L92.5 132L92 131.7L91.4 131.4L90.8 131.3L90.2 131.1L89.6 131.1L88.9 131.1L88.3 131.2L87.7 131.4L87.2 131.7L86.6 132L86.1 132.3L85.7 132.8L85.3 133.2L84.9 133.7L84.7 134.3L84.5 134.8L84.3 135.4L84.3 136L84.3 136.6L84.4 137.2L84.5 137.7L84.8 138.3L85 138.8L85.4 139.2L85.8 139.6L86.2 140L86.7 140.3L87.2 140.5L87.7 140.6L88.3 140.7L88.8 140.7L89.4 140.7L89.9 140.6L90.4 140.4L90.9 140.1L91.4 139.8L91.8 139.4L92.2 139L92.5 138.5L92.7 138L92.9 137.5L93 137L93.1 136.4L93 135.8L93 135.2L92.8 134.7L92.6 134.2L92.3 133.6L91.9 133.2L91.5 132.8L91.1 132.4L90.6 132.1L90.1 131.8L89.5 131.6L88.9 131.5L88.3 131.4L87.7 131.4L87.2 131.5L86.6 131.6L86 131.8L85.5 132.1L85 132.4L84.6 132.8L84.2 133.2L83.9 133.7L83.6 134.2L83.4 134.7L83.2 135.2L83.1 135.8L83.1 136.4L83.2 136.9L83.3 137.4L83.5 138L83.7 138.4L84 138.9L84.4 139.3L84.8 139.6L85.2 139.9L85.7 140.2L86.2 140.3L86.7 140.4L87.2 140.5L87.8 140.5L88.3 140.4L88.8 140.2L89.2 140L89.7 139.7L90.1 139.4L90.5 139L90.8 138.6L91 138.1L91.2 137.6L91.4 137.1L91.4 136.6L91.4 136L91.4 135.5L91.3 135L91.1 134.4L90.8 134L90.5 133.5L90.1 133.1L89.7 132.7L89.3 132.4L88.8 132.1L88.3 131.9L87.7 131.7L87.2 131.7L86.6 131.6L86.1 131.7L85.5 131.8L85 132L84.5 132.2L84 132.5L83.6 132.8L83.2 133.2L82.9 133.6L82.6 134.1L82.4 134.6L82.2 135.1L82.1 135.6L82.1 136.1L82.1 136.7L82.2 137.2L82.3 137.7L82.6 138.1L82.8 138.6L83.1 139L83.5 139.3L83.9 139.6L84.3 139.9L84.8 140L85.3 140.2L85.8 140.2L86.3 140.2L86.8 140.2L87.2 140L87.7 139.9L88.1 139.6L88.5 139.3L88.9 139L89.2 138.6L89.5 138.2L89.7 137.7L89.8 137.2L89.9 136.7L90 136.2L89.9 135.7L89.8 135.2L89.7 134.7L89.5 134.2L89.2 133.8L88.9 133.4L88.5 133L88.1 132.7L87.6 132.4L87.1 132.2L86.6 132L86.1 131.9L85.6 131.9L85.1 131.9L84.6 132L84 132.1L83.6 132.3L83.1 132.6L82.7 132.9L82.3 133.2L82 133.6L81.7 134L81.4 134.5L81.3 135L81.1 135.4L81.1 135.9L81.1 136.4L81.2 136.9L81.3 137.4L81.5 137.9L81.7 138.3L82 138.7L82.3 139L82.7 139.3L83.1 139.6L83.5 139.8L84 139.9L84.4 140L84.9 140L85.4 140L85.8 139.9L86.3 139.7L86.7 139.5L87.1 139.3L87.5 139L87.8 138.6L88 138.2L88.3 137.8L88.4 137.3L88.5 136.9L88.6 136.4L88.6 135.9L88.5 135.4L88.4 134.9L88.2 134.5L88 134L87.7 133.6L87.3 133.3L87 133L86.5 132.7L86.1 132.4L85.6 132.3L85.1 132.1L84.6 132.1L84.1 132.1L83.6 132.1L83.2 132.2L82.7 132.4L82.2 132.6L81.8 132.9L81.4 133.2L81.1 133.6L80.8 134L80.6 134.4L80.4 134.8L80.3 135.3L80.2 135.8L80.2 136.2L80.2 136.7L80.3 137.2L80.5 137.6L80.7 138L80.9 138.4L81.2 138.8L81.6 139.1L81.9 139.3L82.3 139.5L82.8 139.7L83.2 139.8L83.6 139.8L84.1 139.8L84.5 139.7L85 139.6L85.4 139.4L85.8 139.2L86.1 138.9L86.4 138.6L86.7 138.2L86.9 137.9L87.1 137.4L87.2 137L87.3 136.5L87.3 136.1L87.3 135.6L87.2 135.2L87 134.7L86.8 134.3L86.6 133.9L86.3 133.5L85.9 133.2L85.5 132.9L85.1 132.7L84.7 132.5L84.2 132.4L83.8 132.3L83.3 132.3L82.8 132.3L82.3 132.4L81.9 132.5L81.4 132.7L81 132.9L80.7 133.2L80.3 133.6L80 133.9L79.8 134.3L79.6 134.7L79.4 135.2L79.4 135.6L79.3 136.1L79.3 136.5L79.4 137L79.5 137.4L79.7 137.8L79.9 138.2L80.2 138.5L80.5 138.8L80.9 139.1L81.2 139.3L81.6 139.5L82 139.6L82.5 139.6L82.9 139.7L83.3 139.6L83.7 139.5L84.1 139.4L84.5 139.2L84.9 138.9L85.2 138.6L85.5 138.3L85.7 137.9L85.9 137.5L86 137.1L86.1 136.7L86.1 136.2L86.1 135.8L86.1 135.4"/>
+      <circle class="dot" cx="40" cy="136" r="4.4"/>
+      <text class="label" x="36" y="158" style="text-anchor:middle">0</text>
+    </svg>
+    <figcaption>The curve \(g(x)\) for \(x &gt; 0\). Near \(0\), its loops are much smaller than the distance to \(0\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="construction">
+  <h2><span class="marker">5.7 &middot; Practice</span>Constructing a complex-valued function</h2>
+
+  <div class="problem">
+    <p>Give an example of a differentiable function \(f : \mathbb R \to \mathbb C\) such that:</p>
+    <ul>
+    <li>\(f(0) = 0\)</li>
+    <li>\(f(1) = 1 + i\)</li>
+    <li>\((f^\prime(x))^2\) is real for all \(x\)</li>
+  </ul>
+  </div>
+
+  <!-- ADDED: the explicit formula. The class notes describe it by pictures. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Since \((a + ib)^2 = a^2 - b^2 + 2iab\), the square is real if and only if \(a = 0\) or \(b = 0\). So, \(f^\prime(x)\) must be real or purely imaginary for every \(x\). In other words, the point \(f(x)\) can move only horizontally or vertically.</p>
+
+  <p>Let us go from \(0\) to \(1\), and then from \(1\) to \(1 + i\). At the turning point \(f^\prime\) must be \(0\), since otherwise \(f\) would not be differentiable there.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 176" role="img" aria-label="A path which goes from 0 to the right, and then turns upward to the point 1 plus i">
+      <path class="curve" d="M140 150L290 150"/>
+      <path class="curve" d="M290 150L290 30"/>
+      <path class="curve" d="M212.9 146.1L221 150L212.9 153.9"/>
+      <path class="curve" d="M286.1 94.1L290 86L293.9 94.1"/>
+      <circle class="dot" cx="140" cy="150" r="4.6"/>
+      <circle class="mark" cx="290" cy="150" r="4.6"/>
+      <circle class="dot" cx="290" cy="30" r="4.6"/>
+      <text class="label" x="128" y="155" style="text-anchor:end">f(0)</text>
+      <text class="label" x="302" y="35">f(1)</text>
+      <text class="label" x="302" y="155">f′ = 0 here</text>
+    </svg>
+    <figcaption>The point \(f(x)\) stops before changing direction.</figcaption>
+  </figure>
+
+  <p>For example, \[f(x) = \begin{cases}1 - (1 - 2x)^2, &amp; x \le \frac12\\ 1 + i(2x - 1)^2, &amp; x \ge \frac12\end{cases}\]Here \(f(0) = 0\), \(f(\frac12) = 1\), and \(f(1) = 1 + i\).</p>
+
+  <p>For \(x &lt; \frac12\), the derivative \(f^\prime(x) = 4(1 - 2x)\) is real. For \(x &gt; \frac12\), the derivative \(f^\prime(x) = 4i(2x - 1)\) is purely imaginary. Both formulas have limit \(0\) at \(\frac12\), hence \(f^\prime(\frac12) = 0\) by the theorem about the <a href="mat601-5-3-continuity-of-derivatives.html#limit-of-derivative">limit of derivative</a>, used for the real and imaginary parts.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">5.7 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>There is a form of the Mean Value Theorem that is true for vector-valued functions, but it involves several points. Suppose that \(f : [a, b] \to \mathbb R^n\) is differentiable, and \(f^\prime\) is continuous. Then there are points \(x_1, \dots, x_n \in [a, b]\) and nonnegative numbers \(\lambda_1, \dots, \lambda_n\) such that \(\sum\lambda_k = 1\) and \[\frac{f(b) - f(a)}{b - a} = \sum_{k=1}^n\lambda_kf^\prime(x_k)\]That is, the average velocity is in the <strong>convex hull</strong> of the set of all velocities. This theorem goes back to G. Kowalewski (1895), and was rediscovered several times.</p>
+
+  <div class="problem">
+    <p>Find such \(x_k\) and \(\lambda_k\) for the function \(f(x) = e^{ix}\) on \([0, 2\pi]\), considered as a function with values in \(\mathbb R^2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The left side is \(0\). Since \(f^\prime(0) = i\) and \(f^\prime(\pi) = -i\), we can use \[0 = \frac12f^\prime(0) + \frac12f^\prime(\pi)\]</p>
+
+    </div>
+  </details>
+
+  <p>This can be turned around: if the average velocity is inside of the convex hull of some connected set of velocities, then by adding small loops to a curve, we can make it move with these velocities only. This idea led M. Gromov to a powerful method called <strong>convex integration</strong>. It is still bringing new results about curves. For example, M. Ghomi and M. Raffaelli proved that every knot in \(\mathbb R^3\) can be deformed to a knot with constant torsion, and also to a knot whose curvature is any prescribed positive function. See their preprints <a href="https://arxiv.org/abs/2410.06027">h-principles for curves and knots of constant torsion</a> (2024) and <a href="https://arxiv.org/abs/2510.05275">h-principles for smooth curves and knots with prescribed curvature</a> (2025).</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 5.7</p>
+</footer>
+
+</div>
+</body>
+</html>

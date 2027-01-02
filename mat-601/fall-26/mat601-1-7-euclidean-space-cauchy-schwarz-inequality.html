@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 1.7 &mdash; Euclidean space, Cauchy&ndash;Schwarz inequality</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Euclidean space, Cauchy&ndash;Schwarz inequality</h1>
+  <p class="standfirst">Section 1.7. The space of vectors with the norm and inner product, and the inequalities that relate them.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#space">Euclidean space</a>
+  <a href="#cauchy-schwarz">Cauchy&ndash;Schwarz inequality</a>
+  <a href="#triangle">Triangle inequality</a>
+  <a href="#exercises">Exercises</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="space">
+  <h2><span class="marker">1.7 &middot; Definition</span>Norm and inner product</h2>
+
+  <div class="card">
+    <p class="card-label">Euclidean space</p>
+    <p>The Euclidean space \(\mathbb R^n\) consists of all ordered \(n\)-tuples \(\mathbf x = (x_1, \dots, x_n)\) of real numbers.</p>
+  </div>
+
+  <p>In general it is not a field and does not have an order. But it does have the <strong>norm</strong> \[|\mathbf x| = \sqrt{\sum_{k=1}^n x_k^2}\]which in the textbook has the same notation as absolute value. This should not be too confusing, since vectors are in bold font.</p>
+
+  <ul>
+    <li>When \(n = 1\), the norm becomes the absolute value.</li>
+    <li>When \(n = 2\), it is <em>sometimes</em> useful to think of \(\mathbb R^2\) as \(\mathbb C\), and then the norm again coincides with the absolute value. But this is not always useful, as the notions of product are different.</li>
+  </ul>
+
+  <p>The space \(\mathbb R^n\) has natural notions of addition and multiplication by scalars, which make it an example of a <strong>vector space</strong>.</p>
+
+  <div class="card">
+    <p class="card-label">Inner product</p>
+    <p>The <strong>inner product</strong> of two vectors, also known as the scalar product and dot product, is \[\mathbf x\cdot\mathbf y = \sum_{k=1}^n x_ky_k\]</p>
+  </div>
+
+  <p>In particular, \(\mathbf x\cdot\mathbf x = |\mathbf x|^2\).</p>
+
+  <div class="problem">
+    <p>Express \(|\mathbf x + \mathbf y|^2\) in terms of norms and the inner product.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>\[|\mathbf x + \mathbf y|^2 = (\mathbf x + \mathbf y)\cdot(\mathbf x + \mathbf y)\]\[= \mathbf x\cdot\mathbf x + \mathbf x\cdot\mathbf y + \mathbf y\cdot\mathbf x + \mathbf y\cdot\mathbf y\]\[= |\mathbf x|^2 + |\mathbf y|^2 + 2\,\mathbf x\cdot\mathbf y\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Suppose \(n = 2\) and we want to use complex numbers \(z\) and \(w\) instead of vectors. Write their inner product in terms of complex multiplication.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>It is \(\operatorname{Re}(z\overline w)\). Indeed, if \(z = a + ib\) and \(w = c + id\), then \[z\overline w = (a + ib)(c - id)\]\[= (ac + bd) + i(bc - ad)\]and the real part \(ac + bd\) is the inner product of \((a, b)\) and \((c, d)\).</p>
+
+    </div>
+  </details>
+
+  <!-- ADDED: the remark about the conjugate. -->
+  <p>All of the above also works in \(\mathbb C^n\), with the conjugate of \(y_k\) in the definition of inner product. But we are not going to encounter this space.</p>
+</section>
+
+<section id="cauchy-schwarz">
+  <h2><span class="marker">1.7 &middot; Theorem</span>The Cauchy&ndash;Schwarz inequality</h2>
+
+  <div class="card">
+    <p class="card-label">Cauchy&ndash;Schwarz inequality</p>
+    <p>For all \(\mathbf x, \mathbf y \in \mathbb R^n\), \[|\mathbf x\cdot\mathbf y| \le |\mathbf x|\,|\mathbf y|\]</p>
+  </div>
+
+  <p>Here \(|\mathbf x\cdot\mathbf y|\) is the absolute value of a number, while \(|\mathbf x|\) and \(|\mathbf y|\) are norms of vectors. Let&rsquo;s prove this inequality in a way different from the textbook.</p>
+
+  <div class="problem">
+    <p>First, show that \(|ab| \le \frac12(a^2 + b^2)\) for any two real numbers \(a, b\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Since \((a \pm b)^2 = a^2 + b^2 \pm 2ab \ge 0\), both \(2ab\) and \(-2ab\) are at most \(a^2 + b^2\).</p>
+
+  <p>By the same argument, applied to absolute values, \(|ab| \le \frac12(|a|^2 + |b|^2)\) for \(a, b \in \mathbb C\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove the Cauchy&ndash;Schwarz inequality.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If one of the vectors is zero, the inequality is trivial. So assume \(|\mathbf x| &gt; 0\) and \(|\mathbf y| &gt; 0\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Sum up</span><span class="work">Use the triangle inequality, and then the above inequality for each \(k\): \[|\mathbf x\cdot\mathbf y| \le \sum_{k=1}^n|x_ky_k|\]\[\le \frac12\left(\sum_{k=1}^n x_k^2 + \sum_{k=1}^n y_k^2\right)\]\[= \frac12\left(|\mathbf x|^2 + |\mathbf y|^2\right)\]</span></li>
+        <li><span class="step">Rescale</span><span class="work">This is not exactly what we want, but there is room for improvement. Apply this inequality to the <strong>rescaled</strong> vectors \(t\mathbf x\) and \(t^{-1}\mathbf y\) with \(t &gt; 0\). The inner product does not change, so \[|\mathbf x\cdot\mathbf y| \le \frac12\left(t^2|\mathbf x|^2 + t^{-2}|\mathbf y|^2\right)\]for all \(t &gt; 0\).</span></li>
+        <li><span class="step">Choose t</span><span class="work">One could find the minimum over \(t\), or just choose \[t = \sqrt{|\mathbf y|/|\mathbf x|}\]With this choice, \(t^2|\mathbf x|^2 = |\mathbf x|\,|\mathbf y|\) and \(t^{-2}|\mathbf y|^2 = |\mathbf x|\,|\mathbf y|\). We get \[|\mathbf x\cdot\mathbf y| \le |\mathbf x|\,|\mathbf y|\]</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>When does equality occur in the Cauchy&ndash;Schwarz inequality?</p>
+  </div>
+
+  <!-- ADDED: the converse, in the last sentence. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let&rsquo;s see what was lost in the proof. The first step has equality only if \(|x_k| = |y_k|\) for all \(k\), and all nonzero products \(x_ky_k\) have the same sign. This means \(\mathbf x = \mathbf y\) or \(\mathbf x = -\mathbf y\).</p>
+
+  <p>But that was before rescaling. So, equality only requires that \(\mathbf x = \lambda\mathbf y\) for some \(\lambda \in \mathbb R\), or \(\mathbf y = \lambda\mathbf x\). Conversely, if \(\mathbf y = \lambda\mathbf x\), then both sides are equal to \(|\lambda|\,|\mathbf x|^2\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="triangle">
+  <h2><span class="marker">1.7 &middot; Inequalities</span>Inequalities involving the norm</h2>
+
+  <div class="card">
+    <p class="card-label">Triangle inequality</p>
+    <p>For all \(\mathbf x, \mathbf y \in \mathbb R^n\), \[|\mathbf x + \mathbf y| \le |\mathbf x| + |\mathbf y|\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The proof is the same as for complex numbers, with the help of the Cauchy&ndash;Schwarz inequality: \[|\mathbf x + \mathbf y|^2 = |\mathbf x|^2 + |\mathbf y|^2 + 2\,\mathbf x\cdot\mathbf y\]\[\le |\mathbf x|^2 + |\mathbf y|^2 + 2|\mathbf x|\,|\mathbf y|\]\[= \left(|\mathbf x| + |\mathbf y|\right)^2\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>When does equality occur in the triangle inequality?</p>
+  </div>
+
+  <!-- ADDED: the explanation. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>When one of the vectors is a nonnegative multiple of the other. Indeed, we need \(\mathbf x\cdot\mathbf y = |\mathbf x|\,|\mathbf y|\). This means equality in the Cauchy&ndash;Schwarz inequality, and also \(\mathbf x\cdot\mathbf y \ge 0\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Reverse triangle inequality</p>
+    <p>For all \(\mathbf x, \mathbf y \in \mathbb R^n\), \[|\mathbf x \pm \mathbf y| \ge |\mathbf x| - |\mathbf y|\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>\[|\mathbf x| = |(\mathbf x \pm \mathbf y) \mp \mathbf y|\]\[\le |\mathbf x \pm \mathbf y| + |\mathbf y|\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let&rsquo;s practice estimating vector norms. If \(\mathbf a, \mathbf b, \mathbf c\) are vectors, how can we estimate the norm of their sum from above and from below?</p>
+  </div>
+
+  <!-- ADDED: the last sentence. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">From above</span><span class="work">\[|\mathbf a + \mathbf b + \mathbf c| = |(\mathbf a + \mathbf b) + \mathbf c|\]\[\le |\mathbf a + \mathbf b| + |\mathbf c|\]\[\le |\mathbf a| + |\mathbf b| + |\mathbf c|\]</span></li>
+        <li><span class="step">From below</span><span class="work">\[|\mathbf a + \mathbf b + \mathbf c| \ge |\mathbf a + \mathbf b| - |\mathbf c|\]\[\ge |\mathbf a| - |\mathbf b| - |\mathbf c|\]</span></li>
+      </ol>
+
+  <p>The estimate from below is useful when \(\mathbf a\) is the longest of the three vectors, and is longer than the other two combined.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="exercises">
+  <h2><span class="marker">1.7 &middot; Exercises</span>Practice with the norm</h2>
+
+  <div class="problem">
+    <p>Prove that \(3|x_1| + 4|x_3| \le 5|\mathbf x|\) for all \(\mathbf x \in \mathbb R^3\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First try</span><span class="work">Let \(\mathbf y = (3, 0, 4)\), so that \(|\mathbf y| = 5\). By the Cauchy&ndash;Schwarz inequality, \[|3x_1 + 4x_3| \le 5|\mathbf x|\]Not quite there: the absolute value is in the wrong place.</span></li>
+        <li><span class="step">Fix</span><span class="work">Let \(\mathbf z = (|x_1|, |x_2|, |x_3|)\). Then \(|\mathbf z| = |\mathbf x|\). The Cauchy&ndash;Schwarz inequality for \(\mathbf y\) and \(\mathbf z\) says \[3|x_1| + 4|x_3| \le 5|\mathbf z| = 5|\mathbf x|\]</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Given two vectors \(\mathbf a, \mathbf b \in \mathbb R^n\), prove that for any \(\mathbf x \in \mathbb R^n\) we have \[|\mathbf x - \mathbf a| + |\mathbf x - \mathbf b| \ge |\mathbf a - \mathbf b|\]Also find all vectors \(\mathbf x\) for which equality is attained.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>By the triangle inequality, \[|\mathbf a - \mathbf b| = |(\mathbf a - \mathbf x) + (\mathbf x - \mathbf b)|\]\[\le |\mathbf a - \mathbf x| + |\mathbf x - \mathbf b|\]</p>
+
+  <p>Equality occurs when one of the vectors \(\mathbf a - \mathbf x\) and \(\mathbf x - \mathbf b\) is a nonnegative multiple of the other. This means that \(\mathbf x\) is on the <strong>line segment</strong> with endpoints \(\mathbf a\) and \(\mathbf b\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 130" role="img" aria-label="On the left, a triangle with vertices a, b, x, with the lengths of its sides. On the right, the point x is on the segment from a to b, and the vectors from b to x and from x to a have the same direction">
+      <path class="axis" d="M60 78L190 28"/>
+      <path class="axis" d="M190 28L176 108"/>
+      <path class="curve" d="M60 78L176 108"/>
+      <circle class="dot" cx="60" cy="78" r="4.6"/>
+      <circle class="dot" cx="176" cy="108" r="4.6"/>
+      <circle class="dot" cx="190" cy="28" r="4.6"/>
+      <text class="label" x="48" y="82" style="text-anchor:middle">a</text>
+      <text class="label" x="182" y="124" style="text-anchor:middle">b</text>
+      <text class="label" x="202" y="30" style="text-anchor:middle">x</text>
+      <text class="label-soft" x="112" y="42" style="text-anchor:end">|x − a|</text>
+      <text class="label-soft" x="192" y="74">|x − b|</text>
+      <text class="label-key" x="108" y="116" style="text-anchor:middle">|a − b|</text>
+      <path class="curve" d="M360.3 67.2L283 90M291.9 91.5L283 90L289.7 84"/>
+      <path class="curve" d="M412 52L367.3 65.2M376.2 66.7L367.3 65.2L374 59.1"/>
+      <circle class="dot" cx="276" cy="92" r="4.6"/>
+      <circle class="dot" cx="412" cy="52" r="4.6"/>
+      <circle class="dot" cx="360.3" cy="67.2" r="4.6"/>
+      <text class="label" x="272" y="112" style="text-anchor:middle">a</text>
+      <text class="label" x="414" y="72" style="text-anchor:middle">b</text>
+      <text class="label" x="363.3" y="87.2" style="text-anchor:middle">x</text>
+    </svg>
+    <figcaption>Left: the triangle with vertices \(\mathbf a, \mathbf b, \mathbf x\). Right: the case of equality, when \(\mathbf x - \mathbf b\) and \(\mathbf a - \mathbf x\) have the same direction.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>In the same setting, prove that \[|\mathbf x - \mathbf a|^2 + |\mathbf x - \mathbf b|^2 \ge \frac12|\mathbf a - \mathbf b|^2\]and find all vectors \(\mathbf x\) for which equality is attained.</p>
+  </div>
+
+  <!-- ADDED: the second solution. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Square</span><span class="work">Let \(A = |\mathbf x - \mathbf a|\) and \(B = |\mathbf x - \mathbf b|\). Squaring the previous inequality, we have \[|\mathbf a - \mathbf b|^2 \le A^2 + B^2 + 2AB\]</span></li>
+        <li><span class="step">Goal</span><span class="work">We want the right side to be \(2A^2 + 2B^2\). This works because \(2AB \le A^2 + B^2\).</span></li>
+        <li><span class="step">Equality</span><span class="work">Equality requires two things: \(A = B\), and \(\mathbf x\) is on the line segment with endpoints \(\mathbf a\) and \(\mathbf b\). Therefore, \(\mathbf x\) is the midpoint: \[\mathbf x = \frac{\mathbf a + \mathbf b}{2}\]</span></li>
+      </ol>
+
+  <p>Another solution: let \(\mathbf m = \frac12(\mathbf a + \mathbf b)\). Expanding the squares, one can check that \[|\mathbf x - \mathbf a|^2 + |\mathbf x - \mathbf b|^2\]\[= \frac12|\mathbf a - \mathbf b|^2 + 2|\mathbf x - \mathbf m|^2\]This yields both the inequality and the case of equality.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">1.7 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>Here is a question about inner products, which is open in most dimensions. What is the largest number of vectors in \(\mathbb R^n\) such that \[|\mathbf x| = 1 \text{ for each vector,}\]\[\mathbf x\cdot\mathbf y \le \frac12 \text{ for any two of them?}\]</p>
+
+  <p>The second condition is equivalent to \(|\mathbf x - \mathbf y| \ge 1\), since \(|\mathbf x - \mathbf y|^2 = 2 - 2\,\mathbf x\cdot\mathbf y\). This number is called the <strong>kissing number</strong>, because it is the largest number of balls of equal size that can touch another ball of the same size without overlapping.</p>
+
+  <ul>
+    <li>The kissing number is known only in dimensions \(1, 2, 3, 4, 8, 24\). It is equal to \(2, 6, 12, 24, 240, 196560\), respectively.</li>
+    <li>In dimension \(11\), the largest known set had \(592\) vectors until 2025, when it was improved to \(593\) by AlphaEvolve, an AI system. In 2026 this was improved to \(604\).</li>
+    <li>The best known bounds in other dimensions are in the <a href="https://cohn.mit.edu/kissing-numbers/">table of kissing numbers</a> by H. Cohn.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 1.7</p>
+</footer>
+
+</div>
+</body>
+</html>

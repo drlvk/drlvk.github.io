@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 2.2 &mdash; Metric spaces, part 1</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Metric spaces, part 1</h1>
+  <p class="standfirst">Section 2.2. We introduce distance in an abstract set, and use it to define neighborhoods, open sets, closed sets, and dense sets.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#metric">Metric</a>
+  <a href="#examples">Examples</a>
+  <a href="#neighborhoods">Neighborhoods</a>
+  <a href="#open-sets">Open sets</a>
+  <a href="#closed-sets">Closed sets</a>
+  <a href="#complement">Complements</a>
+  <a href="#dense-sets">Dense sets</a>
+  <a href="#more-examples">More examples</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="metric">
+  <h2><span class="marker">2.2 &middot; Definition</span>Metric</h2>
+
+  <p>The real line has a notion of distance: \(|x - y|\) measures how far \(x\) and \(y\) are from each other. This concept can be generalized to an abstract set.</p>
+
+  <div class="card">
+    <p class="card-label">Metric</p>
+    <p>A <strong>metric</strong> on a set \(X\) is a function \(d\colon X \times X \to [0, \infty)\) which satisfies:</p>
+    <ul class="keys">
+      <li><strong>Positivity:</strong> \(d(x, y) \ge 0\) for all \(x, y \in X\), with equality if and only if \(x = y\).</li>
+      <li><strong>Symmetry:</strong> \(d(x, y) = d(y, x)\).</li>
+      <li><strong>Triangle inequality:</strong> for any \(x, y, z \in X\), \[d(x, y) \le d(x, z) + d(z, y)\]</li>
+    </ul>
+    <p>A set \(X\) with a metric is called a <strong>metric space</strong>. We write \((X, d)\) to emphasize the metric.</p>
+  </div>
+
+  <p>The prototypical example is \(X = \mathbb R\) with \(d(x, y) = |x - y|\). This is the standard metric we use on the real line unless another one is specified. The same formula works for \(\mathbb C\).</p>
+
+  <p>The elements of \(X\) do not have to be numbers or vectors. For example, the <strong>edit distance</strong> between words is the minimum number of operations necessary to turn one word into another. Each operation inserts or deletes one letter.</p>
+
+  <div class="problem">
+    <p>Find the edit distance between the words &ldquo;friday&rdquo; and &ldquo;fried&rdquo;.</p>
+  </div>
+
+  <!-- ADDED: the class notes give the answer 3 without the explanation. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>It is \(3\): delete &ldquo;a&rdquo; and &ldquo;y&rdquo;, then insert &ldquo;e&rdquo;. \[\text{friday} \to \text{fridy} \to \text{frid} \to \text{fried}\]Two operations are not enough. The word &ldquo;fried&rdquo; does not have &ldquo;a&rdquo; or &ldquo;y&rdquo;, so these two letters must be deleted, and some letter &ldquo;e&rdquo; must be inserted.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">2.2 &middot; Examples</span>Examples and non-examples</h2>
+
+  <div class="card">
+    <p class="card-label">More metrics</p>
+    <ul class="keys">
+      <li>\(\mathbb R^n\) with \(d(\mathbf x, \mathbf y) = |\mathbf x - \mathbf y|\). This is the <strong>Euclidean metric</strong>, the standard metric for this space.</li>
+      <li>\(\mathbb R^n\) with the <strong>taxicab metric</strong> \[d(\mathbf x, \mathbf y) = \sum_{k=1}^n|x_k - y_k|\]</li>
+      <li>\(\mathbb R^n\) with the <strong>maximum metric</strong> \[d(\mathbf x, \mathbf y) = \max_k|x_k - y_k|\]</li>
+      <li>Any set \(X\) with the <strong>discrete metric</strong>: \(d(x, y) = 1\) whenever \(x \ne y\).</li>
+      <li>\(\mathbb R\) with the <strong>angular metric</strong>: \(d(x, y)\) is the angle at the vertex \(w = (0, 1)\) of the triangle with vertices \((x, 0)\), \((y, 0)\), \(w\).</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Why does the triangle inequality hold for these metrics?</p>
+  </div>
+
+  <!-- ADDED: the explanations for the discrete and angular metrics. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>In all cases, it suffices to check the triangle inequality for distinct \(x, y, z\). If two of these points are the same, it is obvious.</p>
+
+    <ul class="keys">
+      <li><strong>Euclidean:</strong> we <a href="mat601-1-7-euclidean-space-cauchy-schwarz-inequality.html#triangle">proved this in Section 1.7</a>.</li>
+      <li><strong>Taxicab:</strong> the triangle inequality is preserved by addition. Add the inequalities \(|x_k - y_k| \le |x_k - z_k| + |z_k - y_k|\) over all \(k\).</li>
+      <li><strong>Maximum:</strong> given \(\mathbf x, \mathbf y, \mathbf z \in \mathbb R^n\), choose \(k\) such that \(|x_k - y_k| = d(\mathbf x, \mathbf y)\). Use the triangle inequality for real numbers: \[|x_k - y_k| \le |x_k - z_k| + |z_k - y_k|\]\[\le d(\mathbf x, \mathbf z) + d(\mathbf z, \mathbf y)\]</li>
+      <li><strong>Discrete:</strong> for distinct points it says \(1 \le 1 + 1\).</li>
+      <li><strong>Angular:</strong> this metric is given by the formula \[d(x, y) = |\arctan x - \arctan y|\]so we can use the triangle inequality for real numbers.</li>
+    </ul>
+    </div>
+  </details>
+
+  <h3>Non-examples</h3>
+
+  <div class="problem">
+    <p>Why are these functions not metrics?</p>
+    <ol>
+      <li>\(d(x, y) = |x + y|\) on \(\mathbb R\)</li>
+      <li>\(d(x, y) = |x^2 - y^2|\) on \(\mathbb R\)</li>
+      <li>\(d(\mathbf x, \mathbf y) = \min_k|x_k - y_k|\) on \(\mathbb R^n\), \(n \ge 2\)</li>
+      <li>\(d(x, y) = |x - y|^2\) on \(\mathbb R\)</li>
+    </ol>
+  </div>
+
+  <!-- ADDED: the concrete vectors in part 3. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <ol>
+    <li>Positivity fails: \(d(1, -1) = 0\).</li>
+    <li>Positivity fails for the same reason: \(d(1, -1) = 0\).</li>
+    <li>Both positivity and the triangle inequality fail. In \(\mathbb R^2\), let \(\mathbf x = (0, 0)\), \(\mathbf y = (1, 1)\), \(\mathbf z = (1, 0)\). Then \(d(\mathbf x, \mathbf z) = 0\) and \(d(\mathbf z, \mathbf y) = 0\), but \(d(\mathbf x, \mathbf y) = 1\).</li>
+    <li>The triangle inequality fails: \(d(0, 5) = 25\), which is greater than \(d(0, 3) + d(3, 5) = 9 + 4\).</li>
+  </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="neighborhoods">
+  <h2><span class="marker">2.2 &middot; Definition</span>Neighborhoods</h2>
+
+  <p>The main purpose of a metric is to determine which points are near which.</p>
+
+  <div class="card">
+    <p class="card-label">Neighborhood</p>
+    <p>For \(x \in X\) and \(r &gt; 0\) we define the \(r\)-<strong>neighborhood</strong> of \(x\), \[N_r(x) = \{y \in X : d(x, y) &lt; r\}\]which contains all points that are &ldquo;close&rdquo; to \(x\).</p>
+  </div>
+
+  <div class="problem">
+    <p>What do the neighborhoods look like in \(\mathbb R^2\) with the Euclidean metric, the taxicab metric, and the maximum metric?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <figure class="fig">
+    <svg viewBox="0 0 440 164" role="img" aria-label="Three neighborhoods centered at the origin, with dashed boundaries: a disk, a square whose vertices are on the axes, and a square whose sides are parallel to the axes">
+      <path class="axis" d="M14 70L138 70"/>
+      <path class="axis" d="M76 8L76 132"/>
+      <path class="curve-2" d="M26 70A50 50 0 1 1 126 70A50 50 0 1 1 26 70"/>
+      <circle class="dot" cx="76" cy="70" r="4"/>
+      <text class="label" x="131" y="87">r</text>
+      <text class="label-soft" x="76" y="156" style="text-anchor:middle">Euclidean</text>
+      <path class="axis" d="M158 70L282 70"/>
+      <path class="axis" d="M220 8L220 132"/>
+      <path class="curve-2" d="M170 70L220 20L270 70L220 120Z"/>
+      <circle class="dot" cx="220" cy="70" r="4"/>
+      <text class="label" x="275" y="87">r</text>
+      <text class="label-soft" x="220" y="156" style="text-anchor:middle">taxicab</text>
+      <path class="axis" d="M302 70L426 70"/>
+      <path class="axis" d="M364 8L364 132"/>
+      <path class="curve-2" d="M314 20H414V120H314Z"/>
+      <circle class="dot" cx="364" cy="70" r="4"/>
+      <text class="label" x="419" y="87">r</text>
+      <text class="label-soft" x="364" y="156" style="text-anchor:middle">maximum</text>
+    </svg>
+    <figcaption>The neighborhoods \(N_r(0)\) for three different metrics on \(\mathbb R^2\). They are inside of the dashed curves and do not include these curves.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>Although the textbook does not use this notation, it will be convenient to write \[N_r^*(x) = \{y \in X : 0 &lt; d(x, y) &lt; r\}\]\[= N_r(x) \setminus \{x\}\]for a <strong>punctured</strong> neighborhood, a neighborhood without its center.</p>
+</section>
+
+<section id="open-sets">
+  <h2><span class="marker">2.2 &middot; Definition</span>Open sets</h2>
+
+  <div class="card">
+    <p class="card-label">Interior points and open sets</p>
+    <ul class="keys">
+      <li>If a set \(E\) contains some neighborhood of a point \(x\), we say that \(x\) is an <strong>interior point</strong> of \(E\).</li>
+      <li>A set is <strong>open</strong> if every point in it is interior.</li>
+    </ul>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 172" role="img" aria-label="A region E with two marked points. A small neighborhood of the first point is contained in E. The second point is on the edge of E, and its neighborhood is partly outside of E">
+      <path class="box" d="M60 52C63 40.3 91.7 29 110 26C128.3 23 154 26.3 170 34C186 41.7 189.3 63.7 206 72C222.7 80.3 247.7 84 270 84C292.3 84 321 69.3 340 72C359 74.7 381.3 88.7 384 100C386.7 111.3 371.7 131.7 356 140C340.3 148.3 312.7 152 290 150C267.3 148 243.3 132.3 220 128C196.7 123.7 171.3 129.3 150 124C128.7 118.7 107 108 92 96C77 84 57 63.7 60 52Z"/>
+      <path class="curve-2" d="M321 110A17 17 0 1 1 355 110A17 17 0 1 1 321 110"/>
+      <circle class="dot" cx="338" cy="110" r="3.8"/>
+      <path class="curve-2" d="M70 96A22 22 0 1 1 114 96A22 22 0 1 1 70 96"/>
+      <circle class="mark" cx="92" cy="96" r="3.8"/>
+      <text class="label" x="140" y="70" style="text-anchor:middle">E</text>
+      <text class="label-key" x="364" y="160" style="text-anchor:middle">interior</text>
+      <text class="label-soft" x="66" y="138" style="text-anchor:middle">not interior</text>
+    </svg>
+    <figcaption>An interior point has some room around it.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Prove that the interval \((a, b)\) is open in \(\mathbb R\), and \([a, b]\) is not.</p>
+  </div>
+
+  <!-- ADDED: the reason why [a, b] is not open. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Given \(x \in (a, b)\), let \(r = \min(x - a,\ b - x)\). We claim that \(N_r(x) \subset (a, b)\). Indeed, every \(y \in N_r(x)\) satisfies \(|x - y| &lt; r\), hence \[y &gt; x - r \ge x - (x - a) = a\]\[y &lt; x + r \le x + (b - x) = b\]</p>
+
+  <p>The interval \([a, b]\) is not open because \(a\) is not its interior point: every neighborhood of \(a\) contains some numbers less than \(a\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="closed-sets">
+  <h2><span class="marker">2.2 &middot; Definition</span>Limit points and closed sets</h2>
+
+  <div class="card">
+    <p class="card-label">Limit points and closed sets</p>
+    <ul class="keys">
+      <li>A point \(x\) is a <strong>limit point</strong> of a set \(E\) if every neighborhood of \(x\) contains a point of \(E\) other than \(x\) itself. Equivalently, \[N_r^*(x) \cap E \ne \varnothing \text{ for all } r &gt; 0\]</li>
+      <li>A set is <strong>closed</strong> if it contains all of its limit points.</li>
+    </ul>
+  </div>
+
+  <p>One can say that \(E\) &ldquo;accumulates&rdquo; near its limit points. Note that <strong>a limit point of \(E\) may or may not be in \(E\)</strong>.</p>
+
+  <div class="problem">
+    <p>In the space \(\mathbb R\), what are the limit points of an interval \((a, b)\)? Of \(\mathbb Q\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The limit points of \((a, b)\) are the points of \([a, b]\).</p>
+
+  <p>All real numbers are limit points of \(\mathbb Q\). Indeed, for every \(x \in \mathbb R\) and \(r &gt; 0\), the set \(N_r^*(x)\) contains the interval \((x, x + r)\), which has a rational number in it.</p>
+
+    </div>
+  </details>
+
+  <p>Some examples of closed sets in \(\mathbb R\):</p>
+
+  <ul>
+    <li>\([a, b]\)</li>
+    <li>\(\mathbb R\)</li>
+    <li>\(\varnothing\) (if a set has no limit points, then it is closed)</li>
+    <li>\(\{a\}\) (no limit points)</li>
+    <li>\(\mathbb Z\) (no limit points)</li>
+  </ul>
+
+  <div class="problem">
+    <p>Prove that \([a, b]\) is closed.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We prove the contrapositive: if \(x \notin [a, b]\), then \(x\) is not a limit point of \([a, b]\). Either \(x &lt; a\) or \(x &gt; b\). Let \[r = \begin{cases} a - x &amp; \text{if } x &lt; a \\ x - b &amp; \text{if } x &gt; b \end{cases}\]Then \(N_r(x) \cap [a, b] = \varnothing\).</p>
+
+    </div>
+  </details>
+
+  <h3>Finite sets</h3>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>Every finite subset of a metric space is closed.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>A finite set has no limit points. Why? Because the property \[N_r^*(x) \cap E \text{ is nonempty for all } r &gt; 0\]implies the seemingly stronger property \[N_r^*(x) \cap E \text{ is infinite for all } r &gt; 0\]</p>
+
+  <p>To see this, take a point \(y_1 \in N_r^*(x) \cap E\), and let \(r_2 = d(x, y_1)\). Next, take \(y_2 \in N_{r_2}^*(x) \cap E\), and let \(r_3 = d(x, y_2)\). Continue in this way. The distances from \(x\) to \(y_1, y_2, y_3, \dots\) are decreasing, so all these points are different.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 208" role="img" aria-label="Concentric circles centered at a limit point x. The point y sub 1 is on the middle circle, and the point y sub 2 is inside of it, on a smaller circle">
+      <path class="curve-2" d="M58 104A92 92 0 1 1 242 104A92 92 0 1 1 58 104"/>
+      <path class="helper" d="M92 104A58 58 0 1 1 208 104A58 58 0 1 1 92 104"/>
+      <path class="helper" d="M120 104A30 30 0 1 1 180 104A30 30 0 1 1 120 104"/>
+      <circle class="dot" cx="150" cy="104" r="4.4"/>
+      <circle class="mark" cx="100" cy="74.6" r="4"/>
+      <circle class="mark" cx="176" cy="89" r="4"/>
+      <path class="axis" d="M150 104L215 169"/>
+      <text class="label" x="146" y="123" style="text-anchor:middle">x</text>
+      <text class="label" x="88" y="70" style="text-anchor:end">y</text>
+      <text class="label sub" x="89" y="74">1</text>
+      <text class="label" x="186" y="88">y</text>
+      <text class="label sub" x="193" y="92">2</text>
+      <text class="label" x="202" y="144">r</text>
+      <text class="label-soft" x="282" y="92">Each point of E is closer</text>
+      <text class="label-soft" x="282" y="110">to x than the previous one</text>
+    </svg>
+    <figcaption>The construction of infinitely many points of \(E\) in a neighborhood of a limit point \(x\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="complement">
+  <h2><span class="marker">2.2 &middot; Theorem</span>Open sets and closed sets are related</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>A set \(E \subset X\) is closed if and only if its complement \(E^c\) is open.</p>
+  </div>
+
+  <p>As before, \(X\) stands for a metric space.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The contrapositive form of &ldquo;\(E\) contains all of its limit points&rdquo; is: if \(x \notin E\), then \(x\) is not a limit point of \(E\).</p>
+
+  <p>When \(x \notin E\), there is no difference between \(N_r^*(x) \cap E\) and \(N_r(x) \cap E\). So, this amounts to saying: every point \(x \notin E\) has a neighborhood that is disjoint from \(E\). But this is exactly what \(E^c\) being open means.</p>
+
+    </div>
+  </details>
+
+  <p>It is often easier to prove that the complement is open than to work through the definition based on limit points. (One problem with limit points of a set is that they bring to mind limits of sequences, which is a similar yet different concept, leading to confusion.)</p>
+
+  <p>Some sets are neither closed nor open, for example \([a, b)\). So, do not try to prove that a set is closed by starting with &ldquo;suppose to the contrary that it is open&hellip;&rdquo;</p>
+</section>
+
+<section id="dense-sets">
+  <h2><span class="marker">2.2 &middot; Definition</span>Dense sets</h2>
+
+  <div class="card">
+    <p class="card-label">Dense set</p>
+    <p>A set \(E\) is <strong>dense</strong> if it meets (has nonempty intersection with) every neighborhood of every point: \[\forall x \in X \ \ \forall r &gt; 0 \quad N_r(x) \cap E \ne \varnothing\]</p>
+  </div>
+
+  <p>An important example: \(\mathbb Q\) is dense in \(\mathbb R\). The set of irrational numbers \(\mathbb Q^c\) is also dense.</p>
+
+  <div class="problem">
+    <p>So far we have three properties: open, closed, dense. Can a set have two of them? All three of them? Try to find examples in \(\mathbb R\).</p>
+  </div>
+
+  <!-- ADDED: the proof that a closed dense set must be the entire space. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <figure class="fig">
+    <svg viewBox="0 0 440 262" role="img" aria-label="Venn diagram of three circles: open, closed, dense. Open only: the interval (0, 1). Closed only: the interval [0, 1]. Dense only: rational numbers. Open and closed, not dense: the empty set. Open and dense, not closed: real numbers without integers. Closed and dense, not open: none. All three: the real line. Outside of all circles: the interval [0, 1)">
+      <path class="axis" d="M94 96A76 76 0 1 1 246 96A76 76 0 1 1 94 96"/>
+      <path class="axis" d="M194 96A76 76 0 1 1 346 96A76 76 0 1 1 194 96"/>
+      <path class="axis" d="M144 178A76 76 0 1 1 296 178A76 76 0 1 1 144 178"/>
+      <text class="label-key" x="112" y="34" style="text-anchor:end">open</text>
+      <text class="label-key" x="328" y="34">closed</text>
+      <text class="label-key" x="304" y="236">dense</text>
+      <text class="label" x="132" y="86" style="text-anchor:middle">(0, 1)</text>
+      <text class="label" x="308" y="86" style="text-anchor:middle">[0, 1]</text>
+      <text class="label" x="220" y="76" style="text-anchor:middle">∅</text>
+      <text class="label" x="220" y="128" style="text-anchor:middle">ℝ</text>
+      <text class="label" x="181" y="149" style="text-anchor:middle">ℝ∖ℤ</text>
+      <text class="label" x="259" y="149" style="text-anchor:middle">none</text>
+      <text class="label" x="220" y="214" style="text-anchor:middle">ℚ</text>
+      <text class="label" x="52" y="206" style="text-anchor:middle">[0, 1)</text>
+    </svg>
+    <figcaption>Examples of subsets of \(\mathbb R\) for each combination of the properties.</figcaption>
+  </figure>
+
+  <p>Why is there no example that is closed and dense, but not open? Suppose \(E\) is closed and dense. If there was a point \(x \notin E\), then some neighborhood of \(x\) would be disjoint from \(E\), which contradicts \(E\) being dense. So, \(E\) is the entire space, which is open.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="more-examples">
+  <h2><span class="marker">2.2 &middot; Examples</span>Two more metric spaces</h2>
+
+  <div class="problem">
+    <p>For each of the following metric spaces, describe: (a) neighborhoods; (b) open sets; (c) closed sets; (d) dense sets.</p>
+    <ol>
+      <li>An arbitrary set \(X\) with the discrete metric: \(d(x, y) = 1\) whenever \(x \ne y\).</li>
+      <li>The set \(X = \{0\} \cup \left\{\frac1n : n \in \mathbb N\right\}\) with the metric \(d(x, y) = |x - y|\).</li>
+    </ol>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution for the discrete metric</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Neighborhoods</span><span class="work">\[N_r(x) = \begin{cases} \{x\} &amp; \text{if } r \le 1 \\ X &amp; \text{if } r &gt; 1 \end{cases}\]</span></li>
+        <li><span class="step">Open</span><span class="work">Every set \(E\) is open. Just take \(r = 1\): for every \(x \in E\) we have \(N_1(x) \subset E\).</span></li>
+        <li><span class="step">Closed</span><span class="work">Every set is closed, since its complement is open.</span></li>
+        <li><span class="step">Dense</span><span class="work">\(X\) is the only dense set. This follows from taking \(r = 1\) again: \(N_1(x) \cap E \ne \varnothing\) implies \(x \in E\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <!-- ADDED: some of the explanations. -->
+  <details class="sol" open>
+    <summary>Show solution for the second space</summary>
+    <div class="sol-body">
+  <figure class="fig">
+    <svg viewBox="0 0 440 66" role="img" aria-label="The points 1, 1/2, 1/3, and so on, which accumulate near 0. The point 1/3 is enclosed in parentheses, which show its neighborhood that has no other points">
+      <circle class="mark" cx="400" cy="30" r="3.4"/>
+      <circle class="mark" cx="215" cy="30" r="3.4"/>
+      <circle class="mark" cx="153.3" cy="30" r="3.4"/>
+      <circle class="mark" cx="122.5" cy="30" r="3.4"/>
+      <circle class="mark" cx="104" cy="30" r="3.4"/>
+      <circle class="mark" cx="91.7" cy="30" r="3.4"/>
+      <circle class="mark" cx="82.9" cy="30" r="3.4"/>
+      <circle class="mark" cx="76.2" cy="30" r="3.4"/>
+      <circle class="mark" cx="71.1" cy="30" r="3.4"/>
+      <circle class="mark" cx="67" cy="30" r="3.4"/>
+      <circle class="mark" cx="63.6" cy="30" r="3.4"/>
+      <circle class="mark" cx="60.8" cy="30" r="3.4"/>
+      <circle class="mark" cx="58.5" cy="30" r="2.6"/>
+      <circle class="mark" cx="56.4" cy="30" r="2.6"/>
+      <circle class="mark" cx="54.7" cy="30" r="2.6"/>
+      <circle class="mark" cx="53.1" cy="30" r="2.6"/>
+      <circle class="mark" cx="51.8" cy="30" r="2.6"/>
+      <circle class="mark" cx="50.6" cy="30" r="2.6"/>
+      <circle class="mark" cx="49.5" cy="30" r="2.6"/>
+      <circle class="mark" cx="48.5" cy="30" r="2.6"/>
+      <circle class="mark" cx="47.6" cy="30" r="2.6"/>
+      <circle class="mark" cx="46.8" cy="30" r="2.6"/>
+      <circle class="mark" cx="46.1" cy="30" r="2.6"/>
+      <circle class="mark" cx="45.4" cy="30" r="2.6"/>
+      <circle class="mark" cx="44.8" cy="30" r="2.6"/>
+      <circle class="mark" cx="44.2" cy="30" r="2.6"/>
+      <circle class="mark" cx="43.7" cy="30" r="2.6"/>
+      <circle class="mark" cx="43.2" cy="30" r="2.6"/>
+      <circle class="mark" cx="42.8" cy="30" r="2.6"/>
+      <circle class="mark" cx="42.3" cy="30" r="2.6"/>
+      <circle class="mark" cx="41.9" cy="30" r="2.6"/>
+      <circle class="mark" cx="41.6" cy="30" r="2.6"/>
+      <circle class="mark" cx="41.2" cy="30" r="2.6"/>
+      <circle class="mark" cx="40.9" cy="30" r="2.6"/>
+      <circle class="mark" cx="40.6" cy="30" r="2.6"/>
+      <circle class="mark" cx="40.3" cy="30" r="2.6"/>
+      <circle class="mark" cx="40" cy="30" r="2.6"/>
+      <circle class="mark" cx="39.7" cy="30" r="2.6"/>
+      <circle class="mark" cx="39.5" cy="30" r="2.6"/>
+      <circle class="dot" cx="30" cy="30" r="4.6"/>
+      <text class="label" x="30" y="56" style="text-anchor:middle">0</text>
+      <text class="label" x="400" y="56" style="text-anchor:middle">1</text>
+      <text class="label" x="215" y="56" style="text-anchor:middle">1/2</text>
+      <text class="label" x="153.3" y="56" style="text-anchor:middle">1/3</text>
+      <path class="curve" d="M137.1 20A16 16 0 0 0 137.1 40M169.5 20A16 16 0 0 1 169.5 40"/>
+    </svg>
+    <figcaption>The points of \(X\). Every point except \(0\) has a neighborhood that contains only this point.</figcaption>
+  </figure>
+
+      <ol class="ledger">
+        <li><span class="step">Neighborhoods</span><span class="work">\(N_r(x) = (x - r, x + r) \cap X\). In particular, if \(r = \frac1n - \frac1{n+1}\), then \(N_r\left(\frac1n\right) = \left\{\frac1n\right\}\).</span></li>
+        <li><span class="step">Open</span><span class="work">All points of \(E\) other than \(0\) are interior. So, \(E\) is open if and only if either \(0 \notin E\), or there is \(r &gt; 0\) such that \(N_r(0) \subset E\). The latter means that \(X \setminus E\) is finite.</span></li>
+        <li><span class="step">Closed</span><span class="work">Consider the complements: \(E\) is closed if and only if \(0 \in E\) or \(E\) is finite.</span></li>
+        <li><span class="step">Dense</span><span class="work">\(X\) and \(X \setminus \{0\}\) are the only dense sets. A dense set must contain all points \(\frac1n\), because they have neighborhoods with no other points.</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">2.2 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>What is the edit distance between two random words? Consider words of \(n\) letters, using only the letters a and b. Every letter is random: a or b with probability \(1/2\).</p>
+
+  <p>Let \(L\) be the length of the <strong>longest common subsequence</strong> of two words, meaning that we can delete some letters from each word, and obtain the same word of length \(L\). To get from the first word to the second, delete \(n - L\) letters and then insert \(n - L\) letters. So, the edit distance is \(2(n - L)\).</p>
+
+  <p>In 1975 Chv&aacute;tal and Sankoff proved that the average value of \(L/n\) has a limit \(\gamma\) as \(n \to \infty\). The exact value of \(\gamma\) is still unknown. It is known that \[0.792 &lt; \gamma &lt; 0.827\]The lower bound is from <a href="https://arxiv.org/abs/2407.10925">G. Heineman et al., Improved lower bounds on the expected length of longest common subsequences</a> (2024). See <a href="https://teorth.github.io/optimizationproblems/constants/31a.html">this page</a> for the current records and their history.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 2.2, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

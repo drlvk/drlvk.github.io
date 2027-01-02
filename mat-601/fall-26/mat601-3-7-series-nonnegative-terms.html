@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 3.7 &mdash; Series with nonnegative terms</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Series with nonnegative terms</h1>
+  <p class="standfirst">Section 3.7. When the terms are nonnegative, convergence means that partial sums are bounded. The Cauchy condensation test.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#bounded">Bounded partial sums</a>
+  <a href="#digits">Examples</a>
+  <a href="#upper-limit">Upper limits</a>
+  <a href="#condensation">Condensation test</a>
+  <a href="#slowest">Slowest series</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="bounded">
+  <h2><span class="marker">3.7 &middot; Theorem</span>Bounded partial sums</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>When a series has nonnegative terms (\(a_k \ge 0\)), it converges if and only if its partial sums are bounded above.</p>
+  </div>
+
+  <p>This is because the sequence of partial sums is increasing, and a <a href="mat601-3-4-upper-and-lower-limits.html#monotone">monotone sequence</a> converges if and only if it is bounded.</p>
+
+  <div class="card">
+    <p class="card-label">Observation</p>
+    <p>If a <strong>monotone</strong> sequence has a <strong>bounded subsequence</strong>, then it converges.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(\{s_n\}\) is increasing, and \(s_{n_k} \le M\) for all \(k\). For every \(n\) there is \(k\) such that \(n_k \ge n\). Therefore, \(s_n \le s_{n_k} \le M\). So, the entire sequence is bounded.</p>
+
+    </div>
+  </details>
+
+  <p>So, to prove that a series \(\sum a_k\) with \(a_k \ge 0\) converges, it suffices to find a bounded <strong>subsequence</strong> of its partial sums.</p>
+
+  <div class="problem">
+    <p>Is this true for general series \(\sum a_k\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. Take \(a_k = (-1)^k\), which gives the series \[-1 + 1 - 1 + 1 - 1 + 1 - \cdots\]Here \(s_{2n} = 0\) for all \(n\), but the series diverges.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="digits">
+  <h2><span class="marker">3.7 &middot; Examples</span>Examples with digits</h2>
+
+  <p>These examples illustrate the idea of using a subsequence of partial sums. In all of them, we use the decimal digits of natural numbers.</p>
+
+  <div class="problem">
+    <p>Define \(f \colon \mathbb N \to \mathbb N\) by reversing the digits except for the first one, so that \(f(3150) = 3051\). Prove that \(\displaystyle\sum_{k=1}^\infty2^{-f(k)}\) converges.</p>
+  </div>
+
+  <!-- ADDED: why f is a bijection. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The function \(f\) is a bijection: if we apply it twice, we get the original number. It also preserves the number of digits. So, it maps the set of all numbers with at most \(n\) digits onto itself. This set is \(\{1, \dots, 10^n - 1\}\). Therefore, \[\sum_{k=1}^{10^n-1}2^{-f(k)} = \sum_{k=1}^{10^n-1}2^{-k}\]because both sums have the same terms in different order. By the geometric sum formula, this is equal to \[\frac{2^{-10^n} - 2^{-1}}{2^{-1} - 1} = 1 - 2^{1-10^n} &lt; 1\]We found a bounded subsequence of partial sums. Since the terms are positive, the series converges.</p>
+
+    </div>
+  </details>
+
+  <p>We will have a more general theorem on <a href="mat601-3-12-absolute-convergence-rearrangements.html#rearrangements">rearrangement</a> later.</p>
+
+  <div class="problem">
+    <p>Suppose we reverse all digits, so that \(g(3150) = 513\). Does \(\displaystyle\sum_{k=1}^\infty2^{-g(k)}\) converge?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. For every \(n\) we have \(g(10^n) = 1\), so \(2^{-g(10^n)} = \frac12\). The terms do not tend to \(0\), and the series diverges by the Test for Divergence.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let \(h(k)\) be the sum of all digits of \(k\), so \(h(3150) = 9\). Does \(\displaystyle\sum_{k=1}^\infty2^{-h(k)}\) converge?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Still no. Each of the numbers \(10^n\) contributes \(\frac12\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="upper-limit">
+  <h2><span class="marker">3.7 &middot; Theorem</span>Limit comparison with upper limits</h2>
+
+  <p>Recall the <a href="mat601-3-6-series-comparison-test.html#comparison">Comparison test</a>: if \(\sum b_n\) converges and \(|a_n| \le b_n\) for all \(n\), then \(\sum a_n\) converges.</p>
+
+  <p>Suppose we have two series \(\sum a_n\) and \(\sum b_n\) with <strong>positive</strong> terms, and we know that \(\sum b_n\) converges. Previously, we concluded that \(\sum a_n\) converges under the assumption that \(\lim\frac{a_n}{b_n}\) exists and is finite. What can we do without assuming this? Think of the upper and lower limits.</p>
+
+  <div class="problem">
+    <p>Which of the following conditions are enough to conclude that \(\sum a_n\) converges?</p>
+    <ol>
+    <li>\(\limsup\dfrac{a_n}{b_n} &lt; \infty\)</li>
+    <li>\(\liminf\dfrac{a_n}{b_n} &lt; \infty\)</li>
+  </ol>
+  </div>
+
+  <!-- ADDED: why the lower limit in the second part is 1. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <ol>
+    <li>This is enough. The upper limit is finite if and only if the sequence \(\left\{\frac{a_n}{b_n}\right\}\) is bounded above. So, there is \(M\) such that \(a_n \le Mb_n\) for all \(n\). Since \(\sum Mb_n\) converges, the Comparison test applies.</li>
+    <li>This is not enough. For a counterexample, let \(b_n = 2^{-n}\) for all \(n\), and let \[a_n = \begin{cases}2^{-n} &amp; \text{if } n \text{ is odd}\\ \frac1n &amp; \text{if } n \text{ is even}\end{cases}\]The ratio \(\frac{a_n}{b_n}\) is \(1\) if \(n\) is odd, and \(\frac{2^n}n \ge 1\) if \(n\) is even. So, \(\liminf\frac{a_n}{b_n} = 1\). But the series \(\sum a_n\) diverges, because \[\sum_{k=1}^{2n}a_k \ge \sum_{k=1}^na_{2k} = \frac12\sum_{k=1}^n\frac1k \to \infty\]The last sum is unbounded, since \(\sum\frac1k\) diverges and has positive terms.</li>
+  </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="condensation">
+  <h2><span class="marker">3.7 &middot; Theorem</span>Cauchy condensation test</h2>
+
+  <p>When the terms of a series are decreasing, it becomes easier to determine convergence. In Calculus II we would use the Integral Test for such series (for example, for \(\sum\frac1{k^p}\)), but integrals will only be introduced in MAT 602. Instead, we can use the following test.</p>
+
+  <div class="card">
+    <p class="card-label">Cauchy condensation test</p>
+    <p>Suppose \(a_k \ge a_{k+1} \ge 0\) for all \(k\). Then the series \(\sum_{k=1}^\infty a_k\) converges if and only if the &ldquo;condensed&rdquo; series \[\sum_{m=0}^\infty2^ma_{2^m}\]\[= a_1 + 2a_2 + 4a_4 + 8a_8 + \cdots\]converges.</p>
+  </div>
+
+  <p>If a series begins with \(k = 2\) or later, we omit some terms at the beginning of the condensed series too. How does this test help? Let us consider some examples.</p>
+
+  <div class="problem">
+    <p>For which \(p &gt; 0\) does the series \(\displaystyle\sum_{k=1}^\infty\frac1{k^p}\) converge?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The series condenses to \[\sum_m2^m\frac1{(2^m)^p} = \sum_m\left(2^{1-p}\right)^m\]This is a geometric series. It converges if and only if \(2^{1-p} &lt; 1\), which means \(p &gt; 1\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Does the series \(\displaystyle\sum_{k=2}^\infty\frac1{k\ln k}\) converge?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The series condenses to \[\sum_m2^m\frac1{2^m\ln(2^m)} = \sum_m\frac1{m\ln2}\]which is a multiple of the harmonic series. So, it diverges.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Does the series \(\displaystyle\sum_{k=3}^\infty\frac1{k\,\ln k\,\ln(\ln k)}\) converge?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The series condenses to \[\sum_m\frac{2^m}{2^m\ln(2^m)\ln(\ln(2^m))}\]Since \(\ln(2^m) = m\ln2\), this is equal to \[\frac1{\ln2}\sum_m\frac1{m(\ln m + \ln\ln2)}\]Use the Limit Comparison Test with \(\sum\frac1{m\ln m}\), which diverges by the previous example. The ratio of terms is \[\frac{\ln m + \ln\ln2}{\ln m} = 1 + \frac{\ln\ln2}{\ln m} \to 1\]So, the series diverges.</p>
+
+    </div>
+  </details>
+
+  <h3>Proof of the test</h3>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The idea is to group the terms in dyadic blocks, and to use monotonicity.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 158" role="img" aria-label="A bar graph of a decreasing sequence. The bars are grouped in blocks of 1, 2, 4, and 8 bars. Each block is contained in a rectangle whose height is the height of its first bar">
+      <path class="box" d="M32 132V20H57V132Z"/>
+      <path class="box" d="M57 132V59.1H82V132Z"/>
+      <path class="box" d="M82 132V75.3H107V132Z"/>
+      <path class="box" d="M107 132V84.6H132V132Z"/>
+      <path class="box" d="M132 132V90.7H157V132Z"/>
+      <path class="box" d="M157 132V95.1H182V132Z"/>
+      <path class="box" d="M182 132V98.5H207V132Z"/>
+      <path class="box" d="M207 132V101.1H232V132Z"/>
+      <path class="box" d="M232 132V103.3H257V132Z"/>
+      <path class="box" d="M257 132V105.1H282V132Z"/>
+      <path class="box" d="M282 132V106.7H307V132Z"/>
+      <path class="box" d="M307 132V108H332V132Z"/>
+      <path class="box" d="M332 132V109.2H357V132Z"/>
+      <path class="box" d="M357 132V110.2H382V132Z"/>
+      <path class="box" d="M382 132V111.1H407V132Z"/>
+      <path class="curve" d="M32 132V20H57V132"/>
+      <path class="curve" d="M57 132V59.1H107V132"/>
+      <path class="curve" d="M107 132V84.6H207V132"/>
+      <path class="curve" d="M207 132V101.1H407V132"/>
+      <path class="axis" d="M24 132L424 132"/>
+      <text class="label" x="44.5" y="150" style="text-anchor:middle">1</text>
+      <text class="label" x="69.5" y="150" style="text-anchor:middle">2</text>
+      <text class="label" x="119.5" y="150" style="text-anchor:middle">4</text>
+      <text class="label" x="219.5" y="150" style="text-anchor:middle">8</text>
+      <text class="label-soft" x="394.5" y="150" style="text-anchor:middle">15</text>
+      <text class="label-key" x="307" y="93.1" style="text-anchor:middle">8 terms, each at most a</text>
+      <text class="label-key sub" x="368" y="97.1">8</text>
+    </svg>
+    <figcaption>The area of the rectangle over each block is \(2^ma_{2^m}\), which is at least the sum of the terms in the block.</figcaption>
+  </figure>
+
+      <ol class="ledger">
+        <li><span class="step">Upper bound</span><span class="work">The block \(2^m \le k &lt; 2^{m+1}\) has \(2^m\) elements, and for all of them \(a_k \le a_{2^m}\). So, \[a_{2^m} + \cdots + a_{2^{m+1}-1} \le 2^ma_{2^m}\]Since \(\mathbb N\) is the union of these blocks over \(m = 0, 1, 2, \dots\), we have \[\sum_{k&lt;2^{m+1}}a_k \le \sum_{j\le m}2^ja_{2^j}\]If the condensed series converges, then the original one converges.</span></li>
+        <li><span class="step">Lower bound</span><span class="work">Conversely, assume that the original series converges. Group the terms differently: the block \(2^m &lt; k \le 2^{m+1}\) also has \(2^m\) elements, and for all of them \(a_k \ge a_{2^{m+1}}\). So, the sum over this block is at least \[2^ma_{2^{m+1}} = \frac12 \cdot 2^{m+1}a_{2^{m+1}}\]Since \(\mathbb N\) is the union of \(\{1\}\) and these blocks, we have \[\sum_{k\le2^{m+1}}a_k \ge \frac12\sum_{j\le m+1}2^ja_{2^j}\]So, the condensed series converges too.</span></li>
+      </ol>
+
+  <p>The test works because the upper and lower bounds are comparable, which is related to the sequence \(2^m\) having bounded ratios.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="slowest">
+  <h2><span class="marker">3.7 &middot; Remarks</span>Is there a slowest series?</h2>
+
+  <p>We know (and can prove with the condensation test) that the series like \[\sum\frac1{k\,\log k\,\log\log k\,\log\log\log k}\]diverge. The divergence is extremely slow. One may wonder what will happen if we keep piling on iterated logarithms. Is there such a thing as &ldquo;the slowest divergent series&rdquo;? No.</p>
+
+  <div class="card">
+    <p class="card-label">Claim 1</p>
+    <p>If a series \(\sum a_k\) has positive terms and diverges, then there is another series \(\sum b_k\) with positive terms such that \(\frac{b_k}{a_k} \to 0\), and \(\sum b_k\) also diverges.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(s_n = a_1 + \cdots + a_n\), and \(s_0 = 0\). By assumption, \(s_n \to \infty\). Hence \(\sqrt{s_n} \to \infty\). We can construct a series with partial sums \(\sqrt{s_n}\) (hence, divergent) simply by letting \[b_k = \sqrt{s_k} - \sqrt{s_{k-1}}\]The usual algebraic trick shows that \[\frac{b_k}{a_k} = \frac{\sqrt{s_k} - \sqrt{s_{k-1}}}{s_k - s_{k-1}} = \frac1{\sqrt{s_k} + \sqrt{s_{k-1}}}\]which tends to \(0\).</p>
+
+    </div>
+  </details>
+
+  <p>Similarly, there is no slowest convergent series.</p>
+
+  <div class="card">
+    <p class="card-label">Claim 2</p>
+    <p>If a series \(\sum a_k\) has positive terms and converges, then there is another series \(\sum b_k\) such that \(\frac{b_k}{a_k} \to \infty\), and \(\sum b_k\) also converges.</p>
+  </div>
+
+  <!-- ADDED: the answers to the two questions why in the class notes, and the algebra at the end. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We can use the square root again, but not of the partial sums. (Since they converge to a positive number, this would not do much.)</p>
+
+      <ol class="ledger">
+        <li><span class="step">Remainder</span><span class="work">The <strong>remainder</strong> \(r_n = \sum_{k&gt;n}a_k\) tends to \(0\), because it is the difference between the sum of the series and its partial sum \(s_n\).</span></li>
+        <li><span class="step">New series</span><span class="work">We can construct a series with remainders \(\sqrt{r_n}\) by letting \[b_k = \sqrt{r_{k-1}} - \sqrt{r_k}\]Its partial sums are \(\sqrt{r_0} - \sqrt{r_n}\), which tends to \(\sqrt{r_0}\). So, this series converges.</span></li>
+        <li><span class="step">Ratio</span><span class="work">Since \(a_k = r_{k-1} - r_k\), we have \[\frac{b_k}{a_k} = \frac1{\sqrt{r_{k-1}} + \sqrt{r_k}} \to \infty\]</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">3.7 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>The <strong>Flint Hills series</strong> \[\sum_{n=1}^\infty\frac1{n^3\sin^2n}\]has positive terms. Without \(\sin^2n\) it would converge, but this factor makes some of the terms very large. For example, \(355\) is very close to a multiple of \(\pi\), so \(\sin355\) is close to \(0\). As a result, the term with \(n = 355\) is about \(24.6\), while the sum of all terms before it is about \(4.8\).</p>
+
+  <p>Whether this series converges depends on how well \(\pi\) can be approximated by rational numbers. Its <strong>irrationality exponent</strong> is the smallest \(\mu\) such that for every \(\nu &gt; \mu\), the inequality \[\left|\pi - \frac pq\right| &lt; \frac1{q^\nu}\]has only finitely many solutions.</p>
+
+  <ul>
+    <li>In 2022 A. Meiburg proved that the series converges if the exponent of \(\pi\) is less than \(5/2\): see <a href="https://arxiv.org/abs/2208.13356">Bounds on irrationality measures and the Flint-Hills series</a>. At that time, it was only known that the exponent is at most \(7.104\).</li>
+    <li>In the fall of 2026 OpenAI released a proof, produced by AI, that the exponent is equal to \(2\). This would imply that the series converges. A formal version of the proof was verified by a computer, but as of December 2026, the proof is still under review by mathematicians. See <a href="https://mathworld.wolfram.com/FlintHillsSeries.html">this page</a> for references.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 3.7</p>
+</footer>
+
+</div>
+</body>
+</html>

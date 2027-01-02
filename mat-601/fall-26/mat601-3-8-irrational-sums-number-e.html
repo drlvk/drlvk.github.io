@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 3.8 &mdash; Irrational sums and the number e</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Irrational sums and the number e</h1>
+  <p class="standfirst">Section 3.8. If a series converges fast enough, its sum is irrational. One example is the number e.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#sums">Sums of series</a>
+  <a href="#irrationality">Irrationality</a>
+  <a href="#approximation">Approximation</a>
+  <a href="#remainder">Remainder estimate</a>
+  <a href="#number-e">The number e</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="sums">
+  <h2><span class="marker">3.8 &middot; Examples</span>What is the sum of a series?</h2>
+
+  <p>Infinite series can represent complex objects in terms of simple ones. For example, every positive number is the sum of some series of powers of \(2\). Here are two other well-known examples.</p>
+
+  <!-- CORRECTED: the year of the discovery by Leibniz, 1673 (the class notes have 1676). -->
+  <div class="card">
+    <p class="card-label">Madhava&ndash;Leibniz series</p>
+    <p>\[\sum_{k=0}^\infty\frac{(-1)^k}{2k + 1} = \frac\pi4\]\[1 - \frac13 + \frac15 - \frac17 + \frac19 - \cdots\]</p>
+    <p>(Madhava of Sangamagrama, 14th century; Leibniz, 1673.)</p>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Basel problem</p>
+    <p>\[\sum_{k=1}^\infty\frac1{k^2} = \frac{\pi^2}6\]\[1 + \frac1{2^2} + \frac1{3^2} + \frac1{4^2} + \cdots\]</p>
+    <p>(Euler, 1734; the problem was posed in 1650.)</p>
+  </div>
+
+  <!-- CORRECTED: the class notes say that it is not known whether the sum of 1/k^5 is irrational. A proof appeared in September 2026. -->
+  <p>Often, the arithmetic nature of the sum is difficult to grasp. The sum of \(1/k^3\) was proved irrational by Roger Ap&eacute;ry in 1978 (see an <a href="https://link.springer.com/content/pdf/10.1007/BF03028234.pdf">informal report</a>). His grave in Paris has the inscription \[1 + \frac18 + \frac1{27} + \frac1{64} + \cdots \ne \frac pq\]For the sum of \(1/k^5\) the same question was open until 2026, see <a href="#recent-results">recent results</a>.</p>
+</section>
+
+<section id="irrationality">
+  <h2><span class="marker">3.8 &middot; Method</span>How to prove irrationality</h2>
+
+  <p>One way to prove that a number \(x\) is irrational is to use polynomials.</p>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>If \(x\) is a root of some monic polynomial with integer coefficients, but is not an integer, then \(x\) is irrational.</p>
+  </div>
+
+  <p>(A polynomial is <strong>monic</strong> if the coefficient of its highest power is \(1\).)</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(x = p/q\) in lowest terms, with \(q &gt; 0\), and \[x^n + c_{n-1}x^{n-1} + \cdots + c_1x + c_0 = 0\]where all \(c_j\) are integers. Multiply by \(q^n\): \[p^n + c_{n-1}p^{n-1}q + \cdots + c_0q^n = 0\]All terms except for the first are divisible by \(q\), hence \(q\) divides \(p^n\). So, any prime number dividing \(q\) must divide \(p\). Since the fraction is in lowest terms, there are no such primes. Hence \(q = 1\), and \(x\) is an integer.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Use this to prove that the roots of \(x^2 - 2\) and of \(x^2 - x - 1\) are irrational.</p>
+  </div>
+
+  <!-- ADDED: the reason in the first part. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The equation \(x^2 = 2\) has no integer solutions, since \(1^2 &lt; 2 &lt; 2^2\). So, \(\pm\sqrt2\) are irrational.</p>
+
+  <p>The equation \(x^2 - x - 1 = 0\) can be written as \(x(x - 1) = 1\). This is impossible for an integer \(x\), because one of the numbers \(x\), \(x - 1\) is even. So, \(\frac{1\pm\sqrt5}2\) are irrational.</p>
+
+    </div>
+  </details>
+
+  <h3>Being too close to rational numbers</h3>
+
+  <p>For handling the sum of a series, another approach works better.</p>
+
+  <div class="card">
+    <p class="card-label">Lemma</p>
+    <p>If two rational numbers \(\frac ab\) and \(\frac cd\) are not equal, then \[\left|\frac ab - \frac cd\right| \ge \frac1{|bd|}\]</p>
+  </div>
+
+  <p>Here \(a, b, c, d\) are integers. When we write rational numbers as fractions, we make denominators positive.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>\[\left|\frac ab - \frac cd\right| = \left|\frac{ad - bc}{bd}\right| \ge \frac1{|bd|}\]because \(ad - bc\) is a nonzero integer.</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>If there is a sequence of rational numbers \(\frac{p_n}{q_n} \ne x\) such that \[q_n\left|x - \frac{p_n}{q_n}\right| \to 0\]then \(x\) is irrational.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(x = \frac ab\), then by the lemma \(\left|x - \frac{p_n}{q_n}\right| \ge \frac1{bq_n}\), which implies \[q_n\left|x - \frac{p_n}{q_n}\right| \ge \frac1b\]This contradicts the assumption.</p>
+
+    </div>
+  </details>
+
+  <p><em>Being too close to rational numbers makes a number irrational.</em></p>
+
+  <!-- CORRECTED: the class notes say that q_n x is not 0. This is not enough: consider x = 1/2 and q_n = 2. We need q_n x not to be an integer. -->
+  <p>Here is an equivalent statement, using the notation \(\|x\|\) for the distance from \(x\) to the nearest integer: if there is a sequence of positive integers \(q_n\) such that \(\|q_nx\| \ne 0\) but \(\|q_nx\| \to 0\), then \(x\) is irrational.</p>
+</section>
+
+<section id="approximation">
+  <h2><span class="marker">3.8 &middot; Method</span>Approximating the sum of a series</h2>
+
+  <p>When \(x\) is the sum of a series of fractions \(\sum\frac{p_k}{q_k}\), we may take the partial sum \[s_n = \frac{p_1}{q_1} + \cdots + \frac{p_n}{q_n}\]as a rational approximation to \(x\). It can be written as a fraction with the denominator \(\operatorname{lcm}(q_1, \dots, q_n)\), the least common multiple.</p>
+
+  <p>If all the fractions are positive, then \(x &gt; s_n\). The difference \(x - s_n\) is the remainder \[r_n = \sum_{k&gt;n}\frac{p_k}{q_k}\]</p>
+
+  <div class="card">
+    <p class="card-label">Irrationality test</p>
+    <p>Suppose a series \(\sum\frac{p_k}{q_k}\) with positive terms converges. If \[r_n\operatorname{lcm}(q_1, \dots, q_n) \to 0 \quad \text{as } n \to \infty\]then the sum of this series is irrational.</p>
+  </div>
+
+  <p>This follows from the Corollary.</p>
+
+  <div class="problem">
+    <p>Why will this not work for the series \(\displaystyle\sum_{k=1}^\infty\frac1{k^3}\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The remainder satisfies \(r_n &gt; \frac1{(n+1)^3}\), while the least common multiple is at least \(n^3\). So, their product is at least \(\left(\frac n{n+1}\right)^3\), which does not tend to \(0\).</p>
+
+  <p>In fact, the product tends to \(\infty\). The remainder is of order \(\frac1{n^2}\), and the least common multiple is \(\operatorname{lcm}(1, \dots, n)^3\), which grows faster than any power of \(n\).</p>
+
+    </div>
+  </details>
+
+  <p>Ap&eacute;ry proved that this sum is irrational by using other rational approximations \(\frac{p_n}{q_n}\), with an intricate recursive definition of \(p_n\) and \(q_n\).</p>
+
+  <p>But this test may work for rapidly convergent series like \(\sum10^{-2^k}\), where the denominators divide each other. We just need a way to estimate \(r_n\).</p>
+</section>
+
+<section id="remainder">
+  <h2><span class="marker">3.8 &middot; Theorem</span>Estimating the remainder</h2>
+
+  <p>We can estimate the remainder of a series with positive terms by comparison to a geometric series.</p>
+
+  <div class="card">
+    <p class="card-label">Remainder estimate</p>
+    <p>Suppose \(a_k &gt; 0\), and \(\frac{a_{k+1}}{a_k} \le b &lt; 1\) for all \(k \ge n + 1\). Then \[r_n \le \frac{a_{n+1}}{1 - b}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We have \(a_{n+2} \le ba_{n+1}\), then \(a_{n+3} \le b^2a_{n+1}\), and so on. In general, \(a_k \le b^{k-n-1}a_{n+1}\) for \(k \ge n + 1\). Therefore, \[r_n = \sum_{k=n+1}^\infty a_k \le \sum_{k=n+1}^\infty b^{k-n-1}a_{n+1}\]which is a geometric series with the sum \(\frac{a_{n+1}}{1 - b}\).</p>
+
+    </div>
+  </details>
+
+  <p>In words: if the decay is at least as fast as geometric, then the remainder is of the same size as the first term in it. The constant factor \(\frac1{1 - b}\) does not affect the outcome for our purpose. It is convenient to use \(b = \frac12\).</p>
+
+  <p>So, to prove irrationality it suffices to check two things: that we have a bound \(b &lt; 1\) for the ratios, and that \[a_{n+1}\operatorname{lcm}(q_1, \dots, q_n) \to 0\]</p>
+
+  <div class="problem">
+    <p>Prove that \(\displaystyle\sum_{k=1}^\infty10^{-k^2}\) is irrational.</p>
+  </div>
+
+  <p>A note on notation: \(10^{-k^2}\) means \(10^{(-k^2)}\), not \((10^{-k})^2\). In the same way, \(2^{3^{4^5}} = 2^{\left(3^{(4^5)}\right)}\).</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The ratio of consecutive terms is at most \(\frac1{10}\), so \(b = \frac1{10}\) works. The least common multiple is \[\operatorname{lcm}(10^1, 10^4, \dots, 10^{n^2}) = 10^{n^2}\]It remains to observe that \[10^{-(n+1)^2} \cdot 10^{n^2} = 10^{-2n-1} \to 0\]</p>
+
+    </div>
+  </details>
+
+  <!-- ADDED: this problem, since the class notes mention this series as an example. -->
+  <div class="problem">
+    <p>Prove that \(\displaystyle\sum_{k=1}^\infty10^{-2^k}\) is irrational.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The ratio of consecutive terms is \(10^{-2^{k+1}+2^k} = 10^{-2^k}\), which is at most \(\frac1{100}\). The least common multiple is \(10^{2^n}\), and \[10^{-2^{n+1}} \cdot 10^{2^n} = 10^{-2^n} \to 0\]</p>
+
+    </div>
+  </details>
+
+  <h3>A half of the Ratio Test</h3>
+
+  <p>In the remainder estimate we do not have to assume that the series converges. The same estimate, applied to the sums \(a_{n+1} + \cdots + a_m\), shows that the sequence of partial sums is Cauchy. So, we accidentally proved a half of the Ratio Test.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If a series with \(a_k &gt; 0\) satisfies \[\limsup_{k\to\infty}\frac{a_{k+1}}{a_k} &lt; 1\]then \(\sum a_k\) converges.</p>
+  </div>
+
+  <!-- ADDED: how to choose b. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Choose \(b\) between this upper limit and \(1\). Then \(b\) is an <a href="mat601-3-4-upper-and-lower-limits.html#eventual-bounds">eventual upper bound</a> for the ratios: \(\frac{a_{k+1}}{a_k} \le b\) for all sufficiently large \(k\). So, the above estimate applies when \(n\) is large.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="number-e">
+  <h2><span class="marker">3.8 &middot; Theorem</span>Irrationality of e</h2>
+
+  <p>The classical example where this proof of irrationality works is the number \(e\). We need to write it as the sum of a series.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem 1</p>
+    <p>\[e = \sum_{k=0}^\infty\frac1{k!}\]\[= 1 + 1 + \frac12 + \frac16 + \frac1{24} + \frac1{120} + \cdots\]</p>
+  </div>
+
+  <p>We previously introduced \(e\) as the <a href="mat601-3-5-evaluating-limits.html#number-e">limit of \(\left(1 + \frac1n\right)^n\)</a>. The binomial formula leads from this limit to the above series.</p>
+
+  <!-- ADDED: the class notes do not have the details of this proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The series converges by the Ratio Test. Let \(S\) be its sum, and let \(x_n = \left(1 + \frac1n\right)^n\). By the binomial formula, \[x_n = \sum_{k=0}^n\binom nk\frac1{n^k} = \sum_{k=0}^n\frac{c_{n,k}}{k!}\]where \[c_{n,k} = \frac{n(n - 1)\cdots(n - k + 1)}{n^k}\]is a product of \(k\) factors, each of which is at most \(1\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Upper bound</span><span class="work">Since \(c_{n,k} \le 1\), we have \(x_n \le S\) for all \(n\). Hence \(e \le S\).</span></li>
+        <li><span class="step">Lower bound</span><span class="work">Fix \(m\). When \(n \ge m\), \[x_n \ge \sum_{k=0}^m\frac{c_{n,k}}{k!}\]Let \(n \to \infty\), while \(k\) and \(m\) remain fixed. Then \(c_{n,k} \to 1\), so we get \[e \ge \sum_{k=0}^m\frac1{k!}\]Since this is true for every \(m\), we have \(e \ge S\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Theorem 2</p>
+    <p>The number \(e\) is irrational.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The least common multiple of the denominators of terms with \(k \le n\) is \(n!\). To estimate the remainder \(r_n\), note that for \(k \ge n + 1\), \[\frac{a_{k+1}}{a_k} = \frac1{k + 1} \le \frac1{n + 2} \le \frac12\]Hence \[r_n \le \frac{a_{n+1}}{1 - \frac12} = \frac2{(n + 1)!}\]It follows that \[r_n\,n! \le \frac2{n + 1} \to 0\]so \(e\) is irrational.</p>
+
+    </div>
+  </details>
+
+  <h3>What about the square of e?</h3>
+
+  <div class="problem">
+    <p>Can we also show that \(e^2\) is irrational? It is the sum of the series \[e^2 = \sum_{k=0}^\infty\frac{2^k}{k!}\]\[= 1 + 2 + \frac42 + \frac86 + \frac{16}{24} + \cdots\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show first attempt</summary>
+    <div class="sol-body">
+  <p>The least common multiple of these denominators, as written, is \(n!\). The ratios of terms are \(\frac2{k+1} \le \frac2{n+2} \le \frac12\) for \(k \ge n + 1\), when \(n \ge 2\). Therefore, \[r_n \le 2a_{n+1} = \frac{2^{n+2}}{(n + 1)!}\]But \[\frac{2^{n+2}}{(n + 1)!}\,n! = \frac{2^{n+2}}{n + 1} \to \infty\]Hence no conclusion, our approach fails.</p>
+
+    </div>
+  </details>
+
+  <!-- ADDED: this problem and its solution are not in the class notes. This argument goes back to Liouville (1840). -->
+  <div class="problem">
+    <p>Most of the fractions in this series are not in lowest terms. Cancel all common factors, and complete the proof that \(e^2\) is irrational. Hint: it is enough to consider the partial sums with \(n = 2, 4, 8, 16, \dots\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Powers of 2</span><span class="work">How many times is \(n!\) divisible by \(2\)? Let \(n = 2^m\). Among the numbers \(1, \dots, n\), there are \(n/2\) divisible by \(2\), then \(n/4\) divisible by \(4\), and so on. So, the number of factors of \(2\) in \(n!\) is \[2^{m-1} + 2^{m-2} + \cdots + 1 = n - 1\]Thus, \(q_n = \frac{n!}{2^{n-1}}\) is an odd integer.</span></li>
+        <li><span class="step">Cancel</span><span class="work">For general \(k\), the same count gives at most \(\frac k2 + \frac k4 + \cdots &lt; k\) factors of \(2\) in \(k!\). So, after the cancellation in \(\frac{2^k}{k!}\), the denominator is odd. For \(k \le n\), this odd denominator divides \(n!\), hence it divides \(q_n\). Thus, \(q_n\) is a common denominator of all terms with \(k \le n\).</span></li>
+        <li><span class="step">Estimate</span><span class="work">We have \[r_nq_n \le \frac{2^{n+2}}{(n + 1)!} \cdot \frac{n!}{2^{n-1}} = \frac8{n + 1}\]which tends to \(0\) as \(n\) runs through the powers of \(2\). By the Corollary, \(e^2\) is irrational.</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>Challenge.</strong> Find an infinite series for \(\pi\) for which this approach works.</p>
+  </div>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">3.8 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>The sum \(\zeta(s) = \sum_{k=1}^\infty\frac1{k^s}\) is called the <strong>Riemann zeta function</strong>. When \(s\) is an even integer, its values are known: \(\zeta(2) = \frac{\pi^2}6\), \(\zeta(4) = \frac{\pi^4}{90}\), and so on. All of them are irrational. But the odd values are much more mysterious.</p>
+
+  <ul>
+    <li>After Ap&eacute;ry&rsquo;s proof for \(\zeta(3)\) in 1978, there was no progress for more than 20 years. In 2000 T. Rivoal proved that infinitely many of the numbers \(\zeta(3), \zeta(5), \zeta(7), \dots\) are irrational. But his proof does not tell us which ones.</li>
+    <li>In September 2026 A. Fauzan posted a proof that \(\zeta(5)\) is irrational. It uses polynomials \(Q_n\) with integer coefficients such that \(Q_n(\zeta(5))\) is positive but extremely small. (In the above Corollary, we used the polynomials \(q_nx - p_n\) of degree \(1\).) The proof was soon verified by a computer: see <a href="https://isa-afp.org/entries/Zeta_5_Irrational.html">The irrationality of \(\zeta(5)\)</a> in the Archive of Formal Proofs.</li>
+    <li>This method was quickly used to obtain other results, for example by S. Fischler, L. Lai, J. Sprang, W. Zudilin: <a href="https://arxiv.org/abs/2611.16156">Many more odd zeta values are irrational</a> (November 2026).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 3.8</p>
+</footer>
+
+</div>
+</body>
+</html>

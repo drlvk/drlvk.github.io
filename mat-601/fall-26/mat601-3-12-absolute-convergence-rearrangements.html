@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 3.12 &mdash; Absolute convergence and rearrangements</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Absolute convergence and rearrangements</h1>
+  <p class="standfirst">Sections 3.12 and 3.14. When can we change the order of terms in an infinite sum?</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#absolute">Absolute convergence</a>
+  <a href="#true-or-false">True or false?</a>
+  <a href="#tests">Tests</a>
+  <a href="#rearrangements">Rearrangements</a>
+  <a href="#converse">Converse</a>
+  <a href="#prescribed-sum">Prescribed sum</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="absolute">
+  <h2><span class="marker">3.12 &middot; Definition</span>Absolute convergence</h2>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>A series \(\sum a_k\) <strong>converges absolutely</strong> (or, is <strong>absolutely convergent</strong>) if \(\sum|a_k|\) converges.</p>
+  </div>
+
+  <p>Since \(\sum|a_k|\) has <a href="mat601-3-7-series-nonnegative-terms.html#bounded">nonnegative terms</a>, the absolute convergence is equivalent to the existence of a constant \(M\) such that \[\sum_{k=1}^n|a_k| \le M \quad \text{for all } n\]</p>
+
+  <p>Absolute convergence implies convergence, by the <a href="mat601-3-6-series-comparison-test.html#comparison">Comparison test</a>: just use \(b_k = |a_k|\) there.</p>
+
+  <p>The converse is false. For example, the series \(\sum_{n=1}^\infty\frac{(-1)^n}n\) converges by the <a href="mat601-3-11-summation-by-parts-dirichlet-test.html#dirichlet-test">Dirichlet test</a>, which in this case is the same as the Alternating Series Test. But it does not converge absolutely.</p>
+
+  <div class="problem">
+    <p>For which \(p &gt; 0\) does the series \(\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{n^p}\) converge? For which \(p\) does it converge absolutely?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>It converges for every \(p &gt; 0\) by the Dirichlet test: \(\sum(-1)^n\) has bounded partial sums, and \(\frac1{n^p}\) decreases to \(0\). It converges absolutely only when \(p &gt; 1\), because \(\sum\frac1{n^p}\) converges only for such \(p\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="true-or-false">
+  <h2><span class="marker">3.12 &middot; Practice</span>True or false?</h2>
+
+  <p>To practice this more, try to prove or disprove the following statements.</p>
+
+  <div class="problem">
+    <p>(1) If \(\sum a_n\) converges, then \(\displaystyle\sum\frac{a_n}n\) converges.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p><strong>True.</strong> The series \(\sum a_n\) has bounded partial sums, and \(\frac1n\) decreases to \(0\). The Dirichlet test applies.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>(2) If \(\sum a_n\) converges, then \(\sum a_na_{n+1}\) converges.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p><strong>False.</strong> Try \(a_n = \frac{(-1)^n}{n^p}\). Then \[a_na_{n+1} = \frac{-1}{n^p(n + 1)^p}\]Up to the minus sign, we can compare this to \(\frac1{n^{2p}}\). So, any \(p \in (0, \frac12]\) gives a counterexample.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>(3) If \(\sum a_n\) converges absolutely, then \(\sum a_na_{n+1}\) converges absolutely.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p><strong>True.</strong> Since \(\sum a_n\) converges, we have \(a_n \to 0\). So, there is \(N\) such that \(|a_{n+1}| &lt; 1\) for all \(n \ge N\). Hence \(|a_na_{n+1}| \le |a_n|\), and the Comparison test applies.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>(4) If \(\sum a_n\) converges, then \(\displaystyle\sum\frac{a_n}n\) converges absolutely.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>What do we know? For large \(n\) we have \(\left|\frac{a_n}n\right| \le \frac1n\), and also \(\left|\frac{a_n}n\right| \le |a_n|\). There is no conclusion from either of these. Note that \[\left|\frac{a_n}n\right| = o\left(\frac1n\right)\]since \(a_n \to 0\). Do we have a divergent series with such terms? Yes: \(\sum\frac1{n\ln n}\).</p>
+
+  <p>So, the statement is <strong>false.</strong> Let \(a_n = \frac{(-1)^n}{\ln n}\) for \(n \ge 2\). The series \(\sum a_n\) converges by the Dirichlet test, but \[\sum\left|\frac{a_n}n\right| = \sum\frac1{n\ln n}\]diverges.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>(5) If \(\sum a_n\) converges absolutely, then \(\displaystyle\sum\frac{a_n}n\) converges absolutely.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p><strong>True,</strong> by comparison: \(\left|\frac{a_n}n\right| \le |a_n|\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>(6) If \(\sum a_n\) converges, then \(\displaystyle\sum\frac{a_na_{n+1}}n\) converges.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p><strong>False.</strong> Let \(a_n = \frac{(-1)^n}{\sqrt{\ln n}}\) for \(n \ge 2\), so that \(\sum a_n\) converges by the Dirichlet test. Then \[\frac{a_na_{n+1}}n = \frac{-1}{n\sqrt{\ln n}\sqrt{\ln(n + 1)}}\]Compare this to \(\sum\frac1{n\ln n}\), reindexed: \[\frac1{n\sqrt{\ln n}\sqrt{\ln(n + 1)}}\]\[\ge \frac1{(n + 1)\ln(n + 1)}\]The series on the right diverges. Hence \(\sum\frac{a_na_{n+1}}n\) diverges.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>(7) If \(\sum a_n\) converges absolutely, then \(\displaystyle\sum\frac{a_na_{n+1}}n\) converges absolutely.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p><strong>True.</strong> We have \(\left|\frac{a_na_{n+1}}n\right| \le |a_n|\) when \(n\) is large enough, so that \(|a_{n+1}| \le 1\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="tests">
+  <h2><span class="marker">3.12 &middot; Remarks</span>What the convergence tests tell us</h2>
+
+  <p>Most of the convergence tests (Comparison, Cauchy condensation, Root, and Ratio) are based only on \(|a_n|\). Therefore, we get <strong>absolute</strong> convergence when they say &ldquo;converges&rdquo;.</p>
+
+  <p>The Dirichlet test is the only test we have that can detect convergence of a series that is not absolutely convergent. (And sometimes we can compute partial sums by telescoping.)</p>
+
+  <p>Some books, but not Rudin&rsquo;s, would call a series that converges but not absolutely <em>conditionally convergent</em>. This name makes sense, but there is a difference worth recording. It has to do with rearrangements.</p>
+</section>
+
+<section id="rearrangements">
+  <h2><span class="marker">3.14 &middot; Theorem</span>Rearrangement of series</h2>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>If \(f : \mathbb N \to \mathbb N\) is a bijection, then \(\sum_{k=1}^\infty a_{f(k)}\) is a <strong>rearrangement</strong> of the series \(\sum_{k=1}^\infty a_k\).</p>
+  </div>
+
+  <p>In some books (not Rudin&rsquo;s) a series is called <strong>unconditionally convergent</strong> if every rearrangement of the series converges, and has the same sum \(s\).</p>
+
+  <div class="card">
+    <p class="card-label">Theorem 1</p>
+    <p>Absolute convergence implies unconditional convergence.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(\sum a_k = s\), and the series converges absolutely. Let \(f : \mathbb N \to \mathbb N\) be a bijection. Given \(\epsilon &gt; 0\), choose \(N\) such that \[\sum_{k&gt;N}|a_k| &lt; \epsilon\]We consider the terms \(a_k\) with \(k &gt; N\) <em>negligible</em>. Note this implies \[\left|\sum_{k=1}^Na_k - s\right| &lt; \epsilon\]</p>
+
+  <p>Observe that for any finite set of distinct indices \(k_1, \dots, k_m\) that are all greater than \(N\), we have \[\left|\sum_{j=1}^ma_{k_j}\right| \le \sum_{j=1}^m|a_{k_j}| &lt; \epsilon\]</p>
+
+  <p>Let \(M = \max\{k : f(k) \le N\}\). If \(n \ge M\), then both sums \(\sum_{k=1}^na_{f(k)}\) and \(\sum_{k=1}^Na_k\) contain all non-negligible terms. In the difference of these sums, such terms cancel out.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 208" role="img" aria-label="Three copies of the set of indices, with N marked. The partial sum of the original series includes indices up to N. The partial sum of the rearranged series includes them too, and maybe some others. In the difference, the indices up to N cancel out">
+      <text class="label-soft" x="6" y="39">Original</text>
+      <path class="band" d="M100 34L250 34"/>
+      <text class="label" x="175" y="56" style="text-anchor:middle">included</text>
+      <path class="axis" d="M250 34L432 34"/>
+      <text class="label-soft" x="341" y="56" style="text-anchor:middle">not included</text>
+      <path class="axis" d="M100 28L100 40"/>
+      <text class="label" x="100" y="22" style="text-anchor:middle">1</text>
+      <path class="axis" d="M250 28L250 40"/>
+      <text class="label" x="250" y="22" style="text-anchor:middle">N</text>
+      <text class="label-soft" x="6" y="101">Rearranged</text>
+      <path class="band" d="M100 96L250 96"/>
+      <text class="label" x="175" y="118" style="text-anchor:middle">included</text>
+      <path class="curve-2" d="M250 96L432 96"/>
+      <text class="label" x="341" y="118" style="text-anchor:middle">maybe included</text>
+      <path class="axis" d="M100 90L100 102"/>
+      <text class="label" x="100" y="84" style="text-anchor:middle">1</text>
+      <path class="axis" d="M250 90L250 102"/>
+      <text class="label" x="250" y="84" style="text-anchor:middle">N</text>
+      <text class="label-soft" x="6" y="163">Difference</text>
+      <path class="axis" d="M100 158L250 158"/>
+      <text class="label-soft" x="175" y="180" style="text-anchor:middle">cancelled out</text>
+      <path class="curve-2" d="M250 158L432 158"/>
+      <text class="label" x="341" y="180" style="text-anchor:middle">maybe included</text>
+      <path class="axis" d="M100 152L100 164"/>
+      <text class="label" x="100" y="146" style="text-anchor:middle">1</text>
+      <path class="axis" d="M250 152L250 164"/>
+      <text class="label" x="250" y="146" style="text-anchor:middle">N</text>
+    </svg>
+    <figcaption>Which indices are included in the partial sums and in their difference?</figcaption>
+  </figure>
+
+  <p>So, the above observation yields \[\left|\sum_{k=1}^na_{f(k)} - \sum_{k=1}^Na_k\right| &lt; \epsilon\]Hence \[\left|\sum_{k=1}^na_{f(k)} - s\right| &lt; 2\epsilon\]for all \(n \ge M\), which is good enough.</p>
+
+    </div>
+  </details>
+
+  <p>We have already seen an example with the series \(\sum2^{-k}\), when we <a href="mat601-3-7-series-nonnegative-terms.html#digits">reversed the digits</a> of \(k\).</p>
+
+  <!-- ADDED: the statement of this exercise is reconstructed from the picture for a homework problem in the class notes. -->
+  <div class="problem">
+    <p><strong>Exercise.</strong> Suppose \(\sum a_k\) converges, but maybe not absolutely. Let \(f : \mathbb N \to \mathbb N\) be a bijection with bounded displacement, which means there is a constant \(M\) such that \[|f(k) - k| \le M \quad \text{for all } k\]Prove that the rearrangement \(\sum a_{f(k)}\) converges, and has the same sum.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show hint</summary>
+    <div class="sol-body">
+  <figure class="fig">
+    <svg viewBox="0 0 440 208" role="img" aria-label="Three copies of the set of indices, with n minus M, n, and n plus M marked. In the difference of partial sums, the indices up to n minus M cancel out, the indices between n minus M and n plus M may be included, and the others are not included">
+      <text class="label-soft" x="6" y="39">Original</text>
+      <path class="band" d="M100 34L265 34"/>
+      <text class="label" x="182.5" y="56" style="text-anchor:middle">included</text>
+      <path class="axis" d="M265 34L432 34"/>
+      <text class="label-soft" x="348.5" y="56" style="text-anchor:middle">not included</text>
+      <path class="axis" d="M100 28L100 40"/>
+      <text class="label" x="100" y="22" style="text-anchor:middle">1</text>
+      <path class="axis" d="M215 28L215 40"/>
+      <text class="label" x="215" y="22" style="text-anchor:middle">n − M</text>
+      <path class="axis" d="M265 28L265 40"/>
+      <text class="label" x="265" y="22" style="text-anchor:middle">n</text>
+      <path class="axis" d="M315 28L315 40"/>
+      <text class="label" x="315" y="22" style="text-anchor:middle">n + M</text>
+      <text class="label-soft" x="6" y="101">Rearranged</text>
+      <path class="band" d="M100 96L215 96"/>
+      <text class="label" x="157.5" y="118" style="text-anchor:middle">included</text>
+      <path class="curve-2" d="M215 96L315 96"/>
+      <text class="label" x="265" y="118" style="text-anchor:middle">maybe</text>
+      <path class="axis" d="M315 96L432 96"/>
+      <text class="label-soft" x="373.5" y="118" style="text-anchor:middle">not included</text>
+      <path class="axis" d="M100 90L100 102"/>
+      <text class="label" x="100" y="84" style="text-anchor:middle">1</text>
+      <path class="axis" d="M215 90L215 102"/>
+      <text class="label" x="215" y="84" style="text-anchor:middle">n − M</text>
+      <path class="axis" d="M265 90L265 102"/>
+      <text class="label" x="265" y="84" style="text-anchor:middle">n</text>
+      <path class="axis" d="M315 90L315 102"/>
+      <text class="label" x="315" y="84" style="text-anchor:middle">n + M</text>
+      <text class="label-soft" x="6" y="163">Difference</text>
+      <path class="axis" d="M100 158L215 158"/>
+      <text class="label-soft" x="157.5" y="180" style="text-anchor:middle">cancelled out</text>
+      <path class="curve-2" d="M215 158L315 158"/>
+      <text class="label" x="265" y="180" style="text-anchor:middle">maybe</text>
+      <path class="axis" d="M315 158L432 158"/>
+      <text class="label-soft" x="373.5" y="180" style="text-anchor:middle">not included</text>
+      <path class="axis" d="M100 152L100 164"/>
+      <text class="label" x="100" y="146" style="text-anchor:middle">1</text>
+      <path class="axis" d="M215 152L215 164"/>
+      <text class="label" x="215" y="146" style="text-anchor:middle">n − M</text>
+      <path class="axis" d="M265 152L265 164"/>
+      <text class="label" x="265" y="146" style="text-anchor:middle">n</text>
+      <path class="axis" d="M315 152L315 164"/>
+      <text class="label" x="315" y="146" style="text-anchor:middle">n + M</text>
+    </svg>
+    <figcaption>Compare the \(n\)th partial sums of both series. How many terms does their difference have?</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="converse">
+  <h2><span class="marker">3.14 &middot; Theorem</span>Unconditional implies absolute</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem 2 (converse of Theorem 1)</p>
+    <p>Unconditional convergence implies absolute convergence.</p>
+  </div>
+
+  <p>Hence, for a series that converges but not absolutely, the sum (and the fact of convergence) depends on the order of summation.</p>
+
+  <p>This is more subtle. The claim holds for the series we consider here (of real or complex numbers) but not in general, infinite-dimensional vector spaces.</p>
+
+  <!-- ADDED: this example. -->
+  <details class="sol" open>
+    <summary>Show example</summary>
+    <div class="sol-body">
+  <p>Consider the space \(\ell^2\) of sequences with the norm \(\|x\| = \left(\sum|x_k|^2\right)^{1/2}\). Let \(e_k\) be the sequence that has \(1\) in the \(k\)th position and \(0\) elsewhere. The series \(\sum\frac1ke_k\) converges to \(\left(1, \frac12, \frac13, \dots\right)\) in any order of summation. But \(\left\|\frac1ke_k\right\| = \frac1k\), so it does not converge absolutely.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Why is it enough to prove the theorem for real series?</p>
+  </div>
+
+  <!-- ADDED: the answer. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Suppose \(a_k = x_k + iy_k\), and every rearrangement of \(\sum a_k\) converges. Then the same is true for the real series \(\sum x_k\) and \(\sum y_k\). By the real case, they converge absolutely. Since \(|a_k| \le |x_k| + |y_k|\), the series \(\sum a_k\) converges absolutely too.</p>
+
+    </div>
+  </details>
+
+  <!-- CORRECTED: the class notes say that each block of new nonnegative terms has sum greater than M + 1. This does not follow from the choice of n_k. The estimate for all blocks together is used instead. -->
+  <details class="sol" open>
+    <summary>Show proof for real series</summary>
+    <div class="sol-body">
+  <p>Suppose \(\sum a_k\) is a series of real numbers which does not converge absolutely. We want to show that it does not converge unconditionally. Specifically, we will construct a divergent rearrangement. If \(\sum a_k\) diverges, we are done. So, suppose \(\sum a_k = s\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Two parts</span><span class="work">Choose \(M\) such that \(|a_k| \le M\) for all \(k\). Let \(t_n\) be the sum of nonnegative terms among \(a_1, \dots, a_n\). Let \(u_n\) be the sum of negative terms among \(a_1, \dots, a_n\).</span></li>
+        <li><span class="step">Limits</span><span class="work">We have \[t_n + u_n = \sum_{k=1}^na_k \to s\]\[t_n - u_n = \sum_{k=1}^n|a_k| \to \infty\]By adding and subtracting these, we get \(t_n \to \infty\) and \(u_n \to -\infty\). In particular, there are infinitely many negative terms.</span></li>
+        <li><span class="step">Choice</span><span class="work">Pick an increasing sequence \(\{n_k\}\) such that \(t_{n_k} &gt; k(M + 1)\) for each \(k\).</span></li>
+      </ol>
+
+  <p>Construct a rearrangement by using blocks of nonnegative terms based on \(t_{n_k}\), with negative terms in between:</p>
+
+  <ul>
+    <li>all nonnegative terms among \(a_1, \dots, a_{n_1}\);</li>
+    <li>the 1st negative term;</li>
+    <li>all other nonnegative terms among \(a_1, \dots, a_{n_2}\);</li>
+    <li>the 2nd negative term;</li>
+    <li>all other nonnegative terms among \(a_1, \dots, a_{n_3}\);</li>
+    <li>and so on.</li>
+  </ul>
+
+  <p>Every term of the series will be used exactly once. Consider the partial sum that ends with the \(k\)th negative term. Its nonnegative terms add up to \(t_{n_k} &gt; k(M + 1)\), and each of \(k\) negative terms is at least \(-M\). So, this partial sum is greater than \[k(M + 1) - kM = k\]Between the \(k\)th and \((k + 1)\)st negative terms, the partial sums do not decrease, so they are also greater than \(k\). Hence, the partial sums tend to \(\infty\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="prescribed-sum">
+  <h2><span class="marker">3.14 &middot; Theorem</span>Prescribed value of the sum</h2>
+
+  <p>With more careful manipulations, one can rearrange a series of real numbers that converges but not absolutely to get any given real number as its sum. This is the <strong>Riemann rearrangement theorem</strong>.</p>
+
+  <p>For example, the sum \[\sum_{k=1}^\infty\frac{(-1)^k}k = -1 + \frac12 - \frac13 + \frac14 - \cdots\]is negative (it is \(-\ln2\)). But we can rearrange this series so that the sum is \(\pi\) instead.</p>
+
+  <ol>
+    <li>Take enough positive terms for the partial sum to become greater than \(\pi\).</li>
+    <li>Take enough negative terms for the partial sum to become less than \(\pi\).</li>
+    <li>Repeat steps 1&ndash;2 indefinitely.</li>
+  </ol>
+
+  <p>In each step we use the terms in the order they appear in the original series. Steps 1 and 2 are always possible, because the sum of all remaining positive terms is \(\infty\), and the sum of all remaining negative terms is \(-\infty\).</p>
+
+  <!-- In the figure, the curve is computed from the actual partial sums: after 301 positive terms the sum is 3.143, then it drops by 1, and so on. -->
+  <figure class="fig">
+    <svg viewBox="0 0 440 218" role="img" aria-label="Graph of partial sums of the rearranged series. It quickly rises above pi, drops by 1, slowly rises above pi again, drops by one third, rises, drops by one fifth, and so on">
+      <path class="axis" d="M44 176L434 176M426.8 172.5L434 176L426.8 179.5"/>
+      <path class="axis" d="M44 176L44 8M40.5 15.2L44 8L47.5 15.2"/>
+      <path class="helper" d="M44 31.5L428 31.5"/>
+      <text class="label" x="34" y="36.5" style="text-anchor:end">π</text>
+      <text class="label" x="34" y="181" style="text-anchor:end">0</text>
+      <path class="curve" d="M44 176L44 153L44.1 133.8L44.2 113.5L44.6 93.3L45.3 74.9L46.5 59.1L48.5 45.9L50.4 37.6L52.4 31.4L52.4 77.4L56.6 68.2L60.8 61.6L65 56.5L69.1 52.3L73.3 48.7L77.5 45.7L81.7 43L85.9 40.5L90.1 38.3L94.3 36.3L98.5 34.5L102.7 32.8L106.1 31.5L106.1 46.8L106.9 46.5L111.1 45.1L115.2 43.7L119.4 42.3L123.6 41.1L127.8 39.9L132 38.8L136.2 37.7L140.4 36.7L144.6 35.7L148.8 34.8L153 33.9L157.2 33L161.4 32.2L165 31.5L165 40.7L165.5 40.6L169.7 39.8L173.9 39L178.1 38.3L182.3 37.6L186.5 36.9L190.7 36.3L194.9 35.6L199.1 35L203.3 34.4L207.5 33.8L211.6 33.2L215.8 32.6L220 32.1L224.2 31.5L224.4 31.5L224.5 38.1L228.4 37.6L232.6 37L236.8 36.5L241 36L245.2 35.6L249.4 35.1L253.6 34.6L257.8 34.2L261.9 33.7L266.1 33.3L270.3 32.8L274.5 32.4L278.7 32L282.9 31.6L284.1 31.5L284.2 36.6L287.1 36.3L291.3 35.9L295.5 35.5L299.7 35.2L303.9 34.8L308 34.4L312.2 34.1L316.4 33.7L320.6 33.3L324.8 33L329 32.7L333.2 32.3L337.4 32L341.6 31.7L343.9 31.5L343.9 35.7L345.8 35.5L350 35.2L354.1 34.9L358.3 34.6L362.5 34.3L366.7 34L370.9 33.7L375.1 33.4L379.3 33.1L383.5 32.8L387.7 32.5L391.9 32.3L396.1 32L400.2 31.7L403.7 31.5L403.7 35L404.4 35L408.6 34.7L412.8 34.4L417 34.2L421.2 33.9"/>
+      <path class="axis" d="M183.7 172L183.7 180"/>
+      <text class="label" x="183.7" y="194" style="text-anchor:middle">5000</text>
+      <path class="axis" d="M323.4 172L323.4 180"/>
+      <text class="label" x="323.4" y="194" style="text-anchor:middle">10000</text>
+      <text class="label-soft" x="432" y="210" style="text-anchor:end">number of terms</text>
+      <text class="label-soft" x="54" y="18">partial sums</text>
+    </svg>
+    <figcaption>The actual partial sums. It takes \(301\) positive terms to exceed \(\pi\), then one negative term, then \(1921\) positive terms, then one negative term, and so on.</figcaption>
+  </figure>
+
+  <p>The amount by which partial sums overshoot or undershoot the target is at most \(|a_k|\), where \(a_k\) is the last term used before the switch between steps 1 and 2. Since \(|a_k| \to 0\), the partial sums converge to the target value.</p>
+
+  <!-- ADDED: this problem and its solution. -->
+  <div class="problem">
+    <p>In the long run, how many positive terms are used in this rearrangement for each negative term? Use the fact that \(1 + \frac12 + \cdots + \frac1n = \ln n + \gamma + o(1)\), where \(\gamma\) is a constant.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(H_n = 1 + \frac12 + \cdots + \frac1n\). After \(P\) positive terms and \(Q\) negative terms, the partial sum is \[\frac12H_P - \left(H_{2Q} - \frac12H_Q\right)\]As \(P\) and \(Q\) tend to \(\infty\), this is equal to \[\frac12\ln P - \ln(2Q) + \frac12\ln Q + o(1)\]\[= \frac12\ln\frac PQ - \ln2 + o(1)\]because \(\gamma\) cancels out. This expression must tend to \(\pi\), so \(\frac PQ \to e^{2\pi + 2\ln2} = 4e^{2\pi}\), which is approximately \(2142\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">3.14 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>Rearrangements are still studied from different points of view.</p>
+
+  <ul>
+    <li><strong>Set theory.</strong> How many bijections \(f\) do we need, so that for every series that converges but not absolutely, at least one of them changes the sum or makes the series diverge? This is called the <a href="https://arxiv.org/abs/1612.07830">rearrangement number</a> (A. Blass, J. Brendle, W. Brian, J. D. Hamkins, M. Hardy, P. Larson, 2020). It is uncountable. But whether it is equal to the cardinality of \(\mathbb R\) cannot be decided by the usual axioms of set theory. Instead of rearranging the series, one can choose a part of it: see T. van der Vlugt, <a href="https://arxiv.org/abs/2501.15176">Subseries numbers for convergent subseries</a> (2025).</li>
+    <li><strong>Vectors.</strong> What are the possible sums of rearrangements if the terms \(a_k\) are vectors in \(\mathbb R^d\)? E. Steinitz (1913) proved that they form an affine subspace: a point, a line, a plane, and so on. The main step is about finite sets: if several vectors of length at most \(1\) add up to \(0\), then they can be ordered so that all partial sums have length at most \(C_d\), which depends only on the dimension \(d\). How large should \(C_d\) be? It was conjectured that the best constant is of order \(\sqrt d\). In October 2026 OpenAI announced a proof of this, which is mentioned in the paper <a href="https://arxiv.org/abs/2610.16715">The online Steinitz problem</a>. That paper studies a more difficult situation: the vectors arrive one at a time, and we must decide the place for each vector before seeing the next one.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Sections 3.12, 3.14</p>
+</footer>
+
+</div>
+</body>
+</html>

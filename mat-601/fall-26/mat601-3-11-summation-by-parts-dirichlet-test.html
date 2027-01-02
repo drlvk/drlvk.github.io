@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 3.11 &mdash; Summation by parts, Dirichlet test</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Summation by parts, Dirichlet test</h1>
+  <p class="standfirst">Section 3.11. A discrete form of integration by parts leads to a convergence test which may work when the comparison tests do not.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#discrete-calculus">Discrete calculus</a>
+  <a href="#picture">Picture</a>
+  <a href="#formula">Formula</a>
+  <a href="#dirichlet-test">Dirichlet test</a>
+  <a href="#critical-circle">Critical circle</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="discrete-calculus">
+  <h2><span class="marker">3.11 &middot; Idea</span>Derivatives and integrals of sequences</h2>
+
+  <p>Summation by parts is a discrete form of integration by parts.</p>
+
+  <p>When integrating a product of two functions by parts, one of them (\(f\)) is replaced by its antiderivative \(F\), and the other (\(g\)) by its derivative \(g^\prime\): \[\int_a^bf(x)g(x)\,dx\]\[= F(b)g(b) - F(a)g(a)\]\[- \int_a^bF(x)g^\prime(x)\,dx\]</p>
+
+  <!-- CORRECTED: cos(nb) in the second term; in the class notes it looks like cos(na). -->
+  <p>This can be used to estimate integrals. For example, if \(f(x) = \sin(nx)\), then \(F(x) = -\frac1n\cos(nx)\), and \[\int_a^b\sin(nx)g(x)\,dx = \frac1n\Big(g(a)\cos(na)\]\[- g(b)\cos(nb) + \int_a^b\cos(nx)g^\prime(x)\,dx\Big)\]When \(n\) is large, the factor \(\frac1n\) makes this small. (This is just an illustration. We do not use integrals here.)</p>
+
+  <p>For a sequence \(\{a_n\}\), are there analogues of derivative and antiderivative?</p>
+
+  <ul>
+    <li><strong>Discrete derivative:</strong> the sequence \(\{a_{n+1} - a_n\}\) or \(\{a_n - a_{n-1}\}\), whichever is more convenient.</li>
+    <li><strong>Discrete antiderivative:</strong> the sequence of partial sums \(\{A_n\}\), where \(A_n\) could be \(a_1 + \cdots + a_n\) or \(a_0 + \cdots + a_n\), depending on context.</li>
+  </ul>
+
+  <div class="problem">
+    <p>Are these operations inverses of each other?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes, up to a constant. First, \(a_n = A_n - A_{n-1}\) recovers \(a_n\) from \(A_n\). This is the derivative of an integral.</p>
+
+  <p>Second, if \(d_n = a_n - a_{n-1}\), then \[d_1 + \cdots + d_n = a_n - a_0\]This is the integral of a derivative.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="picture">
+  <h2><span class="marker">3.11 &middot; Idea</span>Geometric interpretation</h2>
+
+  <p>The sum of products \(\sum_{k=0}^na_kb_k\) can be visualized in the special case when all numbers are positive: then \(a_kb_k\) is the area of a rectangle of width \(a_k\) and height \(b_k\). For this illustration we assume that \(\{b_k\}\) is decreasing. Arrange the rectangles side by side.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 232" role="img" aria-label="The same staircase figure is cut in two ways. On the left, into 4 vertical rectangles of width a and height b. On the right, into 4 horizontal rectangles whose widths are the partial sums A, and the heights are differences of b">
+      <path class="box" d="M26 204V28H56V204Z"/>
+      <text class="label" x="41" y="222" style="text-anchor:middle">a₀</text>
+      <text class="label" x="41" y="46" style="text-anchor:middle">b₀</text>
+      <path class="box" d="M56 204V58H116V204Z"/>
+      <text class="label" x="86" y="222" style="text-anchor:middle">a₁</text>
+      <text class="label" x="86" y="76" style="text-anchor:middle">b₁</text>
+      <path class="box" d="M116 204V116H161V204Z"/>
+      <text class="label" x="138.5" y="222" style="text-anchor:middle">a₂</text>
+      <text class="label" x="138.5" y="134" style="text-anchor:middle">b₂</text>
+      <path class="box" d="M161 204V145H191V204Z"/>
+      <text class="label" x="176" y="222" style="text-anchor:middle">a₃</text>
+      <text class="label" x="176" y="163" style="text-anchor:middle">b₃</text>
+      <path class="box" d="M232 28H262V58H232Z"/>
+      <text class="label-key" x="247" y="48" style="text-anchor:middle">A₀</text>
+      <text class="label" x="268" y="48">b₀ − b₁</text>
+      <path class="box" d="M232 58H322V116H232Z"/>
+      <text class="label-key" x="277" y="92" style="text-anchor:middle">A₁</text>
+      <text class="label" x="328" y="92">b₁ − b₂</text>
+      <path class="box" d="M232 116H367V145H232Z"/>
+      <text class="label-key" x="299.5" y="135.5" style="text-anchor:middle">A₂</text>
+      <text class="label" x="373" y="135.5">b₂ − b₃</text>
+      <path class="box" d="M232 145H397V204H232Z"/>
+      <text class="label-key" x="314.5" y="179.5" style="text-anchor:middle">A₃</text>
+      <text class="label" x="403" y="179.5">b₃</text>
+    </svg>
+    <figcaption>The case \(n = 3\): the same figure is sliced vertically (left) and horizontally (right).</figcaption>
+  </figure>
+
+  <p>The sum \(\sum_{k=0}^na_kb_k\) is the total area of this figure, calculated by slicing it vertically. By slicing the same figure horizontally we get different rectangles.</p>
+
+  <div class="problem">
+    <p>What are the width and the height of these horizontal rectangles?</p>
+  </div>
+
+  <!-- ADDED: the width and height in the third item, which are blanks in the class notes. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <ul>
+    <li>The first has width \(a_0\) and height \(b_0 - b_1\).</li>
+    <li>The second has width \(a_0 + a_1\) and height \(b_1 - b_2\).</li>
+    <li>In general, we have width \(A_k = a_0 + \cdots + a_k\) and height \(b_k - b_{k+1}\).</li>
+    <li>Exception: the last rectangle, at the bottom, has height \(b_n\), not \(b_n - b_{n+1}\).</li>
+  </ul>
+
+  <p>So, the widths come from the antiderivative of \(a_k\), and the heights come from the negative of the derivative of \(b_k\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="formula">
+  <h2><span class="marker">3.11 &middot; Theorem</span>Summation by parts</h2>
+
+  <p>The picture suggests the following formula. It is true for all real or complex numbers \(a_k\) and \(b_k\).</p>
+
+  <div class="card">
+    <p class="card-label">Summation by parts</p>
+    <p>\[\sum_{k=0}^na_kb_k = \sum_{k=0}^{n-1}A_k(b_k - b_{k+1}) + A_nb_n\]where \(A_k = a_0 + \cdots + a_k\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Compare the coefficients of \(b_k\) on both sides. On the left, it is \(a_k\). On the right we have \[A_0(b_0 - b_1) + A_1(b_1 - b_2)\]\[+\; A_2(b_2 - b_3) + \cdots\]Here \(b_2\) appears twice, with the coefficient \(A_2 - A_1\). In the same way, the coefficient of \(b_k\) is \(A_k - A_{k-1} = a_k\) when \(1 \le k \le n\). Finally, the coefficient of \(b_0\) is \(A_0 = a_0\).</p>
+
+    </div>
+  </details>
+
+  <p>For applications we need a version for the sums over an interval of indices.</p>
+
+  <div class="card">
+    <p class="card-label">Summation by parts on an interval</p>
+    <p>If \(1 \le m \le n\), then \[\sum_{k=m}^na_kb_k = \sum_{k=m}^{n-1}A_k(b_k - b_{k+1})\]\[+\; A_nb_n - A_{m-1}b_m\]</p>
+  </div>
+
+  <!-- ADDED: the details for the endpoint m. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The same proof works: compare the coefficients of each \(b_k\) on both sides. The last term is needed for \(k = m\), because then \(b_m\) appears only once in the sum on the right, with the coefficient \(A_m\). We need \(a_m = A_m - A_{m-1}\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="dirichlet-test">
+  <h2><span class="marker">3.11 &middot; Theorem</span>The Dirichlet test</h2>
+
+  <div class="card">
+    <p class="card-label">Dirichlet test</p>
+    <p>If a series \(\sum a_k\) has bounded partial sums, and \(\{b_k\}\) is a decreasing sequence converging to \(0\), then \(\sum a_kb_k\) converges.</p>
+  </div>
+
+  <p>The first assumption means that there is \(M\) such that \(|a_0 + \cdots + a_n| \le M\) for all \(n\).</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(M &gt; 0\) be such that \(|A_n| \le M\) for all \(n\). Given \(\epsilon &gt; 0\), choose \(N\) such that \(b_n &lt; \frac\epsilon{2M}\) for all \(n \ge N\). We use the Cauchy criterion. For any \(n \ge m &gt; N\), \[\sum_{k=m}^na_kb_k = \sum_{k=m}^{n-1}A_k(b_k - b_{k+1})\]\[+\; A_nb_n - A_{m-1}b_m\]Since \(b_k - b_{k+1} \ge 0\), the triangle inequality yields \[\left|\sum_{k=m}^na_kb_k\right| \le \sum_{k=m}^{n-1}|A_k|(b_k - b_{k+1})\]\[+\; |A_n|b_n + |A_{m-1}|b_m\]\[\le M\left[\sum_{k=m}^{n-1}(b_k - b_{k+1}) + b_n + b_m\right]\]The sum of differences is \(b_m - b_n\), a discrete version of the Fundamental Theorem of Calculus. So, the right side is equal to \(2Mb_m\), which is less than \(\epsilon\).</p>
+
+    </div>
+  </details>
+
+  <p>A key step of the proof was that \(b_k - b_{k+1}\) does not need absolute values around it, because the sequence is decreasing. This allows for the sum to telescope.</p>
+
+  <h3>Alternating series and more</h3>
+
+  <p>The special case \(a_k = (-1)^k\) is the <strong>Alternating Series Test</strong>, which was mentioned <a href="mat601-3-6-series-comparison-test.html#arithmetic">earlier</a>. For example, it applies to the alternating harmonic series \[\sum_{k=1}^\infty\frac{(-1)^k}k = -1 + \frac12 - \frac13 + \frac14 - \cdots\]</p>
+
+  <p>Here is another example built out of the harmonic series. Instead of \(a_k\) repeating the pattern \((-1, 1)\), we can use any periodic sequence whose period sums to \(0\), such as \((-1, 4, -5, 2)\). The series \[-\frac11 + \frac42 - \frac53 + \frac24\]\[-\frac15 + \frac46 - \frac57 + \frac28 - \cdots\]converges, because the partial sums of \(-1 + 4 - 5 + 2 - 1 + 4 - 5 + 2 - \cdots\) are bounded.</p>
+
+  <p>Any convergent series has bounded partial sums, so it could be used as \(\sum a_k\). But most of the time when the Dirichlet test is used, \(\sum a_k\) is <strong>not</strong> a convergent series.</p>
+
+  <h3>Powers of a complex number</h3>
+
+  <p>The most frequently used case is \(a_k = r^k\) where \(|r| = 1\) but \(r \ne 1\). There is just one such <strong>real</strong> number, but many complex ones. The partial sums are bounded, because \[\sum_{k=0}^nr^k = \frac{1 - r^{n+1}}{1 - r}\]is at most \(\frac2{|1 - r|}\) in absolute value.</p>
+
+  <!-- ADDED: this figure. -->
+  <figure class="fig">
+    <svg viewBox="0 0 440 216" role="img" aria-label="Six unit segments form a broken line inscribed in a circle. Its vertices are 0, 1, 1 plus r, and so on">
+      <path class="helper" d="M140.7 108A79.3 79.3 0 1 1 299.3 108A79.3 79.3 0 1 1 140.7 108"/>
+      <path class="curve" d="M182 177.6L258 177.6L299.1 113.6L267.4 44.5L192.2 33.8L142.5 91.3L164.1 164.2"/>
+      <circle class="mark" cx="182" cy="177.6" r="3.8"/>
+      <circle class="mark" cx="258" cy="177.6" r="3.8"/>
+      <circle class="mark" cx="299.1" cy="113.6" r="3.8"/>
+      <circle class="mark" cx="267.4" cy="44.5" r="3.8"/>
+      <circle class="mark" cx="192.2" cy="33.8" r="3.8"/>
+      <circle class="mark" cx="142.5" cy="91.3" r="3.8"/>
+      <circle class="mark" cx="164.1" cy="164.2" r="3.8"/>
+      <circle class="mark" cx="220" cy="108" r="2.5"/>
+      <text class="label" x="176.2" y="194.8" style="text-anchor:end">0</text>
+      <text class="label" x="263.8" y="194.8">1</text>
+      <text class="label" x="311" y="119.6">1 + r</text>
+      <text class="label" x="274.6" y="38.3">1 + r + r²</text>
+      <text class="label-soft" x="220" y="98" style="text-anchor:middle">center 1/(1 − r)</text>
+    </svg>
+    <figcaption>The partial sums of \(\sum r^k\) for \(r = e^i\). They never leave the circle of radius \(\frac1{|1 - r|}\) which passes through \(0\).</figcaption>
+  </figure>
+
+  <p>The same is true if \(|r| &lt; 1\), but in this case \(\sum r^kb_k\) converges by the Root or Ratio Test, so we do not need the Dirichlet test.</p>
+
+  <div class="problem">
+    <p>Prove that \(\displaystyle\sum_{n=1}^\infty\frac{\sin n}{\sqrt n}\) converges.</p>
+  </div>
+
+  <!-- ADDED: the solution. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Let \(b_n = \frac1{\sqrt n}\), which decreases to \(0\). It remains to show that the partial sums of \(\sum\sin n\) are bounded. Since \(\sin k\) is the imaginary part of \(r^k\) where \(r = e^i = \cos1 + i\sin1\), \[\left|\sum_{k=1}^n\sin k\right| \le \left|\sum_{k=0}^nr^k\right| \le \frac2{|1 - r|}\]Here the sum on the right begins with \(k = 0\), but this is not an issue, because \(r^0 = 1\) is real. Since \(r \ne 1\), this is a finite bound.</p>
+
+    </div>
+  </details>
+
+  <h3>Is monotonicity necessary?</h3>
+
+  <p>Without the decreasing property, both the proof and the test itself fail.</p>
+
+  <div class="problem">
+    <p>Let \(a_n = (-1)^n\), and let \(b_n = \frac1n\) when \(n\) is even, and \(b_n = \frac2n\) when \(n\) is odd. Show that \(b_n \to 0\), but \(\sum_{n=1}^\infty a_nb_n\) diverges.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Since \(0 &lt; b_n \le \frac2n\), we have \(b_n \to 0\). The series is \[-\frac21 + \frac12 - \frac23 + \frac14 - \frac25 + \cdots\]Compared to the alternating harmonic series, it has the additional terms \[-1 - \frac13 - \frac15 - \frac17 - \cdots\]whose sum is \(-\infty\), while the alternating harmonic series converges. So, the partial sums tend to \(-\infty\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="critical-circle">
+  <h2><span class="marker">3.11 &middot; Examples</span>Power series on the critical circle</h2>
+
+  <p>The Dirichlet test is useful for studying a <a href="mat601-3-9-root-ratio-tests-power-series.html#power-series">power series</a> on the critical circle \(|z| = R\). We include \(z^n\) in the factor &ldquo;\(a_n\)&rdquo;. This factor does not have to be small, but it should have bounded partial sums.</p>
+
+  <p>Find the set of convergence (in the complex plane) of the following series.</p>
+
+  <div class="problem">
+    <p>\[\sum_{n=1}^\infty\frac1{n2^n}z^n\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>First, find the radius: \((n2^n)^{1/n} = 2n^{1/n} \to 2\), so \(R = 2\).</p>
+
+  <p>Then study the behavior on the critical circle. Assume \(|z| = 2\), and write the series as \[\sum_{n=1}^\infty\left(\frac z2\right)^n \cdot \frac1n\]The powers of \(\frac z2\) have bounded partial sums if \(\frac z2 \ne 1\), and \(\frac1n\) decreases to \(0\). So, the series converges by the Dirichlet test if \(z \ne 2\). If \(z = 2\), we get \(\sum\frac1n\), which diverges.</p>
+
+  <p><strong>Answer:</strong> the set of convergence is \(\{z : |z| \le 2\} \setminus \{2\}\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>\[\sum_{n=1}^\infty\frac1{n2^n}z^{2n}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The radius is determined by \[\frac1R = \limsup_{n\to\infty}\left(\frac1{n2^n}\right)^{1/(2n)} = \frac1{\sqrt2}\]so \(R = \sqrt2\).</p>
+
+  <p>Assume \(|z| = \sqrt2\), and write the series as \[\sum_{n=1}^\infty\left(\frac{z^2}2\right)^n \cdot \frac1n\]Here \(\left|\frac{z^2}2\right| = 1\). The Dirichlet test applies if \(\frac{z^2}2 \ne 1\), which means \(z \ne \pm\sqrt2\). If \(\frac{z^2}2 = 1\), we get \(\sum\frac1n\), which diverges.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 206" role="img" aria-label="A circle with two points removed: the square root of 2 and its negative">
+      <path class="curve" d="M140 106A80 80 0 1 1 300 106A80 80 0 1 1 140 106"/>
+      <circle class="hole" cx="140" cy="106" r="5"/>
+      <circle class="hole" cx="300" cy="106" r="5"/>
+      <text class="label" x="128" y="111" style="text-anchor:end">−√2</text>
+      <text class="label" x="312" y="111">√2</text>
+      <text class="label-key" x="220" y="102" style="text-anchor:middle">converges by</text>
+      <text class="label-key" x="220" y="121" style="text-anchor:middle">the Root Test</text>
+      <text class="label-soft" x="334" y="32">converges by</text>
+      <text class="label-soft" x="334" y="50">the Dirichlet test</text>
+      <path class="helper" d="M328 40L279.4 44.6M286.9 47.4L279.4 44.6L286.2 40.5"/>
+    </svg>
+    <figcaption>The set of convergence includes the circle except for two points.</figcaption>
+  </figure>
+
+  <p><strong>Answer:</strong> the set of convergence is \(\{z : |z| \le \sqrt2\} \setminus \{\pm\sqrt2\}\).</p>
+
+    </div>
+  </details>
+
+  <p>And what about this one?</p>
+
+  <div class="problem">
+    <p>\[\sum_{n=1}^\infty\frac1nz^{2^n}\]</p>
+  </div>
+
+  <!-- ADDED: the explanation of divergence at the roots of unity. -->
+  <details class="sol" open>
+    <summary>Show beginning of solution</summary>
+    <div class="sol-body">
+  <p>We have \(R = 1\), because \[1 \le n^{1/2^n} \le n^{1/n}\]and the right side tends to \(1\).</p>
+
+  <p>Assume \(|z| = 1\). In the product \(z^{2^n} \cdot \frac1n\) the first factor has modulus \(1\), and the second decreases to \(0\).</p>
+
+  <p>Suppose \(z^{2^m} = 1\) for some \(m\). Then \(z^{2^n} = 1\) for all \(n \ge m\), so we get the tail of \(\sum\frac1n\), and the series diverges. The points \(z\) with this property divide the circle into \(2^m\) equal arcs. As \(m\) grows, they form a dense set on the circle.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Can we apply the Dirichlet test to this series anywhere at all?</p>
+  </div>
+
+  <!-- ADDED: the class notes leave this question open. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes. We need \(z\) such that the numbers \(z^{2^n}\) have bounded partial sums. Let \(z = e^{2\pi i/9}\), so that \(z^9 = 1\). The powers of \(2\) modulo \(9\) repeat with period \(6\): \[2, 4, 8, 7, 5, 1, \; 2, 4, 8, \dots\]The sum of all \(9\)th roots of unity \(1, z, \dots, z^8\) is \(0\), and the sum of the cube roots of unity \(1, z^3, z^6\) is also \(0\). The difference is \[z + z^2 + z^4 + z^5 + z^7 + z^8 = 0\]This is the sum over the period, so the Dirichlet test applies, and the series converges at this point.</p>
+
+  <p>If \(z^{2^m} = e^{2\pi i/9}\) for some \(m\), then the series converges at \(z\), since only its tail matters. Such points are also dense on the circle. So, both the set of convergence and the set of divergence are dense.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 236" role="img" aria-label="The unit circle with 32 equally spaced black points, and 12 green points between them">
+      <path class="axis" d="M124 118A96 96 0 1 1 316 118A96 96 0 1 1 124 118"/>
+      <circle class="mark" cx="316" cy="118" r="4.2"/>
+      <circle class="mark" cx="314.2" cy="99.3" r="1.9"/>
+      <circle class="mark" cx="308.7" cy="81.3" r="2.9"/>
+      <circle class="mark" cx="299.8" cy="64.7" r="1.9"/>
+      <circle class="mark" cx="287.9" cy="50.1" r="4.2"/>
+      <circle class="mark" cx="273.3" cy="38.2" r="1.9"/>
+      <circle class="mark" cx="256.7" cy="29.3" r="2.9"/>
+      <circle class="mark" cx="238.7" cy="23.8" r="1.9"/>
+      <circle class="mark" cx="220" cy="22" r="4.2"/>
+      <circle class="mark" cx="201.3" cy="23.8" r="1.9"/>
+      <circle class="mark" cx="183.3" cy="29.3" r="2.9"/>
+      <circle class="mark" cx="166.7" cy="38.2" r="1.9"/>
+      <circle class="mark" cx="152.1" cy="50.1" r="4.2"/>
+      <circle class="mark" cx="140.2" cy="64.7" r="1.9"/>
+      <circle class="mark" cx="131.3" cy="81.3" r="2.9"/>
+      <circle class="mark" cx="125.8" cy="99.3" r="1.9"/>
+      <circle class="mark" cx="124" cy="118" r="4.2"/>
+      <circle class="mark" cx="125.8" cy="136.7" r="1.9"/>
+      <circle class="mark" cx="131.3" cy="154.7" r="2.9"/>
+      <circle class="mark" cx="140.2" cy="171.3" r="1.9"/>
+      <circle class="mark" cx="152.1" cy="185.9" r="4.2"/>
+      <circle class="mark" cx="166.7" cy="197.8" r="1.9"/>
+      <circle class="mark" cx="183.3" cy="206.7" r="2.9"/>
+      <circle class="mark" cx="201.3" cy="212.2" r="1.9"/>
+      <circle class="mark" cx="220" cy="214" r="4.2"/>
+      <circle class="mark" cx="238.7" cy="212.2" r="1.9"/>
+      <circle class="mark" cx="256.7" cy="206.7" r="2.9"/>
+      <circle class="mark" cx="273.3" cy="197.8" r="1.9"/>
+      <circle class="mark" cx="287.9" cy="185.9" r="4.2"/>
+      <circle class="mark" cx="299.8" cy="171.3" r="1.9"/>
+      <circle class="mark" cx="308.7" cy="154.7" r="2.9"/>
+      <circle class="mark" cx="314.2" cy="136.7" r="1.9"/>
+      <circle class="dot" cx="310.2" cy="85.2" r="4.6"/>
+      <circle class="dot" cx="293.5" cy="56.3" r="4.6"/>
+      <circle class="dot" cx="236.7" cy="23.5" r="4.6"/>
+      <circle class="dot" cx="203.3" cy="23.5" r="4.6"/>
+      <circle class="dot" cx="146.5" cy="56.3" r="4.6"/>
+      <circle class="dot" cx="129.8" cy="85.2" r="4.6"/>
+      <circle class="dot" cx="129.8" cy="150.8" r="4.6"/>
+      <circle class="dot" cx="146.5" cy="179.7" r="4.6"/>
+      <circle class="dot" cx="203.3" cy="212.5" r="4.6"/>
+      <circle class="dot" cx="236.7" cy="212.5" r="4.6"/>
+      <circle class="dot" cx="293.5" cy="179.7" r="4.6"/>
+      <circle class="dot" cx="310.2" cy="150.8" r="4.6"/>
+      <circle class="mark" cx="172" cy="106" r="4.2"/>
+      <text class="label" x="184" y="111">diverges</text>
+      <circle class="dot" cx="172" cy="134" r="4.6"/>
+      <text class="label" x="184" y="139">converges</text>
+    </svg>
+    <figcaption>Some of the points where \(\sum\frac1nz^{2^n}\) diverges or converges.</figcaption>
+  </figure>
+
+  <p>The argument does not work with every root of unity. If \(z = e^{2\pi i/3}\), then the numbers \(z^{2^n}\) alternate between \(z^2\) and \(z\), whose sum is \(-1\). So, they behave like the constant sequence \(-\frac12\) plus a sequence with bounded partial sums. It follows that the series diverges at this point.</p>
+
+  <p>With more advanced tools (Fourier series) one can prove that this series converges at almost every point of the circle, which means: everywhere except for a set of measure zero.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">3.11 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>What happens if an alternating series has terms that tend to \(0\) but not monotonically? This may be a difficult question.</p>
+
+  <ul>
+    <li>The series \(\displaystyle\sum_{n=1}^\infty\frac{(-1)^n|\sin n|}n\) converges, see A. Kumchev, <a href="https://arxiv.org/abs/1102.4644">On the convergence of some alternating series</a> (2011). The proof uses the fact that \(\pi\) cannot be approximated by rational numbers too well.</li>
+    <li>Let \(p_n\) be the \(n\)th prime number. P. Erd&#337;s asked if the series \[\sum_{n=1}^\infty\frac{(-1)^nn}{p_n}\]converges. Here \(\frac n{p_n} \to 0\), but this sequence is not decreasing, because of irregular gaps between primes. T. Tao proved that the answer is yes, if one assumes a strong form of the Hardy&ndash;Littlewood conjecture about the distribution of prime numbers: see <a href="https://arxiv.org/abs/2308.07205">The convergence of an alternating series of Erd&#337;s</a> (2023). Without this assumption, it remains an <a href="https://www.erdosproblems.com/15">open problem</a> as of December 2026. Numerically, the sum seems to be about \(-0.052\).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 3.11</p>
+</footer>
+
+</div>
+</body>
+</html>

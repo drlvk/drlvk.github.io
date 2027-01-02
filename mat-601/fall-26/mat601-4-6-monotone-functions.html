@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 4.6 &mdash; Monotone functions</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Monotone functions</h1>
+  <p class="standfirst">Section 4.6. A monotone function has one-sided limits everywhere, and at most countably many discontinuities.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#definition">Definition</a>
+  <a href="#one-sided-limits">One-sided limits</a>
+  <a href="#discontinuities">Discontinuities</a>
+  <a href="#converse">Converse</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="definition">
+  <h2><span class="marker">4.6 &middot; Definition</span>Monotone functions</h2>
+
+  <p>Monotone means &ldquo;increasing or decreasing&rdquo;. Monotonicity makes sense for real-valued functions on a subset of \(\mathbb R\).</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>A function \(f\) is</p>
+  <ul>
+    <li><strong>increasing</strong> if \(x &lt; y \implies f(x) \le f(y)\)</li>
+    <li><strong>decreasing</strong> if \(x &lt; y \implies f(x) \ge f(y)\)</li>
+  </ul>
+
+    <p>Note the non-strict inequalities for \(f\). <strong>Strictly increasing</strong> or <strong>strictly decreasing</strong> means that we have strict inequalities \(f(x) &lt; f(y)\) or \(f(x) &gt; f(y)\) instead.</p>
+  </div>
+
+  <p>So, a constant function is both increasing and decreasing. This is the same terminology that we used for <a href="mat601-3-4-upper-and-lower-limits.html#monotone">monotone sequences</a>.</p>
+</section>
+
+<section id="one-sided-limits">
+  <h2><span class="marker">4.6 &middot; Theorem</span>One-sided limits of monotone functions</h2>
+
+  <p>Monotone functions on an interval \((a, b)\) can have only discontinuities of the <a href="mat601-4-5-discontinuities.html#types">first kind</a>, because one-sided limits exist at every \(p \in (a, b)\). Indeed, we can say exactly what these limits are.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If \(f : (a, b) \to \mathbb R\) is increasing, then for every \(p \in (a, b)\)</p>
+  <ul>
+    <li>\(f(p-) = \sup\{f(x) : x &lt; p\}\)</li>
+    <li>\(f(p+) = \inf\{f(x) : x &gt; p\}\)</li>
+  </ul>
+
+    <p>Consequently, \(f(p-) \le f(p) \le f(p+)\).</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 218" role="img" aria-label="The graph of an increasing function with a jump at p. The left limit is below the value at p, and the right limit is above">
+      <path class="axis" d="M20 190L424 190M416.8 186.5L424 190L416.8 193.5"/>
+      <path class="helper" d="M227.2 190L227.2 64.2"/>
+      <path class="curve" d="M58 170.9L63.5 170L69 169.1L74.5 168.1L79.9 167.1L85.4 166L90.9 164.9L96.4 163.7L101.9 162.5L107.4 161.3L112.8 160L118.3 158.8L123.8 157.5L129.3 156.1L134.8 154.8L140.3 153.4L145.7 152L151.2 150.5L156.7 149.1L162.2 147.6L167.7 146.1L173.2 144.6L178.6 143.1L184.1 141.5L189.6 140L195.1 138.4L200.6 136.8L206.1 135.2L211.6 133.5L217 131.9L222.5 130.2"/>
+      <path class="curve" d="M231.9 64.2L237 64L242.1 63.7L247.3 63.4L252.4 62.9L257.5 62.3L262.6 61.6L267.7 60.7L272.9 59.8L278 58.8L283.1 57.6L288.2 56.4L293.4 55L298.5 53.5L303.6 51.9L308.7 50.2L313.9 48.4L319 46.5L324.1 44.5L329.2 42.3L334.4 40.1L339.5 37.7L344.6 35.3L349.7 32.7L354.9 30L360 27.2L365.1 24.3L370.2 21.3L375.4 18.1L380.5 14.9L385.6 11.5"/>
+      <circle class="hole" cx="227.2" cy="128.8" r="4.6"/>
+      <circle class="hole" cx="227.2" cy="64.2" r="4.6"/>
+      <circle class="mark" cx="227.2" cy="101.6" r="4.6"/>
+      <text class="label" x="241.2" y="134.8">f(p−)</text>
+      <text class="label" x="241.2" y="106.6">f(p)</text>
+      <text class="label" x="213.2" y="68.2" style="text-anchor:end">f(p+)</text>
+      <text class="label" x="227.2" y="210" style="text-anchor:middle">p</text>
+    </svg>
+    <figcaption>An increasing function with a discontinuity at \(p\).</figcaption>
+  </figure>
+
+  <!-- In the class notes the point c is called a, which is also the endpoint of the interval. ADDED: the proof for f(p+). -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(L = \sup\{f(x) : x &lt; p\}\). This is a real number because the set is bounded above by \(f(p)\). Given \(\epsilon &gt; 0\), we need \(\delta &gt; 0\) such that \(|f(x) - L| &lt; \epsilon\) when \(p - \delta &lt; x &lt; p\).</p>
+
+  <p>Since \(L - \epsilon\) is not an upper bound for \(\{f(x) : x &lt; p\}\), there is \(c &lt; p\) such that \(f(c) &gt; L - \epsilon\). Let \(\delta = p - c\), so that \((p - \delta, p) = (c, p)\). For all \(x \in (c, p)\) we have \[L - \epsilon &lt; f(c) \le f(x) \le L\]so \(|f(x) - L| &lt; \epsilon\). This proves that \(f(p-) = L\).</p>
+
+  <p>The proof for \(f(p+)\) is similar: the set \(\{f(x) : x &gt; p\}\) is bounded below by \(f(p)\), and for its infimum \(M\) there is \(c &gt; p\) such that \(f(c) &lt; M + \epsilon\). Let \(\delta = c - p\).</p>
+
+  <p>Finally, \(f(p-) \le f(p)\) because \(f(p)\) is an upper bound for \(\{f(x) : x &lt; p\}\), while \(f(p-)\) is the least upper bound. Similarly, \(f(p) \le f(p+)\).</p>
+
+    </div>
+  </details>
+
+  <p>When \(f\) is decreasing, we have \(f(p-) \ge f(p) \ge f(p+)\). To see this, apply the theorem to \(-f\), which is increasing.</p>
+
+  <p>Whether the equalities hold here is the question of continuity of \(f\).</p>
+</section>
+
+<section id="discontinuities">
+  <h2><span class="marker">4.6 &middot; Theorem</span>Discontinuities of monotone functions</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If \(f : (a, b) \to \mathbb R\) is monotone, then its set of discontinuities is <a href="mat601-2-1-sets-and-countability.html#countable">at most countable</a>.</p>
+  </div>
+
+  <!-- ADDED: why f(p-) is strictly less than f(p+), and the case of decreasing functions. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(f\) is increasing (otherwise consider \(-f\)). Let \(D\) be the set of all \(x \in (a, b)\) such that \(f\) is not continuous at \(x\). The idea is to find an <a href="mat601-2-1-sets-and-countability.html#subsets">injective map</a> from \(D\) to \(\mathbb Q\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Choose rationals</span><span class="work">Let \(p \in D\). Then \(f(p-) &lt; f(p+)\): if these were equal, then \(f(p)\) would be equal to both of them, making \(f\) continuous at \(p\). So there is a rational number between them: \[f(p-) &lt; q &lt; f(p+)\]We are not sure where \(f(p)\) is, but this does not matter.</span></li>
+        <li><span class="step">The map</span><span class="work">Choosing one such \(q\) for each \(p\) defines a map \(g : D \to \mathbb Q\).</span></li>
+        <li><span class="step">Injective</span><span class="work">Suppose \(p_1, p_2 \in D\) and \(p_1 &lt; p_2\). Let \(q_1 = g(p_1)\) and \(q_2 = g(p_2)\). Take any \(x \in (p_1, p_2)\). Then \[q_1 &lt; f(p_1+) \le f(x)\]\[f(x) \le f(p_2-) &lt; q_2\]So \(q_1 &lt; q_2\).</span></li>
+      </ol>
+
+  <p>Since \(\mathbb Q\) is countable, \(D\) is at most countable.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 212" role="img" aria-label="The graph of an increasing function with jumps at p sub 1 and p sub 2. Rational numbers q sub 1 and q sub 2 are marked inside of the jumps">
+      <path class="axis" d="M20 186L424 186M416.8 182.5L424 186L416.8 189.5"/>
+      <path class="curve" d="M43.6 171.6L48.7 171L53.7 170.4L58.8 169.8L63.9 169.3L69 168.7L74 168.1L79.1 167.6L84.2 167L89.3 166.4L94.3 165.9L99.4 165.3L104.5 164.7L109.5 164.2L114.6 163.6L119.7 163L124.8 162.5L129.8 161.9L134.9 161.3L140 160.8L145.1 160.2"/>
+      <path class="curve" d="M154.9 118L162 117.9L169.2 117.8L176.3 117.7L183.4 117.5L190.5 117.2L197.6 116.9L204.7 116.6L211.8 116.2L218.9 115.8L226 115.3L233.1 114.7L240.2 114.2L247.3 113.5L254.4 112.9L261.5 112.1L268.6 111.4L275.7 110.6L282.8 109.7L290 108.8L297.1 107.8"/>
+      <path class="curve" d="M306.9 56.2L312 55.7L317.1 55.1L322.2 54.5L327.2 54L332.3 53.4L337.4 52.8L342.5 52.3L347.5 51.7L352.6 51.1L357.7 50.6L362.7 50L367.8 49.4L372.9 48.9L378 48.3L383 47.7L388.1 47.2L393.2 46.6L398.3 46L403.3 45.5L408.4 44.9"/>
+      <path class="helper" d="M150 186L150 118"/>
+      <path class="helper" d="M302 186L302 56.8"/>
+      <circle class="hole" cx="150" cy="159.7" r="4.6"/>
+      <circle class="hole" cx="150" cy="118" r="4.6"/>
+      <circle class="hole" cx="302" cy="107.1" r="4.6"/>
+      <circle class="hole" cx="302" cy="56.8" r="4.6"/>
+      <circle class="dot" cx="150" cy="136.7" r="4.4"/>
+      <circle class="dot" cx="302" cy="84" r="4.4"/>
+      <text class="label-key" x="162" y="141.7">q₁</text>
+      <text class="label-key" x="314" y="89">q₂</text>
+      <text class="label" x="150" y="206" style="text-anchor:middle">p₁</text>
+      <text class="label" x="302" y="206" style="text-anchor:middle">p₂</text>
+    </svg>
+    <figcaption>Different jumps contain different rational numbers.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="converse">
+  <h2><span class="marker">4.6 &middot; Example</span>A monotone function with given discontinuities</h2>
+
+  <p>Conversely, any countable set can be the set of discontinuities for a monotone function. A natural example comes from probability theory: the CDF (cumulative distribution function) of a suitable random variable.</p>
+
+  <p>The construction is easier to write with the <strong>Iverson bracket</strong> notation: \[[\cdots] = \begin{cases}1 &amp; \text{if true}\\ 0 &amp; \text{if false}\end{cases}\]</p>
+
+  <div class="problem">
+    <p>Given \(D = \{x_1, x_2, \dots\}\), where \(x_n\) are distinct real numbers, let \[f(x) = \sum_{n=1}^\infty 2^{-n}[x \ge x_n]\]Prove that \(f : \mathbb R \to \mathbb R\) is an increasing function, and its set of discontinuities is \(D\).</p>
+  </div>
+
+  <!-- ADDED: the proof. The class notes state the formula for f(x-) only. Also the picture. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The series converges by comparison with \(\sum 2^{-n}\). If \(x &lt; y\), then \([x \ge x_n] \le [y \ge x_n]\) for every \(n\), hence \(f(x) \le f(y)\).</p>
+
+  <p>The key is to find the one-sided limits. We claim that for every \(x \in \mathbb R\) \[f(x-) = \sum_{n=1}^\infty 2^{-n}[x &gt; x_n]\]\[f(x+) = \sum_{n=1}^\infty 2^{-n}[x \ge x_n]\]The second formula says that \(f(x+) = f(x)\), so \(f\) is right-continuous everywhere. The first one differs from \(f(x)\) only when \(x\) is one of the points \(x_n\), and then \[f(x_n) - f(x_n-) = 2^{-n}\]So, \(f\) is discontinuous precisely at the points of \(D\).</p>
+
+  <p><strong>Proof of the claim.</strong> Given \(\epsilon &gt; 0\), choose \(N\) such that \[\sum_{n&gt;N}2^{-n} = 2^{-N} &lt; \epsilon\]Then choose \(\delta &gt; 0\) such that none of the points \(x_1, \dots, x_N\) are in \((x - \delta, x)\) or in \((x, x + \delta)\).</p>
+
+  <p>If \(y \in (x - \delta, x)\) and \(n \le N\), then \([y \ge x_n] = [x &gt; x_n]\), because \(x_n\) is not between \(y\) and \(x\). So the series for \(f(y)\) and the series \(\sum 2^{-n}[x &gt; x_n]\) differ only in the terms with \(n &gt; N\). Hence, the difference between their sums is at most \(2^{-N} &lt; \epsilon\). This proves the formula for \(f(x-)\).</p>
+
+  <p>If \(y \in (x, x + \delta)\) and \(n \le N\), then \([y \ge x_n] = [x \ge x_n]\), and the same argument applies to \(f(x+)\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 242" role="img" aria-label="The graph of an increasing function with jumps at all rational numbers between 0 and 1. The largest jumps are at one half, one third, and two thirds">
+      <path class="axis" d="M24 214L424 214M416.8 210.5L424 214L416.8 217.5"/>
+      <path class="axis" d="M70 230L70 8M66.5 15.2L70 8L73.5 15.2"/>
+      <path class="curve" d="M70 214L91.4 214L91.4 214L93.1 214L93.1 214L95 214L95 214L97.3 214L97.3 214L100 214L100 214L103.3 214L103.3 214L107.5 214L107.5 214L112.9 214L112.9 214L116.2 214L116.2 214L120 214L120 213.8L124.5 213.8L124.5 213.8L130 213.8"/>
+      <path class="curve" d="M130 210.8L134.3 210.8L134.3 210.8L136.7 210.8L136.7 210.8L139.2 210.8L139.2 210.8L145 210.8"/>
+      <path class="curve" d="M145 198.9L151.8 198.9L151.8 198.9L155.7 198.9L155.7 198.9L160 198.9L160 198.9L162.3 198.9L162.3 198.9L170 198.9"/>
+      <path class="curve" d="M170 151.4L177.1 151.4L177.1 151.4L179.1 151.4L179.1 151.4L182.5 151.4L182.5 151.4L185.4 151.4L185.4 151.4L190 151.4"/>
+      <path class="curve" d="M190 149.9L195 149.9L195 149.9L198.6 149.9L198.6 149.9L203.3 149.9L203.3 149.9L206.4 149.9L206.4 149.9L208.5 149.9L208.5 149.9L220 149.9"/>
+      <path class="curve" d="M220 54.9L231.5 54.9L231.5 54.9L233.6 54.9L233.6 54.9L236.7 54.9L236.7 54.9L241.4 54.9L241.4 54.9L245 54.9L245 54.9L250 54.9"/>
+      <path class="curve" d="M250 54.2L254.6 54.2L254.6 54.2L257.5 54.2L257.5 54.2L260.9 54.2L260.9 54.2L270 54.2"/>
+      <path class="curve" d="M270 30.4L277.7 30.4L277.7 30.4L280 30.4L280 30.4L284.3 30.4L284.3 30.4L288.2 30.4L288.2 30.4L295 30.4"/>
+      <path class="curve" d="M295 24.5L300.8 24.5L300.8 24.5L303.3 24.5L303.3 24.5L310 24.5"/>
+      <path class="curve" d="M310 24.1L315.5 24.1L315.5 24.1L320 24.1L320 24L323.8 24L323.8 24L327.1 24L327.1 24L332.5 24L332.5 24L336.7 24L336.7 24L340 24L340 24L342.7 24L342.7 24L345 24L345 24L346.9 24L346.9 24L370 24"/>
+      <path class="curve" d="M26 214L70 214"/>
+      <path class="curve" d="M370 24L416 24"/>
+      <path class="helper" d="M220 214L220 149.9"/>
+      <text class="label" x="220" y="233" style="text-anchor:middle">1/2</text>
+      <circle class="mark" cx="220" cy="54.9" r="3.8"/>
+      <circle class="hole" cx="220" cy="149.9" r="3.8"/>
+      <path class="helper" d="M170 214L170 198.9"/>
+      <text class="label" x="170" y="233" style="text-anchor:middle">1/3</text>
+      <circle class="mark" cx="170" cy="151.4" r="3.8"/>
+      <circle class="hole" cx="170" cy="198.9" r="3.8"/>
+      <path class="helper" d="M270 214L270 54.2"/>
+      <text class="label" x="270" y="233" style="text-anchor:middle">2/3</text>
+      <circle class="mark" cx="270" cy="30.4" r="3.8"/>
+      <circle class="hole" cx="270" cy="54.2" r="3.8"/>
+      <text class="label" x="370" y="233" style="text-anchor:middle">1</text>
+      <path class="axis" d="M370 210L370 218"/>
+      <text class="label" x="58" y="29" style="text-anchor:end">1</text>
+      <path class="axis" d="M66 24L74 24"/>
+    </svg>
+    <figcaption>The function \(f\) for \(D = \mathbb Q \cap (0, 1)\), where the rational numbers are listed as \(\frac12, \frac13, \frac23, \frac14, \frac34, \dots\)</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>In terms of probability, \(f(x) = P(\xi \le x)\) where \(\xi\) is a random variable which takes the value \(x_n\) with probability \(2^{-n}\).</p>
+
+  <p>In particular, an increasing function may be discontinuous at all rational numbers, a dense set. If \(D\) is finite, a finite sum of this kind works.</p>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">4.6 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>Fix a number \(\lambda \in (0, 1)\) and toss a coin infinitely many times to choose the signs in the random series \[\xi = \pm1 \pm \lambda \pm \lambda^2 \pm \lambda^3 \pm \cdots\]The CDF of \(\xi\) is an increasing function \(F\). It is continuous for every \(\lambda\), but how smooth is it? The distribution of \(\xi\) is called a <strong>Bernoulli convolution</strong>.</p>
+
+  <ul>
+    <li>If \(\lambda = \frac12\), then \(\xi\) is uniformly distributed on \([-2, 2]\), and the graph of \(F\) is a line segment there.</li>
+    <li>If \(\lambda = \frac13\), then the values of \(\xi\) form a set similar to the <a href="mat601-2-3-part-1-compact-sets.html#cantor-set">Cantor set</a>, and \(F\) is constant on each complementary interval. So, its derivative is zero at almost every point. Such distributions are called <strong>singular</strong>. The same happens for all \(\lambda &lt; \frac12\).</li>
+    <li>For \(\frac12 &lt; \lambda &lt; 1\), the possible values of \(\xi\) fill an interval. One might expect that \(F\) is never singular. But P. Erd&#337;s proved in 1939 that it is singular when \(1/\lambda\) is the golden ratio \(\frac{1 + \sqrt5}2\), or any other <em>Pisot number</em>. On the other hand, B. Solomyak proved in 1995 that \(F\) is not singular for almost every \(\lambda\) in this interval.</li>
+  </ul>
+
+  <p>Are there any other singular values of \(\lambda\) between \(\frac12\) and \(1\)? For more than 80 years none were known: see the survey <a href="https://arxiv.org/abs/1608.04210">Recent progress on Bernoulli convolutions</a> by P. Varj&uacute;. Examples were announced in October 2026. They include \(\lambda = 0.5806\ldots\), for which \(1/\lambda\) is a root of the polynomial \(x^4 - x^3 - x^2 - x + 1\). This root is a <em>Salem number</em>, and it turns out that all Salem numbers of degree \(4\) in \((1, 2)\) have the same property. See the preprint <a href="https://arxiv.org/abs/2610.12072">Strict Hausdorff-dimension drop for quartic Salem Bernoulli convolutions</a> by G. Cheng, X. Fang, X. Ma, and H. Zhang, and the work by OpenAI cited there.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 4.6</p>
+</footer>
+
+</div>
+</body>
+</html>

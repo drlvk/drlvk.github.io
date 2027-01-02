@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 2.4 &mdash; Perfect sets and connected sets</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Perfect sets and connected sets</h1>
+  <p class="standfirst">Sections 2.4 and 2.5. Compact sets without isolated points are uncountable. The connected subsets of the real line are intervals.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#perfect-sets">Perfect sets</a>
+  <a href="#uncountable">Uncountable</a>
+  <a href="#separated">Separated sets</a>
+  <a href="#connected">Connected sets</a>
+  <a href="#intervals">Intervals</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="perfect-sets">
+  <h2><span class="marker">2.4 &middot; Definition</span>Isolated points and perfect sets</h2>
+
+  <p>Recall the set of limit points of \(E\): \[E^{\prime} = \{x \in X : \forall r &gt; 0 \ N_r^*(x) \cap E \ne \varnothing\}\]</p>
+
+  <div class="card">
+    <p class="card-label">Isolated point</p>
+    <p>A point \(x \in E\) is <strong>isolated</strong> if it is not a limit point, meaning \(x \in E \setminus E^{\prime}\).</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 168" role="img" aria-label="Two sets of points. On the left, the points accumulate toward the center of a circle. On the right, the circle contains only its center">
+      <path class="curve-2" d="M66 76A42 42 0 1 1 150 76A42 42 0 1 1 66 76"/>
+      <path class="curve-2" d="M284 76A42 42 0 1 1 368 76A42 42 0 1 1 284 76"/>
+      <circle class="mark" cx="159" cy="126.1" r="2.4"/>
+      <circle class="mark" cx="64.7" cy="117.8" r="2.4"/>
+      <circle class="mark" cx="56.1" cy="56" r="2.4"/>
+      <circle class="mark" cx="119.4" cy="39.2" r="2.4"/>
+      <circle class="mark" cx="148.8" cy="76.5" r="2.4"/>
+      <circle class="mark" cx="114.9" cy="102.2" r="2.4"/>
+      <circle class="mark" cx="81.8" cy="85.3" r="2.4"/>
+      <circle class="mark" cx="93.4" cy="60.9" r="2.4"/>
+      <circle class="mark" cx="121.2" cy="63.9" r="2.4"/>
+      <circle class="mark" cx="123.1" cy="82.2" r="2.4"/>
+      <circle class="mark" cx="104.3" cy="86.8" r="2.4"/>
+      <circle class="mark" cx="96" cy="75.6" r="2.4"/>
+      <circle class="mark" cx="106.2" cy="68.2" r="1.8"/>
+      <circle class="mark" cx="115.8" cy="73.4" r="1.8"/>
+      <circle class="mark" cx="112.2" cy="80.5" r="1.8"/>
+      <circle class="mark" cx="104" cy="79.5" r="1.8"/>
+      <circle class="mark" cx="103.6" cy="74.1" r="1.8"/>
+      <circle class="dot" cx="108" cy="76" r="3.6"/>
+      <circle class="dot" cx="326" cy="76" r="4"/>
+      <circle class="mark" cx="262" cy="30" r="2.6"/>
+      <circle class="mark" cx="276" cy="118" r="2.6"/>
+      <circle class="mark" cx="298" cy="132" r="2.6"/>
+      <circle class="mark" cx="372" cy="24" r="2.6"/>
+      <circle class="mark" cx="388" cy="104" r="2.6"/>
+      <circle class="mark" cx="402" cy="66" r="2.6"/>
+      <circle class="mark" cx="348" cy="136" r="2.6"/>
+      <circle class="mark" cx="256" cy="80" r="2.6"/>
+      <circle class="mark" cx="316" cy="22" r="2.6"/>
+      <text class="label-soft" x="108" y="160" style="text-anchor:middle">a limit point of E</text>
+      <text class="label-soft" x="326" y="160" style="text-anchor:middle">an isolated point of E</text>
+      <text class="label" x="337" y="81">x</text>
+    </svg>
+    <figcaption>Every neighborhood of a limit point contains other points of \(E\). An isolated point has a neighborhood with no other points of \(E\).</figcaption>
+  </figure>
+
+  <p>Compare two properties:</p>
+
+  <ul>
+    <li>being closed: \(E^{\prime} \subset E\);</li>
+    <li>having no isolated points: \(E \subset E^{\prime}\).</li>
+  </ul>
+
+  <div class="problem">
+    <p>Let \(E\) be the union of \((0, 1)\), \(\{2\}\), \(\{3\}\), and \(\left\{3 + \frac1n : n \in \mathbb N\right\}\). Find \(E^{\prime} \setminus E\) and \(E \setminus E^{\prime}\).</p>
+  </div>
+
+  <!-- ADDED: the set of limit points, and the explanation. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <figure class="fig">
+    <svg viewBox="0 0 440 76" role="img" aria-label="The set E on the number line: an interval from 0 to 1 without its endpoints, the point 2, the point 3, and a sequence of points to the right of 3 that accumulate near 3">
+      <path class="axis" d="M8 40L432 40"/>
+      <path class="band" d="M24 40L116 40"/>
+      <circle class="hole" cx="24" cy="40" r="4.2"/>
+      <circle class="hole" cx="116" cy="40" r="4.2"/>
+      <circle class="mark" cx="208" cy="40" r="3.8"/>
+      <circle class="dot" cx="300" cy="40" r="4.4"/>
+      <circle class="mark" cx="392" cy="40" r="3.6"/>
+      <circle class="mark" cx="346" cy="40" r="3.6"/>
+      <circle class="mark" cx="330.7" cy="40" r="3.6"/>
+      <circle class="mark" cx="323" cy="40" r="3.6"/>
+      <circle class="mark" cx="318.4" cy="40" r="3.6"/>
+      <circle class="mark" cx="315.3" cy="40" r="3.6"/>
+      <circle class="mark" cx="313.1" cy="40" r="2.4"/>
+      <circle class="mark" cx="311.5" cy="40" r="2.4"/>
+      <circle class="mark" cx="310.2" cy="40" r="2.4"/>
+      <circle class="mark" cx="309.2" cy="40" r="2.4"/>
+      <circle class="mark" cx="308.4" cy="40" r="2.4"/>
+      <circle class="mark" cx="307.7" cy="40" r="2.4"/>
+      <circle class="mark" cx="307.1" cy="40" r="2.4"/>
+      <circle class="mark" cx="306.6" cy="40" r="2.4"/>
+      <circle class="mark" cx="306.1" cy="40" r="2.4"/>
+      <text class="label" x="24" y="66" style="text-anchor:middle">0</text>
+      <text class="label" x="116" y="66" style="text-anchor:middle">1</text>
+      <text class="label" x="208" y="66" style="text-anchor:middle">2</text>
+      <text class="label" x="300" y="66" style="text-anchor:middle">3</text>
+      <text class="label" x="392" y="66" style="text-anchor:middle">4</text>
+    </svg>
+    <figcaption>The set \(E\). Only \(3\) and the points of the interval are both in \(E\) and its limit points.</figcaption>
+  </figure>
+
+  <p>The set of limit points is \(E^{\prime} = [0, 1] \cup \{3\}\). So, \(E^{\prime} \setminus E = \{0, 1\}\), and \[E \setminus E^{\prime} = \{2\} \cup \left\{3 + \tfrac1n : n \in \mathbb N\right\}\]So, the set \(E\) is not closed, and it has isolated points.</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Perfect set</p>
+    <p>A set is called <strong>perfect</strong> if it is closed and has no isolated points. Equivalently, \(E = E^{\prime}\).</p>
+  </div>
+
+  <p>This is probably where the name comes from, if you take the position that isolated points &ldquo;should not be&rdquo; in the set, while limit points &ldquo;should be&rdquo;.</p>
+
+  <h3>Getting rid of isolated points</h3>
+
+  <p>Given a closed set \(E\), we can remove its isolated points by taking \(E^{\prime}\). But the new set may have isolated points too, so we may have to continue: \(E^{\prime\prime}\), \(E^{\prime\prime\prime}\), and so on.</p>
+
+  <div class="problem">
+    <p>Find the sets \(E^{\prime}\), \(E^{\prime\prime}\), \(E^{\prime\prime\prime}\) for \[E = \{3\} \cup \left\{3 + \tfrac1n + \tfrac1m : n, m \in \mathbb N\right\}\]</p>
+  </div>
+
+  <!-- ADDED: the answer. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First</span><span class="work">If \(n\) is fixed and \(m \to \infty\), the points accumulate near \(3 + \frac1n\). If both \(n\) and \(m\) grow, they accumulate near \(3\). So, \[E^{\prime} = \{3\} \cup \left\{3 + \tfrac1n : n \in \mathbb N\right\}\]</span></li>
+        <li><span class="step">Second</span><span class="work">\(E^{\prime\prime} = \{3\}\)</span></li>
+        <li><span class="step">Third</span><span class="work">\(E^{\prime\prime\prime} = \varnothing\)</span></li>
+      </ol>
+
+  <p>The set \(E\) is closed: note that \(3 + \frac1n = 3 + \frac1{2n} + \frac1{2n}\), which is an element of \(E\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="uncountable">
+  <h2><span class="marker">2.4 &middot; Theorem</span>Perfect sets are uncountable</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If a metric space \(X\) is nonempty, compact, and has no isolated points, then it is uncountable.</p>
+  </div>
+
+  <p>As a special case, \([a, b]\) is uncountable for any \(a &lt; b\), hence \(\mathbb R\) is uncountable. The proof below is different from the one in the textbook.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We will prove a stronger statement: there is an injective map \[f \colon \{0, 1\}^\infty \to X\]where \(\{0, 1\}^\infty\) is the set of all infinite binary sequences. This set is uncountable, by the <a href="mat601-2-1-sets-and-countability.html#subsets">diagonal argument</a>. (In set-theoretic terms, this means that \(X\) has cardinality at least \(2^{\aleph_0} = \mathfrak c\). With more work, which we will not do, one can show that \(X\) is equivalent to \(\{0, 1\}^\infty\).)</p>
+
+  <!-- ADDED: why f is injective. -->
+      <ol class="ledger">
+        <li><span class="step">Two subsets</span><span class="work">It suffices to find two disjoint nonempty perfect subsets of \(X\), call them \(X_0\) and \(X_1\). Indeed, each of them has all the properties we assumed for \(X\). So, the process can be repeated, producing \(X_{00}\), \(X_{01}\), \(X_{10}\), \(X_{11}\), and so on.</span></li>
+        <li><span class="step">The map</span><span class="work">By the <a href="mat601-2-3-part-2-compact-sets.html#nested-intersection">Nested Intersection Theorem</a>, for each binary sequence we get a point of \(X\). For example, \(f(010101\dots)\) is some point in \[X_0 \cap X_{01} \cap X_{010} \cap X_{0101} \cap \cdots\]</span></li>
+        <li><span class="step">Injective</span><span class="work">If two sequences are different, consider the first place where they differ. From that place on, the corresponding sets are disjoint, so the two points are different.</span></li>
+      </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 176" role="img" aria-label="A large set X contains disjoint sets X sub 0 and X sub 1. Each of these contains two smaller disjoint sets">
+      <path class="box" d="M40 92C40 73 62 45.7 92 34C122 22.3 177 22 220 22C263 22 319.3 22.3 350 34C380.7 45.7 404 73.3 404 92C404 110.7 380.7 135 350 146C319.3 157 263 157.7 220 158C177 158.3 122 159 92 148C62 137 40 111 40 92Z"/>
+      <path class="curve" d="M72 92C72 80.3 87 62.3 100 56C113 49.7 134 48 150 54C166 60 196 79.3 196 92C196 104.7 166 124.3 150 130C134 135.7 113 132.3 100 126C87 119.7 72 103.7 72 92Z"/>
+      <path class="curve" d="M246 92C246 79.3 274.3 59.7 290 54C305.7 48.3 326 51.7 340 58C354 64.3 374 80.7 374 92C374 103.3 354 119.7 340 126C326 132.3 305.7 135.7 290 130C274.3 124.3 246 104.7 246 92Z"/>
+      <path class="axis" d="M90 90A18 18 0 1 1 126 90A18 18 0 1 1 90 90"/>
+      <path class="axis" d="M140 90A18 18 0 1 1 176 90A18 18 0 1 1 140 90"/>
+      <path class="axis" d="M266 90A18 18 0 1 1 302 90A18 18 0 1 1 266 90"/>
+      <path class="axis" d="M318 90A18 18 0 1 1 354 90A18 18 0 1 1 318 90"/>
+      <text class="label" x="220" y="52" style="text-anchor:middle">X</text>
+      <text class="label" x="130" y="70" style="text-anchor:middle">X</text>
+      <text class="label sub" x="135" y="74">0</text>
+      <text class="label" x="310" y="70" style="text-anchor:middle">X</text>
+      <text class="label sub" x="315" y="74">1</text>
+      <text class="label-key" x="104" y="94" style="text-anchor:middle">X</text>
+      <text class="label-key sub" x="109" y="98">00</text>
+      <text class="label-key" x="154" y="94" style="text-anchor:middle">X</text>
+      <text class="label-key sub" x="159" y="98">01</text>
+      <text class="label-key" x="280" y="94" style="text-anchor:middle">X</text>
+      <text class="label-key sub" x="285" y="98">10</text>
+      <text class="label-key" x="332" y="94" style="text-anchor:middle">X</text>
+      <text class="label-key sub" x="337" y="98">11</text>
+    </svg>
+    <figcaption>Each set contains two disjoint sets of the next generation.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <h3>Construction of the subsets</h3>
+
+  <p>Take two distinct points \(a_0, a_1 \in X\), let \(r = d(a_0, a_1)/3\), and let \(X_j\) be the closure of \(N_r(a_j)\), for \(j = 0, 1\).</p>
+
+  <div class="problem">
+    <p>Let&rsquo;s make sure this works. Check the following:</p>
+    <ol>
+    <li>\(X\) has at least two distinct points.</li>
+    <li>\(N_r(a)\) has no isolated points.</li>
+    <li>Taking the closure of a set does not add any isolated points.</li>
+    <li>\(X_0 \cap X_1 = \varnothing\)</li>
+  </ol>
+  </div>
+
+  <!-- ADDED: the explanations in parts 1-3. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <ol>
+    <li>\(X\) is nonempty. If it had only one point, this point would be isolated.</li>
+    <li>Suppose \(x \in N_r(a)\) is isolated in \(N_r(a)\). Since \(N_r(a)\) is open, a small neighborhood of \(x\) is contained in \(N_r(a)\), and has no points other than \(x\). Then \(x\) is isolated in \(X\), a contradiction.</li>
+    <li>Every point that we add is a limit point of the set, so it is not isolated. And the points that were not isolated remain such.</li>
+    <li>If \(z\) is in both sets, then \(d(z, a_0) \le r\) and \(d(z, a_1) \le r\). So their sum is at most \(2r\), which is less than \(d(a_0, a_1)\). This contradicts the triangle inequality.</li>
+  </ol>
+
+  <p>Also, the sets \(X_0\) and \(X_1\) are compact, being closed subsets of a compact space.</p>
+
+    </div>
+  </details>
+
+  <p>The last part of this proof uses the following fact.</p>
+
+  <div class="problem">
+    <p><strong>Exercise.</strong> Prove that the closure of \(N_r(a)\) is a subset of \(\{x : d(x, a) \le r\}\).</p>
+  </div>
+
+  <p>Either of these two sets could be called a &ldquo;closed neighborhood&rdquo;, and in many cases they coincide. But sometimes one works better than the other.</p>
+
+  <div class="problem">
+    <p>Why would it not work to let \(X_j = \{x \in X : d(x, a_j) \le r\}\) in the above construction?</p>
+  </div>
+
+  <!-- ADDED: the class notes have only a picture here. This example is on a line instead of a curve. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>This set may have isolated points, so the process would stop. For example, let \(X = [0, 1] \cup [2, 4]\), and take \(a_0 = 1\), \(a_1 = 4\), so \(r = 1\). Then \[\{x \in X : d(x, a_0) \le r\} = [0, 1] \cup \{2\}\]and the point \(2\) is isolated in this set. But the closure of \(N_r(a_0)\) is \([0, 1]\), because \(2\) is not in \(N_r(a_0)\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 88" role="img" aria-label="A space that consists of two intervals, from 0 to 1 and from 2 to 4. The points at distance at most 1 from the point 1 are the first interval and the point 2">
+      <path class="helper" d="M30 52L398 52"/>
+      <path class="curve" d="M30 52L122 52"/>
+      <path class="curve" d="M214 52L398 52"/>
+      <circle class="mark" cx="122" cy="52" r="4"/>
+      <circle class="mark" cx="398" cy="52" r="4"/>
+      <circle class="dot" cx="214" cy="52" r="5"/>
+      <path class="axis" d="M31 20H24V34M24 20H220V34"/>
+      <text class="label-soft" x="122" y="14" style="text-anchor:middle">distance at most r</text>
+      <text class="label" x="30" y="78" style="text-anchor:middle">0</text>
+      <text class="label" x="122" y="78" style="text-anchor:middle">1</text>
+      <text class="label-key" x="214" y="78" style="text-anchor:middle">2</text>
+      <text class="label" x="398" y="78" style="text-anchor:middle">4</text>
+    </svg>
+    <figcaption>The space \(X\), and the points whose distance to \(1\) is at most \(r = 1\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <!-- ADDED: this application, which was mentioned in Section 2.3. -->
+  <div class="problem">
+    <p>Use the theorem to show that the <a href="mat601-2-3-part-1-compact-sets.html#cantor-set">Cantor set</a> is uncountable.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The Cantor set \(K\) is closed and bounded, so it is compact. To show that \(x \in K\) is not isolated, take any \(r &gt; 0\), and choose \(n\) such that \(3^{-n} &lt; r\). One of the intervals of \(K_n\) contains \(x\), and its length is \(3^{-n}\). Both endpoints of this interval are in \(K \cap N_r(x)\), and at least one of them is different from \(x\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="separated">
+  <h2><span class="marker">2.5 &middot; Definition</span>Separated sets</h2>
+
+  <div class="card">
+    <p class="card-label">Separated sets</p>
+    <p>Two sets \(A\), \(B\) are <strong>separated</strong> if neither intersects the closure of the other: \[A \cap \overline B = \overline A \cap B = \varnothing\]</p>
+  </div>
+
+  <p>This requires more than just being disjoint. However, the sets are not required to be at some distance from each other. Indeed, \(\overline A \cap \overline B\) could be nonempty.</p>
+
+  <div class="problem">
+    <p>Are the following subsets of \(\mathbb R\) separated?</p>
+    <ol>
+    <li>\([1, 2)\) and \([2, 3)\)</li>
+    <li>\([1, 2)\) and \((2, 3]\)</li>
+    <li>\(\mathbb Q\) and \(\mathbb R \setminus \mathbb Q\)</li>
+    <li>\([1, 2]\) and \([3, 4]\)</li>
+  </ol>
+  </div>
+
+  <!-- ADDED: the reasons. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <ol>
+    <li>No. The point \(2\) is in the second set, and in the closure of the first.</li>
+    <li>Yes. The closures have a common point \(2\), but neither set contains it.</li>
+    <li>No. The closure of \(\mathbb Q\) is \(\mathbb R\).</li>
+    <li>Yes. Both sets are closed and disjoint.</li>
+  </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 108" role="img" aria-label="Two pairs of intervals. In the first pair, the number 2 is not in the first interval but is in the second. In the second pair, it is in neither of them">
+      <path class="band" d="M20 26L110 26"/>
+      <path class="curve" d="M110 52L200 52"/>
+      <circle class="dot" cx="20" cy="26" r="4.6"/>
+      <circle class="hole" cx="110" cy="26" r="4.6"/>
+      <circle class="mark" cx="110" cy="52" r="4.6"/>
+      <circle class="hole" cx="200" cy="52" r="4.6"/>
+      <text class="label" x="20" y="78" style="text-anchor:middle">1</text>
+      <text class="label" x="110" y="78" style="text-anchor:middle">2</text>
+      <text class="label" x="200" y="78" style="text-anchor:middle">3</text>
+      <text class="label-soft" x="110" y="100" style="text-anchor:middle">not separated</text>
+      <path class="band" d="M240 26L330 26"/>
+      <path class="curve" d="M330 52L420 52"/>
+      <circle class="dot" cx="240" cy="26" r="4.6"/>
+      <circle class="hole" cx="330" cy="26" r="4.6"/>
+      <circle class="hole" cx="330" cy="52" r="4.6"/>
+      <circle class="mark" cx="420" cy="52" r="4.6"/>
+      <text class="label" x="240" y="78" style="text-anchor:middle">1</text>
+      <text class="label" x="330" y="78" style="text-anchor:middle">2</text>
+      <text class="label" x="420" y="78" style="text-anchor:middle">3</text>
+      <text class="label-soft" x="330" y="100" style="text-anchor:middle">separated</text>
+    </svg>
+    <figcaption>The pairs in parts 1 and 2. The intervals are drawn at different heights to show their endpoints.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Useful observation</p>
+    <p>If \(A \subset C\) and \(B \subset D\), where \(C\) and \(D\) are separated, then \(A\) and \(B\) are separated.</p>
+  </div>
+</section>
+
+<section id="connected">
+  <h2><span class="marker">2.5 &middot; Definition</span>Connected sets</h2>
+
+  <div class="card">
+    <p class="card-label">Connected set</p>
+    <p>A set is <strong>connected</strong> if it <em>cannot</em> be written as the union of two nonempty separated sets.</p>
+  </div>
+
+  <p>Note that the empty set is connected. (Not everyone agrees with this.)</p>
+
+  <p>The proofs using this definition are usually contrapositive or by contradiction.</p>
+
+  <div class="problem">
+    <p>Prove that \(\mathbb Q\) is not connected.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Since \(\sqrt2\) is irrational, \(\mathbb Q\) is the union of \(\{x \in \mathbb Q : x &lt; \sqrt2\}\) and \(\{x \in \mathbb Q : x &gt; \sqrt2\}\). Both sets are nonempty. They are separated by the above observation, since \((-\infty, \sqrt2)\) and \((\sqrt2, \infty)\) are separated.</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>A set \(E\) is connected if and only if \(E\) cannot be written as a disjoint union of two nonempty subsets that are <strong>open in \(E\)</strong>.</p>
+  </div>
+
+  <p>This is easier to state, but involves <a href="mat601-2-3-part-1-compact-sets.html#relative">openness relative to \(E\)</a>, which may be not so easy to grasp.</p>
+
+  <!-- ADDED: the second part of the proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The proof amounts to observing that &ldquo;two separated sets whose union is \(E\)&rdquo; is the same thing as &ldquo;two disjoint open sets whose union is \(E\)&rdquo;, provided that openness is understood relative to \(E\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Separated</span><span class="work">Suppose \(E = A \cup B\), where \(A\) and \(B\) are separated. Then \[A = E \setminus \overline B = E \cap \left(\overline B\right)^c\]which is open in \(E\). The same applies to \(B\).</span></li>
+        <li><span class="step">Open</span><span class="work">Suppose \(E = A \cup B\), where \(A\) and \(B\) are disjoint and open in \(E\). Then \(A = E \cap G\) for some open set \(G\). Since \(B\) is disjoint from \(G\), it is contained in the closed set \(G^c\). Hence \(\overline B \subset G^c\), and so \(A \cap \overline B = \varnothing\). The same applies to \(\overline A \cap B\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="intervals">
+  <h2><span class="marker">2.5 &middot; Theorem</span>Connected sets on the real line</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>The connected subsets of \(\mathbb R\) are precisely intervals.</p>
+  </div>
+
+  <p>Here, intervals can have any kind of endpoints. A way to describe all kinds of intervals at once is to say: \(E \subset \mathbb R\) is an interval if for every three numbers \(x &lt; y &lt; z\), if \(x, z \in E\) then \(y \in E\).</p>
+
+  <div class="card">
+    <p class="card-label">Lemma</p>
+    <p>If \(A \subset \mathbb R\) and \(\sup A \in \mathbb R\), then \(\sup A \in \overline A\).</p>
+  </div>
+
+  <!-- ADDED: the proof of the lemma. -->
+  <details class="sol" open>
+    <summary>Show proof of the lemma</summary>
+    <div class="sol-body">
+  <p>Let \(s = \sup A\), and take any \(r &gt; 0\). Since \(s - r\) is not an upper bound for \(A\), there is \(a \in A\) such that \(s - r &lt; a \le s\). So, \(N_r(s) \cap A \ne \varnothing\). Since this is true for every \(r &gt; 0\), the point \(s\) is in the closure of \(A\).</p>
+
+    </div>
+  </details>
+
+  <!-- ADDED: the details in the first part. -->
+  <details class="sol" open>
+    <summary>Show proof of the theorem</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Connected</span><span class="work">Suppose \(E\) is not an interval. Then there are \(x &lt; y &lt; z\) such that \(x, z \in E\) but \(y \notin E\). So, \[E = (E \cap (-\infty, y)) \cup (E \cap (y, \infty))\]Both sets are nonempty. They are separated because \((-\infty, y)\) and \((y, \infty)\) are. Thus, \(E\) is not connected.</span></li>
+        <li><span class="step">Interval</span><span class="work">Conversely, suppose that an interval \(E\) is not connected, so \(E = A \cup B\), where \(A\), \(B\) are nonempty and separated. Take \(x \in A\) and \(y \in B\). By symmetry, we may assume \(x &lt; y\).</span></li>
+        <li><span class="step">Supremum</span><span class="work">Let \(z = \sup(A \cap [x, y])\). By the lemma, \(z \in \overline A\), which implies \(z \notin B\).</span></li>
+        <li><span class="step">Where is z?</span><span class="work">Since \(E\) is an interval, \(z \in E\). Therefore, \(z \in A\), which implies \(z \notin \overline B\). Let \(r &gt; 0\) be such that \(N_r(z) \cap B = \varnothing\).</span></li>
+        <li><span class="step">Contradiction</span><span class="work">For small \(\epsilon &gt; 0\) (\(\epsilon &lt; r\) and \(\epsilon &lt; y - z\)), the point \(z + \epsilon\) is between \(x\) and \(y\), and is not in \(B\). So it must be in \(A \cap [x, y]\), but this contradicts the definition of supremum.</span></li>
+      </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 122" role="img" aria-label="A number line with the points x, z, and y, in this order. A circle around z contains the point z plus epsilon, and has no points of B">
+      <path class="axis" d="M20 62L424 62"/>
+      <path class="band" d="M60 62L236 62"/>
+      <path class="curve-2" d="M184 62A52 52 0 1 1 288 62A52 52 0 1 1 184 62"/>
+      <circle class="dot" cx="60" cy="62" r="4.6"/>
+      <circle class="mark" cx="372" cy="62" r="4.6"/>
+      <circle class="dot" cx="236" cy="62" r="4.6"/>
+      <circle class="mark" cx="262" cy="62" r="3.8"/>
+      <text class="label" x="60" y="90" style="text-anchor:middle">x</text>
+      <text class="label-soft" x="60" y="40" style="text-anchor:middle">in A</text>
+      <text class="label" x="372" y="90" style="text-anchor:middle">y</text>
+      <text class="label-soft" x="372" y="40" style="text-anchor:middle">in B</text>
+      <text class="label" x="232" y="84" style="text-anchor:middle">z</text>
+      <text class="label" x="264" y="46" style="text-anchor:middle">z + ε</text>
+    </svg>
+    <figcaption>The point \(z + \epsilon\) cannot be in \(B\), and cannot be in \(A\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">2.4, 2.5 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <h3>Arithmetic of the Cantor set</h3>
+
+  <p>The Cantor set \(K\) is a perfect set which is small in some ways: for example, the total length of the intervals of \(K_n\) is \((2/3)^n\), which tends to \(0\). Nevertheless, we can get all numbers in an interval by using elements of \(K\).</p>
+
+  <ul>
+    <li>Every number in \([0, 2]\) can be written as \(x + y\), where \(x, y \in K\). This was known long ago.</li>
+    <li>Every number in \([0, 1]\) can be written as \(x^2y\), where \(x, y \in K\). See J. Athreya, B. Reznick, J. Tyson, <a href="https://arxiv.org/abs/1711.08791">Cantor set arithmetic</a> (American Mathematical Monthly, 2019).</li>
+    <li>Every number in \([0, 4]\) can be written as the sum of four squares of elements of \(K\). See Z. Wang, K. Jiang, W. Li, B. Zhao, <a href="https://arxiv.org/abs/2001.04635">On the sum of squares of the middle-third Cantor set</a> (Journal of Number Theory, 2021).</li>
+  </ul>
+
+  <h3>The Mandelbrot set</h3>
+
+  <p>The Mandelbrot set \(M\) consists of all complex numbers \(c\) for which the sequence \[0, \ c, \ c^2 + c, \ (c^2 + c)^2 + c, \ \dots\]is bounded. (Each term is the square of the previous one plus \(c\).) In the 1980s, A. Douady and J. Hubbard proved that \(M\) is connected. They asked whether it is <strong>locally connected</strong>: is it true that near each of its points, \(M\) has arbitrarily small connected neighborhoods?</p>
+
+  <p>In December 2026, M. Jaswal announced a proof that the answer is yes. The papers are still being reviewed. But K. Kurik, using a part of these papers, wrote a formal proof, which was verified by a computer. See <a href="https://mathworld.wolfram.com/Douady-HubbardConjecture.html">this page</a> for more details.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Sections 2.4, 2.5</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 5.3 &mdash; Continuity of derivatives</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Continuity of derivatives</h1>
+  <p class="standfirst">Section 5.3. A derivative may be discontinuous, but it still has the Intermediate Value Property.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#order-of-limits">Order of limits</a>
+  <a href="#limit-of-derivative">Limit of derivative</a>
+  <a href="#intermediate-values">Intermediate values</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="order-of-limits">
+  <h2><span class="marker">5.3 &middot; Examples</span>The order of limits matters</h2>
+
+  <p>In Sections 5.3 and 5.4 we study how limits and derivatives interact. The derivative is itself a limit, \[f^\prime(x) = \lim_{t\to x}\frac{f(t) - f(x)}{t - x}\]which makes expressions like \(\lim_{x\to p}f^\prime(x)\) potentially tricky. Indeed, the order of limits matters.</p>
+
+  <div class="problem">
+    <p>Compare \[\lim_{x\to0}\left(\lim_{y\to0}\frac x{x + y}\right)\]and \[\lim_{y\to0}\left(\lim_{x\to0}\frac x{x + y}\right)\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>In the first case, the inner limit is \(\frac xx = 1\) for every \(x \ne 0\), so the answer is \(1\). In the second case, the inner limit is \(\frac0y = 0\) for every \(y \ne 0\), so the answer is \(0\).</p>
+
+    </div>
+  </details>
+
+  <p>In our case, suppose that \(f\) is differentiable and compare \[\lim_{x\to p}\lim_{h\to0}\frac{f(x + h) - f(x)}h\]\[\lim_{h\to0}\lim_{x\to p}\frac{f(x + h) - f(x)}h\]</p>
+
+  <!-- ADDED: why the second limit is f'(p), and why the limit with t does not make sense. -->
+  <div class="problem">
+    <p>What do these limits represent?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The first one is \(\lim_{x\to p}f^\prime(x)\). In the second one, the inner limit is \(\frac{f(p + h) - f(p)}h\), because \(f\) is continuous. Hence, the second limit is \(f^\prime(p)\). So, the two limits are equal if and only if \[\lim_{x\to p}f^\prime(x) = f^\prime(p)\]which means that \(f^\prime\) is continuous at \(p\). We will see that this is not always the case.</p>
+
+  <p>If we use \(t = x + h\) instead of \(h\), then interchanging the limits leads to \[\lim_{t\to x}\lim_{x\to p}\frac{f(t) - f(x)}{t - x}\]which is meaningless: after the inner limit is taken, there is no \(x\) for \(t\) to approach.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Consider \(f(x) = x^2\sin\dfrac1x\), with \(f(0) = 0\). Show that the existence of derivative \(f^\prime(0)\) does not imply that \(\displaystyle\lim_{x\to0}f^\prime(x)\) exists, even for a function that is differentiable everywhere.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>We have \(f^\prime(0) = 0\), since \(\left|\frac{f(x) - f(0)}{x - 0}\right| \le |x|\). This is a <a href="mat601-5-1-derivative.html#harder-examples">special case</a> of an example we saw before. For \(x \ne 0\), \[f^\prime(x) = 2x\sin\frac1x + x^2\cos\frac1x \cdot \left(-\frac1{x^2}\right)\]\[= 2x\sin\frac1x - \cos\frac1x\]As \(x \to 0\), the first term tends to \(0\), but the second has no limit.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 196" role="img" aria-label="The graph of the derivative of f. Near zero it oscillates between minus 1 and 1 infinitely many times. The value at zero is zero">
+      <path class="axis" d="M20 96L424 96M416.8 92.5L424 96L416.8 99.5"/>
+      <path class="axis" d="M220 190L220 6M216.5 13.2L220 6L223.5 13.2"/>
+      <path class="helper" d="M28 40L412 40"/>
+      <path class="helper" d="M28 152L412 152"/>
+      <path class="curve" d="M415.3 21.8L406.1 22.1L397.7 22.9L390 24L382.9 25.5L376.4 27.4L370.4 29.7L364.9 32.4L359.7 35.5L354.9 39L350.4 42.9L346.2 47.2L342.3 51.8L338.6 56.7L335.1 62L331.8 67.4L328.7 73.1L325.8 78.9L323 84.9L320.4 90.9L317.9 96.9L315.5 102.9L313.2 108.8L311.1 114.6L309 120.1L307 125.4L305.1 130.4L303.3 135.1L301.6 139.3L299.9 143.2L298.3 146.5L296.8 149.3L295.3 151.6L293.9 153.3L292.5 154.5L291.2 155L289.9 155L288.7 154.3L287.5 153L286.4 151.2L285.3 148.8L284.2 145.8L283.2 142.3L282.2 138.4L281.2 134L280.3 129.2L279.4 124.1L278.5 118.7L277.6 113L276.8 107.2L276 101.2L275.2 95.2L274.4 89.2L273.7 83.3L273 77.6L272.2 72L271.6 66.7L270.9 61.7L270.2 57.1L269.6 53L269 49.3L268.4 46.1L267.8 43.4L267.2 41.3L266.7 39.8L266.1 38.9L265.6 38.7L265 39.1L264.5 40.1L264 41.7L263.5 43.9L263.1 46.7L262.6 50L262.1 53.8L261.7 58.1L261.3 62.8L260.8 67.8L260.4 73.2L260 78.8L259.6 84.6L259.2 90.6L258.8 96.5L258.4 102.5L258.1 108.4L257.7 114.2L257.3 119.8L257 125.1L256.6 130L256.3 134.6L256 138.8L255.6 142.5L255.3 145.7L255 148.3L254.7 150.3L254.4 151.7L254.1 152.5L253.8 152.7L253.5 152.2L253.2 151.2L252.9 149.5L252.7 147.2L252.4 144.3L252.1 140.9L251.9 137L251.6 132.6L251.4 127.8L251.1 122.7L250.9 117.3L250.6 111.6L250.4 105.8L250.2 99.8L249.9 93.8L249.7 87.8L249.5 82L249.3 76.3L249 70.8L248.8 65.5L248.6 60.7L248.4 56.2L248.2 52.2L248 48.7L247.8 45.7L247.6 43.2L247.4 41.4L247.2 40.2L247 39.6L246.9 39.6L246.7 40.3L246.5 41.6L246.3 43.6L246.1 46.1L246 49.1L245.8 52.7L245.6 56.8L245.5 61.4L245.3 66.3L245.1 71.5L245 77.1L244.8 82.8L244.7 88.7L244.5 94.7L244.4 100.7L244.2 106.6L244.1 112.4L243.9 118.1L243.8 123.4L243.6 128.5L243.5 133.2L243.3 137.5L243.2 141.3L243.1 144.6L242.9 147.3L242.8 149.5L242.7 151.1L242.5 152L242.4 152.3L242.3 152L242.2 151L242 149.4L241.9 147.2L241.8 144.5L241.7 141.1L241.5 137.3L241.4 133L241.3 128.3L241.2 123.2L241.1 117.8L241 112.1L240.9 106.3L240.7 100.4L240.6 94.4L240.5 88.4L240.4 82.5L240.3 76.8L240.2 71.3L240.1 66L240 61.1L239.9 56.6L239.8 52.6L239.7 49L239.6 46L239.5 43.6L239.4 41.7L239.3 40.4L239.2 39.8L239.1 39.9L239 40.5L238.9 41.8L238.9 43.7L238.8 46.2L238.7 49.3L238.6 52.9L238.5 57L238.4 61.5L238.3 66.4L238.2 71.7L238.2 77.2L238.1 83L238 88.9L237.9 94.8L237.8 100.8L237.7 106.8L237.7 112.6L237.6 118.2L237.5 123.6L237.4 128.6L237.4 133.3L237.3 137.6L237.2 141.4L237.1 144.6L237 147.4L237 149.5L236.9 151L236.8 151.9L236.8 152.2L236.7 151.8L236.6 150.8L236.5 149.2L236.5 146.9L236.4 144.1L236.3 140.7L236.3 136.9L236.2 132.5L236.1 127.8L236.1 122.6L236 117.2L235.9 111.6L235.9 105.7L235.8 99.8L235.7 93.8L235.7 87.8L235.6 81.9L235.6 76.2L235.5 70.7L235.4 65.5L235.4 60.7L235.3 56.2L235.3 52.2L235.2 48.7L235.1 45.8L235.1 43.4L235 41.6L235 40.4L234.9 39.9L234.9 40L234.8 40.7L234.7 42.1L234.7 44.1L234.6 46.7L234.6 49.8L234.5 53.5L234.5 57.6L234.4 62.2L234.4 67.2L234.3 72.5L234.3 78.1L234.2 83.8L234.2 89.7L234.1 95.7L234.1 101.7L234 107.6L234 113.4L233.9 119L233.9 124.3L233.8 129.3L233.8 134L233.7 138.1L233.7 141.9L233.6 145L233.6 147.7L233.5 149.7L233.5 151.1L233.4 151.9L233.4 152.1L233.3 151.6L233.3 150.5L233.2 148.8L233.2 146.4L233.2 143.5L233.1 140.1L233.1 136.1L233 131.7L233 126.9L232.9 121.7L232.9 116.2L232.9 110.5L232.8 104.7L232.8 98.7L232.7 92.7L232.7 86.7L232.7 80.9L232.6 75.2L232.6 69.8L232.5 64.6L232.5 59.9L232.5 55.5L232.4 51.6L232.4 48.2L232.3 45.3L232.3 43L232.3 41.4L232.2 40.3L232.2 39.9L232.1 40.1L232.1 41L232.1 42.5L232 44.6L232 47.3L232 50.5L231.9 54.3L231.9 58.5L231.8 63.2L231.8 68.3L231.8 73.6L231.7 79.2L231.7 85L231.7 91L231.6 97L231.6 102.9L231.6 108.8L231.5 114.6L231.5 120.1L231.5 125.4L231.4 130.3L231.4 134.9L231.4 138.9L231.3 142.6L231.3 145.6L231.3 148.1L231.2 150L231.2 151.3L231.2 152L231.1 152L231.1 151.4L231.1 150.1L231 148.3L231 145.8L231 142.8L231 139.2L230.9 135.1L230.9 130.6L230.9 125.7L230.8 120.5L230.8 115L230.8 109.2L230.7 103.3L230.7 97.3L230.7 91.4L230.7 85.4L230.6 79.6L230.6 74L230.6 68.6L230.5 63.5L230.5 58.8L230.5 54.6L230.5 50.8L230.4 47.5L230.4 44.8L230.4 42.6L230.3 41.1L230.3 40.2L230.3 39.9L230.3 40.3L230.2 41.3L230.2 43L230.2 45.2L230.2 48L230.1 51.4L230.1 55.3L230.1 59.6L230.1 64.4L230 69.5L230 74.9L230 80.6L230 86.4L229.9 92.4L229.9 98.4L229.9 104.3L229.9 110.2L229.8 115.9L229.8 121.4L229.8 126.6L229.8 131.4L229.7 135.9L229.7 139.8L229.7 143.3L229.7 146.3L229.6 148.6L229.6 150.4L229.6 151.5L229.6 152L229.5 151.9L229.5 151.1L229.5 149.7L229.5 147.7L229.5 145.1L229.4 141.9L229.4 138.2L229.4 134L229.4 129.4L229.3 124.4L229.3 119.1L229.3 113.5L229.3 107.8L229.3 101.8L229.2 95.9L229.2 89.9L229.2 84L229.2 78.2L229.1 72.6L229.1 67.3L229.1 62.3L229.1 57.7L229.1 53.6L229 49.9L229 46.8L229 44.2L229 42.2L229 40.8L228.9 40.1L228.9 40L228.9 40.5L228.9 41.7L228.9 43.5L228.8 45.9L228.8 48.8L228.8 52.4L228.8 56.4L228.8 60.8L228.7 65.7L228.7 70.9L228.7 76.4L228.7 82.1L228.7 88L228.6 93.9L228.6 99.9L228.6 105.9L228.6 111.7L228.6 117.4L228.5 122.8L228.5 127.9L228.5 132.6L228.5 136.9L228.5 140.8L228.5 144.1L228.4 146.9L228.4 149.1L228.4 150.7L228.4 151.7L228.4 152L228.3 151.7L228.3 150.8L228.3 149.2L228.3 147.1L228.3 144.3L228.3 141L228.2 137.2L228.2 132.9L228.2 128.1L228.2 123.1L228.2 117.7L228.2 112L228.1 106.2L228.1 100.3L228.1 94.3L228.1 88.3L228.1 82.4L228.1 76.7L228 71.2L228 66L228 61.1L228 56.6L228 52.6L228 49L227.9 46L227.9 43.6L227.9 41.8L227.9 40.6L227.9 40L227.9 40.1L227.8 40.8L227.8 42.1L227.8 44.1L227.8 46.6L227.8 49.7L227.8 53.4L227.8 57.5L227.7 62.1L227.7 67.1L227.7 72.3L227.7 77.9L227.7 83.7L227.7 89.6L227.6 95.6L227.6 101.5L227.6 107.5L227.6 113.3L227.6 118.9L227.6 124.2L227.6 129.2L227.5 133.8L227.5 138L227.5 141.7L227.5 144.9L227.5 147.6L227.5 149.6L227.5 151.1L227.4 151.9L227.4 152L227.4 151.5L227.4 150.4L227.4 148.7L227.4 146.4L227.4 143.4L227.3 140L227.3 136L227.3 131.6L227.3 126.8L227.3 121.6L227.3 116.1L227.3 110.4L227.2 104.6L227.2 98.6L227.2 92.6L227.2 86.7L227.2 80.8L227.2 75.1L227.2 69.7L227.2 64.6L227.1 59.8L227.1 55.4L227.1 51.5L227.1 48.2L227.1 45.3L227.1 43.1L227.1 41.4L227.1 40.4L227 40L227 40.2L227 41.1L227 42.6L227 44.7L227 47.5L227 50.7L227 54.5L226.9 58.8L226.9 63.4L226.9 68.5L226.9 73.9L226.9 79.5L226.9 85.3L226.9 91.2L226.9 97.2L226.8 103.2L226.8 109.1L226.8 114.9L226.8 120.4L226.8 125.6L226.8 130.5L226.8 135.1"/>
+      <path class="curve" d="M24.7 21.8L33.9 22.1L42.3 22.9L50 24L57.1 25.5L63.6 27.4L69.6 29.7L75.1 32.4L80.3 35.5L85.1 39L89.6 42.9L93.8 47.2L97.7 51.8L101.4 56.7L104.9 62L108.2 67.4L111.3 73.1L114.2 78.9L117 84.9L119.6 90.9L122.1 96.9L124.5 102.9L126.8 108.8L128.9 114.6L131 120.1L133 125.4L134.9 130.4L136.7 135.1L138.4 139.3L140.1 143.2L141.7 146.5L143.2 149.3L144.7 151.6L146.1 153.3L147.5 154.5L148.8 155L150.1 155L151.3 154.3L152.5 153L153.6 151.2L154.7 148.8L155.8 145.8L156.8 142.3L157.8 138.4L158.8 134L159.7 129.2L160.6 124.1L161.5 118.7L162.4 113L163.2 107.2L164 101.2L164.8 95.2L165.6 89.2L166.3 83.3L167 77.6L167.8 72L168.4 66.7L169.1 61.7L169.8 57.1L170.4 53L171 49.3L171.6 46.1L172.2 43.4L172.8 41.3L173.3 39.8L173.9 38.9L174.4 38.7L175 39.1L175.5 40.1L176 41.7L176.5 43.9L176.9 46.7L177.4 50L177.9 53.8L178.3 58.1L178.7 62.8L179.2 67.8L179.6 73.2L180 78.8L180.4 84.6L180.8 90.6L181.2 96.5L181.6 102.5L181.9 108.4L182.3 114.2L182.7 119.8L183 125.1L183.4 130L183.7 134.6L184 138.8L184.4 142.5L184.7 145.7L185 148.3L185.3 150.3L185.6 151.7L185.9 152.5L186.2 152.7L186.5 152.2L186.8 151.2L187.1 149.5L187.3 147.2L187.6 144.3L187.9 140.9L188.1 137L188.4 132.6L188.6 127.8L188.9 122.7L189.1 117.3L189.4 111.6L189.6 105.8L189.8 99.8L190.1 93.8L190.3 87.8L190.5 82L190.7 76.3L191 70.8L191.2 65.5L191.4 60.7L191.6 56.2L191.8 52.2L192 48.7L192.2 45.7L192.4 43.2L192.6 41.4L192.8 40.2L193 39.6L193.1 39.6L193.3 40.3L193.5 41.6L193.7 43.6L193.9 46.1L194 49.1L194.2 52.7L194.4 56.8L194.5 61.4L194.7 66.3L194.9 71.5L195 77.1L195.2 82.8L195.3 88.7L195.5 94.7L195.6 100.7L195.8 106.6L195.9 112.4L196.1 118.1L196.2 123.4L196.4 128.5L196.5 133.2L196.7 137.5L196.8 141.3L196.9 144.6L197.1 147.3L197.2 149.5L197.3 151.1L197.5 152L197.6 152.3L197.7 152L197.8 151L198 149.4L198.1 147.2L198.2 144.5L198.3 141.1L198.5 137.3L198.6 133L198.7 128.3L198.8 123.2L198.9 117.8L199 112.1L199.1 106.3L199.3 100.4L199.4 94.4L199.5 88.4L199.6 82.5L199.7 76.8L199.8 71.3L199.9 66L200 61.1L200.1 56.6L200.2 52.6L200.3 49L200.4 46L200.5 43.6L200.6 41.7L200.7 40.4L200.8 39.8L200.9 39.9L201 40.5L201.1 41.8L201.1 43.7L201.2 46.2L201.3 49.3L201.4 52.9L201.5 57L201.6 61.5L201.7 66.4L201.8 71.7L201.8 77.2L201.9 83L202 88.9L202.1 94.8L202.2 100.8L202.3 106.8L202.3 112.6L202.4 118.2L202.5 123.6L202.6 128.6L202.6 133.3L202.7 137.6L202.8 141.4L202.9 144.6L203 147.4L203 149.5L203.1 151L203.2 151.9L203.2 152.2L203.3 151.8L203.4 150.8L203.5 149.2L203.5 146.9L203.6 144.1L203.7 140.7L203.7 136.9L203.8 132.5L203.9 127.8L203.9 122.6L204 117.2L204.1 111.6L204.1 105.7L204.2 99.8L204.3 93.8L204.3 87.8L204.4 81.9L204.4 76.2L204.5 70.7L204.6 65.5L204.6 60.7L204.7 56.2L204.7 52.2L204.8 48.7L204.9 45.8L204.9 43.4L205 41.6L205 40.4L205.1 39.9L205.1 40L205.2 40.7L205.3 42.1L205.3 44.1L205.4 46.7L205.4 49.8L205.5 53.5L205.5 57.6L205.6 62.2L205.6 67.2L205.7 72.5L205.7 78.1L205.8 83.8L205.8 89.7L205.9 95.7L205.9 101.7L206 107.6L206 113.4L206.1 119L206.1 124.3L206.2 129.3L206.2 134L206.3 138.1L206.3 141.9L206.4 145L206.4 147.7L206.5 149.7L206.5 151.1L206.6 151.9L206.6 152.1L206.7 151.6L206.7 150.5L206.8 148.8L206.8 146.4L206.8 143.5L206.9 140.1L206.9 136.1L207 131.7L207 126.9L207.1 121.7L207.1 116.2L207.1 110.5L207.2 104.7L207.2 98.7L207.3 92.7L207.3 86.7L207.3 80.9L207.4 75.2L207.4 69.8L207.5 64.6L207.5 59.9L207.5 55.5L207.6 51.6L207.6 48.2L207.7 45.3L207.7 43L207.7 41.4L207.8 40.3L207.8 39.9L207.9 40.1L207.9 41L207.9 42.5L208 44.6L208 47.3L208 50.5L208.1 54.3L208.1 58.5L208.2 63.2L208.2 68.3L208.2 73.6L208.3 79.2L208.3 85L208.3 91L208.4 97L208.4 102.9L208.4 108.8L208.5 114.6L208.5 120.1L208.5 125.4L208.6 130.3L208.6 134.9L208.6 138.9L208.7 142.6L208.7 145.6L208.7 148.1L208.8 150L208.8 151.3L208.8 152L208.9 152L208.9 151.4L208.9 150.1L209 148.3L209 145.8L209 142.8L209 139.2L209.1 135.1L209.1 130.6L209.1 125.7L209.2 120.5L209.2 115L209.2 109.2L209.3 103.3L209.3 97.3L209.3 91.4L209.3 85.4L209.4 79.6L209.4 74L209.4 68.6L209.5 63.5L209.5 58.8L209.5 54.6L209.5 50.8L209.6 47.5L209.6 44.8L209.6 42.6L209.7 41.1L209.7 40.2L209.7 39.9L209.7 40.3L209.8 41.3L209.8 43L209.8 45.2L209.8 48L209.9 51.4L209.9 55.3L209.9 59.6L209.9 64.4L210 69.5L210 74.9L210 80.6L210 86.4L210.1 92.4L210.1 98.4L210.1 104.3L210.1 110.2L210.2 115.9L210.2 121.4L210.2 126.6L210.2 131.4L210.3 135.9L210.3 139.8L210.3 143.3L210.3 146.3L210.4 148.6L210.4 150.4L210.4 151.5L210.4 152L210.5 151.9L210.5 151.1L210.5 149.7L210.5 147.7L210.5 145.1L210.6 141.9L210.6 138.2L210.6 134L210.6 129.4L210.7 124.4L210.7 119.1L210.7 113.5L210.7 107.8L210.7 101.8L210.8 95.9L210.8 89.9L210.8 84L210.8 78.2L210.9 72.6L210.9 67.3L210.9 62.3L210.9 57.7L210.9 53.6L211 49.9L211 46.8L211 44.2L211 42.2L211 40.8L211.1 40.1L211.1 40L211.1 40.5L211.1 41.7L211.1 43.5L211.2 45.9L211.2 48.8L211.2 52.4L211.2 56.4L211.2 60.8L211.3 65.7L211.3 70.9L211.3 76.4L211.3 82.1L211.3 88L211.4 93.9L211.4 99.9L211.4 105.9L211.4 111.7L211.4 117.4L211.5 122.8L211.5 127.9L211.5 132.6L211.5 136.9L211.5 140.8L211.5 144.1L211.6 146.9L211.6 149.1L211.6 150.7L211.6 151.7L211.6 152L211.7 151.7L211.7 150.8L211.7 149.2L211.7 147.1L211.7 144.3L211.7 141L211.8 137.2L211.8 132.9L211.8 128.1L211.8 123.1L211.8 117.7L211.8 112L211.9 106.2L211.9 100.3L211.9 94.3L211.9 88.3L211.9 82.4L211.9 76.7L212 71.2L212 66L212 61.1L212 56.6L212 52.6L212 49L212.1 46L212.1 43.6L212.1 41.8L212.1 40.6L212.1 40L212.1 40.1L212.2 40.8L212.2 42.1L212.2 44.1L212.2 46.6L212.2 49.7L212.2 53.4L212.2 57.5L212.3 62.1L212.3 67.1L212.3 72.3L212.3 77.9L212.3 83.7L212.3 89.6L212.4 95.6L212.4 101.5L212.4 107.5L212.4 113.3L212.4 118.9L212.4 124.2L212.4 129.2L212.5 133.8L212.5 138L212.5 141.7L212.5 144.9L212.5 147.6L212.5 149.6L212.5 151.1L212.6 151.9L212.6 152L212.6 151.5L212.6 150.4L212.6 148.7L212.6 146.4L212.6 143.4L212.7 140L212.7 136L212.7 131.6L212.7 126.8L212.7 121.6L212.7 116.1L212.7 110.4L212.8 104.6L212.8 98.6L212.8 92.6L212.8 86.7L212.8 80.8L212.8 75.1L212.8 69.7L212.8 64.6L212.9 59.8L212.9 55.4L212.9 51.5L212.9 48.2L212.9 45.3L212.9 43.1L212.9 41.4L212.9 40.4L213 40L213 40.2L213 41.1L213 42.6L213 44.7L213 47.5L213 50.7L213 54.5L213.1 58.8L213.1 63.4L213.1 68.5L213.1 73.9L213.1 79.5L213.1 85.3L213.1 91.2L213.1 97.2L213.2 103.2L213.2 109.1L213.2 114.9L213.2 120.4L213.2 125.6L213.2 130.5L213.2 135.1"/>
+      <circle class="dot" cx="220" cy="96" r="4.6"/>
+      <text class="label" x="20" y="45" style="text-anchor:middle">1</text>
+      <text class="label" x="18" y="157" style="text-anchor:middle">−1</text>
+    </svg>
+    <figcaption>The graph of \(f^\prime\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <!-- ADDED: the formula for the derivative and the sequence. -->
+  <div class="problem">
+    <p>Even worse: show that \(f(x) = x^2\sin\dfrac1{x^2}\), with \(f(0) = 0\), is differentiable everywhere, but its derivative is unbounded near \(0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>As before, \(f^\prime(0) = 0\). For \(x \ne 0\), \[f^\prime(x) = 2x\sin\frac1{x^2} - \frac2x\cos\frac1{x^2}\]At the points \(x_n = \frac1{\sqrt{2\pi n}}\) this is equal to \(-\frac2{x_n} \to -\infty\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="limit-of-derivative">
+  <h2><span class="marker">5.3 &middot; Theorem</span>The limit of derivative</h2>
+
+  <p>So, the existence of \(f^\prime(p)\) does not imply that \(f^\prime(x)\) has a limit as \(x \to p\). However, the converse is true.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Suppose that \(f\) is continuous on \(N_\delta(p)\) and is differentiable on \(N_\delta^*(p)\). If \(\displaystyle\lim_{x\to p}f^\prime(x) = L\), where \(L\) is a real number, then \(f^\prime(p) = L\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>For every \(x \in N_\delta^*(p)\) the <a href="mat601-5-2-mean-value-theorems.html#mean-value-theorem">Mean Value Theorem</a> says that \[\frac{f(x) - f(p)}{x - p} = f^\prime(c_x)\]for some \(c_x\) between \(x\) and \(p\). As \(x \to p\), we have \(c_x \to p\), so \(f^\prime(c_x) \to L\). Hence \(f^\prime(p) = L\).</p>
+
+    </div>
+  </details>
+
+  <p>This also works at the endpoints of the domain of \(f\), where we only have one-sided limits.</p>
+
+  <div class="problem">
+    <p>Is the assumption that \(f\) is continuous at \(p\) necessary?</p>
+  </div>
+
+  <!-- ADDED: this problem. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes. Let \(f(x) = 0\) for \(x \le 0\) and \(f(x) = 1\) for \(x &gt; 0\). Then \(f^\prime(x) = 0\) for all \(x \ne 0\), so the limit of \(f^\prime\) at \(0\) is \(0\). But \(f\) is not differentiable at \(0\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>To check the differentiability of a continuous piecewise function, it suffices to verify that the derivatives of both pieces have the same limit at a point of transition.</p>
+  </div>
+
+  <div class="problem">
+    <p>Show that this function is differentiable: \[f(x) = \begin{cases}x^2, &amp; x \le 1\\ \frac12(x^4 + 1), &amp; x \ge 1\end{cases}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The function is continuous: both formulas give \(f(1) = 1\). Its derivative is \[f^\prime(x) = \begin{cases}2x, &amp; x &lt; 1\\ 2x^3, &amp; x &gt; 1\end{cases}\]So, \(\lim_{x\to1}f^\prime(x) = 2\). By the theorem, \(f^\prime(1) = 2\).</p>
+
+    </div>
+  </details>
+
+  <!-- ADDED: this remark. -->
+  <p>This condition is sufficient, but it is not necessary. For example, let \(f(x) = x^2\sin\frac1x\) for \(x &gt; 0\), and \(f(x) = 0\) for \(x \le 0\). This function is differentiable at \(0\), although \(f^\prime(0+)\) does not exist.</p>
+</section>
+
+<section id="intermediate-values">
+  <h2><span class="marker">5.3 &middot; Theorem</span>Intermediate Value Property</h2>
+
+  <p>Suppose \(f\) is differentiable on some interval \([a, b]\). Although \(f^\prime\) is not necessarily continuous, the <strong>conclusion</strong> of the <a href="mat601-4-4-continuity-and-connectedness.html#intermediate-values">Intermediate Value Theorem</a> still holds for \(f^\prime\). This fact is known as Darboux&rsquo;s theorem.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Suppose \(f\) is differentiable on \([a, b]\). If \(f^\prime(a) &lt; \lambda &lt; f^\prime(b)\), then there is \(x \in (a, b)\) such that \(f^\prime(x) = \lambda\). This also works for \(f^\prime(a) &gt; \lambda &gt; f^\prime(b)\).</p>
+  </div>
+
+  <!-- ADDED: details about the signs, and the second case. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(f^\prime(a) &lt; \lambda &lt; f^\prime(b)\). Let \(g(x) = f(x) - \lambda x\). We want to find a point where \(g^\prime = 0\). At the endpoints we have \[g^\prime(a) = f^\prime(a) - \lambda &lt; 0\]\[g^\prime(b) = f^\prime(b) - \lambda &gt; 0\]</p>
+
+  <p>Since \(g^\prime(a) &lt; 0\), we have \(g(x) &lt; g(a)\) for \(x &gt; a\) close to \(a\). Since \(g^\prime(b) &gt; 0\), we have \(g(x) &lt; g(b)\) for \(x &lt; b\) close to \(b\). So, neither \(a\) nor \(b\) is a point of minimum of \(g\) on \([a, b]\).</p>
+
+  <p>By the <a href="mat601-4-3-continuity-and-compactness.html#extreme-values">Extreme Value Theorem</a>, the minimum is attained somewhere, hence at a point \(x \in (a, b)\). At this point \(g^\prime(x) = 0\), which means \(f^\prime(x) = \lambda\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 202" role="img" aria-label="The graph of g goes down from a, oscillates, and goes up to b. Its minimum is at an interior point, where the tangent line is horizontal">
+      <path class="axis" d="M24 176L424 176M416.8 172.5L424 176L416.8 179.5"/>
+      <path class="curve" d="M60 32.8L62 33.6L64 34.5L66 35.5L68 36.6L70 37.8L72 39.1L74 40.6L76 42.1L78 43.8L80 45.6L82 47.5L84 49.4L86 51.5L88 53.6L90 55.7L92 57.9L94 60.1L96 62.4L98 64.6L100 66.8L102 69L104 71.2L106 73.2L108 75.2L110 77.1L112 78.9L114 80.6L116 82.2L118 83.6L120 84.9L122 86.1L124 87.1L126 87.9L128 88.7L130 89.2L132 89.7L134 90L136 90.1L138 90.2L140 90.2L142 90L144 89.8L146 89.5L148 89.2L150 88.8L152 88.4L154 88L156 87.6L158 87.2L160 86.9L162 86.6L164 86.4L166 86.3L168 86.2L170 86.3L172 86.4L174 86.7L176 87.1L178 87.5L180 88.1L182 88.8L184 89.7L186 90.6L188 91.6L190 92.7L192 93.9L194 95.1L196 96.4L198 97.7L200 99.1L202 100.5L204 101.9L206 103.2L208 104.5L210 105.8L212 107L214 108.1L216 109.2L218 110.1L220 110.9L222 111.6L224 112.1L226 112.6L228 112.8L230 113L232 113L234 112.8L236 112.5L238 112.1L240 111.5L242 110.8L244 110L246 109L248 108L250 106.9L252 105.8L254 104.6L256 103.3L258 102.1L260 100.8L262 99.6L264 98.3L266 97.1L268 96L270 94.9L272 93.9L274 93L276 92.2L278 91.5L280 90.9L282 90.4L284 90.1L286 89.8L288 89.7L290 89.6L292 89.7L294 89.8L296 90.1L298 90.4L300 90.8L302 91.2L304 91.7L306 92.2L308 92.7L310 93.2L312 93.7L314 94.2L316 94.6L318 94.9L320 95.2L322 95.3L324 95.4L326 95.3L328 95.1L330 94.8L332 94.3L334 93.7L336 93L338 92.1L340 91.1L342 89.9L344 88.6L346 87.1L348 85.5L350 83.9L352 82.1L354 80.2L356 78.2L358 76.2L360 74.1L362 72L364 69.9L366 67.8L368 65.7L370 63.6L372 61.5L374 59.5L376 57.6L378 55.7L380 54"/>
+      <path class="helper" d="M60 176L60 32.8"/>
+      <path class="helper" d="M380 176L380 54"/>
+      <path class="helper" d="M178 113L282 113"/>
+      <circle class="mark" cx="60" cy="32.8" r="4"/>
+      <circle class="mark" cx="380" cy="54" r="4"/>
+      <circle class="dot" cx="230" cy="113" r="4.6"/>
+      <text class="label" x="60" y="195" style="text-anchor:middle">a</text>
+      <text class="label" x="380" y="195" style="text-anchor:middle">b</text>
+      <text class="label" x="120.8" y="73.4">g</text>
+    </svg>
+    <figcaption>The function \(g\) is less than \(g(a)\) immediately after \(a\), and less than \(g(b)\) immediately before \(b\).</figcaption>
+  </figure>
+
+  <p>If \(f^\prime(a) &gt; \lambda &gt; f^\prime(b)\), apply the above to \(-f\) and \(-\lambda\).</p>
+
+    </div>
+  </details>
+
+  <h3>Consequences</h3>
+
+  <ul>
+    <li>The derivative \(f^\prime\) (when it exists on an interval) does not have <a href="mat601-4-5-discontinuities.html#types">discontinuities of the first kind</a>.</li>
+    <li>If \(f^\prime\) is monotone, then it is continuous.</li>
+  </ul>
+
+  <!-- ADDED: the proof and the problem after it. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose that \(f^\prime(p+)\) exists. By the theorem on the limit of derivative (used on one side of \(p\)), the limit of \(\frac{f(x) - f(p)}{x - p}\) as \(x \to p+\) is equal to \(f^\prime(p+)\). But this limit is \(f^\prime(p)\). So \(f^\prime(p+) = f^\prime(p)\). Similarly, if \(f^\prime(p-)\) exists, it is equal to \(f^\prime(p)\). Thus, if both one-sided limits exist, then \(f^\prime\) is continuous at \(p\).</p>
+
+  <p>We could also use Darboux&rsquo;s theorem here: a jump would make \(f^\prime\) skip some intermediate values.</p>
+
+  <p>The second statement follows because monotone functions <a href="mat601-4-6-monotone-functions.html#one-sided-limits">cannot have discontinuities of the second kind</a>.</p>
+
+    </div>
+  </details>
+
+  <p>When \(f^\prime\) is increasing, the graph of \(f\) bends upward; when \(f^\prime\) is decreasing, it bends downward. In both cases, it cannot oscillate like the graph of \(x^2\sin\frac1x\) does.</p>
+
+  <div class="problem">
+    <p>Is there a function \(f : \mathbb R \to \mathbb R\) such that \(f^\prime(x) = \lfloor x\rfloor\) for all \(x \in \mathbb R\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. The function \(\lfloor x\rfloor\) has discontinuities of the first kind. Also, it skips the intermediate values between \(0\) and \(1\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">5.3 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>Let \(f(x) = x^2\sin\frac1x\). If \(x_n \to 0\), what can be the limit of \(f^\prime(x_n)\)? The formula \(f^\prime(x) = 2x\sin\frac1x - \cos\frac1x\) shows that the set of all such limits is \([-1, 1]\). In general, suppose \(f : \mathbb R \to \mathbb R\) is a differentiable function with the Lipschitz property. By Darboux&rsquo;s theorem, for every \(p\) the set of all limits of \(f^\prime(x_n)\), where \(x_n \to p\), is a closed bounded interval.</p>
+
+  <p>What happens for functions of several variables? The gradient \(\nabla f\) is used instead of \(f^\prime\), and intervals are replaced by compact <a href="mat601-2-4-perfect-sets-connected-sets.html#connected">connected sets</a>. In 2024, A. Daniilidis, R. Deville, and S. Tapia-Garc&iacute;a proved that there is a single differentiable function \(f : \mathbb R^n \to \mathbb R\), with the Lipschitz property on bounded sets, for which <strong>every</strong> compact connected set with nonempty interior is the set of limits of \(\nabla f(x_n)\) at some point \(p\). See <a href="https://arxiv.org/abs/2405.09206">All convex bodies are in the subdifferential of some everywhere differentiable locally Lipschitz function</a>.</p>
+
+  <p>Another property of derivatives was found by A. Denjoy and J. Clarkson. Let \(I\) be an open interval. If a derivative \(f^\prime\) takes some value in \(I\), then the set of all \(x\) such that \(f^\prime(x) \in I\) does not have <a href="mat601-5-1-derivative.html#examples">measure zero</a>. C. Weil asked if this is true for gradients, with an open set in place of \(I\). Z. Buczolich proved in 2005 that the answer is negative already for functions of two variables: see <a href="https://ems.press/journals/rmi/articles/4936">Solution to the gradient problem of C. E. Weil</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 5.3</p>
+</footer>
+
+</div>
+</body>
+</html>

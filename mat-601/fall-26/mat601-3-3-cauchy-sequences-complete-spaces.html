@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 3.3 &mdash; Cauchy sequences and complete spaces</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Cauchy sequences and complete spaces</h1>
+  <p class="standfirst">Section 3.3. Cauchy sequences are those that should converge. In a complete metric space, they do.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#warm-up">Warm-up</a>
+  <a href="#cauchy">Cauchy sequences</a>
+  <a href="#facts">Three facts</a>
+  <a href="#complete">Complete spaces</a>
+  <a href="#examples">Examples</a>
+  <a href="#ambient-space">Ambient space</a>
+  <a href="#nested-sets">Nested sets</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="warm-up">
+  <h2><span class="marker">3.3 &middot; Warm-up</span>Using convergent subsequences</h2>
+
+  <p>We begin with an example of how convergent subsequences are used in proofs.</p>
+
+  <div class="problem">
+    <p>Suppose \(A\) and \(B\) are compact subsets of a metric space \(X\). Let \(C\) be the set of all points \(x \in X\) such that \(d(x, a) = d(x, b)\) for some \(a \in A\) and some \(b \in B\). Prove that \(C\) is closed.</p>
+  </div>
+
+  <p>For example, if each of \(A\) and \(B\) consists of one point in the plane, and these points are different, then \(C\) is a line.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 172" role="img" aria-label="Two points a and b, and a line C between them. A point x on this line has equal distances to a and to b">
+      <circle class="dot" cx="180" cy="30" r="4.4"/>
+      <circle class="dot" cx="252" cy="122" r="4.4"/>
+      <text class="label" x="164" y="34" style="text-anchor:middle">a</text>
+      <text class="label" x="268" y="128" style="text-anchor:middle">b</text>
+      <path class="curve" d="M97.9 168.4L302.6 8.2"/>
+      <path class="helper" d="M268 35.3L180 30"/>
+      <path class="helper" d="M268 35.3L252 122"/>
+      <circle class="mark" cx="268" cy="35.3" r="4"/>
+      <text class="label" x="278" y="49.3">x</text>
+      <text class="label" x="91.9" y="160.4" style="text-anchor:middle">C</text>
+    </svg>
+    <figcaption>The simplest case: \(C\) is the perpendicular bisector of a line segment.</figcaption>
+  </figure>
+
+  <!-- ADDED: the class notes say: hopefully, d(x, a) = d(x, b). The last step proves this. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Take any convergent sequence \(x_n \to x\) where \(x_n \in C\) for all \(n\). We need to show that \(x \in C\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Choose points</span><span class="work">For each \(n\), choose \(a_n \in A\) and \(b_n \in B\) such that \(d(x_n, a_n) = d(x_n, b_n)\).</span></li>
+        <li><span class="step">Use compactness</span><span class="work">Choose a convergent subsequence \(a_{n_k} \to a\), where \(a \in A\). Then, from \(\{b_{n_k}\}\), choose a convergent subsequence \(b_{n_{k_j}} \to b\), where \(b \in B\). Along the indices \(n_{k_j}\) we have convergence to \(x\), \(a\), and \(b\).</span></li>
+        <li><span class="step">Take the limit</span><span class="work">By the triangle inequality, \(|d(x_n, a_n) - d(x, a)|\) is at most \[d(x_n, x) + d(a_n, a)\]which tends to \(0\) along this subsequence. So, \(d(x_n, a_n) \to d(x, a)\). Similarly, \(d(x_n, b_n) \to d(x, b)\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Since \(d(x_n, a_n) = d(x_n, b_n)\) for all \(n\), the limits are the same: \(d(x, a) = d(x, b)\). Thus, \(x \in C\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="cauchy">
+  <h2><span class="marker">3.3 &middot; Definition</span>Cauchy sequences</h2>
+
+  <div class="card">
+    <p class="card-label">Cauchy sequence</p>
+    <p>A sequence \(\{p_n\}\) is <strong>Cauchy</strong> if for every \(\epsilon &gt; 0\) there is \(N\) such that \[d(p_n, p_m) &lt; \epsilon \quad \text{whenever } m, n \ge N\]</p>
+  </div>
+
+  <p>So, the terms \(p_N, p_{N+1}, \dots\) are close <strong>to one another</strong>. Equivalently, \[\operatorname{diam}\{p_n : n \ge N\} \to 0 \quad \text{as } N \to \infty\]</p>
+
+  <p>This property is stronger than \(d(p_n, p_{n+1}) \to 0\).</p>
+
+  <div class="problem">
+    <p>Give an example of a sequence in \(\mathbb R\) such that \(|p_n - p_{n+1}| \to 0\), but the sequence is not Cauchy. Can you make it bounded?</p>
+  </div>
+
+  <!-- ADDED: the explanations and the picture. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>We can take \(p_n = \log n\) or \(p_n = \sqrt n\). These sequences are unbounded, so they are not Cauchy (see the next section). But, for example, \[\sqrt{n + 1} - \sqrt n = \frac1{\sqrt{n + 1} + \sqrt n} \to 0\]</p>
+
+  <p>For a bounded example, let \(p_n = \cos(\pi\sqrt n)\). Since \(|\cos x - \cos y| \le |x - y|\), we still have \(|p_n - p_{n+1}| \to 0\). But when \(n = k^2\), we have \(p_n = (-1)^k\), so this sequence is not Cauchy.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 134" role="img" aria-label="The terms of the sequence cosine of pi times the square root of n. They move up and down between 1 and minus 1, slower and slower">
+      <path class="axis" d="M34 10L34 124"/>
+      <path class="axis" d="M28 66L430 66M423.7 63L430 66L423.7 69"/>
+      <path class="helper" d="M34 20L420 20"/>
+      <path class="helper" d="M34 112L420 112"/>
+      <circle class="dot" cx="38.8" cy="112" r="3.6"/>
+      <circle class="mark" cx="43.5" cy="78.2" r="2.1"/>
+      <circle class="mark" cx="48.2" cy="35.4" r="2.1"/>
+      <circle class="dot" cx="53" cy="20" r="3.6"/>
+      <circle class="mark" cx="57.8" cy="32.1" r="2.1"/>
+      <circle class="mark" cx="62.5" cy="58.7" r="2.1"/>
+      <circle class="mark" cx="67.2" cy="86.3" r="2.1"/>
+      <circle class="mark" cx="72" cy="105.5" r="2.1"/>
+      <circle class="dot" cx="76.8" cy="112" r="3.6"/>
+      <circle class="mark" cx="81.5" cy="106.2" r="2.1"/>
+      <circle class="mark" cx="86.2" cy="91.1" r="2.1"/>
+      <circle class="mark" cx="91" cy="71.2" r="2.1"/>
+      <circle class="mark" cx="95.8" cy="51" r="2.1"/>
+      <circle class="mark" cx="100.5" cy="34.3" r="2.1"/>
+      <circle class="mark" cx="105.2" cy="23.6" r="2.1"/>
+      <circle class="dot" cx="110" cy="20" r="3.6"/>
+      <circle class="mark" cx="114.8" cy="23.4" r="2.1"/>
+      <circle class="mark" cx="119.5" cy="32.7" r="2.1"/>
+      <circle class="mark" cx="124.2" cy="46.3" r="2.1"/>
+      <circle class="mark" cx="129" cy="62" r="2.1"/>
+      <circle class="mark" cx="133.8" cy="77.8" r="2.1"/>
+      <circle class="mark" cx="138.5" cy="91.9" r="2.1"/>
+      <circle class="mark" cx="143.2" cy="102.9" r="2.1"/>
+      <circle class="mark" cx="148" cy="109.7" r="2.1"/>
+      <circle class="dot" cx="152.8" cy="112" r="3.6"/>
+      <circle class="mark" cx="157.5" cy="109.8" r="2.1"/>
+      <circle class="mark" cx="162.2" cy="103.5" r="2.1"/>
+      <circle class="mark" cx="167" cy="94" r="2.1"/>
+      <circle class="mark" cx="171.8" cy="82.2" r="2.1"/>
+      <circle class="mark" cx="176.5" cy="69.3" r="2.1"/>
+      <circle class="mark" cx="181.2" cy="56.3" r="2.1"/>
+      <circle class="mark" cx="186" cy="44.2" r="2.1"/>
+      <circle class="mark" cx="190.8" cy="34" r="2.1"/>
+      <circle class="mark" cx="195.5" cy="26.3" r="2.1"/>
+      <circle class="mark" cx="200.2" cy="21.6" r="2.1"/>
+      <circle class="dot" cx="205" cy="20" r="3.6"/>
+      <circle class="mark" cx="209.8" cy="21.5" r="2.1"/>
+      <circle class="mark" cx="214.5" cy="26" r="2.1"/>
+      <circle class="mark" cx="219.2" cy="33" r="2.1"/>
+      <circle class="mark" cx="224" cy="41.9" r="2.1"/>
+      <circle class="mark" cx="228.8" cy="52.2" r="2.1"/>
+      <circle class="mark" cx="233.5" cy="63.2" r="2.1"/>
+      <circle class="mark" cx="238.2" cy="74.3" r="2.1"/>
+      <circle class="mark" cx="243" cy="84.7" r="2.1"/>
+      <circle class="mark" cx="247.8" cy="94" r="2.1"/>
+      <circle class="mark" cx="252.5" cy="101.7" r="2.1"/>
+      <circle class="mark" cx="257.2" cy="107.4" r="2.1"/>
+      <circle class="mark" cx="262" cy="110.8" r="2.1"/>
+      <circle class="dot" cx="266.8" cy="112" r="3.6"/>
+      <circle class="mark" cx="271.5" cy="110.9" r="2.1"/>
+      <circle class="mark" cx="276.2" cy="107.5" r="2.1"/>
+      <circle class="mark" cx="281" cy="102.2" r="2.1"/>
+      <circle class="mark" cx="285.8" cy="95.3" r="2.1"/>
+      <circle class="mark" cx="290.5" cy="87.1" r="2.1"/>
+      <circle class="mark" cx="295.2" cy="78" r="2.1"/>
+      <circle class="mark" cx="300" cy="68.4" r="2.1"/>
+      <circle class="mark" cx="304.8" cy="58.8" r="2.1"/>
+      <circle class="mark" cx="309.5" cy="49.6" r="2.1"/>
+      <circle class="mark" cx="314.2" cy="41.2" r="2.1"/>
+      <circle class="mark" cx="319" cy="33.9" r="2.1"/>
+      <circle class="mark" cx="323.8" cy="27.9" r="2.1"/>
+      <circle class="mark" cx="328.5" cy="23.6" r="2.1"/>
+      <circle class="mark" cx="333.2" cy="20.9" r="2.1"/>
+      <circle class="dot" cx="338" cy="20" r="3.6"/>
+      <circle class="mark" cx="342.8" cy="20.9" r="2.1"/>
+      <circle class="mark" cx="347.5" cy="23.4" r="2.1"/>
+      <circle class="mark" cx="352.2" cy="27.6" r="2.1"/>
+      <circle class="mark" cx="357" cy="33.1" r="2.1"/>
+      <circle class="mark" cx="361.8" cy="39.7" r="2.1"/>
+      <circle class="mark" cx="366.5" cy="47.3" r="2.1"/>
+      <circle class="mark" cx="371.2" cy="55.4" r="2.1"/>
+      <circle class="mark" cx="376" cy="63.9" r="2.1"/>
+      <circle class="mark" cx="380.8" cy="72.3" r="2.1"/>
+      <circle class="mark" cx="385.5" cy="80.5" r="2.1"/>
+      <circle class="mark" cx="390.2" cy="88.2" r="2.1"/>
+      <circle class="mark" cx="395" cy="95.1" r="2.1"/>
+      <circle class="mark" cx="399.8" cy="101" r="2.1"/>
+      <circle class="mark" cx="404.5" cy="105.7" r="2.1"/>
+      <circle class="mark" cx="409.2" cy="109.2" r="2.1"/>
+      <circle class="mark" cx="414" cy="111.3" r="2.1"/>
+      <text class="label-soft" x="26" y="24" style="text-anchor:end">1</text>
+      <text class="label-soft" x="26" y="116" style="text-anchor:end">−1</text>
+      <text class="label-soft" x="432" y="82" style="text-anchor:middle">n</text>
+    </svg>
+    <figcaption>The sequence \(p_n = \cos(\pi\sqrt n)\). The larger dots are the terms with \(n = 1, 4, 9, 16, \dots\)</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>Being Cauchy is like convergence, but without referring to (or even having) a limit.</p>
+
+  <div class="problem">
+    <p>Give an example of a metric space \(X\), and a Cauchy sequence in \(X\) that has no limit.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(X = \mathbb R \setminus \{0\}\) and \(x_n = \frac1n\). This sequence is Cauchy, but has no limit in \(X\).</p>
+
+    </div>
+  </details>
+
+  <p>The Cauchy property is an intrinsic property of a sequence. Convergence involves the ambient space.</p>
+</section>
+
+<section id="facts">
+  <h2><span class="marker">3.3 &middot; Theorem</span>Facts about Cauchy sequences</h2>
+
+  <div class="card">
+    <p class="card-label">Three important facts</p>
+    <ul class="keys">
+      <li><strong>(a)</strong> Every convergent sequence is Cauchy.</li>
+      <li><strong>(b)</strong> Every Cauchy sequence is bounded.</li>
+      <li><strong>(c)</strong> If a Cauchy sequence has a convergent subsequence, then it converges.</li>
+    </ul>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proofs</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">Let \(p_n \to p\). Use the triangle inequality: \[d(p_n, p_m) \le d(p_n, p) + d(p_m, p)\]If \(n\) and \(m\) are large enough, both terms on the right are less than \(\epsilon/2\).</span></li>
+        <li><span class="step">Part (b)</span><span class="work">There is \(N\) such that \(d(p_n, p_N) &lt; 1\) for all \(n \ge N\). So, a neighborhood with center \(p_N\) and radius \(1\) contains all terms with \(n \ge N\). Increase its radius to include \(p_1, \dots, p_{N-1}\).</span></li>
+        <li><span class="step">Part (c)</span><span class="work">Suppose \(p_{n_k} \to p\). Given \(r &gt; 0\), there is \(K\) such that \(d(p_{n_k}, p) &lt; r/2\) for all \(k \ge K\). Also, there is \(N\) such that \(d(p_n, p_m) &lt; r/2\) for all \(m, n \ge N\). Pick <strong>some</strong> \(k \ge K\) such that \(n_k \ge N\). Then for <strong>all</strong> \(n \ge N\), \[d(p_n, p) \le d(p_n, p_{n_k}) + d(p_{n_k}, p)\]which is less than \(\frac r2 + \frac r2 = r\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="complete">
+  <h2><span class="marker">3.3 &middot; Definition</span>Complete metric spaces</h2>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>In a compact metric space, every Cauchy sequence converges. More generally, if \(X\) is a metric space in which all closed bounded subsets are compact, then every Cauchy sequence in \(X\) converges.</p>
+  </div>
+
+  <!-- ADDED: the closed bounded set that contains the sequence. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>In a compact space, every sequence has a convergent subsequence. By (c) above, a Cauchy sequence with a convergent subsequence converges.</p>
+
+  <p>In the second part, recall that a Cauchy sequence is bounded. So, it is contained in a set of the form \(\{x : d(x, p) \le R\}\), which is closed and bounded. By assumption, this set is compact, and the first part applies to it.</p>
+
+    </div>
+  </details>
+
+  <p>The second part applies to \(\mathbb R\), \(\mathbb R^k\), and \(\mathbb C\). But even this statement does not capture all metric spaces in which every Cauchy sequence converges.</p>
+
+  <div class="card">
+    <p class="card-label">Complete metric space</p>
+    <p>A metric space \(X\) is <strong>complete</strong> if every Cauchy sequence in \(X\) converges to some point of \(X\).</p>
+  </div>
+
+  <p>Intuitively, every Cauchy sequence wants to converge. When it does not, the reason is that the metric space lacks the point to which to converge. A complete metric space does not have such omissions.</p>
+
+  <div class="problem">
+    <p>The following spaces are not complete. What is missing?</p>
+    <ol>
+    <li>\(\mathbb R \setminus \{0\}\) with the standard metric</li>
+    <li>\(\mathbb R\) with the <a href="mat601-2-2-part-2-metric-spaces.html#more-metrics">angular metric</a></li>
+  </ol>
+  </div>
+
+  <!-- ADDED: the proofs of these statements, using the arctangent. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <ol>
+    <li>The point \(0\) is missing.</li>
+    <li>Here \(p_n = n\) is a Cauchy sequence with no limit, and \(q_n = -n\) is also a Cauchy sequence with no limit. Any other Cauchy sequence \(\{r_n\}\) with no limit has either \(d(r_n, p_n) \to 0\) or \(d(r_n, q_n) \to 0\). So, just two points are missing. We can call them \(\infty\) and \(-\infty\).</li>
+  </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 132" role="img" aria-label="A real line and a point above it. The angle between the segments from this point to N and to M is small">
+      <path class="axis" d="M20 104L432 104"/>
+      <path class="curve" d="M70 24L150 104"/>
+      <path class="curve" d="M70 24L206 104"/>
+      <path class="helper" d="M70 24L330 104"/>
+      <path class="helper" d="M70 24L412 104"/>
+      <circle class="mark" cx="70" cy="24" r="4"/>
+      <circle class="dot" cx="150" cy="104" r="3.8"/>
+      <text class="label" x="150" y="124" style="text-anchor:middle">x</text>
+      <circle class="dot" cx="206" cy="104" r="3.8"/>
+      <text class="label" x="206" y="124" style="text-anchor:middle">y</text>
+      <circle class="mark" cx="330" cy="104" r="3.8"/>
+      <text class="label" x="330" y="124" style="text-anchor:middle">N</text>
+      <circle class="mark" cx="412" cy="104" r="3.8"/>
+      <text class="label" x="412" y="124" style="text-anchor:middle">M</text>
+    </svg>
+    <figcaption>The angular distance between large numbers \(N\) and \(M\) is small.</figcaption>
+  </figure>
+
+  <p>The statements in part 2 follow from the formula \(d(x, y) = |\arctan x - \arctan y|\). If \(\{r_n\}\) is a Cauchy sequence in this metric, then \(\{\arctan r_n\}\) is a Cauchy sequence in \(\mathbb R\), so it has a limit \(L \in [-\frac\pi2, \frac\pi2]\). If \(L\) is not an endpoint, then \(r_n \to \tan L\) in the angular metric. If \(L = \pm\frac\pi2\), there is no limit.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">3.3 &middot; Examples</span>Which spaces are complete?</h2>
+
+  <p>We know that if closed bounded sets are compact, then the space is complete. This condition is sufficient for completeness, but it is not necessary.</p>
+
+  <div class="problem">
+    <p>Are the following spaces complete?</p>
+    <ol>
+    <li>\(\mathbb R\) with the standard metric</li>
+    <li>\(\mathbb R\) with the angular metric</li>
+    <li>\(\mathbb R\) with the discrete metric \(d(x, y) = 1\), \(x \ne y\)</li>
+    <li>\(\mathbb R\) with the airport metric \(d(x, y) = |x| + |y|\), \(x \ne y\)</li>
+    <li>\(\mathbb R^k\) with the standard metric</li>
+    <li>A subset \(E \subset \mathbb R\) with the standard metric</li>
+  </ol>
+  </div>
+
+  <!-- ADDED: the explanations in parts 3, 4, 6. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <ol>
+    <li>Yes.</li>
+    <li>No, as we saw above.</li>
+    <li>Yes. Every Cauchy sequence is eventually constant (use the definition with \(\epsilon = 1\)), hence converges. Note that in this space, closed bounded sets do not have to be compact.</li>
+    <li>Yes. Every Cauchy sequence is either eventually constant or converges to \(0\). Indeed, suppose it is not eventually constant. Given \(\epsilon &gt; 0\), choose \(N\) as in the definition of Cauchy sequence. For every \(n \ge N\) there is \(m \ge N\) such that \(x_m \ne x_n\). Hence \(|x_n| \le d(x_n, x_m) &lt; \epsilon\).</li>
+    <li>Yes.</li>
+    <li>\(E\) is complete if and only if it is closed. If \(E\) is closed, a Cauchy sequence in \(E\) has a limit in \(\mathbb R\), which must be in \(E\). If \(E\) is not closed, there is a sequence in \(E\) that converges to a point not in \(E\). It is a Cauchy sequence, but has no limit in \(E\).</li>
+  </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="ambient-space">
+  <h2><span class="marker">3.3 &middot; Remarks</span>The role of the ambient space</h2>
+
+  <p>Completeness is similar to compactness in that it only depends on the set and the metric, not on any larger space it may be contained in. For example, the statement &ldquo;\(\mathbb R\) is complete&rdquo; does not depend on whether \(\mathbb R\) is considered a subset of \(\mathbb C\).</p>
+
+  <div class="card">
+    <p class="card-label">Two kinds of properties</p>
+    <ul class="keys">
+      <li><strong>Open, closed, dense</strong> are &ldquo;relative&rdquo; properties, considered in relation to a larger space. &ldquo;Perfect&rdquo; is also here.</li>
+      <li><strong>Compact, connected, complete</strong> are &ldquo;intrinsic&rdquo; properties, which make sense for a metric space itself. &ldquo;Has no isolated points&rdquo; is also here.</li>
+    </ul>
+  </div>
+
+  <div class="problem">
+    <p>Why is &ldquo;perfect&rdquo; a relative property? Give an example.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Because the definition of a perfect set requires it to be closed. For example, \((0, \infty)\) is perfect in \(\mathbb R \setminus \{0\}\), but not in \(\mathbb R\).</p>
+
+    </div>
+  </details>
+
+  <h3>Completion</h3>
+
+  <p>A metric space is <strong>isometric</strong> to another one if there is a bijection between them that preserves the distances.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>For every metric space \(X\) one can construct a complete metric space \(Y\) such that \(X\) is isometric to a dense subset of \(Y\).</p>
+  </div>
+
+  <p>Essentially, \(Y\) is \(X\) with the &ldquo;missing&rdquo; points added. It is called the <strong>completion</strong> of \(X\). For example, the completion of \((0, 1)\) is \([0, 1]\). The construction is somewhat technical. Here is its first step.</p>
+
+  <!-- ADDED: the class notes refer to a homework problem here. This is Exercise 23 in Chapter 3 of the textbook. -->
+  <div class="problem">
+    <p><strong>Exercise.</strong> Suppose \(\{p_n\}\) and \(\{q_n\}\) are Cauchy sequences in a metric space \(X\). Prove that the sequence \(\{d(p_n, q_n)\}\) converges.</p>
+  </div>
+
+  <p>Completion is like closure, but unconstrained by the ambient space: it creates new abstract elements when necessary.</p>
+
+  <h3>A space of functions</h3>
+
+  <p>Let \(X\) be the set of all continuous functions \(f \colon [a, b] \to \mathbb R\) with the integral metric \[d(f, g) = \int_a^b|f(x) - g(x)|\,dx\]This space is not complete: a sequence of continuous functions may converge to a discontinuous one.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 136" role="img" aria-label="On the left, graphs of three continuous functions which increase from 0 to 1 on shorter and shorter intervals. On the right, a discontinuous function with values 0 and 1">
+      <path class="helper" d="M20 104H100L146 30H190"/>
+      <path class="curve-2" d="M20 104H100L124 30H190"/>
+      <path class="curve" d="M20 104H100L110 30H190"/>
+      <text class="label-soft" x="105" y="126" style="text-anchor:middle">continuous functions</text>
+      <path class="curve" d="M250 104L330 104"/>
+      <path class="curve" d="M330 30L420 30"/>
+      <circle class="mark" cx="330" cy="104" r="4"/>
+      <circle class="hole" cx="330" cy="30" r="4.2"/>
+      <text class="label-soft" x="335" y="126" style="text-anchor:middle">their limit</text>
+      <path class="axis" d="M204 67L234 67M227.7 64L234 67L227.7 70"/>
+    </svg>
+    <figcaption>The increasing part becomes steeper.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Let \([a, b] = [-1, 1]\), and let \[f_n(x) = \begin{cases}0 &amp; \text{if } x \le 0\\ nx &amp; \text{if } 0 &lt; x &lt; \frac1n\\ 1 &amp; \text{if } x \ge \frac1n\end{cases}\]Show that \(\{f_n\}\) is a Cauchy sequence in \(X\), and that it does not converge in \(X\).</p>
+  </div>
+
+  <!-- ADDED: the class notes have only a picture here. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Cauchy</span><span class="work">If \(m, n \ge N\), then \(f_m\) and \(f_n\) are equal outside of the interval \((0, \frac1N)\). On this interval, \(|f_m - f_n| \le 1\). So, \(d(f_m, f_n) \le \frac1N\).</span></li>
+        <li><span class="step">No limit</span><span class="work">Suppose \(f_n \to f\), where \(f\) is continuous. Then \[\int_{-1}^0|f(x)|\,dx \le d(f_n, f) \to 0\]Since \(|f|\) is continuous, this is possible only if \(f = 0\) on \([-1, 0]\).</span></li>
+        <li><span class="step">Contradiction</span><span class="work">Similarly, for every \(\delta \in (0, 1)\) we get \(f = 1\) on \([\delta, 1]\), because \(f_n = 1\) on this interval when \(n \ge \frac1\delta\). So, \(f = 1\) on \((0, 1]\), and \(f\) is not continuous at \(0\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>Expanding \(X\) to all Riemann-integrable functions is not enough to get a complete space. The completion of \(X\) consists of all Lebesgue-integrable functions on \([a, b]\), which are studied in MAT 701.</p>
+</section>
+
+<section id="nested-sets">
+  <h2><span class="marker">3.3 &middot; Optional</span>Nested closed sets in a complete space</h2>
+
+  <p>Recall that the <strong>diameter</strong> of a set \(E\) is \(\operatorname{diam}E = \sup\{d(x, y) : x, y \in E\}\).</p>
+
+  <div class="problem">
+    <p><strong>Exercise.</strong> Prove that if \(E\) is compact and nonempty, then the supremum in the definition of \(\operatorname{diam}E\) is attained.</p>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Suppose \(X\) is a complete metric space, and \(E_1 \supset E_2 \supset \cdots\) are nested closed nonempty subsets of \(X\) such that \(\operatorname{diam}E_n \to 0\). Then \(\bigcap_{n=1}^\infty E_n\) consists of one point.</p>
+  </div>
+
+  <!-- ADDED: the reason why this sequence is Cauchy. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(E = \bigcap_{n=1}^\infty E_n\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">At most one</span><span class="work">The set \(E\) cannot contain two points \(p \ne q\). Otherwise we would have \(\operatorname{diam}E_n \ge d(p, q)\) for all \(n\).</span></li>
+        <li><span class="step">Sequence</span><span class="work">Pick some \(p_n \in E_n\). The sequence \(\{p_n\}\) is Cauchy, because for \(m, n \ge N\) both \(p_m\) and \(p_n\) are in \(E_N\), hence \(d(p_m, p_n) \le \operatorname{diam}E_N\). So, it converges to some \(p \in X\).</span></li>
+        <li><span class="step">Goal</span><span class="work">We need to show that \(p \in E_n\) for every \(n\). Every neighborhood of \(p\) intersects \(E_n\), because \(p\) is the limit of the sequence \(p_n, p_{n+1}, \dots\), which is contained in \(E_n\). Therefore, \(p\) is in the closure of \(E_n\), which is \(E_n\) itself.</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Show that without the assumption \(\operatorname{diam}E_n \to 0\), the intersection may be empty.</p>
+  </div>
+
+  <!-- ADDED: the answer. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>In \(\mathbb R\), consider \(E_n = [n, \infty)\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">3.3 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>The set \(\mathcal M\) of all nonempty compact metric spaces is itself a metric space, if we consider isometric spaces to be the same. The distance on \(\mathcal M\) is called the <strong>Gromov&ndash;Hausdorff distance</strong>. It is less than \(r\) if both spaces can be placed in some larger metric space, without changing their distances, so that every point of either one is at distance less than \(r\) from some point of the other.</p>
+
+  <ul>
+    <li>The space \(\mathcal M\) is complete and connected.</li>
+    <li>The only isometry from \(\mathcal M\) onto itself is the identity map. See A. Ivanov, A. Tuzhilin, <a href="https://arxiv.org/abs/1806.02100">Isometry group of Gromov&ndash;Hausdorff space</a> (2019).</li>
+    <li>It is difficult to find this distance even for simple spaces. Consider the spheres \(\mathbb S^n\) and \(\mathbb S^{n+1}\) of radius \(1\), where the distance is measured along the sphere. In August 2026, it was proved that the distance between them is \[\frac12\arccos\left(-\frac1{n+1}\right)\]for every \(n \ge 1\). For example, the distance between a circle and a sphere is \(\pi/3\). See D. Kim, S. Lim, F. M&eacute;moli, <a href="https://arxiv.org/abs/2608.13264">The Gromov&ndash;Hausdorff distance between consecutive spheres</a>.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 3.3</p>
+</footer>
+
+</div>
+</body>
+</html>

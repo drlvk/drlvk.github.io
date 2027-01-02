@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 1.3, 1.4 &mdash; The field of real numbers</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>The field of real numbers</h1>
+  <p class="standfirst">Sections 1.3 and 1.4. We combine order with arithmetic operations, and then add the least upper bound property. The result is the field of real numbers.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#ordered-fields">Ordered fields</a>
+  <a href="#inequalities">Inequalities</a>
+  <a href="#lub-property">Least upper bound property</a>
+  <a href="#rationals">Rational numbers</a>
+  <a href="#real-field">Real field</a>
+  <a href="#archimedean">Archimedean property</a>
+  <a href="#set-arithmetic">Set arithmetic</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="ordered-fields">
+  <h2><span class="marker">1.3 &middot; Definition</span>Ordered fields</h2>
+
+  <p>The real line has a field structure (arithmetic operations) and an order relation \(&lt;\). So far we considered them independently of each other.</p>
+
+  <p>For example, consider the finite field \(\mathbb Z/5\mathbb Z\), which is the set \(\{0, 1, 2, 3, 4\}\) with operations performed modulo \(5\). We can order it any way we like. But any choice will have either \(0 &lt; 1\) or \(0 &gt; 1\), and since \(1 + 1 + 1 + 1 + 1 = 0\), this does not look right.</p>
+
+  <p>What &ldquo;looks right&rdquo; is an order that is consistent with arithmetic operations.</p>
+
+  <div class="card">
+    <p class="card-label">Ordered field</p>
+    <p>A field with an order relation is called an <strong>ordered field</strong> if:</p>
+    <ol>
+      <li>If \(y &lt; z\), then \(x + y &lt; x + z\) for any \(x\).</li>
+      <li>If \(x &gt; 0\) and \(y &gt; 0\), then \(xy &gt; 0\).</li>
+    </ol>
+  </div>
+
+  <p>For example, \(\mathbb Q\) is an ordered field, but \(\mathbb Z/p\mathbb Z\) is not.</p>
+
+  <div class="problem">
+    <p>Why can&rsquo;t \(\mathbb Z/p\mathbb Z\) be an ordered field?</p>
+  </div>
+
+  <!-- ADDED: the class notes do not write this out. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Suppose \(0 &lt; 1\). Adding \(1\) to both sides again and again, we get \[0 &lt; 1 &lt; 1 + 1 &lt; 1 + 1 + 1 &lt; \cdots\]The sum of \(p\) ones is equal to \(0\) in this field. By transitivity \(0 &lt; 0\), which is impossible. The case \(1 &lt; 0\) leads to a contradiction in the same way.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="inequalities">
+  <h2><span class="marker">1.3 &middot; Properties</span>Inequalities in an ordered field</h2>
+
+  <p>Are axioms (1) and (2) enough to prove the rest of the familiar properties of inequalities? Let&rsquo;s see. In the following claims all letters are elements of an ordered field.</p>
+
+  <div class="card">
+    <p class="card-label">Claim 1</p>
+    <p>\(x &lt; y\) if and only if \(y - x &gt; 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(x &lt; y\), then by axiom (1) we can add \(-x\) to both sides: \(x - x &lt; y - x\), which is \(0 &lt; y - x\). Conversely, if \(y - x &gt; 0\), then adding \(x\) to both sides we get \(y &gt; x\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim 2</p>
+    <p>If \(a &lt; b\) and \(c &lt; d\), then \(a + c &lt; b + d\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>By axiom (1), \(a + c &lt; b + c\) and \(b + c &lt; b + d\). By transitivity, \(a + c &lt; b + d\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim 3</p>
+    <p>If \(a &lt; b\) and \(c &gt; 0\), then \(ac &lt; bc\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>By Claim 1, \(b - a &gt; 0\), so \(c(b - a) &gt; 0\) by axiom (2). This says \(bc - ac &gt; 0\), and by Claim 1 again, \(ac &lt; bc\).</p>
+
+    </div>
+  </details>
+
+  <!-- ADDED: Claim 4. The next lecture uses it to show that the complex numbers are not an ordered field. -->
+  <div class="card">
+    <p class="card-label">Claim 4</p>
+    <p>If \(x \ne 0\), then \(x^2 &gt; 0\). In particular, \(1 &gt; 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(x &gt; 0\), then \(x^2 &gt; 0\) by axiom (2). If \(x &lt; 0\), then \(-x &gt; 0\) by Claim 1, and \(x^2 = (-x)^2 &gt; 0\). Finally, \(1 = 1^2\).</p>
+
+    </div>
+  </details>
+
+  <!-- These are exercises in the class notes too. -->
+  <div class="problem">
+    <p><strong>Exercises.</strong> Prove that:</p>
+    <ul>
+      <li>If \(0 &lt; a &lt; b\) and \(c &gt; 0\), then \(\dfrac ca &gt; \dfrac cb\).</li>
+      <li>If \(0 &lt; a &lt; b\) and \(c &gt; d &gt; 0\), then \(\dfrac ac &lt; \dfrac bd\).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lub-property">
+  <h2><span class="marker">1.4 &middot; Definition</span>Least upper bound property</h2>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>An ordered set \(X\) has the <strong>least upper bound property</strong> if \(\sup A\) exists for every nonempty subset \(A \subseteq X\) that has an upper bound.</p>
+  </div>
+
+  <p>In short: every nonempty set that is bounded above has a supremum. We will write &ldquo;l.u.b. property&rdquo;.</p>
+
+  <div class="problem">
+    <p>Why does the definition say &ldquo;nonempty&rdquo;? Does the empty set have upper bounds?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>An element \(u\) is an upper bound for \(A\) if \(a \le u\) for all \(a \in A\). When \(A\) is empty, this is vacuously true. So, every element of \(X\) is an upper bound for the empty set, and there may be no smallest one.</p>
+
+    </div>
+  </details>
+
+  <p>The l.u.b. property is something that an ordered set may or may not have. It does not involve the field structure.</p>
+
+  <div class="problem">
+    <p>Prove that \(\mathbb Z\) has the l.u.b. property.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Setup</span><span class="work">Let \(A \subset \mathbb Z\) be a nonempty set with an upper bound \(u\). Take any \(a \in A\).</span></li>
+        <li><span class="step">Maximum</span><span class="work">The interval \([a, u]\) has finitely many integers, so the set \(A \cap [a, u]\) is finite. Let \(s\) be its maximum. Note that \(s \in A\).</span></li>
+        <li><span class="step">Upper bound</span><span class="work">Every \(b \in A\) satisfies \(b \le s\). Indeed, either \(b \in [a, u]\) and then \(b \le s\), or \(b \notin [a, u]\) and then \(b &lt; a \le s\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Since \(s\) is an upper bound for \(A\) and is contained in \(A\), we have \(s = \sup A\).</span></li>
+      </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 72" role="img" aria-label="Integer points on a line. The larger dots are the elements of A. The points a and s are in A, and the point u to the right of them is an upper bound">
+      <path class="axis" d="M16 36L424 36"/>
+      <circle class="dot" cx="40" cy="36" r="5.6"/>
+      <circle class="dot" cx="80" cy="36" r="5.6"/>
+      <circle class="mark" cx="120" cy="36" r="2.6"/>
+      <circle class="dot" cx="160" cy="36" r="5.6"/>
+      <circle class="dot" cx="200" cy="36" r="5.6"/>
+      <circle class="mark" cx="240" cy="36" r="2.6"/>
+      <circle class="dot" cx="280" cy="36" r="5.6"/>
+      <circle class="mark" cx="320" cy="36" r="2.6"/>
+      <circle class="mark" cx="360" cy="36" r="2.6"/>
+      <circle class="mark" cx="400" cy="36" r="2.6"/>
+      <text class="label" x="160" y="62" style="text-anchor:middle">a</text>
+      <text class="label" x="280" y="62" style="text-anchor:middle">s</text>
+      <text class="label" x="360" y="62" style="text-anchor:middle">u</text>
+    </svg>
+    <figcaption>The elements of \(A\) are shown with larger dots. Here \(s\) is the last of them.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove that the set of nonzero rational numbers \(X = \mathbb Q \setminus \{0\}\) does not have the l.u.b. property.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The set \(A = \{x \in \mathbb Q : x &lt; 0\}\) has an upper bound \(1\). Suppose \(s = \sup A\) exists in \(X\). Then either \(s &gt; 0\) or \(s &lt; 0\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Positive</span><span class="work">If \(s &gt; 0\), then \(\frac s2 &gt; 0\), so \(\frac s2\) is also an upper bound for \(A\). But \(\frac s2 &lt; s\), a contradiction.</span></li>
+        <li><span class="step">Negative</span><span class="work">If \(s &lt; 0\), then \(\frac s2 \in A\) and \(\frac s2 &gt; s\), so \(s\) is not an upper bound.</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>Note that the l.u.b. property is about the existence of \(\sup A\) in \(X\), not about having \(\sup A \in A\).</p>
+
+  <h3>What about infimum?</h3>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>If \(X\) is an ordered field with the l.u.b. property, then \(\inf A\) exists for every nonempty subset \(A \subseteq X\) that has a lower bound.</p>
+  </div>
+
+  <!-- ADDED: the class notes have only the first step of this proof. The remark after the proof is also added. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Flip the set</span><span class="work">Given \(A\) as above, let \(B = \{-x : x \in A\}\).</span></li>
+        <li><span class="step">Flip the bounds</span><span class="work">By Claim 1, \(x \ge c\) is equivalent to \(-x \le -c\). So, \(c\) is a lower bound for \(A\) if and only if \(-c\) is an upper bound for \(B\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Since \(B\) is nonempty and has an upper bound, \(s = \sup B\) exists. This is the smallest upper bound for \(B\), hence \(-s\) is the greatest lower bound for \(A\). That is, \(\inf A = -\sup B\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>This is true for all ordered sets with the l.u.b. property, but without subtraction one needs a different proof: the supremum of the set of all lower bounds for \(A\) turns out to be \(\inf A\). See Theorem 1.11 in the textbook.</p>
+</section>
+
+<section id="rationals">
+  <h2><span class="marker">1.4 &middot; Example</span>Rational numbers fail the l.u.b. property</h2>
+
+  <p>The failure of the l.u.b. property for \(\mathbb Q\) is one of the reasons we cannot do analysis with rational numbers only.</p>
+
+  <div class="problem">
+    <p>Prove that \(\mathbb Q\) does not have the l.u.b. property. Use the set \[A = \{x \in \mathbb Q : x^2 &lt; 2\}\]</p>
+  </div>
+
+  <!-- ADDED: a few details, such as the end of the case s^2 = 2, and why s + x is positive. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The set \(A\) is nonempty, since \(1 \in A\), and has an upper bound, for example \(2\). Suppose there exists \(s \in \mathbb Q\) such that \(s = \sup A\). Then \(1 \le s \le 2\). Consider the trichotomy for \(s^2\) and \(2\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Equal</span><span class="work">If \(s^2 = 2\), write \(s = m/n\) in lowest terms. Then \(m^2 = 2n^2\), so \(m\) is even, \(m = 2k\). This yields \(n^2 = 2k^2\), so \(n\) is also even, a contradiction.</span></li>
+        <li><span class="step">Greater</span><span class="work">If \(s^2 &gt; 2\), then there is a gap between \(A\) and \(s\): for every \(x \in A\) we have \[s - x = \frac{s^2 - x^2}{s + x} &gt; \frac{s^2 - 2}{s + 2}\]Here \(s + x &gt; 0\), because otherwise \(x^2 \ge s^2 &gt; 2\). But this means that the number \[c = s - \frac{s^2 - 2}{s + 2}\]is also an upper bound. Since \(c \in \mathbb Q\) and \(c &lt; s\), we have a contradiction.</span></li>
+        <li><span class="step">Less</span><span class="work">If \(s^2 &lt; 2\), let \[c = \frac{4s}{s^2 + 2}\]Note that \(c &gt; s\), because \(s^2 + 2 &lt; 4\). Also, \[c^2 = \frac{16s^2}{(s^2 + 2)^2} = \frac{16s^2}{(s^2 - 2)^2 + 8s^2} &lt; 2\]which shows \(c \in A\). This contradicts \(s\) being an upper bound for \(A\).</span></li>
+      </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 86" role="img" aria-label="The set A on the line of rational numbers, between two open endpoints. The point s is to the right of A, with a gap between them">
+      <path class="axis" d="M20 52L410 52"/>
+      <path class="band" d="M63.9 52H276.1"/>
+      <circle class="hole" cx="63.9" cy="52" r="4.6"/>
+      <circle class="hole" cx="276.1" cy="52" r="4.6"/>
+      <circle class="mark" cx="170" cy="52" r="3.4"/>
+      <circle class="mark" cx="316.2" cy="52" r="4"/>
+      <text class="label" x="170" y="76" style="text-anchor:middle">0</text>
+      <text class="label-key" x="117.5" y="40" style="text-anchor:middle">A</text>
+      <text class="label" x="316.2" y="76" style="text-anchor:middle">s</text>
+      <path class="axis" d="M278.1 30L315.2 30"/>
+      <path class="axis" d="M277.1 25L277.1 35"/>
+      <path class="axis" d="M316.2 25L316.2 35"/>
+      <text class="label-soft" x="296.2" y="20" style="text-anchor:middle">gap</text>
+    </svg>
+    <figcaption>The case \(s^2 &gt; 2\). On the line of rational numbers, there is nothing at the endpoints of \(A\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <h3>The idea behind the proof</h3>
+
+  <p>Where did \(c\) come from? It comes from the inequality between the <strong>arithmetic, geometric, and harmonic means</strong>.</p>
+
+  <div class="card">
+    <p class="card-label">Three means</p>
+    <p>For any positive numbers \(a \ne b\), \[\frac{a + b}{2} &gt; \sqrt{ab} &gt; \frac{2}{\frac1a + \frac1b}\]The harmonic mean on the right is the reciprocal of the arithmetic mean of reciprocals. All three means are between \(a\) and \(b\).</p>
+  </div>
+
+  <p>If \(s\) is a positive rational number, then so is \(2/s\), and their geometric mean is \(\sqrt2\). We know on what side of \(\sqrt2\) the other two means are, and they are both rational: \[\frac{s + \frac2s}{2} &gt; \sqrt2 &gt; \frac{2}{\frac1s + \frac s2}\]</p>
+
+  <ul>
+    <li>If \(s^2 &gt; 2\), then \(s &gt; \frac2s\). Hence \(s\) is greater than the arithmetic mean, which is also an upper bound for \(A\). This is another way to choose \(c\) in the second case of the proof.</li>
+    <li>If \(s^2 &lt; 2\), then \(s &lt; \frac2s\). Hence \(s\) is less than the harmonic mean, which is an element of \(A\) since its square is less than \(2\). So \(s\) is not an upper bound. This is the number \(c = \frac{4s}{s^2 + 2}\) in the third case.</li>
+  </ul>
+</section>
+
+<section id="real-field">
+  <h2><span class="marker">1.4 &middot; Definition</span>The real field</h2>
+
+  <div class="card">
+    <p class="card-label">Real numbers</p>
+    <p>By definition, the field of real numbers \(\mathbb R\) is an ordered field that contains \(\mathbb Q\) and has the l.u.b. property.</p>
+  </div>
+
+  <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Russell/quotations/">Bertrand Russell</a>: <em>The method of &ldquo;postulating&rdquo; what we want has many advantages; they are the same as the advantages of theft over honest toil.</em></p>
+
+  <!-- CORRECTED: the class notes say that the appendix addresses both existence and uniqueness. It has the construction, but the uniqueness is only stated there. -->
+  <p>We do not address the question of existence and uniqueness of such a field. The appendix to Chapter 1 of the textbook constructs it, using <strong>cuts</strong> of \(\mathbb Q\). There is indeed a unique ordered field with these properties, up to an isomorphism; the textbook states this fact without proof.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 96" role="img" aria-label="The line of rational numbers, divided by a vertical line into the left part L and the right part R">
+      <path class="axis" d="M20 50L400 50"/>
+      <path class="curve" d="M232 14L232 86"/>
+      <text class="label-key" x="120" y="38" style="text-anchor:middle">L</text>
+      <text class="label-key" x="320" y="38" style="text-anchor:middle">R</text>
+      <text class="label" x="418" y="54" style="text-anchor:middle">ℚ</text>
+    </svg>
+    <figcaption>A cut divides \(\mathbb Q\) into two parts, with every element of \(L\) less than every element of \(R\). One can define a real number to be such a cut.</figcaption>
+  </figure>
+
+  <p>The definition does not say what real numbers <strong>are</strong>, it only postulates the properties of their relations to one another. Let&rsquo;s use these properties.</p>
+
+  <div class="problem">
+    <p>Prove that there exists \(x \in \mathbb R\) such that \(x^2 = 2\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(A = \{x \in \mathbb R : x^2 &lt; 2\}\). By the l.u.b. property, its supremum \(s = \sup A\) exists in \(\mathbb R\). If \(s^2 &gt; 2\) or \(s^2 &lt; 2\), a contradiction is achieved just as before. Thus \(s^2 = 2\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="archimedean">
+  <h2><span class="marker">1.4 &middot; Theorems</span>Archimedean property and density of rationals</h2>
+
+  <div class="card">
+    <p class="card-label">Archimedean property</p>
+    <p>The set \(\mathbb N\) has no upper bound in \(\mathbb R\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(\mathbb N\) has an upper bound. Then we can let \(s = \sup\mathbb N\). For every \(n \in \mathbb N\) we have \(n + 1 \le s\), since \(n + 1 \in \mathbb N\). So \(n \le s - 1\), which means that \(s - 1\) is also an upper bound for \(\mathbb N\), a contradiction.</p>
+
+    </div>
+  </details>
+
+  <p>This property allows us to round real numbers down to integers.</p>
+
+  <div class="card">
+    <p class="card-label">Floor function</p>
+    <p>Given \(x \in \mathbb R\), define \[\lfloor x\rfloor = \sup\{n \in \mathbb Z : n \le x\}\]Claim: \(\lfloor x\rfloor \in \mathbb Z\), and \(\lfloor x\rfloor \le x &lt; \lfloor x\rfloor + 1\).</p>
+  </div>
+
+  <!-- ADDED: why the set is nonempty and has an integer upper bound. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Existence</span><span class="work">Let \(A = \{n \in \mathbb Z : n \le x\}\). By the Archimedean property, there are integers greater than \(x\) and integers greater than \(-x\). So \(A\) has an integer upper bound, and is nonempty.</span></li>
+        <li><span class="step">Integer</span><span class="work">When we proved the l.u.b. property of \(\mathbb Z\), we found that the supremum is an element of the set. So \(\lfloor x\rfloor \in A\), which means that \(\lfloor x\rfloor\) is an integer and \(\lfloor x\rfloor \le x\).</span></li>
+        <li><span class="step">Next integer</span><span class="work">If \(\lfloor x\rfloor + 1 \le x\), then \(\lfloor x\rfloor + 1 \in A\), and \(\lfloor x\rfloor\) would not be an upper bound for \(A\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Density of rationals</p>
+    <p>For any real \(x, y\) with \(x &lt; y\) there exists a rational number \(\frac mn\) such that \(x &lt; \frac mn &lt; y\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The idea is to pick \(n \in \mathbb N\) such that the distance between \(nx\) and \(ny\) is large enough, and then look for an integer \(m\) between \(nx\) and \(ny\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Denominator</span><span class="work">By the Archimedean property, there is \(n \in \mathbb N\) such that \(n &gt; \dfrac{2}{y - x}\). Then \(ny - nx &gt; 2\).</span></li>
+        <li><span class="step">Numerator</span><span class="work">Let \(m = \lfloor ny\rfloor - 1\). Since \(ny - 1 &lt; \lfloor ny\rfloor \le ny\), we have \[ny - 2 &lt; m &lt; ny\]</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Since \(nx &lt; ny - 2\), it follows that \(nx &lt; m &lt; ny\). Divide by \(n\) to get \(x &lt; \frac mn &lt; y\).</span></li>
+      </ol>
+
+  <p>With more care, it is enough to have \(ny - nx &gt; 1\), but there is no need for this.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="set-arithmetic">
+  <h2><span class="marker">1.4 &middot; Examples</span>Set arithmetic</h2>
+
+  <p>For two nonempty subsets \(A, B\) of \(\mathbb R\) we can define</p>
+
+  \[A + B = \{a + b : a \in A,\ b \in B\}\]
+  \[A - B = \{a - b : a \in A,\ b \in B\}\]
+  \[A \cdot B = \{ab : a \in A,\ b \in B\}\]
+
+  <!-- ADDED: the remark that A/B can be unbounded. -->
+  <p>and maybe \(A/B = \{a/b : a \in A,\ b \in B\}\) if \(0 \notin B\). One has to be careful with the last one: it can be unbounded even if \(A\) and \(B\) are bounded, for example \(A = \{1\}\) and \(B = (0, 1)\).</p>
+
+  <div class="problem">
+    <p>Suppose \(A\) and \(B\) are bounded. Express the supremum and infimum of \(A + B\) and \(A - B\) in terms of \(\sup A\), \(\inf A\), \(\sup B\), \(\inf B\).</p>
+  </div>
+
+  <!-- ADDED: the formulas for infimum, and the proof. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  \[\sup(A + B) = \sup A + \sup B\]
+  \[\inf(A + B) = \inf A + \inf B\]
+  \[\sup(A - B) = \sup A - \inf B\]
+  \[\inf(A - B) = \inf A - \sup B\]
+
+  <p>Let&rsquo;s prove the first one. Since \(a \le \sup A\) and \(b \le \sup B\), the number \(\sup A + \sup B\) is an upper bound for \(A + B\). To show there is no smaller one, take \(c &lt; \sup A + \sup B\). This means \(c - \sup B &lt; \sup A\), so there is \(a \in A\) with \(a &gt; c - \sup B\). Then \(c - a &lt; \sup B\), so there is \(b \in B\) with \(b &gt; c - a\). Thus \(a + b &gt; c\).</p>
+
+  <p>The other three are proved in the same way.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>What about the supremum of \(A \cdot B\)? Here is a reasonable guess: \[\max(\sup A\sup B,\ \inf A\inf B)\]The second product is there because \(A \cdot B = (-A)\cdot(-B)\). Is this correct?</p>
+  </div>
+
+  <!-- CORRECTED: the scratch work in the class notes has the bound -i_A b for negative b, which should be i_A b. ADDED: the proof of the correct formula, and the formula for infimum. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. Let \(A = [1, 2]\) and \(B = [-2, -1]\). Then all products are negative, and the largest one is \[\sup(A \cdot B) = 1\cdot(-1) = \inf A\sup B\]The guess gives \(-2\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 68" role="img" aria-label="Number line with two closed intervals: B from negative 2 to negative 1, and A from 1 to 2">
+      <path class="axis" d="M20 34L420 34"/>
+      <circle class="mark" cx="220" cy="34" r="3.6"/>
+      <path class="band" d="M60 34H140"/>
+      <circle class="dot" cx="60" cy="34" r="4.8"/>
+      <circle class="dot" cx="140" cy="34" r="4.8"/>
+      <text class="label-key" x="100" y="20" style="text-anchor:middle">B</text>
+      <path class="band" d="M300 34H380"/>
+      <circle class="dot" cx="300" cy="34" r="4.8"/>
+      <circle class="dot" cx="380" cy="34" r="4.8"/>
+      <text class="label-key" x="340" y="20" style="text-anchor:middle">A</text>
+      <text class="label" x="60" y="58" style="text-anchor:middle">−2</text>
+      <text class="label" x="140" y="58" style="text-anchor:middle">−1</text>
+      <text class="label" x="220" y="58" style="text-anchor:middle">0</text>
+      <text class="label" x="300" y="58" style="text-anchor:middle">1</text>
+      <text class="label" x="380" y="58" style="text-anchor:middle">2</text>
+    </svg>
+    <figcaption>When \(A\) is positive and \(B\) is negative, the largest product comes from the points closest to \(0\).</figcaption>
+  </figure>
+
+  <p>The correct formula has all four products: \[\sup(A \cdot B) = \max P,\]\[P = \{s_As_B,\ i_Ai_B,\ s_Ai_B,\ i_As_B\}\]where \(s\) is for the supremum and \(i\) is for the infimum.</p>
+
+      <ol class="ledger">
+        <li><span class="step">Fix b</span><span class="work">For a fixed \(b \in B\), we have \(ab \le s_Ab\) if \(b \ge 0\), and \(ab \le i_Ab\) if \(b &lt; 0\). In either case, \[ab \le \max(s_Ab,\ i_Ab)\]</span></li>
+        <li><span class="step">Then vary b</span><span class="work">In the same way, \(s_Ab \le \max(s_As_B, s_Ai_B)\) and \(i_Ab \le \max(i_As_B, i_Ai_B)\). So, the maximum \(M\) of the four products is an upper bound for \(A \cdot B\).</span></li>
+        <li><span class="step">No smaller one</span><span class="work">There are elements of \(A\) as close as we wish to \(s_A\) and to \(i_A\), and the same is true for \(B\). Therefore, there are elements of \(A \cdot B\) as close as we wish to \(M\).</span></li>
+      </ol>
+
+  <p>Similarly, \(\inf(A \cdot B)\) is the minimum of the same four products.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">1.4 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>What if \(A\) is a finite set of \(N\) real numbers? Then \(A + A\) and \(A \cdot A\) are also finite, with at most \(N(N+1)/2\) elements. They can be much smaller. If \(A\) is an arithmetic progression, then \(A + A\) has only \(2N - 1\) elements. If \(A\) is a geometric progression with positive terms, then \(A \cdot A\) has only \(2N - 1\) elements. Can both sets be small at once?</p>
+
+  <ul>
+    <li>The <strong>sum-product conjecture</strong> of Erd&#337;s and Szemer&eacute;di says no: for every \(\epsilon &gt; 0\), if \(N\) is large enough, then at least one of the sets \(A + A\) and \(A \cdot A\) has more than \(N^{2 - \epsilon}\) elements.</li>
+    <li>In May 2026, this was disproved for sets of real numbers. See <a href="https://arxiv.org/abs/2605.28781">T. F. Bloom, W. Sawin, C. Schildkraut, D. Zhelezov, The sum-product conjecture is false for real numbers</a> (preprint). For sets of integers, the conjecture is still open.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Sections 1.3, 1.4</p>
+</footer>
+
+</div>
+</body>
+</html>

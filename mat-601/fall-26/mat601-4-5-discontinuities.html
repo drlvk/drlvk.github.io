@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 4.5 &mdash; One-sided limits and discontinuities</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>One-sided limits and discontinuities</h1>
+  <p class="standfirst">Section 4.5. A function on the real line can have discontinuities of two kinds.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#one-sided-limits">One-sided limits</a>
+  <a href="#types">Two kinds</a>
+  <a href="#examples">Examples</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="one-sided-limits">
+  <h2><span class="marker">4.5 &middot; Definition</span>One-sided limits</h2>
+
+  <p>One-sided limits are specific to functions on subsets of \(\mathbb R\), because they involve the concept of order. A quick way to define them is: given \(f : E \to \mathbb R\), where \(E \subset \mathbb R\), and \(p \in \mathbb R\), we get two restrictions of \(f\):</p>
+
+  <ul>
+    <li>\(f_L\) is the restriction of \(f\) to \(E \cap (-\infty, p)\);</li>
+    <li>\(f_R\) is the restriction of \(f\) to \(E \cap (p, \infty)\).</li>
+  </ul>
+
+  <div class="card">
+    <p class="card-label">One-sided limits</p>
+    <p>The one-sided limits of \(f\) at \(p\) are precisely the <a href="mat601-4-1-limits-of-functions.html#definition">limits</a> of \(f_L\) and \(f_R\) at \(p\).</p>
+  </div>
+
+  <p>Therefore, all the usual properties of limits hold for them. As usual, we can talk about a limit at \(p\) only if \(p\) is a limit point of the domain of \(f_L\) or \(f_R\), respectively.</p>
+
+  <p>Notation: either \(\lim_{x\to p-}f(x)\) or \(f(p-)\) for the limit from the left; either \(\lim_{x\to p+}f(x)\) or \(f(p+)\) for the limit from the right. Modern books often put \(+\) and \(-\) into superscripts: \(p^+\) and \(p^-\). Old books had \(p + 0\) and \(p - 0\).</p>
+
+  <h3>Half-neighborhoods</h3>
+
+  <p>Let us state the definition using &ldquo;half-neighborhoods&rdquo; instead of function restrictions: \[N_\delta^L(p) = (p - \delta, p)\]\[N_\delta^R(p) = (p, p + \delta)\]</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 104" role="img" aria-label="The intervals from p minus delta to p and from p to p plus delta on the real line">
+      <path class="axis" d="M24 62L424 62M416.8 58.5L424 62L416.8 65.5"/>
+      <path class="band" d="M116 62L216 62"/>
+      <path class="band" d="M224 62L324 62"/>
+      <circle class="hole" cx="220" cy="62" r="4.6"/>
+      <circle class="hole" cx="116" cy="62" r="4.6"/>
+      <circle class="hole" cx="324" cy="62" r="4.6"/>
+      <text class="label" x="116" y="90" style="text-anchor:middle">p − δ</text>
+      <text class="label" x="220" y="90" style="text-anchor:middle">p</text>
+      <text class="label" x="324" y="90" style="text-anchor:middle">p + δ</text>
+      <text class="label-key" x="168" y="40" style="text-anchor:middle">left</text>
+      <text class="label-key" x="272" y="40" style="text-anchor:middle">right</text>
+      <text class="label" x="424" y="50" style="text-anchor:middle">ℝ</text>
+    </svg>
+    <figcaption>The left and right half-neighborhoods form the punctured neighborhood \(N_\delta^*(p)\).</figcaption>
+  </figure>
+
+  <!-- The class notes write f(N(p)) here, without intersecting with E. -->
+  <ul>
+    <li>\(f(p+) = q_1\) if for every \(\epsilon &gt; 0\) there is \(\delta_1 &gt; 0\) such that \[f(E \cap N_{\delta_1}^R(p)) \subset N_\epsilon(q_1)\]</li>
+    <li>\(f(p-) = q_2\) if for every \(\epsilon &gt; 0\) there is \(\delta_2 &gt; 0\) such that \[f(E \cap N_{\delta_2}^L(p)) \subset N_\epsilon(q_2)\]</li>
+  </ul>
+
+  <div class="problem">
+    <p>Suppose \(f(p+) = f(p-) = q\). Prove that \(\displaystyle\lim_{x\to p}f(x) = q\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Given \(\epsilon &gt; 0\), choose \(\delta_1\) and \(\delta_2\) as above, and let \(\delta = \min(\delta_1, \delta_2)\). Since \[N_\delta^*(p) = N_\delta^L(p) \cup N_\delta^R(p)\]we have \(f(E \cap N_\delta^*(p)) \subset N_\epsilon(q)\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="types">
+  <h2><span class="marker">4.5 &middot; Definition</span>Types of discontinuities</h2>
+
+  <!-- CORRECTED: the class notes allow the possibility that f(p) does not exist. But discontinuities are only considered at the points of the domain. ADDED: the assumption about an open interval, as in the book. -->
+  <div class="card">
+    <p class="card-label">Discontinuities</p>
+    <p>Let \(f\) be defined on an open interval. A point \(p\) <strong>of the domain</strong> of \(f\) where \(f\) is not continuous is called a discontinuity</p>
+  <ul>
+    <li>of the <strong>first kind</strong> (also known as &ldquo;simple discontinuity&rdquo;) if both one-sided limits \(f(p-)\) and \(f(p+)\) exist;</li>
+    <li>of the <strong>second kind</strong> otherwise.</li>
+  </ul>
+
+  </div>
+
+  <p>Two ways a discontinuity of the first kind could happen:</p>
+
+  <ul>
+    <li>\(f(p-) \ne f(p+)\)</li>
+    <li>\(f(p-) = f(p+)\), but \(f(p)\) is different.</li>
+  </ul>
+
+  <p>This is how a simple discontinuity is usually described. But in practice, the following description may work better: both one-sided limits exist, and either \(f(p-) \ne f(p)\) or \(f(p+) \ne f(p)\).</p>
+
+  <div class="card">
+    <p class="card-label">One-sided continuity</p>
+    <p>A function is called <strong>right-continuous</strong> at \(p\), or continuous from the right, if \(f(p+) = f(p)\).</p>
+    <p>A function is called <strong>left-continuous</strong> at \(p\), or continuous from the left, if \(f(p-) = f(p)\).</p>
+  </div>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">4.5 &middot; Examples</span>Classify the discontinuities</h2>
+
+  <p>Classify the discontinuities of the following functions \(f : \mathbb R \to \mathbb R\).</p>
+
+  <!-- CORRECTED: the value at 0 is not given in the class notes. ADDED: the reasons. -->
+  <div class="problem">
+    <p>(1) \(f(x) = \dfrac x{|x|}\)</p>
+    <p>(2) \(f(x) = \dfrac1x\)</p>
+    <p>(3) \(f(x) = \sin\dfrac1x\)</p>
+    <p>All of these are defined for \(x \ne 0\). To have \(0\) in the domain, assign any value \(f(0)\). The classification will not depend on this value.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>These functions are continuous at all points \(x \ne 0\).</p>
+
+  <ol>
+    <li>First kind (at \(0\)): \(f(0-) = -1\) and \(f(0+) = 1\).</li>
+    <li>Second kind (at \(0\)): the function is unbounded on \((0, \delta)\) for every \(\delta &gt; 0\), so \(f(0+)\) does not exist.</li>
+    <li>Second kind (at \(0\)): on every interval \((0, \delta)\) the function attains all values between \(-1\) and \(1\), so \(f(0+)\) does not exist.</li>
+  </ol>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>(4) <a href="mat601-4-1-limits-of-functions.html#thomae">Thomae&rsquo;s function</a>: \(f\left(\frac mq\right) = \frac1q\) if \(\frac mq\) is in lowest terms, and \(f(x) = 0\) if \(x \notin \mathbb Q\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>First kind, at every rational number. Indeed, \(f(p-) = f(p+) = 0\) for all \(p \in \mathbb R\), but \(f(p) \ne 0\) if \(p\) is rational.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>(5) \(f(x) = \lfloor x\rfloor\), meaning the greatest integer that is at most \(x\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>First kind, at every integer \(n\): \(f(n-) = n - 1\) and \(f(n+) = n\). Since \(f(n) = n\), this function is right-continuous.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 214" role="img" aria-label="The graph of the floor function consists of horizontal segments. Each contains its left endpoint but not the right endpoint">
+      <path class="axis" d="M24 112L424 112M416.8 108.5L424 112L416.8 115.5"/>
+      <path class="axis" d="M200 196L200 10M196.5 17.2L200 10L203.5 17.2"/>
+      <path class="curve" d="M44 202L91.5 202"/>
+      <circle class="mark" cx="44" cy="202" r="4.4"/>
+      <circle class="hole" cx="96" cy="202" r="4.4"/>
+      <path class="curve" d="M96 172L143.5 172"/>
+      <circle class="mark" cx="96" cy="172" r="4.4"/>
+      <circle class="hole" cx="148" cy="172" r="4.4"/>
+      <path class="curve" d="M148 142L195.5 142"/>
+      <circle class="mark" cx="148" cy="142" r="4.4"/>
+      <circle class="hole" cx="200" cy="142" r="4.4"/>
+      <path class="curve" d="M200 112L247.5 112"/>
+      <circle class="mark" cx="200" cy="112" r="4.4"/>
+      <circle class="hole" cx="252" cy="112" r="4.4"/>
+      <path class="curve" d="M252 82L299.5 82"/>
+      <circle class="mark" cx="252" cy="82" r="4.4"/>
+      <circle class="hole" cx="304" cy="82" r="4.4"/>
+      <path class="curve" d="M304 52L351.5 52"/>
+      <circle class="mark" cx="304" cy="52" r="4.4"/>
+      <circle class="hole" cx="356" cy="52" r="4.4"/>
+      <path class="curve" d="M356 22L403.5 22"/>
+      <circle class="mark" cx="356" cy="22" r="4.4"/>
+      <circle class="hole" cx="408" cy="22" r="4.4"/>
+      <text class="label" x="44" y="102" style="text-anchor:middle">−3</text>
+      <text class="label" x="96" y="102" style="text-anchor:middle">−2</text>
+      <text class="label" x="148" y="102" style="text-anchor:middle">−1</text>
+      <text class="label" x="252" y="132" style="text-anchor:middle">1</text>
+      <text class="label" x="304" y="132" style="text-anchor:middle">2</text>
+      <text class="label" x="356" y="132" style="text-anchor:middle">3</text>
+    </svg>
+    <figcaption>The graph of \(\lfloor x\rfloor\).</figcaption>
+  </figure>
+
+  <p>Right-continuous functions with left limits are important in probability theory. They are called <em>c&agrave;dl&agrave;g</em>, from French &ldquo;continue &agrave; droite, limite &agrave; gauche&rdquo;. Another name is <em>corlol</em>: &ldquo;continuous on (the) right, limit on (the) left&rdquo;.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>(6) \(f(x) = 1\) if \(x\) is rational, and \(f(x) = 0\) otherwise.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Second kind, everywhere. For every \(p\), both values \(0\) and \(1\) are attained on every interval \((p, p + \delta)\). So, \(f(p+)\) does not exist.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">4.5 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>A function \(f : [0, 1] \to \mathbb R\) is called <strong>regulated</strong> if it has one-sided limits at every point (at the endpoints \(0\) and \(1\), only one of them makes sense). So, it may only have discontinuities of the first kind. It is known that the set of such discontinuities is at most countable. Since the interval \([0, 1]\) is <a href="mat601-2-1-sets-and-countability.html#real-line">uncountable</a>, every regulated function is continuous at some points.</p>
+
+  <p>This argument can be reversed! Suppose \([0, 1]\) were countable, so that \([0, 1] = \{x_1, x_2, x_3, \dots\}\) with distinct \(x_n\). Let \(f(x_n) = \frac1n\). Just like Thomae&rsquo;s function, \(f\) has limit \(0\) at every point, so it is regulated. But it is never equal to \(0\), so it is discontinuous everywhere. In this sense, the fact that regulated functions have points of continuity is equivalent to the uncountability of \([0, 1]\).</p>
+
+  <p><strong>Reverse mathematics</strong> is the study of such equivalences: which axioms are really needed to prove a theorem? S. Sanders found many statements that are equivalent, in a precise sense, to the uncountability of real numbers. Several of them are about regulated functions: see <a href="https://arxiv.org/abs/2208.03027">Big in reverse mathematics: the uncountability of the real numbers</a> (Journal of Symbolic Logic, 2024).</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 4.5</p>
+</footer>
+
+</div>
+</body>
+</html>

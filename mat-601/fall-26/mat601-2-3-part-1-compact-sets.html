@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 2.3 &mdash; Compact sets, part 1</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Compact sets, part 1</h1>
+  <p class="standfirst">Section 2.3. The Cantor set, open and closed sets in a subspace, and the definition of a compact set.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#cantor-set">Cantor set</a>
+  <a href="#relative">Relative to a subspace</a>
+  <a href="#compactness">Compactness</a>
+  <a href="#closed-and-bounded">Closed and bounded</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="cantor-set">
+  <h2><span class="marker">2.3 &middot; Warm-up</span>The Cantor set</h2>
+
+  <p>Consider the following sequence of sets. Each of them will be a finite union of disjoint closed intervals. We start with just one interval, \(K_0 = [0, 1]\).</p>
+
+  <p>For \(n = 1, 2, \dots\), the set \(K_n\) is obtained from \(K_{n-1}\) by removing the middle third of each interval. (Each removed interval is open.) For example, \[K_1 = \left[0, \tfrac13\right] \cup \left[\tfrac23, 1\right]\]\[K_2 = \left[0, \tfrac19\right] \cup \left[\tfrac29, \tfrac39\right] \cup \left[\tfrac69, \tfrac79\right] \cup \left[\tfrac89, 1\right]\]</p>
+
+  <div class="card">
+    <p class="card-label">Cantor set</p>
+    <p>The <strong>Cantor set</strong> is \[K = \bigcap_{n=1}^\infty K_n\]</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 166" role="img" aria-label="Six rows of bars over the interval from 0 to 1. The first row is one solid bar. In each next row, the middle third is removed from every bar of the previous row. A vertical line at 1/4 passes through a bar in every row">
+      <path class="mark" d="M44.00 14H410.00v9H44.00z"/>
+      <text class="label" x="28" y="23" style="text-anchor:end">K</text>
+      <text class="label sub" x="29" y="27">0</text>
+      <path class="mark" d="M44.00 36H166.00v9H44.00zM288.00 36H410.00v9H288.00z"/>
+      <text class="label" x="28" y="45" style="text-anchor:end">K</text>
+      <text class="label sub" x="29" y="49">1</text>
+      <path class="mark" d="M44.00 58H84.67v9H44.00zM125.33 58H166.00v9H125.33zM288.00 58H328.67v9H288.00zM369.33 58H410.00v9H369.33z"/>
+      <text class="label" x="28" y="67" style="text-anchor:end">K</text>
+      <text class="label sub" x="29" y="71">2</text>
+      <path class="mark" d="M44.00 80H57.56v9H44.00zM71.11 80H84.67v9H71.11zM125.33 80H138.89v9H125.33zM152.44 80H166.00v9H152.44zM288.00 80H301.56v9H288.00zM315.11 80H328.67v9H315.11zM369.33 80H382.89v9H369.33zM396.44 80H410.00v9H396.44z"/>
+      <text class="label" x="28" y="89" style="text-anchor:end">K</text>
+      <text class="label sub" x="29" y="93">3</text>
+      <path class="mark" d="M44.00 102H48.52v9H44.00zM53.04 102H57.56v9H53.04zM71.11 102H75.63v9H71.11zM80.15 102H84.67v9H80.15zM125.33 102H129.85v9H125.33zM134.37 102H138.89v9H134.37zM152.44 102H156.96v9H152.44zM161.48 102H166.00v9H161.48zM288.00 102H292.52v9H288.00zM297.04 102H301.56v9H297.04zM315.11 102H319.63v9H315.11zM324.15 102H328.67v9H324.15zM369.33 102H373.85v9H369.33zM378.37 102H382.89v9H378.37zM396.44 102H400.96v9H396.44zM405.48 102H410.00v9H405.48z"/>
+      <text class="label" x="28" y="111" style="text-anchor:end">K</text>
+      <text class="label sub" x="29" y="115">4</text>
+      <path class="mark" d="M44.00 124H45.51v9H44.00zM47.01 124H48.52v9H47.01zM53.04 124H54.54v9H53.04zM56.05 124H57.56v9H56.05zM71.11 124H72.62v9H71.11zM74.12 124H75.63v9H74.12zM80.15 124H81.65v9H80.15zM83.16 124H84.67v9H83.16zM125.33 124H126.84v9H125.33zM128.35 124H129.85v9H128.35zM134.37 124H135.88v9H134.37zM137.38 124H138.89v9H137.38zM152.44 124H153.95v9H152.44zM155.46 124H156.96v9H155.46zM161.48 124H162.99v9H161.48zM164.49 124H166.00v9H164.49zM288.00 124H289.51v9H288.00zM291.01 124H292.52v9H291.01zM297.04 124H298.54v9H297.04zM300.05 124H301.56v9H300.05zM315.11 124H316.62v9H315.11zM318.12 124H319.63v9H318.12zM324.15 124H325.65v9H324.15zM327.16 124H328.67v9H327.16zM369.33 124H370.84v9H369.33zM372.35 124H373.85v9H372.35zM378.37 124H379.88v9H378.37zM381.38 124H382.89v9H381.38zM396.44 124H397.95v9H396.44zM399.46 124H400.96v9H399.46zM405.48 124H406.99v9H405.48zM408.49 124H410.00v9H408.49z"/>
+      <text class="label" x="28" y="133" style="text-anchor:end">K</text>
+      <text class="label sub" x="29" y="137">5</text>
+      <path class="curve-2" d="M135.5 6L135.5 142"/>
+      <text class="label-key" x="135.5" y="158" style="text-anchor:middle">1/4</text>
+      <text class="label-soft" x="44" y="158" style="text-anchor:middle">0</text>
+      <text class="label-soft" x="410" y="158" style="text-anchor:middle">1</text>
+    </svg>
+    <figcaption>The sets \(K_0, \dots, K_5\). The dashed line shows that \(\frac14\) remains in each of them.</figcaption>
+  </figure>
+
+  <p>The Cantor set is closed, being an intersection of closed sets.</p>
+
+  <div class="problem">
+    <p>Prove that \(K\) has empty interior.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(x\) is an interior point of \(K\). Then \(N_r(x) \subset K\) for some \(r &gt; 0\). Choose \(n\) such that \(3^{-n} &lt; r\). Since each interval contained in \(K_n\) has length at most \(3^{-n}\), the interval \((x - r, x + r)\) is too long to fit in \(K_n\), a contradiction.</p>
+
+    </div>
+  </details>
+
+  <p>The endpoints of each interval in each \(K_n\) are never removed, and therefore are contained in \(K\). But \(K\) has a lot more points than that.</p>
+
+  <div class="problem">
+    <p>Prove that \(\frac14 \in K\), but \(\frac14\) is not an endpoint of any of the intervals in \(K_n\).</p>
+  </div>
+
+  <!-- ADDED: the class notes have only a picture for this exercise. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let&rsquo;s zoom in. In the interval \([0, 1]\), the point \(\frac14\) is at \(1/4\) of the way from left to right. In the next interval \(\left[0, \frac13\right]\) it is at \(3/4\) of the way, since \(\frac14 = \frac34\cdot\frac13\). In the next interval \(\left[\frac29, \frac39\right]\) it is at \(1/4\) of the way again, since \[\frac14 = \frac29 + \frac14\cdot\frac19\]</p>
+
+  <p>The relative position of \(\frac14\) will keep alternating between \(1/4\) and \(3/4\). It is never in the middle third, so this point is never removed. And it is never at an endpoint.</p>
+
+    </div>
+  </details>
+
+  <!-- ADDED: the class notes say that uncountability will be proved later. It can also be seen from the proof in Section 2.1. -->
+  <p>In fact, the Cantor set is <strong>uncountable</strong>. We will prove this later <a href="mat601-2-4-perfect-sets-connected-sets.html#uncountable">in a more general setting</a>, but there is a direct proof too.</p>
+
+  <div class="problem">
+    <p>Use the proof that \(\mathbb R\) is uncountable (<a href="mat601-2-1-sets-and-countability.html#real-line">Section 2.1</a>) to show that \(K\) is uncountable.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>In that proof, to each binary sequence \(\mathbf b = \{b_1, b_2, \dots\}\) we assigned the real number \[f(\mathbf b) = \sup_n\sum_{k=1}^n3^{-k}b_k\]and found that different sequences are sent to different numbers. So it is enough to show that \(2f(\mathbf b) \in K\).</p>
+
+  <p>The sums \(\sum_{k=1}^n2\cdot3^{-k}b_k\) are exactly the left endpoints of the intervals of \(K_n\): at each step we stay at the same endpoint if \(b_k = 0\), or move by \(2\cdot3^{-k}\) if \(b_k = 1\). All these endpoints are in \(K\). Since \(K\) is closed, the supremum of any set of its points is also in \(K\).</p>
+
+    </div>
+  </details>
+
+  <!-- CORRECTED: the class notes say that we cannot name a single number in the set of irrational elements of K. In fact we can, see the answer. It is algebraic irrational numbers that are not known to exist in K. -->
+  <div class="problem">
+    <p><strong>Food for thought.</strong> Since \(\mathbb Q\) is countable, the set \(K \setminus \mathbb Q\) is uncountable. Can you name a single number that it contains?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Familiar irrational numbers, such as \(\sqrt2/2\) and \(\pi/4\), do not work. But one can construct such numbers using base \(3\). The set \(K\) contains all numbers that can be written in base \(3\) with the digits \(0\) and \(2\) only. If these digits are not periodic from some place on, then the number is irrational. For example, \[\sum_{n=1}^\infty\frac{2}{3^{n^2}} = 0.200200002\dots \text{ (base 3)}\]where the digit \(2\) is at the positions \(1, 4, 9, 16, \dots\)</p>
+
+  <p>It is not known whether \(K\) contains any irrational <strong>algebraic</strong> numbers, that is, irrational roots of polynomials with integer coefficients. See <a href="#recent-results">recent results</a>.</p>
+
+    </div>
+  </details>
+
+  <h3>The complement of the Cantor set</h3>
+
+  <p>Since \(K\) has empty interior, its complement \(K^c\) is dense in \(\mathbb R\). In general, the interior of \(E\) is empty if and only if \(E^c\) is dense.</p>
+
+  <p>Like any open subset of \(\mathbb R\), the set \(K^c\) can be written as a disjoint union of open intervals. There are countably many such intervals, but they cannot be enumerated from left to right.</p>
+
+  <div class="problem">
+    <p>Why can&rsquo;t the intervals of \(K^c\) be enumerated from left to right?</p>
+  </div>
+
+  <!-- ADDED: the class notes have only a picture here. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The first interval from the left is \((-\infty, 0)\). But there is no second one. Indeed, \(K^c\) contains the intervals \[\left(\frac13, \frac23\right),\ \left(\frac19, \frac29\right),\ \left(\frac1{27}, \frac2{27}\right),\ \dots\]which are closer and closer to \(0\).</p>
+
+    </div>
+  </details>
+
+  <p>As for \(K\) itself, it cannot be usefully written as a union of intervals. The only way to do this is to use degenerate one-point &ldquo;intervals&rdquo;, thus writing \(K = \bigcup_{x \in K}[x, x]\).</p>
+
+  <p>Generally, closed sets are more complicated than open sets, which can be written as unions of neighborhoods (though not always disjoint, or countable).</p>
+</section>
+
+<section id="relative">
+  <h2><span class="marker">2.3 &middot; Preparation</span>Open and closed relative to a subspace</h2>
+
+  <p>Before introducing compactness, we should recognize that the notions of open, closed, dense sets are <strong>relative</strong> to the ambient space \(X\).</p>
+
+  <p>For example, the interval \((0, 1)\) is open in the space \(\mathbb R\) but is not open in \(\mathbb C\), even though both spaces use the same metric \(d(x, y) = |x - y|\). The neighborhoods are different: \[N_r^{\mathbb R}(x) = (x - r, x + r)\]\[N_r^{\mathbb C}(x) = \{z \in \mathbb C : |z - x| &lt; r\}\]The second one is a disk.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 124" role="img" aria-label="The real line in the complex plane, with the interval from 0 to 1 and a disk centered at a point x of this interval">
+      <path class="axis" d="M30 66L410 66M403.7 63L410 66L403.7 69"/>
+      <path class="band" d="M130 66H290"/>
+      <circle class="hole" cx="130" cy="66" r="4.6"/>
+      <circle class="hole" cx="290" cy="66" r="4.6"/>
+      <path class="curve-2" d="M194 66A34 34 0 1 1 262 66A34 34 0 1 1 194 66"/>
+      <circle class="mark" cx="228" cy="66" r="3.8"/>
+      <text class="label" x="130" y="90" style="text-anchor:middle">0</text>
+      <text class="label" x="290" y="90" style="text-anchor:middle">1</text>
+      <text class="label" x="228" y="84" style="text-anchor:middle">x</text>
+      <text class="label" x="398" y="54" style="text-anchor:middle">ℝ</text>
+      <text class="label" x="398" y="112" style="text-anchor:middle">ℂ</text>
+    </svg>
+    <figcaption>The interval \((0, 1)\) does not contain any neighborhoods in the sense of \(\mathbb C\).</figcaption>
+  </figure>
+
+  <p>It is advisable to write &ldquo;\(E\) is open in \(X\)&rdquo; whenever the choice of \(X\) may be ambiguous. For example, \([0, 2)\) is open in \([0, \infty)\). It is not open in \(\mathbb R\).</p>
+
+  <div class="problem">
+    <p>Prove that every closed subset of \(\mathbb R\) is also closed in \(\mathbb C\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Assume \(E \subset \mathbb R\) is closed in \(\mathbb R\). Suppose \(z = a + ib\) is its limit point in \(\mathbb C\). We need to show \(z \in E\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Not real</span><span class="work">If \(b \ne 0\), let \(r = |b|\) and observe that for all \(x \in E\), \[|z - x| = \sqrt{(a - x)^2 + b^2} \ge |b|\]So \(N_r(z) \cap E = \varnothing\), a contradiction.</span></li>
+        <li><span class="step">Real</span><span class="work">So \(z = a \in \mathbb R\). Then \(z\) is a limit point of \(E\) in \(\mathbb R\). Since \(E\) is closed in \(\mathbb R\), we have \(z \in E\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>Another example: the set \(\{x \in \mathbb Q : x \ge 0\}\) is closed in \(\mathbb Q\), but not closed in \(\mathbb R\).</p>
+
+  <p>For any set \(E\) it is true that \(E\) is open in \(E\) and \(E\) is closed in \(E\). That is, a subset \(E\) of a metric space \(X\) can be considered as a metric space itself, and in this (smaller) space \(E\) is both open and closed.</p>
+
+  <h3>Subspaces</h3>
+
+  <p>When \(X\) is a metric space and a subset \(Y \subset X\) is considered with the same metric, the metric space \(Y\) is called a <strong>subspace</strong> of \(X\). The following theorem describes the open and closed sets in a subspace.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Suppose \(X\) is a metric space and \(Y\) is its subspace.</p>
+    <ul class="keys">
+      <li><strong>(a)</strong> A set \(E \subset Y\) is open in \(Y\) if and only if \(E = Y \cap F\) for some open set \(F\) in \(X\).</li>
+      <li><strong>(b)</strong> A set \(E \subset Y\) is closed in \(Y\) if and only if \(E = Y \cap F\) for some closed set \(F\) in \(X\).</li>
+    </ul>
+  </div>
+
+  <!-- ADDED: the details of part (b). -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>To begin with, note that \(N_r^Y(x) = N_r(x) \cap Y\), where \(N_r^Y\) means neighborhood in the sense of the space \(Y\), that is \(N_r^Y(x) = \{y \in Y : d(x, y) &lt; r\}\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">(a) Only if</span><span class="work">Suppose \(E\) is open in \(Y\). For each \(x \in E\) there is \(r_x &gt; 0\) such that \(N_{r_x}^Y(x) \subset E\). So, \[E = \bigcup_{x \in E}N_{r_x}^Y(x)\]Let \[F = \bigcup_{x \in E}N_{r_x}(x)\]which is open in \(X\). Then \(F \cap Y = E\).</span></li>
+        <li><span class="step">(a) If</span><span class="work">Suppose \(E = Y \cap F\), where \(F\) is open in \(X\). For each point \(x \in E\) we have \(r &gt; 0\) such that \(N_r(x) \subset F\), but then \(N_r^Y(x) \subset Y \cap F = E\).</span></li>
+        <li><span class="step">(b)</span><span class="work">Follows from (a) by considering complements: \(E = Y \cap F\) is equivalent to \(Y \setminus E = Y \cap F^c\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="compactness">
+  <h2><span class="marker">2.3 &middot; Definition</span>Compact sets</h2>
+
+  <p>In contrast to the previous properties, a set being <strong>compact</strong> does not depend on what is around that set. To define this property, we need the notion of an open cover.</p>
+
+  <div class="card">
+    <p class="card-label">Open cover and compact set</p>
+    <ul class="keys">
+      <li>An <strong>open cover</strong> of \(K\) is any collection \(\{G_\alpha : \alpha \in I\}\) of open sets \(G_\alpha\) such that \[K \subset \bigcup_{\alpha \in I}G_\alpha\]</li>
+      <li>A set \(K\) is <strong>compact</strong> if for every open cover \(\{G_\alpha : \alpha \in I\}\) of \(K\) there exists a <strong>finite subcover</strong>: that is, finitely many of the same sets \(G_\alpha\) still cover \(K\).</li>
+    </ul>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 172" role="img" aria-label="A parallelogram K covered by six overlapping open disks">
+      <path class="box" d="M138 130L190 46H338L286 130Z"/>
+      <text class="label" x="196" y="70" style="text-anchor:middle">K</text>
+      <path class="curve-2" d="M121 118A37 37 0 1 1 195 118A37 37 0 1 1 121 118"/>
+      <path class="curve-2" d="M158 62A40 40 0 1 1 238 62A40 40 0 1 1 158 62"/>
+      <path class="curve-2" d="M170 118A36 36 0 1 1 242 118A36 36 0 1 1 170 118"/>
+      <path class="curve-2" d="M214 62A38 38 0 1 1 290 62A38 38 0 1 1 214 62"/>
+      <path class="curve-2" d="M222 118A40 40 0 1 1 302 118A40 40 0 1 1 222 118"/>
+      <path class="curve-2" d="M265 72A43 43 0 1 1 351 72A43 43 0 1 1 265 72"/>
+      <text class="label-key" x="358" y="54">G</text>
+      <text class="label-key sub" x="367" y="58">α</text>
+    </svg>
+    <figcaption>A finite cover of \(K\). The sets in a cover may overlap, and may stick out of \(K\).</figcaption>
+  </figure>
+
+  <p>Why does it not matter whether we consider \(K\) as a subset of \(X\), or as a metric space itself? By the theorem about subspaces, open covers of \(K\) in \(X\) correspond to open covers of \(K\) in \(K\): the sets \(G_\alpha\) correspond to \(G_\alpha \cap K\).</p>
+
+  <h3>Examples</h3>
+
+  <div class="problem">
+    <p>Prove that every finite set is compact.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Given an open cover \(\{G_\alpha : \alpha \in I\}\) of \(E = \{x_1, \dots, x_n\}\), for each \(i = 1, \dots, n\) pick one set \(G_{\alpha_i}\) that contains \(x_i\). Then \(E \subset \bigcup_{i=1}^nG_{\alpha_i}\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove that \(\mathbb R\) is not compact.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We need some \(\{G_\alpha\}\) covering \(\mathbb R\), with no finite subcover. One choice is \((n - 1, n + 1)\) for all \(n \in \mathbb Z\). Another one is \((-n, n)\) for all \(n \in \mathbb N\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove that \(E = \{0\} \cup \left\{\frac1n : n \in \mathbb N\right\}\) is compact.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Given an open cover \(\{G_\alpha : \alpha \in I\}\) of \(E\), there is \(\alpha_0\) such that \(0 \in G_{\alpha_0}\). Since \(G_{\alpha_0}\) is open, there is \(r &gt; 0\) such that \(N_r(0) \subset G_{\alpha_0}\). The set \(E \setminus N_r(0)\) is finite, so we cover each of its elements by some \(G_{\alpha_i}\). Together with \(G_{\alpha_0}\), these sets cover \(E\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove that the sets \(\left\{\frac1n : n \in \mathbb N\right\}\) and \((0, 1]\) are not compact.</p>
+  </div>
+
+  <!-- ADDED: the class notes state this without a proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The same open cover works for both: let \(G_n = \left(\frac1n, 2\right)\), \(n \in \mathbb N\). Their union is \((0, 2)\), which contains both sets. But the union of finitely many of them is just the largest one of them, \(G_N\). It does not contain the point \(\frac1N\), which belongs to both sets.</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Important notes</p>
+    <ul class="keys">
+      <li>When <strong>proving</strong> that a set is compact, we <strong>do not</strong> get to choose an open cover \(\{G_\alpha : \alpha \in I\}\). We must show that <strong>any</strong> open cover has a finite subcover.</li>
+      <li>When <strong>using</strong> the fact that a set is compact, we <strong>should</strong> choose an open cover \(\{G_\alpha : \alpha \in I\}\). It needs to be constructed with a specific goal in mind, in order for the definition to be usefully applied.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="closed-and-bounded">
+  <h2><span class="marker">2.3 &middot; Theorem</span>Compact implies closed and bounded</h2>
+
+  <p>The meaning of &ldquo;bounded set&rdquo; depends on context:</p>
+
+  <ul>
+    <li>in an ordered set, it means having upper and lower bounds;</li>
+    <li>in a metric space, it means being contained in some neighborhood \(N_R(x)\).</li>
+  </ul>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>If \(E\) is a compact subset of a metric space \(X\), then \(E\) is closed and bounded.</p>
+  </div>
+
+  <p>In both parts of the proof, notice how we choose an open cover with a goal in mind.</p>
+
+  <!-- ADDED: why G_k is open. -->
+  <details class="sol" open>
+    <summary>Show proof that E is bounded</summary>
+    <div class="sol-body">
+  <p>Take any \(x \in X\). Note that \[E \subset \bigcup_{k=1}^\infty N_k(x)\]because the distance from \(x\) to any point is finite. Pick a finite subcover. Since the neighborhoods \(N_k(x)\) are nested, the union of finitely many of them is simply the largest one, \(N_m(x)\). So, \(E \subset N_m(x)\).</p>
+
+    </div>
+  </details>
+
+  <details class="sol" open>
+    <summary>Show proof that E is closed</summary>
+    <div class="sol-body">
+  <p>Suppose to the contrary that \(E\) has a limit point \(x\) that is not in \(E\). Consider the sets \[G_k = \left\{y \in X : d(x, y) &gt; \frac1k\right\}\]where \(k \in \mathbb N\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 194" role="img" aria-label="A point x with concentric circles around it, and a set E away from x">
+      <path class="axis" d="M40 92A76 76 0 1 1 192 92A76 76 0 1 1 40 92"/>
+      <path class="axis" d="M70 92A46 46 0 1 1 162 92A46 46 0 1 1 70 92"/>
+      <path class="axis" d="M92 92A24 24 0 1 1 140 92A24 24 0 1 1 92 92"/>
+      <circle class="mark" cx="116" cy="92" r="3.8"/>
+      <text class="label" x="122" y="107">x</text>
+      <path class="box" d="M262 40C276.3 30.7 308.3 27.3 330 30C351.7 32.7 381 42.7 392 56C403 69.3 404.7 95 396 110C387.3 125 360 142.3 340 146C320 149.7 292 142 276 132C260 122 246.3 101.3 244 86C241.7 70.7 247.7 49.3 262 40Z"/>
+      <text class="label" x="320" y="94" style="text-anchor:middle">E</text>
+      <text class="label-soft" x="116" y="186" style="text-anchor:middle">circles of radius 1, 1/2, 1/3, …</text>
+    </svg>
+    <figcaption>Each \(G_k\) is the set of points outside of the circle of radius \(\frac1k\).</figcaption>
+  </figure>
+
+      <ol class="ledger">
+        <li><span class="step">Open</span><span class="work">Generally, strict inequalities for the metric yield open sets. Here, if \(y \in G_k\), let \(\rho = d(x, y) - \frac1k\). Every \(z \in N_\rho(y)\) satisfies \[d(x, z) \ge d(x, y) - d(y, z)\]\[&gt; d(x, y) - \rho = \frac1k\]so \(N_\rho(y) \subset G_k\).</span></li>
+        <li><span class="step">Cover</span><span class="work">For every \(z \in E\) we have \(z \ne x\), so there is \(k\) such that \(\frac1k &lt; d(z, x)\), hence \(z \in G_k\).</span></li>
+        <li><span class="step">Subcover</span><span class="work">Since \(E\) is compact, it is covered by finitely many of these sets, which means \(E \subset G_N\) for some \(N\).</span></li>
+        <li><span class="step">Contradiction</span><span class="work">The neighborhood of \(x\) with radius \(\frac1N\) is disjoint from \(E\), which contradicts \(x\) being a limit point of \(E\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <h3>The converse is false</h3>
+
+  <div class="problem">
+    <p>Show that these sets are closed and bounded, but not compact.</p>
+    <ol>
+      <li>The set \(\mathbb R\) in the space \(\mathbb R\) with the angular metric.</li>
+      <li>An infinite set \(X\) with the discrete metric: \(d(x, y) = 1\) when \(x \ne y\).</li>
+    </ol>
+  </div>
+
+  <!-- ADDED: the class notes give these examples without explanations. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <ol>
+    <li>Every space is a closed subset of itself. The space is bounded because the angular metric is less than \(\pi\). It is not compact because of the same cover by the sets \((-n, n)\), \(n \in \mathbb N\). These sets are open in the angular metric: in fact \((-n, n) = N_r(0)\), where \(r = \arctan n\).</li>
+    <li>The space is bounded, since \(X = N_2(x)\) for any \(x\). The sets \(N_1(x) = \{x\}\) form an open cover of \(X\), and we cannot remove any of them. Since \(X\) is infinite, this cover has no finite subcover.</li>
+  </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">2.3 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>In 1984 Kurt Mahler asked several questions about irrational elements of the Cantor set \(K\).</p>
+
+  <ul>
+    <li>Does \(K\) contain any irrational algebraic numbers? This question is still open. The expected answer is no.</li>
+    <li>How well can irrational elements of \(K\) be approximated by rational numbers? Typical elements of \(K\) turned out to behave in the same way as typical real numbers. See <a href="https://arxiv.org/abs/2409.08061">T. B&eacute;nard, W. He, H. Zhang, Khintchine dichotomy for self-similar measures</a> (preprint, 2024).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 2.3, part 1</p>
+</footer>
+
+</div>
+</body>
+</html>

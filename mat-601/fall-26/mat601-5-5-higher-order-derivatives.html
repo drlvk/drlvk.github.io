@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 5.5 &mdash; Higher order derivatives</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Higher order derivatives</h1>
+  <p class="standfirst">Section 5.5. Derivatives of derivatives, and the limits which compute them directly.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#definition">Definition</a>
+  <a href="#examples">Examples</a>
+  <a href="#zero-derivative">Zero derivative</a>
+  <a href="#single-limit">Single limit</a>
+  <a href="#flat-function">Important example</a>
+  <a href="#series">A series</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="definition">
+  <h2><span class="marker">5.5 &middot; Definition</span>Derivatives of higher order</h2>
+
+  <p>The second derivative \(f^{\prime\prime}\) is by definition \((f^\prime)^\prime\). So, in order to have \(f^{\prime\prime}(p)\) we must have \(f^\prime\) defined in a neighborhood of \(p\) (perhaps one-sided if \(p\) is an endpoint of the domain). Inductively, \[f^{(n)} = \left(f^{(n-1)}\right)^\prime\]For consistency, \(f^{(0)} = f\).</p>
+
+  <div class="card">
+    <p class="card-label">Terminology</p>
+    <p>The function \(f\) is</p>
+  <ul>
+    <li><strong>\(n\) times differentiable</strong> if \(f^{(n)}\) exists at every point of the domain. There is no standard notation for this.</li>
+    <li><strong>\(n\) times continuously differentiable</strong> if also \(f^{(n)}\) is continuous. Notation: \(f \in C^n\).</li>
+    <li><strong>infinitely differentiable</strong> if \(f^{(n)}\) exists for every \(n\). Notation: \(f \in C^\infty\).</li>
+  </ul>
+
+  </div>
+
+  <p>The <a href="mat601-5-2-mean-value-theorems.html#mean-value-theorem">Mean Value Theorem</a> relates \(f\) to \(f^\prime\), \(f^\prime\) to \(f^{\prime\prime}\), and so on. All of these functions together are related by <a href="mat601-5-6-taylor-theorem.html">Taylor&rsquo;s theorem</a>.</p>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">5.5 &middot; Examples</span>Simple examples</h2>
+
+  <div class="problem">
+    <p>Prove that \(f(x) = e^{ax}\) has \(f^{(n)}(x) = a^ne^{ax}\) for all \(n = 0, 1, 2, \dots\)</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>By induction: the case \(n = 0\) is clear, and \[f^{(n+1)}(x) = (a^ne^{ax})^\prime = a^{n+1}e^{ax}\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let \(k \in \mathbb N\). Prove that \(f(x) = x^k\) has \[f^{(n)}(x) = \frac{k!}{(k - n)!}x^{k-n}\]if \(0 \le n \le k\), and \(f^{(n)}(x) = 0\) if \(n &gt; k\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>By induction. For \(n = 0\) the formula says \(\frac{k!}{k!}x^k = x^k\), which is true.</p>
+
+  <p>Assume the statement holds for some \(n\), and prove it for \(n + 1\). If \(n &gt; k\), this is trivial, since the derivative of \(0\) is \(0\). If \(n = k\), then \(f^{(k)}(x) = k!\) is constant, so \(f^{(k+1)} = 0\). If \(n &lt; k\), then \[f^{(n+1)}(x) = \frac{k!}{(k - n)!}(x^{k-n})^\prime\]\[= \frac{k!\,(k - n)}{(k - n)!}x^{k-n-1}\]\[= \frac{k!}{(k - n - 1)!}x^{k-n-1}\]as required.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Does this make sense when \(k\) is not a natural number?</p>
+  </div>
+
+  <!-- ADDED: the example with k = 1/2, and the restriction to positive x. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes, if the coefficient is written in a different way. The <strong>falling factorial</strong> is the product of \(n\) factors \[k^{\underline n} = k(k - 1)(k - 2)\cdots(k - n + 1)\]The general formula is \[(x^k)^{(n)} = k^{\underline n}x^{k-n}\]It holds for all real \(k\) when \(x &gt; 0\), with the same proof. For example, the third derivative of \(x^{1/2}\) has the coefficient \[\left(\tfrac12\right)^{\underline3} = \tfrac12 \cdot \left(-\tfrac12\right) \cdot \left(-\tfrac32\right) = \tfrac38\]</p>
+
+  <p>If \(k\) is a natural number and \(n &gt; k\), then one of the factors is \(0\). So, the general formula includes both cases of the above formula.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="zero-derivative">
+  <h2><span class="marker">5.5 &middot; Theorem</span>Functions with zero derivative of some order</h2>
+
+  <p>What can we say about a function \(f : \mathbb R \to \mathbb R\) such that \(f^{(n)} = 0\) on \(\mathbb R\)?</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If \(f^{(n)} = 0\) on \(\mathbb R\), then \(f\) is a polynomial of degree less than \(n\).</p>
+  </div>
+
+  <p>Here we use the convention that \(\deg 0 = -\infty\). This makes the formula \[\deg(fg) = \deg f + \deg g\]true for all polynomials.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Induction on \(n\). The base case \(n = 1\) is known already: \(f^\prime = 0\) implies that \(f\) is constant, by <a href="mat601-5-2-mean-value-theorems.html#consequences">MVT</a>. So, it is a polynomial of degree less than \(1\).</p>
+
+  <p>Assume the statement is true for \(n\), and let \(f^{(n+1)} = 0\). The function \(g = f^\prime\) has \(g^{(n)} = f^{(n+1)} = 0\). By the inductive hypothesis, \(g\) is a polynomial of degree less than \(n\).</p>
+
+  <p>It remains to show that \(f\) is a polynomial, of degree less than \(n + 1\). Write \[f^\prime(x) = \sum_{k=0}^da_kx^k\]where \(d &lt; n\). Then \[\left(f(x) - \sum_{k=0}^da_k\frac{x^{k+1}}{k + 1}\right)^\prime = 0\]hence there is a constant \(C\) such that \[f(x) = C + \sum_{k=0}^da_k\frac{x^{k+1}}{k + 1}\]</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="single-limit">
+  <h2><span class="marker">5.5 &middot; Theorem</span>Higher derivatives as a single limit</h2>
+
+  <p>By definition, \[f^{\prime\prime}(x) = \lim_{h\to0}\frac{f^\prime(x + h) - f^\prime(x)}h\]where \[f^\prime(x + h) = \lim_{k\to0}\frac{f(x + h + k) - f(x + h)}k\]\[f^\prime(x) = \lim_{k\to0}\frac{f(x + k) - f(x)}k\]</p>
+
+  <p>This is an iterated limit: one limit being inside of the other means they are taken in the specified <a href="mat601-5-3-continuity-of-derivatives.html#order-of-limits">order</a>. We cannot &ldquo;simplify&rdquo; this by letting \(h = k\), and even the two variables \(k\) should be treated as different.</p>
+
+  <p>But if we ignore all that and let \(k = -h\) above, we get a nice formula. It turns out to be true.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If \(f^{\prime\prime}(x)\) exists, then it is equal to \[\lim_{h\to0}\frac{f(x + h) - 2f(x) + f(x - h)}{h^2}\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Here \(x\) is fixed, and \(h\) is the variable. Since \(f^\prime\) exists in a neighborhood of \(x\), we can use <a href="mat601-5-4-lhospital-rule.html">L&rsquo;Hospital&rsquo;s rule</a> in the \(\frac00\) case. It suffices to find the limit \[\lim_{h\to0}\frac{f^\prime(x + h) - f^\prime(x - h)}{2h}\]</p>
+
+  <p>We cannot use L&rsquo;Hospital&rsquo;s rule again, because \(f^{\prime\prime}\) is only known to exist at \(x\). Use the definition of \(f^{\prime\prime}(x)\) instead: the above fraction is the average of \[\frac{f^\prime(x + h) - f^\prime(x)}h\]and \[\frac{f^\prime(x) - f^\prime(x - h)}h\]\[= \frac{f^\prime(x - h) - f^\prime(x)}{-h}\]Both of these tend to \(f^{\prime\prime}(x)\) as \(h \to 0\), and so does their average.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Use this formula to find the second derivative of \(f(x) = \dfrac1x\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Since \(\frac1{x + h} + \frac1{x - h} = \frac{2x}{x^2 - h^2}\), we get \[\frac1{h^2}\left(\frac{2x}{x^2 - h^2} - \frac2x\right)\]\[= \frac1{h^2} \cdot \frac{2x^2 - 2x^2 + 2h^2}{x(x^2 - h^2)}\]\[= \frac2{x(x^2 - h^2)} \to \frac2{x^3}\]</p>
+
+    </div>
+  </details>
+
+  <p>A drawback of the single-limit formula is that it &ldquo;computes&rdquo; \(f^{\prime\prime}(x)\) even when it does not exist.</p>
+
+  <div class="problem">
+    <p><strong>Exercise.</strong> Show that the function \(f(x) = x|x|\) is not twice differentiable at \(0\), but \[\lim_{h\to0}\frac{f(h) - 2f(0) + f(-h)}{h^2} = 0\]just because this function is odd.</p>
+  </div>
+
+  <div class="problem">
+    <p>Can we get any derivative \(f^{(n)}(x)\) as a single limit? That is, \[f^{(n)}(x) = \lim_{h\to0}(\dots)\]where the expression involves only \(f\) and \(h\), no derivatives.</p>
+  </div>
+
+  <!-- ADDED: the answer, which is left open in the class notes. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Yes. If \(f^{(n)}(x)\) exists, then \[f^{(n)}(x) = \lim_{h\to0}\frac{\Delta_h^nf(x)}{h^n}\]where \[\Delta_h^nf(x) = \sum_{k=0}^n(-1)^{n-k}\binom nkf(x + kh)\]For example, \(\Delta_h^1f(x) = f(x + h) - f(x)\) and \(\Delta_h^2f(x) = f(x + 2h) - 2f(x + h) + f(x)\). Note that \(\Delta_h^n\) is the result of applying the operation \(\Delta_h^1\) to \(f\) repeatedly, \(n\) times.</p>
+
+  <p>The proof is based on <a href="mat601-5-6-taylor-theorem.html#peano">Peano&rsquo;s form of Taylor&rsquo;s theorem</a>: \[f(x + kh) = \sum_{j=0}^n\frac{f^{(j)}(x)}{j!}k^jh^j + o(h^n)\]Plug this into the definition of \(\Delta_h^nf(x)\). The coefficient of \(h^j\) is \[\frac{f^{(j)}(x)}{j!}\sum_{k=0}^n(-1)^{n-k}\binom nkk^j\]The sum here is the result of applying \(\Delta_1^1\) to the function \(t^j\) repeatedly, \(n\) times, and letting \(t = 0\). Each step turns a polynomial \(ct^m + \cdots\) of degree \(m \ge 1\) into the polynomial \(cm\,t^{m-1} + \cdots\), and turns constants into \(0\). So the sum is \(0\) if \(j &lt; n\), and is \(n!\) if \(j = n\). Therefore, \[\Delta_h^nf(x) = f^{(n)}(x)h^n + o(h^n)\]</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="flat-function">
+  <h2><span class="marker">5.5 &middot; Example</span>An important example</h2>
+
+  <div class="problem">
+    <p>Let \(f(x) = e^{-1/x}\) for \(x &gt; 0\). Prove that for \(n = 0, 1, 2, \dots\) \[f^{(n)}(x) = P_n\left(\tfrac1x\right)e^{-1/x}\]where \(P_n\) is some polynomial.</p>
+  </div>
+
+  <!-- ADDED: the formula for the next polynomial. The class notes compute the first two derivatives and mention the chain rule. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>For example, \[f^\prime(x) = \frac1{x^2}e^{-1/x}\]\[f^{\prime\prime}(x) = \left(\frac1{x^4} - \frac2{x^3}\right)e^{-1/x}\]so \(P_1(u) = u^2\) and \(P_2(u) = u^4 - 2u^3\).</p>
+
+  <p>In general, use induction. We have \(P_0(u) = 1\). If the formula holds for \(n\), then by the product rule and the chain rule \[f^{(n+1)}(x) = -\tfrac1{x^2}P_n^\prime\left(\tfrac1x\right)e^{-1/x}\]\[+ P_n\left(\tfrac1x\right)\tfrac1{x^2}e^{-1/x}\]So, the formula holds for \(n + 1\) with \[P_{n+1}(u) = u^2(P_n(u) - P_n^\prime(u))\]</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>\(f^{(n)}(0+) = 0\) for all \(n\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(u = \frac1x\), so that \(u \to \infty\) as \(x \to 0+\). Then \[f^{(n)}(x) = \frac{P_n(u)}{e^u} \to 0\]since the exponential function <a href="mat601-3-5-evaluating-limits.html#exponential">beats</a> any power of \(u\).</p>
+
+    </div>
+  </details>
+
+  <p>Now extend \(f\) to \(\mathbb R\) by letting \(f(x) = 0\) when \(x \le 0\): \[f(x) = \begin{cases}e^{-1/x}, &amp; x &gt; 0\\ 0, &amp; x \le 0\end{cases}\]</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 148" role="img" aria-label="The graph is a horizontal line for negative x, and slowly rises from zero toward 1 for positive x">
+      <path class="axis" d="M20 120L424 120M416.8 116.5L424 120L416.8 123.5"/>
+      <path class="axis" d="M180 136L180 10M176.5 17.2L180 10L183.5 17.2"/>
+      <path class="curve" d="M24 120L182.4 120L182.4 120L185 119.9L187.6 118.9L190.2 116.6L192.8 113.2L195.4 109.4L198 105.4L200.6 101.5L203.3 97.8L205.9 94.2L208.5 90.9L211.1 87.8L213.7 85L216.3 82.4L218.9 79.9L221.5 77.7L224.1 75.6L226.7 73.6L229.3 71.8L232 70.1L234.6 68.5L237.2 67L239.8 65.6L242.4 64.3L245 63.1L247.6 61.9L250.2 60.8L252.8 59.8L255.4 58.8L258 57.9L260.7 57L263.3 56.2L265.9 55.4L268.5 54.6L271.1 53.9L273.7 53.2L276.3 52.6L278.9 51.9L281.5 51.3L284.1 50.7L286.7 50.2L289.4 49.7L292 49.1L294.6 48.6L297.2 48.2L299.8 47.7L302.4 47.3L305 46.9L307.6 46.5L310.2 46.1L312.8 45.7L315.4 45.3L318.1 45L320.7 44.6L323.3 44.3L325.9 44L328.5 43.6L331.1 43.3L333.7 43L336.3 42.8L338.9 42.5L341.5 42.2L344.2 42L346.8 41.7L349.4 41.5L352 41.2L354.6 41L357.2 40.8L359.8 40.5L362.4 40.3L365 40.1L367.6 39.9L370.2 39.7L372.9 39.5L375.5 39.3L378.1 39.1L380.7 39L383.3 38.8L385.9 38.6L388.5 38.4L391.1 38.3L393.7 38.1L396.3 38L398.9 37.8L401.6 37.7L404.2 37.5L406.8 37.4L409.4 37.2L412 37.1L414.6 37"/>
+      <path class="helper" d="M180 24L416 24"/>
+      <text class="label" x="168" y="29" style="text-anchor:end">1</text>
+      <text class="label" x="170" y="138" style="text-anchor:end">0</text>
+      <circle class="dot" cx="180" cy="120" r="4.2"/>
+    </svg>
+    <figcaption>The extended function \(f\).</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Prove that the extended function is infinitely differentiable, and \(f^{(n)}(0) = 0\) for all \(n\).</p>
+  </div>
+
+  <!-- ADDED: the induction. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Induction on \(n\). The statement is true for \(n = 0\), and \(f\) is continuous. Suppose that \(f^{(n)}\) exists on \(\mathbb R\), is continuous, and \(f^{(n)}(0) = 0\). The derivative of \(f^{(n)}\) exists at all \(x \ne 0\), and tends to \(0\) as \(x \to 0\). By the theorem on the <a href="mat601-5-3-continuity-of-derivatives.html#limit-of-derivative">limit of derivative</a>, \(f^{(n+1)}(0) = 0\). Also, \(f^{(n+1)}\) is continuous at \(0\).</p>
+
+  <p>Alternatively, use the definition of \(f^{(n+1)}(0)\): the fraction \(\frac{f^{(n)}(x) - 0}{x - 0} = uP_n(u)e^{-u}\) tends to \(0\) as \(x \to 0+\).</p>
+
+    </div>
+  </details>
+
+  <p>Thus, this function has derivatives of all orders everywhere, but it is not equal to the sum of its <a href="mat601-5-6-taylor-theorem.html#taylor-series">Taylor series</a>: for \(x &gt; 0\) \[f(x) \ne \sum_{n=0}^\infty\frac{f^{(n)}(0)}{n!}x^n\]Indeed, the sum is \(0\), and \(f(x) \ne 0\).</p>
+</section>
+
+<section id="series">
+  <h2><span class="marker">5.5 &middot; Practice</span>Second derivative and a series</h2>
+
+  <div class="problem">
+    <p>Suppose that \(f : \mathbb R \to (0, \infty)\) satisfies \(f^{\prime\prime} \ge 1\) on \(\mathbb R\). Prove that \[\sum_{k=1}^\infty\frac1{f(k)}\]converges.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show exploration</summary>
+    <div class="sol-body">
+  <p>If \(f^{\prime\prime} = 1\) on \(\mathbb R\), then \(f^\prime(x) = x + C\) and \(f(x) = \frac12x^2 + Cx + D\). So, \[\sum_{k=1}^\infty\frac1{f(k)} = \sum_{k=1}^\infty\frac1{\frac12k^2 + Ck + D}\]converges by comparison to \(\sum\frac1{k^2}\). In general, we need a lower bound for \(f(x)\) by something like \(x^2\).</p>
+
+    </div>
+  </details>
+
+  <!-- CORRECTED: the class notes use MVT on the interval [A, x], where f prime is greater than t/2 for t greater than A, and conclude that f prime(d_x) is greater than x/2. But d_x may be close to A. This gives only a linear lower bound. Using the interval [x/2, x] fixes this. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">First derivative</span><span class="work">Let \(x &gt; 0\). By MVT, \[f^\prime(x) - f^\prime(0) = f^{\prime\prime}(c_x)(x - 0) \ge x\]So, \(f^\prime(x) \ge x + f^\prime(0)\).</span></li>
+        <li><span class="step">A false start</span><span class="work">If we use MVT again on \([0, x]\), we get \[f(x) - f(0) = f^\prime(d_x)x\]\[\ge (d_x + f^\prime(0))x\]where \(0 &lt; d_x &lt; x\). This is not good enough, because \(d_x\) may be close to \(0\).</span></li>
+        <li><span class="step">Simplify</span><span class="work">Choose \(A &gt; 0\) large enough so that \(t + f^\prime(0) &gt; \frac t2\) for \(t &gt; A\). Then \(f^\prime(t) &gt; \frac t2\) for all \(t &gt; A\).</span></li>
+        <li><span class="step">Better interval</span><span class="work">Let \(x &gt; 2A\). Use MVT on \([\frac x2, x]\): \[f(x) - f\left(\tfrac x2\right) = f^\prime(d_x) \cdot \tfrac x2\]where \(d_x &gt; \frac x2 &gt; A\). Hence \(f^\prime(d_x) &gt; \frac{d_x}2 &gt; \frac x4\), and \[f(x) &gt; f\left(\tfrac x2\right) + \tfrac x4 \cdot \tfrac x2 &gt; \tfrac{x^2}8\]</span></li>
+        <li><span class="step">Comparison</span><span class="work">For all \(k &gt; 2A\) we have \[0 &lt; \frac1{f(k)} &lt; \frac8{k^2}\]So, the series converges by the <a href="mat601-3-6-series-comparison-test.html#comparison">Comparison Test</a>.</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>With <a href="mat601-5-6-taylor-theorem.html#applications">Taylor&rsquo;s theorem</a>, such problems can be solved in one step.</p>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">5.5 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>We saw that the symmetric formula for \(f^{\prime\prime}(x)\) has a drawback: the limit may exist when the derivative does not. Is there a better formula? To make the question precise, consider the limits of the form \[\lim_{h\to0}\frac1{h^n}\sum_ka_kf(x + b_kh)\]where the sum is finite, and the numbers \(a_k\), \(b_k\) are chosen so that the limit is \(f^{(n)}(x)\) whenever this derivative exists. They are called <strong>generalized Riemann derivatives</strong>.</p>
+
+  <p>When \(n \ge 2\), no formula of this kind can detect \(f^{(n)}(x)\) as such, because this derivative requires \(f^{(n-1)}\) to exist nearby. So, let us replace it by the <strong>Peano derivative</strong>: a number \(c_n\) such that \[f(x + h) = \sum_{k=0}^n\frac{c_k}{k!}h^k + o(h^n)\]for some \(c_0, \dots, c_{n-1}\). By <a href="mat601-5-6-taylor-theorem.html#peano">Peano&rsquo;s theorem</a>, if \(f^{(n)}(x)\) exists, then it is also the Peano derivative. In 2017, J. M. Ash, S. Catoiu, and M. Cs&ouml;rnyei proved that for \(n \ge 2\) there is no generalized Riemann derivative whose existence implies the existence of the \(n\)th Peano derivative for all functions.</p>
+
+  <p>But what if we already know that \(f\) has the Peano derivative of order \(n - 1\) at \(x\)? Then some of the formulas work. For example, the limit \[\lim_{h\to0}\frac{f(x + 2h) - 2f(x + h) + f(x)}{h^2}\]is better than the symmetric one: if \(f^\prime(x)\) exists and this limit exists, then \(f\) has the second Peano derivative at \(x\). This was discovered by J. Marcinkiewicz and A. Zygmund in 1936, together with similar formulas for every \(n\). Which other formulas have this property? This is a subject of current research: see <a href="https://arxiv.org/abs/2507.11463">The Marcinkiewicz&ndash;Zygmund property for Riemann differences with geometric nodes</a> by H. Fejzi&cacute; (2025) and <a href="https://arxiv.org/abs/2611.01406">The MZ-property for three-term differences</a> by H. Fejzi&cacute; and C. Freiling (November 2026).</p>
+
+  <div class="problem">
+    <p>Check that the limit with \(f(x + 2h) - 2f(x + h) + f(x)\) does not exist for the function \(f(x) = x|x|\) at \(0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>If \(h &gt; 0\), then \(\frac{f(2h) - 2f(h) + f(0)}{h^2} = \frac{4h^2 - 2h^2}{h^2} = 2\). If \(h &lt; 0\), the same computation gives \(-2\).</p>
+
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 5.5</p>
+</footer>
+
+</div>
+</body>
+</html>

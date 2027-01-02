@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 2.1 &mdash; Sets and countability</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Sets and countability</h1>
+  <p class="standfirst">Section 2.1. We compare sets by means of bijections, and find that the set of rational numbers is countable but the set of real numbers is not.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#equivalent">Equivalent sets</a>
+  <a href="#countable">Countable sets</a>
+  <a href="#subsets">Subsets</a>
+  <a href="#unions">Unions and products</a>
+  <a href="#real-line">Real line</a>
+  <a href="#problems">Additional problems</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="equivalent">
+  <h2><span class="marker">2.1 &middot; Definition</span>Equivalent sets</h2>
+
+  <div class="card">
+    <p class="card-label">Equivalent sets</p>
+    <p>Two sets \(A\) and \(B\) are <strong>equivalent</strong> (have the same cardinality) if there exists a bijection between them. That is, \(A \sim B\) if there is a bijection \(f\colon A \to B\).</p>
+  </div>
+
+  <!-- ADDED: the reasons. -->
+  <p>Note that this is indeed an equivalence relation: the identity map is a bijection, the inverse of a bijection is a bijection, and the composition of bijections is a bijection.</p>
+
+  <p>For example, a set \(A\) has \(5\) elements if \(A \sim \{1, 2, 3, 4, 5\}\).</p>
+
+  <h3>Examples</h3>
+
+  <p>Recall that \(\mathbb N\) is the set of positive integers. Let \(\mathbb N_0 = \mathbb N \cup \{0\}\), the set of nonnegative integers.</p>
+
+  <div class="problem">
+    <p>Prove that \(\mathbb N \sim \mathbb N_0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(f\colon \mathbb N \to \mathbb N_0\) be \(f(x) = x - 1\). Its inverse is \(f^{-1}(y) = y + 1\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove that \(\mathbb Z \sim \mathbb N\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The idea is to send positive integers to even numbers, and the others to odd numbers. Define \(f\colon \mathbb Z \to \mathbb N\) by \[f(x) = \begin{cases} 2x &amp; \text{if } x &gt; 0 \\ 1 - 2x &amp; \text{if } x \le 0 \end{cases}\]</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 136" role="img" aria-label="Two rows of points: integers in the lower row, positive integers in the upper row. Arrows go from 0 to 1, from 1 to 2, from negative 1 to 3, from 2 to 4, and from negative 2 to 5">
+      <path class="curve" d="M36.9 102.7L385.2 37.7M376.5 35.3L385.2 37.7L377.9 43"/>
+      <path class="curve" d="M88.7 101.8L281.4 38.8M272.5 37.6L281.4 38.8L275 45"/>
+      <path class="curve" d="M138.3 98.4L180.5 43.1M172.5 47.2L180.5 43.1L178.7 52"/>
+      <path class="curve" d="M190.3 98.4L232.5 43.1M224.5 47.2L232.5 43.1L230.7 52"/>
+      <path class="curve" d="M243.9 100.2L334.5 40.9M325.5 42.1L334.5 40.9L329.8 48.6"/>
+      <circle class="dot" cx="186" cy="36" r="4.6"/>
+      <circle class="dot" cx="238" cy="36" r="4.6"/>
+      <circle class="dot" cx="290" cy="36" r="4.6"/>
+      <circle class="dot" cx="342" cy="36" r="4.6"/>
+      <circle class="dot" cx="394" cy="36" r="4.6"/>
+      <circle class="dot" cx="30" cy="104" r="4.6"/>
+      <circle class="dot" cx="82" cy="104" r="4.6"/>
+      <circle class="dot" cx="134" cy="104" r="4.6"/>
+      <circle class="dot" cx="186" cy="104" r="4.6"/>
+      <circle class="dot" cx="238" cy="104" r="4.6"/>
+      <circle class="dot" cx="290" cy="104" r="4.6"/>
+      <circle class="dot" cx="342" cy="104" r="4.6"/>
+      <circle class="dot" cx="394" cy="104" r="4.6"/>
+      <text class="label" x="186" y="22" style="text-anchor:middle">1</text>
+      <text class="label" x="238" y="22" style="text-anchor:middle">2</text>
+      <text class="label" x="290" y="22" style="text-anchor:middle">3</text>
+      <text class="label" x="342" y="22" style="text-anchor:middle">4</text>
+      <text class="label" x="394" y="22" style="text-anchor:middle">5</text>
+      <text class="label" x="30" y="128" style="text-anchor:middle">−2</text>
+      <text class="label" x="82" y="128" style="text-anchor:middle">−1</text>
+      <text class="label" x="134" y="128" style="text-anchor:middle">0</text>
+      <text class="label" x="186" y="128" style="text-anchor:middle">1</text>
+      <text class="label" x="238" y="128" style="text-anchor:middle">2</text>
+      <text class="label" x="290" y="128" style="text-anchor:middle">3</text>
+      <text class="label" x="342" y="128" style="text-anchor:middle">4</text>
+      <text class="label" x="394" y="128" style="text-anchor:middle">5</text>
+      <text class="label-key" x="426" y="40" style="text-anchor:middle">ℕ</text>
+      <text class="label-key" x="426" y="108" style="text-anchor:middle">ℤ</text>
+    </svg>
+    <figcaption>The map \(f\), shown for \(x = -2, \dots, 2\).</figcaption>
+  </figure>
+
+  <p>To prove that \(f\) is a bijection, we find its inverse: \[f^{-1}(y) = \begin{cases} y/2 &amp; \text{if } y \text{ is even} \\ (1 - y)/2 &amp; \text{if } y \text{ is odd} \end{cases}\]</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove that \(\mathbb N^2 \sim \mathbb N\).</p>
+  </div>
+
+  <!-- The picture of this order is on the page for sections 1.1, 1.2. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We use <a href="mat601-1-1-sets-order-infimum-supremum.html#pairs">order (d) from the first lecture</a>, which goes along the diagonals. Define \(f(1, 1) = 1\), and once \(f(x, y)\) is defined, let \[f(\text{next pair}) = f(x, y) + 1\]The next pair after \((x, y)\) is \((x + 1, y - 1)\) if \(y &gt; 1\), and \((1, x + y)\) if \(y = 1\).</p>
+
+    </div>
+  </details>
+
+  <h3>Products and unions</h3>
+
+  <p>If \(A \sim C\) and \(B \sim D\), then \(A \times B \sim C \times D\). Indeed, given bijections \(f\colon A \to C\) and \(g\colon B \to D\), we have a bijection \((a, b) \mapsto (f(a), g(b))\).</p>
+
+  <p>Similarly, \(A \cup B \sim C \cup D\) if both unions are <strong>disjoint</strong>: \(A \cap B = \varnothing\) and \(C \cap D = \varnothing\).</p>
+</section>
+
+<section id="countable">
+  <h2><span class="marker">2.1 &middot; Definition</span>Finite, countable, uncountable</h2>
+
+  <p>We classify all sets as follows.</p>
+
+  <div class="card">
+    <p class="card-label">Three kinds of sets</p>
+    <ul class="keys">
+      <li><strong>Finite:</strong> empty or equivalent to \(\{1, \dots, n\}\) for some \(n \in \mathbb N\).</li>
+      <li><strong>Countable:</strong> equivalent to \(\mathbb N\).</li>
+      <li><strong>Uncountable:</strong> all others.</li>
+    </ul>
+  </div>
+
+  <p>A set is <strong>at most countable</strong> if it is finite or countable. Many books consider finite sets to be countable, but Rudin <strong>does not</strong> (unfortunately). As a result, the term &ldquo;at most countable&rdquo; will appear often.</p>
+
+  <p>We do not define the cardinality of a set, just the notion of having the same cardinality. But for finite sets, the cardinality is understood as the number of elements.</p>
+</section>
+
+<section id="subsets">
+  <h2><span class="marker">2.1 &middot; Theorems</span>Subsets and countability</h2>
+
+  <div class="card">
+    <p class="card-label">Claim 1</p>
+    <p>A subset of a countable set is at most countable.</p>
+  </div>
+
+  <!-- ADDED: why the domain is all of A, and the last sentence. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>This relies on the fact that every nonempty subset of \(\mathbb N\) has the smallest element. Focus on \(\mathbb N\) first. Take a subset \(A \subset \mathbb N\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Count</span><span class="work">If \(A\) is nonempty, let \(f(\min A) = 1\). Then consider the set \(A \setminus \{\min A\}\). If it is nonempty, define \(f = 2\) at its smallest element, and so on.</span></li>
+        <li><span class="step">It stops</span><span class="work">If this process stops, then \(A\) is finite.</span></li>
+        <li><span class="step">Never stops</span><span class="work">If it never stops, then the range of \(f\) is \(\mathbb N\). The domain of \(f\) is all of \(A\), because every element of \(A\) has only finitely many elements before it. So, \(f\colon A \to \mathbb N\) is a bijection.</span></li>
+      </ol>
+
+  <p>If \(X\) is any countable set, then a bijection \(X \to \mathbb N\) sends subsets of \(X\) to subsets of \(\mathbb N\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim 2</p>
+    <p>The set of all finite subsets of a countable set is countable.</p>
+  </div>
+
+  <!-- ADDED: the end of the proof of injectivity, and surjectivity. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Indeed, there is an explicit bijection between the set of finite subsets of \(\mathbb N_0\) and the set \(\mathbb N_0\) itself. Given a finite set \(A \subset \mathbb N_0\), let \[f(A) = \sum_{k \in A}2^k\]For example, \[f(\{0, 5, 6\}) = 2^0 + 2^5 + 2^6\]\[= 1 + 32 + 64 = 97\]Also, \(f(\varnothing) = 0\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Injective</span><span class="work">Suppose \(f(A) = f(B)\) but \(A \ne B\). Replace each set by \(A \setminus (A \cap B)\) and \(B \setminus (A \cap B)\). The sums are still equal, and now the sets are disjoint. Let \(n\) be the largest element in them, say \(n \in A\). Then \(f(A) \ge 2^n\), but \[f(B) \le 2^0 + 2^1 + \dots + 2^{n-1}\]\[= 2^n - 1\]which is a contradiction.</span></li>
+        <li><span class="step">Surjective</span><span class="work">Every nonnegative integer has a binary representation, that is, can be written as a sum of distinct powers of \(2\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim 3</p>
+    <p>The set of all subsets of a countable set is uncountable.</p>
+  </div>
+
+  <p>For example, subsets of \(\mathbb N\) include the set of all even numbers, the set of all perfect squares, the set of all primes, and so on.</p>
+
+  <!-- ADDED: why this set is not finite. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(\mathcal P(\mathbb N)\) be the set of all subsets of \(\mathbb N\). It is not finite, since it contains \(\{n\}\) for every \(n \in \mathbb N\). Suppose that \(f\colon \mathbb N \to \mathcal P(\mathbb N)\) is a bijection. Let \[A = \{n \in \mathbb N : n \notin f(n)\}\]By assumption, \(A = f(k)\) for some \(k \in \mathbb N\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Case 1</span><span class="work">\(k \in A\). Then by definition of \(A\) we have \(k \notin f(k)\), but this says \(k \notin A\).</span></li>
+        <li><span class="step">Case 2</span><span class="work">\(k \notin A\). Since \(k \notin f(k)\), by definition of \(A\) we have \(k \in A\).</span></li>
+      </ol>
+
+  <p>Contradiction either way.</p>
+
+    </div>
+  </details>
+
+  <p>A note on typesetting: in LaTeX, \(\notin\) is <code>\notin</code>, not <code>\not\in</code>.</p>
+
+  <!-- ADDED: the reason. -->
+  <p>By a similar reasoning, the set of all binary sequences (sequences of \(0\)s and \(1\)s) is uncountable. In fact, it is equivalent to \(\mathcal P(\mathbb N)\): to every set \(A \subset \mathbb N\) corresponds the sequence with \(b_n = 1\) when \(n \in A\), and \(b_n = 0\) otherwise.</p>
+</section>
+
+<section id="unions">
+  <h2><span class="marker">2.1 &middot; Theorems</span>Unions and products</h2>
+
+  <div class="card">
+    <p class="card-label">Claim 4</p>
+    <p>An at most countable union of at most countable sets is at most countable.</p>
+  </div>
+
+  <!-- ADDED: what to do when the sets overlap. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(A_1, A_2, A_3, \dots\) be at most countable sets. Write the elements of \(A_k\) in the \(k\text{th}\) row.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 134" role="img" aria-label="Four rows of points, labeled A sub 1 through A sub 4. The first and third rows have finitely many large dots, the second and fourth rows continue to the right">
+      <text class="label" x="44" y="29" style="text-anchor:end">A</text>
+      <text class="label sub" x="45" y="33">1</text>
+      <circle class="dot" cx="84" cy="24" r="5"/>
+      <circle class="dot" cx="124" cy="24" r="5"/>
+      <circle class="dot" cx="164" cy="24" r="5"/>
+      <circle class="dot" cx="204" cy="24" r="5"/>
+      <circle class="dot" cx="244" cy="24" r="5"/>
+      <circle class="mark" cx="284" cy="24" r="1.8"/>
+      <circle class="mark" cx="324" cy="24" r="1.8"/>
+      <circle class="mark" cx="364" cy="24" r="1.8"/>
+      <text class="label" x="44" y="59" style="text-anchor:end">A</text>
+      <text class="label sub" x="45" y="63">2</text>
+      <circle class="dot" cx="84" cy="54" r="5"/>
+      <circle class="dot" cx="124" cy="54" r="5"/>
+      <circle class="dot" cx="164" cy="54" r="5"/>
+      <circle class="dot" cx="204" cy="54" r="5"/>
+      <circle class="dot" cx="244" cy="54" r="5"/>
+      <circle class="dot" cx="284" cy="54" r="5"/>
+      <circle class="dot" cx="324" cy="54" r="5"/>
+      <circle class="dot" cx="364" cy="54" r="5"/>
+      <text class="label" x="400" y="58">…</text>
+      <text class="label" x="44" y="89" style="text-anchor:end">A</text>
+      <text class="label sub" x="45" y="93">3</text>
+      <circle class="dot" cx="84" cy="84" r="5"/>
+      <circle class="dot" cx="124" cy="84" r="5"/>
+      <circle class="dot" cx="164" cy="84" r="5"/>
+      <circle class="mark" cx="204" cy="84" r="1.8"/>
+      <circle class="mark" cx="244" cy="84" r="1.8"/>
+      <circle class="mark" cx="284" cy="84" r="1.8"/>
+      <circle class="mark" cx="324" cy="84" r="1.8"/>
+      <circle class="mark" cx="364" cy="84" r="1.8"/>
+      <text class="label" x="44" y="119" style="text-anchor:end">A</text>
+      <text class="label sub" x="45" y="123">4</text>
+      <circle class="dot" cx="84" cy="114" r="5"/>
+      <circle class="dot" cx="124" cy="114" r="5"/>
+      <circle class="dot" cx="164" cy="114" r="5"/>
+      <circle class="dot" cx="204" cy="114" r="5"/>
+      <circle class="dot" cx="244" cy="114" r="5"/>
+      <circle class="dot" cx="284" cy="114" r="5"/>
+      <circle class="dot" cx="324" cy="114" r="5"/>
+      <circle class="dot" cx="364" cy="114" r="5"/>
+      <text class="label" x="400" y="118">…</text>
+    </svg>
+    <figcaption>The elements of all sets \(A_k\) are placed in the grid \(\mathbb N \times \mathbb N\). Some rows may be finite.</figcaption>
+  </figure>
+
+  <p>If some element belongs to several sets, we keep it only in the first of them. So, \(\bigcup A_k\) is equivalent to a subset of \(\mathbb N \times \mathbb N\). Since \(\mathbb N \times \mathbb N\) is countable, by Claim 1 this subset is at most countable.</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim 5</p>
+    <p>If \(A\) is at most countable, then \[A^n = \{(a_1, \dots, a_n) : a_1, \dots, a_n \in A\}\]is at most countable for each \(n \in \mathbb N\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Use induction.</p>
+
+      <ol class="ledger">
+        <li><span class="step">Base</span><span class="work">If \(n = 1\), then \(A^1 \sim A\).</span></li>
+        <li><span class="step">Step</span><span class="work">The set \(A^n\) is a union over the possible values \(b\) of the \(n\text{th}\) entry: \[A^n = \bigcup_{b \in A}\{(a_1, \dots, a_{n-1}, b)\}\]where \((a_1, \dots, a_{n-1})\) runs through \(A^{n-1}\). Each set in this union is equivalent to \(A^{n-1}\), so it is at most countable by the induction hypothesis. The union is over an at most countable set of \(b\). By Claim 4, \(A^n\) is at most countable.</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="real-line">
+  <h2><span class="marker">2.1 &middot; Theorem</span>The real line is uncountable</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>The real line \(\mathbb R\) is uncountable.</p>
+  </div>
+
+  <!-- ADDED: the first and last steps, and the remark after the proof. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We construct an injective map \(f\) from the set of infinite binary sequences into \(\mathbb R\). This is enough: the range of \(f\) is an uncountable subset of \(\mathbb R\), which is impossible if \(\mathbb R\) is at most countable, by Claim 1.</p>
+
+      <ol class="ledger">
+        <li><span class="step">Definition</span><span class="work">Given a binary sequence \(\mathbf b = \{b_1, b_2, \dots\}\), let \(A(\mathbf b)\) be the set of all (finite!) sums \[\sum_{k=1}^n3^{-k}b_k\]where \(n\) runs through all positive integers. Then define \(f(\mathbf b) = \sup A(\mathbf b)\).</span></li>
+        <li><span class="step">Geometric sum</span><span class="work">We will need the formula \[a^m + a^{m+1} + \dots + a^n = \frac{a^m - a^{n+1}}{1 - a}\]which is easy to check by clearing the denominator.</span></li>
+        <li><span class="step">Supremum exists</span><span class="work">Using this formula with \(a = \frac13\), we find that every element of \(A(\mathbf b)\) is at most \[\frac{1/3}{1 - 1/3} = \frac12\]Therefore, \(\sup A(\mathbf b)\) exists and \(f\) is well-defined.</span></li>
+        <li><span class="step">Compare</span><span class="work">It remains to show that \(f\) is injective. Let \(\mathbf c\) be a binary sequence different from \(\mathbf b\). Let \(N\) be the first index where they differ. By symmetry, we may assume \(c_N = 0\) and \(b_N = 1\). Let \[t = \sum_{k=1}^N3^{-k}b_k\]Since \(t \in A(\mathbf b)\), we have \(f(\mathbf b) \ge t\).</span></li>
+        <li><span class="step">Claim</span><span class="work">\[f(\mathbf c) \le t - \frac{3^{-N}}{2}\]Hence \(f(\mathbf c) &lt; f(\mathbf b)\).</span></li>
+        <li><span class="step">Simplify</span><span class="work">Since partial sums do not decrease as \(n\) grows, it suffices to show that for all \(n \ge N\), \[\sum_{k=1}^n3^{-k}c_k \le \sum_{k=1}^N3^{-k}b_k - \frac{3^{-N}}{2}\]The terms with \(k &lt; N\) are the same on both sides; cancel them. The terms with \(k = N\) are known from above. The claimed inequality simplifies to \[\sum_{k=N+1}^n3^{-k}c_k \le 3^{-N} - \frac{3^{-N}}{2} = \frac{3^{-N}}{2}\]</span></li>
+        <li><span class="step">Finish</span><span class="work">By the geometric sum formula, the left side is at most \[\frac{3^{-N-1} - 3^{-n-1}}{1 - 1/3} &lt; \frac{3^{-N}}{2}\]</span></li>
+      </ol>
+
+  <p>Why did we use powers of \(3\) and not of \(2\)? With \(2^{-k}\) instead of \(3^{-k}\) this map would not be injective: the sequences \(0, 1, 1, 1, \dots\) and \(1, 0, 0, 0, \dots\) would both be sent to \(\frac12\).</p>
+
+    </div>
+  </details>
+
+  <p>The uncountability of \(\mathbb R\) will be proved again <a href="mat601-2-4-perfect-sets-connected-sets.html#uncountable">in a completely different way</a> later.</p>
+
+  <h3>Intervals, rational and irrational numbers</h3>
+
+  <div class="problem">
+    <p>Prove that every nondegenerate interval is uncountable.</p>
+  </div>
+
+  <!-- ADDED: the bijection between two open intervals. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The real line is the countable union of intervals \((-n, n)\), so at least one of them must be uncountable. But then every open interval is uncountable, since there is a linear function that maps it onto \((-n, n)\). And every nondegenerate interval contains an open interval.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove that the set of rational numbers \(\mathbb Q\) is countable.</p>
+  </div>
+
+  <!-- ADDED: the answer to the question "why?" in the class notes. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Every rational number is uniquely written as a fraction \(m/n\) in lowest terms, with \(m \in \mathbb Z\) and \(n \in \mathbb N\). So \(\mathbb Q\) is equivalent to an infinite subset of \(\mathbb Z \times \mathbb N\). Since \(\mathbb Z \times \mathbb N \sim \mathbb N \times \mathbb N \sim \mathbb N\), the set \(\mathbb Q\) is countable by Claim 1.</p>
+
+    </div>
+  </details>
+
+  <p>It follows that there are uncountably many irrational numbers in every nondegenerate interval. Otherwise, the interval would be a union of two at most countable sets.</p>
+</section>
+
+<section id="problems">
+  <h2><span class="marker">2.1 &middot; Problems</span>Additional problems</h2>
+
+  <div class="problem">
+    <p>Prove that for any function \(f\colon \mathbb R \to (0, \infty)\) there exists an uncountable set \(E \subset \mathbb R\) such that \(\inf f(E) &gt; 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>For \(n \in \mathbb N\), let \[A_n = \left\{x \in \mathbb R : f(x) &gt; \frac1n\right\}\]Since \(f(x) &gt; 0\) for every \(x\), we have \[\bigcup_{n=1}^\infty A_n = \mathbb R\]By Claim 4, there is \(n\) such that \(A_n\) is uncountable. Let \(E = A_n\). Then \(\inf f(E) \ge \frac1n &gt; 0\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 158" role="img" aria-label="Scattered points above the horizontal axis, which represent the graph of f. A horizontal line at the height 1 over n separates the points above it, shown larger">
+      <path class="axis" d="M16 138L426 138M418.8 134.5L426 138L418.8 141.5"/>
+      <path class="axis" d="M220 150L220 10M216.5 17.2L220 10L223.5 17.2"/>
+      <circle class="dot" cx="23.8" cy="29.6" r="2.9"/>
+      <circle class="dot" cx="30.2" cy="91" r="2.9"/>
+      <circle class="dot" cx="36.6" cy="104.8" r="2.9"/>
+      <circle class="mark" cx="42.9" cy="115" r="1.9"/>
+      <circle class="mark" cx="49.7" cy="125.3" r="1.9"/>
+      <circle class="mark" cx="54.7" cy="110.4" r="1.9"/>
+      <circle class="dot" cx="60.2" cy="104" r="2.9"/>
+      <circle class="dot" cx="66.3" cy="62.3" r="2.9"/>
+      <circle class="dot" cx="76.3" cy="62.8" r="2.9"/>
+      <circle class="mark" cx="81.2" cy="115.6" r="1.9"/>
+      <circle class="dot" cx="85.6" cy="72.4" r="2.9"/>
+      <circle class="mark" cx="91.5" cy="125.5" r="1.9"/>
+      <circle class="mark" cx="98.4" cy="130.4" r="1.9"/>
+      <circle class="mark" cx="105.8" cy="119.2" r="1.9"/>
+      <circle class="dot" cx="112" cy="99.1" r="2.9"/>
+      <circle class="dot" cx="119.1" cy="82.4" r="2.9"/>
+      <circle class="dot" cx="124.8" cy="103.3" r="2.9"/>
+      <circle class="dot" cx="130.2" cy="85.8" r="2.9"/>
+      <circle class="dot" cx="139.4" cy="39.1" r="2.9"/>
+      <circle class="mark" cx="144.5" cy="128.5" r="1.9"/>
+      <circle class="mark" cx="149.3" cy="125.9" r="1.9"/>
+      <circle class="dot" cx="154.6" cy="91.7" r="2.9"/>
+      <circle class="dot" cx="163.7" cy="55.7" r="2.9"/>
+      <circle class="dot" cx="168.4" cy="76.6" r="2.9"/>
+      <circle class="mark" cx="177" cy="130.1" r="1.9"/>
+      <circle class="mark" cx="180.3" cy="129.7" r="1.9"/>
+      <circle class="dot" cx="189.4" cy="70.2" r="2.9"/>
+      <circle class="dot" cx="192.4" cy="105.8" r="2.9"/>
+      <circle class="mark" cx="200.9" cy="124.2" r="1.9"/>
+      <circle class="dot" cx="205" cy="93.5" r="2.9"/>
+      <circle class="dot" cx="212.3" cy="52.2" r="2.9"/>
+      <circle class="mark" cx="233.1" cy="121" r="1.9"/>
+      <circle class="dot" cx="236.9" cy="82.3" r="2.9"/>
+      <circle class="mark" cx="243.3" cy="112" r="1.9"/>
+      <circle class="dot" cx="251.7" cy="84.1" r="2.9"/>
+      <circle class="dot" cx="255.6" cy="80.4" r="2.9"/>
+      <circle class="mark" cx="263.1" cy="122.2" r="1.9"/>
+      <circle class="dot" cx="271.6" cy="94" r="2.9"/>
+      <circle class="dot" cx="277.2" cy="97.7" r="2.9"/>
+      <circle class="dot" cx="281.1" cy="36.9" r="2.9"/>
+      <circle class="dot" cx="288.2" cy="89.1" r="2.9"/>
+      <circle class="dot" cx="293.3" cy="76.5" r="2.9"/>
+      <circle class="mark" cx="303.2" cy="122.5" r="1.9"/>
+      <circle class="dot" cx="308.6" cy="94.9" r="2.9"/>
+      <circle class="mark" cx="313.1" cy="125.6" r="1.9"/>
+      <circle class="mark" cx="318.5" cy="113" r="1.9"/>
+      <circle class="mark" cx="326.7" cy="128.1" r="1.9"/>
+      <circle class="dot" cx="332.2" cy="66" r="2.9"/>
+      <circle class="dot" cx="338.8" cy="77.6" r="2.9"/>
+      <circle class="mark" cx="345.6" cy="117" r="1.9"/>
+      <circle class="mark" cx="353.1" cy="119.6" r="1.9"/>
+      <circle class="dot" cx="359.5" cy="105.7" r="2.9"/>
+      <circle class="mark" cx="365.5" cy="130.9" r="1.9"/>
+      <circle class="dot" cx="371.5" cy="99.9" r="2.9"/>
+      <circle class="dot" cx="378.6" cy="92.3" r="2.9"/>
+      <circle class="dot" cx="384.6" cy="20" r="2.9"/>
+      <circle class="mark" cx="389.8" cy="111.2" r="1.9"/>
+      <circle class="mark" cx="393.9" cy="120.4" r="1.9"/>
+      <circle class="mark" cx="403.9" cy="125.5" r="1.9"/>
+      <circle class="dot" cx="407.3" cy="56.2" r="2.9"/>
+      <path class="curve" d="M16 108L406 108"/>
+      <text class="label" x="414" y="112">1/n</text>
+    </svg>
+    <figcaption>The graph of \(f\) may look like a random scattering of points. The set \(A_n\) consists of those \(x\) for which the point is above the line.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Prove that if \(E \subset \mathbb R\) is at most countable, then for every sequence of positive numbers \(\delta_1, \delta_2, \dots\) there exist intervals \(I_k \subset \mathbb R\) such that the length of \(I_k\) is \(\delta_k\) and \[E \subset \bigcup_{k=1}^\infty I_k\]</p>
+  </div>
+
+  <!-- ADDED: the case of finite E. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(E = \{x_1, x_2, x_3, \dots\}\). Then \[E \subset \bigcup_{k=1}^\infty\left(x_k - \frac{\delta_k}{2},\ x_k + \frac{\delta_k}{2}\right)\]If \(E\) is finite, the extra intervals can be anywhere.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p><strong>Impossible challenge.</strong> Prove the converse of the previous problem. That is, suppose that for any choice of \(\delta_k &gt; 0\), the set \(E \subset \mathbb R\) can be covered by countably many open intervals of lengths \(\delta_1, \delta_2, \dots\) Prove that \(E\) is at most countable.</p>
+  </div>
+
+  <!-- ADDED: the class notes do not explain why this is impossible. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Borel conjectured this in 1919. It turned out that the statement can be neither proved nor disproved from the standard axioms of set theory, known as ZFC (assuming these axioms are consistent).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Not provable</span><span class="work">Sierpi&#324;ski (1928) constructed an uncountable set with this property, assuming the <strong>continuum hypothesis</strong>: every uncountable subset of \(\mathbb R\) is equivalent to \(\mathbb R\). This hypothesis is consistent with ZFC.</span></li>
+        <li><span class="step">Not disprovable</span><span class="work">Laver (1976) proved that Borel&rsquo;s conjecture is also consistent with ZFC.</span></li>
+      </ol>
+
+  <p>Sets with this property are said to have <strong>strong measure zero</strong>.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">2.1 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <ul>
+    <li>Sets of strong measure zero are still being studied. See <a href="https://arxiv.org/abs/2012.02396">D. Calder&oacute;n, Borel&rsquo;s conjecture and meager-additive sets</a> (2021), which also has the history of the problem.</li>
+    <li>Which principles of logic are needed to prove that \(\mathbb R\) is uncountable? A. Bauer and J. Hanson constructed a mathematical universe (a <em>topos</em>) in which the set of real numbers, defined by Dedekind cuts, is countable. Two familiar principles fail there: the law of excluded middle (every statement is true or false) and the axiom of countable choice. See <a href="https://arxiv.org/abs/2404.01256">The countable reals</a> (preprint, 2024; revised in 2026).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 2.1</p>
+</footer>
+
+</div>
+</body>
+</html>

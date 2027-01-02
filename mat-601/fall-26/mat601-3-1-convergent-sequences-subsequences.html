@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 3.1 &mdash; Convergent sequences and subsequences</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Convergent sequences and subsequences</h1>
+  <p class="standfirst">Sections 3.1 and 3.2. Limits of sequences in metric spaces, and the limits that can be obtained from subsequences.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#sequences">Sequences</a>
+  <a href="#limit">Limit</a>
+  <a href="#examples">Examples</a>
+  <a href="#coordinates">Coordinates</a>
+  <a href="#closure">Closure</a>
+  <a href="#comparison">Comparison</a>
+  <a href="#subsequences">Subsequences</a>
+  <a href="#subsequential-limits">Subsequential limits</a>
+  <a href="#compactness">Compactness</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="sequences">
+  <h2><span class="marker">3.1 &middot; Definition</span>Sequences</h2>
+
+  <p>Formally, a <strong>sequence</strong> is a function whose domain is \(\mathbb N\). We just happen to use index notation for its argument: \(p_n\) instead of \(p(n)\).</p>
+
+  <p>When discussing functions, we make a distinction between \(f(x)\), which is the value at \(x\), and \(f\), which is the function itself. How to refer to a sequence? Writing simply \(p\) is likely to be confusing. Here are some possibilities:</p>
+
+  <ul>
+    <li>\(\{p_n\}\) (the textbook uses this one)</li>
+    <li>\(\{p_n\}_{n=1}^\infty\)</li>
+    <li>\((p_n)\)</li>
+    <li>\((p_n)_{n=1}^\infty\)</li>
+  </ul>
+
+  <p>Although sequence notation may look like set notation, a sequence \(\{p_n\}\) is not the same object as the set \(\{p_n : n \in \mathbb N\}\). In a sequence, points appear in a certain order, and some may appear more than once.</p>
+
+  <p>A sequence indexed by \(\mathbb N\) has countably many <strong>terms</strong>, even if there are only finitely many distinct values, like \(0, 1, 0, 1, 0, 1, \dots\)</p>
+</section>
+
+<section id="limit">
+  <h2><span class="marker">3.1 &middot; Definition</span>Limit of a sequence</h2>
+
+  <div class="card">
+    <p class="card-label">Convergence</p>
+    <p>A sequence \(\{p_n\}\) in a metric space \(X\) <strong>converges</strong> to a point \(p \in X\) if for every \(\epsilon &gt; 0\) there exists \(N\) such that \[d(p_n, p) &lt; \epsilon \quad \text{for all } n \ge N\]The point \(p\) is the <strong>limit</strong> of this sequence, \(p = \lim p_n\).</p>
+  </div>
+
+  <p>We also write \(p_n \to p\). (The arrow is <code>\to</code> in LaTeX.)</p>
+
+  <p>Thus, every neighborhood of the limit contains all but finitely many terms of the sequence.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 160" role="img" aria-label="The terms of a sequence approach the point p. A circle around p contains all terms except for the first few">
+      <circle class="mark" cx="47" cy="75.1" r="2.8"/>
+      <circle class="mark" cx="121.3" cy="111.2" r="2.8"/>
+      <circle class="mark" cx="224.6" cy="125" r="2.8"/>
+      <circle class="mark" cx="313.6" cy="120" r="2.8"/>
+      <circle class="mark" cx="364.9" cy="104.7" r="2.8"/>
+      <circle class="mark" cx="375.7" cy="87.7" r="2.8"/>
+      <circle class="mark" cx="357.2" cy="74.9" r="2.8"/>
+      <circle class="mark" cx="325.8" cy="38.8" r="2.8"/>
+      <circle class="mark" cx="296.2" cy="40.1" r="2.8"/>
+      <circle class="mark" cx="277.2" cy="54.2" r="2.8"/>
+      <circle class="mark" cx="271" cy="72.2" r="2.8"/>
+      <circle class="mark" cx="275.1" cy="86.8" r="2.8"/>
+      <circle class="mark" cx="284.3" cy="94.6" r="2.8"/>
+      <circle class="mark" cx="294" cy="95.6" r="2.8"/>
+      <circle class="mark" cx="300.8" cy="91.9" r="2.1"/>
+      <circle class="mark" cx="303.6" cy="86.3" r="2.1"/>
+      <circle class="mark" cx="303" cy="81.4" r="2.1"/>
+      <circle class="mark" cx="300.4" cy="78.4" r="2.1"/>
+      <circle class="mark" cx="297.3" cy="77.7" r="2.1"/>
+      <path class="curve-2" d="M244 82A52 52 0 1 1 348 82A52 52 0 1 1 244 82"/>
+      <circle class="dot" cx="296" cy="82" r="4"/>
+      <text class="label-key" x="286" y="71" style="text-anchor:middle">p</text>
+      <text class="label" x="45" y="65.1" style="text-anchor:middle">p</text>
+      <text class="label sub" x="51" y="69.1">1</text>
+      <text class="label" x="121.3" y="101.2" style="text-anchor:middle">p</text>
+      <text class="label sub" x="127.3" y="105.2">2</text>
+    </svg>
+    <figcaption>Only finitely many terms are outside of the neighborhood.</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="card-label">Claim 1</p>
+    <p>A limit is unique: a sequence cannot converge to two different points.</p>
+  </div>
+
+  <!-- ADDED: why two points have disjoint neighborhoods. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Two distinct points have disjoint neighborhoods. Indeed, given \(p \ne q\), let \(r = d(p, q)/2\). If there was \(x \in N_r(p) \cap N_r(q)\), we would have \[d(p, q) \le d(p, x) + d(x, q)\]which is less than \(2r = d(p, q)\), a contradiction. So, it is impossible for both of these neighborhoods to contain all but finitely many terms of the sequence.</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim 2</p>
+    <p>Every convergent sequence is bounded: there are \(a\) and \(R\) such that \(p_n \in N_R(a)\) for all \(n\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(p = \lim p_n\). Using the definition with \(\epsilon = 1\), we get \(N\) such that \(d(p_n, p) &lt; 1\) for all \(n \ge N\). Let \[R = \max(d(p_1, p), \dots, d(p_N, p)) + 1\]Adding \(1\) gives us strict inequality \(d(p_n, p) &lt; R\) for all \(n \in \mathbb N\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">3.1 &middot; Examples</span>Convergence in different metrics</h2>
+
+  <p>Here is an easy way to prove that some sequences do not converge.</p>
+
+  <div class="card">
+    <p class="card-label">Observation</p>
+    <p>If \(x_n \to p\), then \(d(x_n, x_{n+1})\) becomes small: for every \(r &gt; 0\) there is \(N\) such that \(d(x_n, x_{n+1}) &lt; r\) for all \(n \ge N\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>By the triangle inequality, \[d(x_n, x_{n+1}) \le d(x_n, p) + d(x_{n+1}, p)\]If \(n\) is large enough, both terms on the right are less than \(r/2\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find some convergent and nonconvergent sequences for each of the following metrics on the set \(\mathbb R\).</p>
+    <ol>
+    <li>The standard metric \(d(x, y) = |x - y|\)</li>
+    <li>The discrete metric \(d(x, y) = 1\) when \(x \ne y\)</li>
+    <li>The &ldquo;airport&rdquo; metric \(d(x, y) = |x| + |y|\) when \(x \ne y\)</li>
+  </ol>
+  </div>
+
+  <!-- ADDED: the meaning of the airport metric. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <ol>
+    <li>\(\frac1n \to 0\). But \(\{(-1)^n\}\) does not converge, because \(d(x_n, x_{n+1}) = 2\) for all \(n\).</li>
+    <li>The constant sequence with \(x_n = 2\) for all \(n\) converges to \(2\). But \(\left\{\frac1n\right\}\) does not converge, because \(d(x_n, x_{n+1}) = 1\) for all \(n\).</li>
+    <li>\(\frac1n \to 0\) because \(d(\frac1n, 0) = \frac1n\). But \(\left\{1 + \frac1n\right\}\) does not converge, because \(d(x_n, x_{n+1}) \ge 2\) for all \(n\).</li>
+  </ol>
+
+  <p>The name of the third metric: to get from one point to another, we must travel through the airport, which is at \(0\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="coordinates">
+  <h2><span class="marker">3.1 &middot; Theorem</span>Convergence in Euclidean spaces</h2>
+
+  <p>In \(\mathbb R^k\) with the standard metric, convergence is coordinate-wise. Let us use superscripts to indicate coordinates: \(\mathbf x = (x^1, x^2, \dots, x^k)\).</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>A sequence \(\{\mathbf x_n\}\) in \(\mathbb R^k\) converges to \(\mathbf a\) if and only if \(x_n^j \to a^j\) for every \(j = 1, \dots, k\).</p>
+  </div>
+
+  <div class="problem">
+    <p>Why? Draw some square boxes in and around spherical neighborhoods.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <figure class="fig">
+    <svg viewBox="0 0 440 164" role="img" aria-label="On the left, a circle inside of a square. On the right, a square inside of a circle. They have the same center">
+      <path class="curve-2" d="M56 76A56 56 0 1 1 168 76A56 56 0 1 1 56 76"/>
+      <circle class="dot" cx="112" cy="76" r="3.8"/>
+      <text class="label" x="102" y="92">a</text>
+      <path class="curve" d="M56 20H168V132H56Z"/>
+      <path class="curve-2" d="M272 76A56 56 0 1 1 384 76A56 56 0 1 1 272 76"/>
+      <circle class="dot" cx="328" cy="76" r="3.8"/>
+      <text class="label" x="318" y="92">a</text>
+      <path class="curve" d="M288.4 36.4H367.6V115.6H288.4Z"/>
+      <path class="axis" d="M112 76L158.2 44.4"/>
+      <text class="label" x="128" y="58">r</text>
+      <text class="label-soft" x="112" y="154" style="text-anchor:middle">neighborhood in a box</text>
+      <text class="label-soft" x="328" y="154" style="text-anchor:middle">box in a neighborhood</text>
+    </svg>
+    <figcaption>Every neighborhood is contained in a box, and contains a smaller box.</figcaption>
+  </figure>
+
+      <ol class="ledger">
+        <li><span class="step">Only if</span><span class="work">If \(\mathbf x_n \to \mathbf a\), then for every \(r &gt; 0\) there is \(N\) such that \(|\mathbf x_n - \mathbf a| &lt; r\) for all \(n \ge N\). Hence, for every \(j\), \[|x_n^j - a^j| \le |\mathbf x_n - \mathbf a| &lt; r\]</span></li>
+        <li><span class="step">If</span><span class="work">Suppose \(x_n^j \to a^j\) for every \(j\). Given \(r &gt; 0\), for each \(j\) choose \(N_j\) such that \(|x_n^j - a^j| &lt; r/k\) for all \(n \ge N_j\). Let \(N = \max(N_1, \dots, N_k)\). Then for all \(n \ge N\), \[|\mathbf x_n - \mathbf a| &lt; \sqrt{\left(\frac rk\right)^2 + \cdots + \left(\frac rk\right)^2}\]\[= \sqrt{\frac{r^2}k} \le r\]</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <p>The same conclusion holds if we use the taxicab metric or the maximum metric. Convergence of complex numbers is the same as convergence in \(\mathbb R^2\), since the metric is the same.</p>
+
+  <div class="problem">
+    <p>Suppose \(d_1\) and \(d_2\) are two metrics on the same set, such that every \(d_1\)-neighborhood of any point contains a \(d_2\)-neighborhood of that point. Does convergence with respect to \(d_1\) imply convergence with respect to \(d_2\), or the other way around?</p>
+  </div>
+
+  <!-- ADDED: the reason. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Convergence with respect to \(d_2\) implies convergence with respect to \(d_1\). Indeed, if \(x_n \to p\) with respect to \(d_2\), then every \(d_2\)-neighborhood of \(p\) contains all but finitely many terms. Then the same is true for every \(d_1\)-neighborhood, because it contains some \(d_2\)-neighborhood.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="closure">
+  <h2><span class="marker">3.1 &middot; Theorem</span>Relation to the closure and limit points</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>For a set \(E\) and a point \(p\) in a metric space, the following are equivalent:</p>
+    <ul class="keys">
+      <li><strong>(a)</strong> There exists a sequence \(\{x_n\}\) with \(x_n \in E\) such that \(x_n \to p\).</li>
+      <li><strong>(b)</strong> \(p \in \overline E\).</li>
+    </ul>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Recall that \(p \in \overline E\) means that \(N_r(p) \cap E \ne \varnothing\) for every \(r &gt; 0\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">(a) implies (b)</span><span class="work">For every \(r &gt; 0\) there is \(N\) such that \(x_n \in N_r(p)\) for all \(n \ge N\). So, \(N_r(p) \cap E\) is nonempty.</span></li>
+        <li><span class="step">(b) implies (a)</span><span class="work">For \(n = 1, 2, \dots\) choose \(x_n \in N_{1/n}(p) \cap E\). Then \(x_n \to p\) by construction.</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>A set \(E\) is closed if and only if the limit of any convergent sequence of elements of \(E\) belongs to \(E\).</p>
+  </div>
+
+  <p>There is a similar description of open sets.</p>
+
+  <div class="problem">
+    <p><strong>Exercise.</strong> Prove that \(E\) is open if and only if every sequence that converges to an element of \(E\) is <strong>eventually</strong> in \(E\). The latter means that there is \(N\) such that \(x_n \in E\) for all \(n \ge N\).</p>
+  </div>
+
+  <h3>Limit points</h3>
+
+  <p>Thus, every limit point of a set is the limit of some sequence of elements of that set. But the converse is false: an isolated point \(p\) of a set is still the limit of the constant sequence with \(x_n = p\) for all \(n\).</p>
+
+  <div class="problem">
+    <p>What is the correct <em>sequential characterization</em> of \(E^{\prime}\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>\(p \in E^{\prime}\) if and only if there is a sequence that converges to \(p\), and all its elements are in \(E \setminus \{p\}\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="comparison">
+  <h2><span class="marker">3.1 &middot; Theorem</span>Arithmetic and comparison of limits</h2>
+
+  <p>In a general metric space, there is no addition, multiplication, etc. So, the rules like \[\lim(x_n + y_n) = \lim x_n + \lim y_n\]do not make sense there. But they hold for sequences of real numbers, complex numbers, and vectors, with familiar proofs.</p>
+
+  <p>In a general metric space, there is no order, so inequalities between limits do not make sense there. But they make sense for real sequences.</p>
+
+  <div class="card">
+    <p class="card-label">Comparison theorem</p>
+    <p>Let \(\{x_n\}\), \(\{y_n\}\) be two sequences of real numbers. If \(x_n \le y_n\) for all \(n\), and we have \(x_n \to x\) and \(y_n \to y\), then \(x \le y\).</p>
+  </div>
+
+  <p>In other words, the inequality \(\le\) passes to the limit.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(x &gt; y\). Let \(r = (x - y)/2\). There is \(N_x\) such that \(|x_n - x| &lt; r\) for all \(n \ge N_x\), and there is \(N_y\) such that \(|y_n - y| &lt; r\) for all \(n \ge N_y\). Take any \(n \ge \max(N_x, N_y)\). Then \[x_n &gt; x - r = y + r &gt; y_n\]which is a contradiction.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>If \(x_n &lt; y_n\) for all \(n\), does it follow that \(x &lt; y\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. Consider \(\frac1n &lt; \frac2n\), where both sides tend to \(0\). The conclusion is still only \(x \le y\). To get a strict inequality between limits, one needs something like \(x_n + c \le y_n\) with a fixed \(c &gt; 0\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="subsequences">
+  <h2><span class="marker">3.2 &middot; Definition</span>Subsequences</h2>
+
+  <div class="card">
+    <p class="card-label">Subsequence</p>
+    <p>Given any sequence \(\{p_n\}\) and a strictly increasing sequence of natural numbers \(\{n_k\}\), we can form a <strong>subsequence</strong> \(\{p_{n_k}\}\), that is \(p_{n_1}, p_{n_2}, \dots\)</p>
+  </div>
+
+  <p>If we think of sequences as functions, then a subsequence is the composition of a function \(p \colon \mathbb N \to X\) with a strictly increasing function \(n \colon \mathbb N \to \mathbb N\). So,</p>
+
+  <ul>
+    <li>\(p_{n_k}\) is \(p(n(k))\);</li>
+    <li>\(p_{n_{k_j}}\) is \(p(n(k(j)))\).</li>
+  </ul>
+
+  <div class="card">
+    <p class="card-label">Claim</p>
+    <p>If \(p_n \to p\), then every subsequence of \(\{p_n\}\) also converges to \(p\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Note that \(n_k \ge k\) for all \(k \in \mathbb N\), because the numbers \(n_k\) are strictly increasing. Given \(r &gt; 0\), take \(N\) such that \(p_n \in N_r(p)\) for all \(n \ge N\). If \(k \ge N\), then \(n_k \ge N\), and therefore \(p_{n_k} \in N_r(p)\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Give an example of a sequence that does not converge but has a convergent subsequence.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The sequence \(\{(-1)^n\}\) does not converge. But if \(n_k = 2k\), then \((-1)^{n_k} = 1\) for all \(k\), and this subsequence converges to \(1\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="subsequential-limits">
+  <h2><span class="marker">3.2 &middot; Definition</span>The set of subsequential limits</h2>
+
+  <div class="card">
+    <p class="card-label">Set of subsequential limits</p>
+    <p>Given a sequence \(\{p_n\}\) in a metric space \(X\), its <strong>set of subsequential limits</strong> \(S\) consists of the limits of all convergent subsequences of \(\{p_n\}\).</p>
+  </div>
+
+  <div class="problem">
+    <p>Find the set \(S\) for each of the following sequences in \(\mathbb R\).</p>
+    <ol>
+    <li>\(\left\{\frac1n\right\}\)</li>
+    <li>\(\left\{(-1)^n + \frac1n\right\}\)</li>
+    <li>All numbers \(m + \frac1n\) with \(m, n \in \mathbb N\), written as one sequence, for example by using <a href="mat601-2-1-sets-and-countability.html#equivalent">the function \(f\) from Section 2.1</a>.</li>
+    <li>A sequence \(\{x_n\}\) in which every rational number appears exactly once.</li>
+  </ol>
+  </div>
+
+  <!-- ADDED: the reasons in parts 3 and 4. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <ol>
+    <li>\(S = \{0\}\).</li>
+    <li>\(S = \{-1, 1\}\).</li>
+    <li>\(S = \mathbb N\). If \(m\) is fixed and \(n \to \infty\), then \(m + \frac1n \to m\). There are no other limits. Indeed, in any convergent subsequence \(m\) is bounded. Since the pairs \((m, n)\) do not repeat, we have \(n \to \infty\), so the limit is an integer.</li>
+    <li>\(S = \mathbb R\), because every neighborhood of a real number contains infinitely many rational numbers.</li>
+  </ol>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim 1</p>
+    <p>\(x \in S\) if and only if for every \(r &gt; 0\) and every \(N\) there is \(n \ge N\) such that \(d(p_n, x) &lt; r\).</p>
+  </div>
+
+  <div class="problem">
+    <p>How is this different from the definition of limit?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The definition of limit says that for any \(r &gt; 0\), the sequence is <strong>eventually</strong> in \(N_r(x)\): there is \(N\) such that \(p_n \in N_r(x)\) for all \(n \ge N\).</p>
+
+  <p>The property of \(x \in S\) is that for any \(r &gt; 0\), the sequence is <strong>infinitely often</strong> in \(N_r(x)\).</p>
+
+    </div>
+  </details>
+
+  <p>The elements of \(S\) are also called &ldquo;accumulation points&rdquo; or &ldquo;cluster points&rdquo; of the sequence.</p>
+
+  <!-- ADDED: the first part of the proof. -->
+  <details class="sol" open>
+    <summary>Show proof of the claim</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Only if</span><span class="work">Suppose \(p_{n_k} \to x\). Given \(r\) and \(N\), take \(K\) such that \(d(p_{n_k}, x) &lt; r\) for all \(k \ge K\). Choose some \(k\) which is greater than both \(K\) and \(N\). Then \(n = n_k\) works, because \(n_k \ge k\).</span></li>
+        <li><span class="step">If</span><span class="work">For \(k = 1, 2, \dots\) use the assumption with \(r = \frac1k\). We can find \(n_k &gt; n_{k-1}\) such that \(d(p_{n_k}, x) &lt; \frac1k\). Then \(p_{n_k} \to x\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim 2</p>
+    <p>\(S\) is closed, for any sequence \(\{p_n\}\) in any metric space \(X\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The negation of Claim 1 says: \(x \in S^c\) if and only if there are \(r &gt; 0\) and \(N\) such that \(d(p_n, x) \ge r\) for all \(n \ge N\). In words, \(x \notin S\) means that \(x\) has a neighborhood that contains \(p_n\) only for finitely many values of \(n\).</p>
+
+  <p>How does this imply that \(S^c\) is open? This neighborhood of \(x\) is contained in \(S^c\). Indeed, every point \(y\) in it has a smaller neighborhood contained in this one. The smaller neighborhood also contains \(p_n\) only for finitely many values of \(n\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 164" role="img" aria-label="A sequence of points visits a neighborhood of x only a few times. A point y in this neighborhood has a smaller neighborhood">
+      <path class="curve-2" d="M160 86A66 66 0 1 1 292 86A66 66 0 1 1 160 86"/>
+      <path class="curve" d="M175 62A21 21 0 1 1 217 62A21 21 0 1 1 175 62"/>
+      <circle class="dot" cx="226" cy="86" r="4.2"/>
+      <circle class="dot" cx="196" cy="62" r="3.8"/>
+      <text class="label" x="236" y="91">x</text>
+      <text class="label" x="203" y="58">y</text>
+      <circle class="mark" cx="40" cy="128" r="2.7"/>
+      <circle class="mark" cx="62" cy="112" r="2.7"/>
+      <circle class="mark" cx="86" cy="116" r="2.7"/>
+      <circle class="mark" cx="108" cy="130" r="2.7"/>
+      <circle class="mark" cx="132" cy="136" r="2.7"/>
+      <circle class="mark" cx="156" cy="120" r="2.7"/>
+      <circle class="mark" cx="174" cy="98" r="2.7"/>
+      <circle class="mark" cx="200" cy="112" r="2.7"/>
+      <circle class="mark" cx="232" cy="128" r="2.7"/>
+      <circle class="mark" cx="258" cy="112" r="2.7"/>
+      <circle class="mark" cx="278" cy="84" r="2.7"/>
+      <circle class="mark" cx="300" cy="58" r="2.7"/>
+      <circle class="mark" cx="328" cy="44" r="2.7"/>
+      <circle class="mark" cx="352" cy="60" r="2.7"/>
+      <circle class="mark" cx="364" cy="88" r="2.7"/>
+      <circle class="mark" cx="386" cy="104" r="2.7"/>
+      <circle class="mark" cx="404" cy="84" r="2.7"/>
+      <circle class="mark" cx="408" cy="54" r="2.7"/>
+      <circle class="mark" cx="394" cy="30" r="2.7"/>
+      <circle class="mark" cx="366" cy="20" r="2.7"/>
+    </svg>
+    <figcaption>If the sequence visits the large neighborhood only finitely many times, then the same is true for the small one.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Does \(S\) have to be bounded?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. We already have two counterexamples: \(S = \mathbb N\) and \(S = \mathbb R\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="compactness">
+  <h2><span class="marker">3.2 &middot; Theorem</span>The role of compactness</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>For any sequence in a <strong>compact</strong> metric space \(X\), the set of subsequential limits \(S\) is nonempty.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(S = \varnothing\). Then every point of \(X\) is in \(S^c\), so it has a neighborhood that is visited only finitely many times. Cover \(X\) by such neighborhoods, and take a finite subcover. We get a contradiction, since the sequence has infinitely many terms.</p>
+
+    </div>
+  </details>
+
+  <p>Thus, in a compact space every sequence has a convergent subsequence. Applying this to \(X = [a, b]\), we get a classical result.</p>
+
+  <div class="card">
+    <p class="card-label">Bolzano&ndash;Weierstrass theorem</p>
+    <p>Every bounded sequence of real numbers has a convergent subsequence.</p>
+  </div>
+
+  <p>But we also get the same conclusion for bounded sequences of complex numbers, or of vectors, without a separate proof. All we need is the knowledge that <strong>bounded closed sets are compact</strong> in these spaces.</p>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">3.2 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>The set of subsequential limits can be hard to find even for a sequence with a simple formula. Let \(x_n\) be the fractional part of \((3/2)^n\), that is, the difference between this number and the largest integer not exceeding it. The first few terms are \[0.5, \ 0.25, \ 0.375, \ 0.0625, \ 0.59375\]</p>
+
+  <ul>
+    <li>In 1940 T. Vijayaraghavan proved that the set \(S\) for this sequence is infinite.</li>
+    <li>It is expected that \(S = [0, 1]\), but this has not been proved. See the introduction to <a href="https://arxiv.org/abs/2408.02972">On the fractional parts of certain sequences of \(\xi\alpha^n\)</a> (2024).</li>
+  </ul>
+
+  <p>In contrast, for <em>almost every</em> real number \(\alpha &gt; 1\), in a precise sense, the fractional parts of \(\alpha^n\) have \(S = [0, 1]\).</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Sections 3.1, 3.2</p>
+</footer>
+
+</div>
+</body>
+</html>

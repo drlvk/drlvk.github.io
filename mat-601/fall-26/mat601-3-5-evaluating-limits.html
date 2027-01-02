@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 3.5 &mdash; Evaluating limits</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Evaluating limits</h1>
+  <p class="standfirst">Section 3.5. Squeeze theorem, growth of exponential functions, and the number e.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#squeeze">Squeeze and comparison</a>
+  <a href="#exponential">Exponential functions</a>
+  <a href="#roots">Roots of polynomials</a>
+  <a href="#number-e">The number e</a>
+  <a href="#polya">An upper limit</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="squeeze">
+  <h2><span class="marker">3.5 &middot; Theorems</span>Comparing sequences</h2>
+
+  <p>So far in this chapter, Sections 3.1&ndash;3.3 were about sequences in metric spaces, and Section 3.4 was about numeric sequences. This is the last section on limits of sequences; the rest of the chapter is about series. Here we summarize some methods of proving that the limit of a sequence exists, and of evaluating or at least estimating the limit.</p>
+
+  <p>Recall the <a href="mat601-3-1-convergent-sequences-subsequences.html#comparison">Comparison theorem</a>: if \(x_n \le y_n\) for all \(n\), and we have \(x_n \to x\) and \(y_n \to y\), then \(x \le y\). Here we <strong>assume</strong> that both limits exist. Compare it with the results below.</p>
+
+  <div class="card">
+    <p class="card-label">Squeeze theorem</p>
+    <p>If \(a_n \le x_n \le b_n\) for all \(n\), and we have \(a_n \to L\) and \(b_n \to L\), then \(x_n \to L\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Given \(\epsilon &gt; 0\), we need \(N\) such that \(|x_n - L| &lt; \epsilon\) for all \(n \ge N\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Lower bound</span><span class="work">Pick \(N_a\) such that \(|a_n - L| &lt; \epsilon\) for all \(n \ge N_a\). Then \(a_n &gt; L - \epsilon\).</span></li>
+        <li><span class="step">Upper bound</span><span class="work">Pick \(N_b\) such that \(|b_n - L| &lt; \epsilon\) for all \(n \ge N_b\). Then \(b_n &lt; L + \epsilon\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Let \(N = \max(N_a, N_b)\). For all \(n \ge N\), \[L - \epsilon &lt; a_n \le x_n \le b_n &lt; L + \epsilon\]so \(|x_n - L| &lt; \epsilon\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Generalized Comparison theorem</p>
+    <p>If \(x_n \le y_n\) for all \(n\), then \[\limsup x_n \le \limsup y_n\]\[\liminf x_n \le \liminf y_n\]</p>
+  </div>
+
+  <div class="problem">
+    <p>Is the stronger statement \(\limsup x_n \le \liminf y_n\) also true?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. If \(x_n = y_n = (-1)^n\), then \(\limsup x_n = 1\) and \(\liminf y_n = -1\).</p>
+
+    </div>
+  </details>
+
+  <details class="sol" open>
+    <summary>Show proof of the theorem</summary>
+    <div class="sol-body">
+  <p>Recall that the upper limit is the <a href="mat601-3-4-upper-and-lower-limits.html#eventual-bounds">infimum of the set of eventual upper bounds</a>. If \(B\) is an eventual upper bound for \(\{y_n\}\), then it is also an eventual upper bound for \(\{x_n\}\), since \(x_n \le y_n\). So, the set of eventual upper bounds for \(\{x_n\}\) contains the set of eventual upper bounds for \(\{y_n\}\). The infimum of a larger set is smaller or the same, so \(\limsup x_n \le \limsup y_n\).</p>
+
+  <p>The proof for lower limits is similar.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="exponential">
+  <h2><span class="marker">3.5 &middot; Theorem</span>Estimating the exponential function</h2>
+
+  <div class="card">
+    <p class="card-label">Bernoulli&rsquo;s inequality</p>
+    <p>\[(1 + x)^n \ge 1 + nx\]where \(x \ge -1\) and \(n \in \mathbb N\).</p>
+  </div>
+
+  <!-- ADDED: where the assumption on x is used. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>By induction. The base \(n = 1\) is trivial. (It is good to have a trivial base.) Step of induction: since \(1 + x \ge 0\), \[(1 + x)^{n+1} = (1 + x)(1 + x)^n\]\[\ge (1 + x)(1 + nx)\]\[= 1 + (n + 1)x + nx^2\]which is at least \(1 + (n + 1)x\).</p>
+
+    </div>
+  </details>
+
+  <h3>Exponential functions beat power functions</h3>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>If \(x &gt; 0\), then for any \(p &gt; 0\), \[\frac{(1 + x)^n}{n^p} \to \infty \quad \text{as } n \to \infty\]</p>
+  </div>
+
+  <p>In other words, any exponential function with base greater than \(1\) beats any power function.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The binomial formula tells us that \[(1 + x)^n = \sum_{k=0}^n\binom nkx^k\]Since all terms are positive, we can use just one of them. Fix an integer \(k &gt; p\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 178" role="img" aria-label="Pascal triangle, where the diagonal with k = 2 is highlighted. It contains the numbers 1, 3, 6, 10">
+      <text class="label-soft" x="150" y="20" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="127" y="44" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="173" y="44" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="104" y="68" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="150" y="68" style="text-anchor:middle">2</text>
+      <text class="label-key" x="196" y="68" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="81" y="92" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="127" y="92" style="text-anchor:middle">3</text>
+      <text class="label-key" x="173" y="92" style="text-anchor:middle">3</text>
+      <text class="label-soft" x="219" y="92" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="58" y="116" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="104" y="116" style="text-anchor:middle">4</text>
+      <text class="label-key" x="150" y="116" style="text-anchor:middle">6</text>
+      <text class="label-soft" x="196" y="116" style="text-anchor:middle">4</text>
+      <text class="label-soft" x="242" y="116" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="35" y="140" style="text-anchor:middle">1</text>
+      <text class="label-soft" x="81" y="140" style="text-anchor:middle">5</text>
+      <text class="label-key" x="127" y="140" style="text-anchor:middle">10</text>
+      <text class="label-soft" x="173" y="140" style="text-anchor:middle">10</text>
+      <text class="label-soft" x="219" y="140" style="text-anchor:middle">5</text>
+      <text class="label-soft" x="265" y="140" style="text-anchor:middle">1</text>
+      <path class="helper" d="M119 146L94.8 170M101.4 167.7L94.8 170L97.1 163.4"/>
+      <text class="label-soft" x="296" y="72">the numbers with k = 2</text>
+      <text class="label-soft" x="296" y="90">grow as n increases</text>
+    </svg>
+    <figcaption>We fix a diagonal of the Pascal triangle, and let \(n \to \infty\).</figcaption>
+  </figure>
+
+      <ol class="ledger">
+        <li><span class="step">Estimate</span><span class="work">Consider \(n \ge 2k\), which makes \[\binom nk = \frac{n(n - 1)\cdots(n - k + 1)}{k!}\]\[\ge \frac{(n/2)^k}{k!}\]because each of the \(k\) factors in the numerator is greater than \(n/2\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Thus, \[\frac{(1 + x)^n}{n^p} &gt; \frac1{n^p} \cdot \frac{(n/2)^k}{k!}x^k\]The right side is a positive constant times \(n^{k-p}\). It tends to \(\infty\), since \(k &gt; p\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>If \(|b| &lt; 1\), then \(n^pb^n \to 0\) for any \(p &gt; 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(b = 0\), this is clear. Otherwise, write \(|b| = \frac1{1 + x}\) with \(x &gt; 0\), and take the reciprocal in the theorem.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="roots">
+  <h2><span class="marker">3.5 &middot; Example</span>The nth root of a polynomial</h2>
+
+  <p>This example will be useful later, when we study <a href="mat601-3-9-root-ratio-tests-power-series.html#power-series">power series</a>.</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>Let \(p(x) = c_0 + \cdots + c_dx^d\) be a polynomial, where \(c_d \ne 0\). Then \(|p(n)|^{1/n} \to 1\).</p>
+  </div>
+
+  <!-- ADDED: in the last step, the reason why the ratio is less than 1. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Constant</span><span class="work">If \(p(x) = c_0\) is a nonzero constant, take any \(\epsilon \in (0, 1)\). Since \((1 - \epsilon)^n \to 0\) and \((1 + \epsilon)^n \to \infty\), we have \[(1 - \epsilon)^n &lt; |c_0| &lt; (1 + \epsilon)^n\]when \(n\) is large. So, \(1 - \epsilon &lt; |c_0|^{1/n} &lt; 1 + \epsilon\).</span></li>
+        <li><span class="step">Lower bound</span><span class="work">Assume \(p\) has degree \(d &gt; 0\). By the reverse triangle inequality, \[|p(x)| \ge |c_d||x|^d\]\[- |c_0 + c_1x + \cdots + c_{d-1}x^{d-1}|\]The right side is equal to \(|c_d||x|^d(1 - q(x))\), where \[q(x) = \left|\frac{c_0}{c_dx^d} + \cdots + \frac{c_{d-1}}{c_dx}\right|\]which tends to \(0\) as \(x \to \infty\). So, \(1 - q(x) &gt; \frac12\) eventually. Since \(|x|^d\) grows, we have \(|p(x)| &gt; 1\) for all large \(x\). This implies \(|p(n)|^{1/n} &gt; 1\) for large \(n\).</span></li>
+        <li><span class="step">Upper bound</span><span class="work">Take any \(\epsilon &gt; 0\). The comparison of power and exponential functions, applied to each term of \(p\), implies \[\frac{|p(n)|}{(1 + \epsilon)^n} &lt; 1\]when \(n\) is large. Hence \(|p(n)|^{1/n} &lt; 1 + \epsilon\) for sufficiently large \(n\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="number-e">
+  <h2><span class="marker">3.5 &middot; Theorem</span>Euler&rsquo;s number</h2>
+
+  <p>Note that \(e\) is Euler&rsquo;s <strong>number</strong>, not to be confused with Euler&rsquo;s <strong>constant</strong>, which is \(\gamma\). (See also <a href="https://xkcd.com/2721/">xkcd 2721</a>.)</p>
+
+  <div class="card">
+    <p class="card-label">Theorem and definition</p>
+    <p>The sequence \[x_n = \left(1 + \frac1n\right)^n\]is increasing and bounded, hence converges. Its limit is denoted \(e\).</p>
+  </div>
+
+  <!-- ADDED: the picture, and the details in the third step which are handwritten in the class notes. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Increasing</span><span class="work">We need to prove that for \(n \ge 2\), \[\left(\frac{n + 1}n\right)^n \ge \left(\frac n{n - 1}\right)^{n-1}\]The right side is equal to \(\left(\frac n{n-1}\right)^n \cdot \frac{n-1}n\). So, the inequality can be rearranged as \[\left(\frac{(n + 1)(n - 1)}{n^2}\right)^n \ge \frac{n - 1}n\]The left side is \(\left(1 - \frac1{n^2}\right)^n\), which is at least \(1 - \frac n{n^2}\) by Bernoulli. This completes the proof.</span></li>
+        <li><span class="step">Another sequence</span><span class="work">To show that \(\{x_n\}\) is bounded above, consider \[y_n = \left(\frac{n + 1}n\right)^{n+1}\]which clearly satisfies \(y_n &gt; x_n\).</span></li>
+        <li><span class="step">Decreasing</span><span class="work">To show that \(\{y_n\}\) is decreasing, we need \[\left(\frac{n + 1}n\right)^{n+1} \le \left(\frac n{n - 1}\right)^n\]which can be rewritten as \[\frac{n + 1}n \le \left(\frac{n^2}{n^2 - 1}\right)^n\]The right side is \(\left(1 + \frac1{n^2 - 1}\right)^n\), which is at least \(1 + \frac n{n^2 - 1}\) by Bernoulli. And this is at least \(1 + \frac1n\), because \(n^2 \ge n^2 - 1\).</span></li>
+        <li><span class="step">Conclusion</span><span class="work">Both sequences are monotone and bounded, therefore they converge. In addition, \(\frac{y_n}{x_n} = \frac{n+1}n \to 1\), so the limit is the same.</span></li>
+      </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 148" role="img" aria-label="Two sequences of points. One of them starts at 2 and increases, the other starts at 4 and decreases. They approach the same horizontal line">
+      <path class="axis" d="M36 138L36 8"/>
+      <path class="axis" d="M30 132L424 132M417.7 129L424 132L417.7 135"/>
+      <path class="helper" d="M36 87.8L396 87.8"/>
+      <circle class="dot" cx="58" cy="128" r="3.6"/>
+      <circle class="dot" cx="87" cy="114" r="3.6"/>
+      <circle class="dot" cx="116" cy="107.3" r="3.6"/>
+      <circle class="dot" cx="145" cy="103.3" r="3.6"/>
+      <circle class="dot" cx="174" cy="100.7" r="3.6"/>
+      <circle class="dot" cx="203" cy="98.8" r="3.6"/>
+      <circle class="dot" cx="232" cy="97.4" r="3.6"/>
+      <circle class="dot" cx="261" cy="96.3" r="3.6"/>
+      <circle class="dot" cx="290" cy="95.5" r="3.6"/>
+      <circle class="dot" cx="319" cy="94.8" r="3.6"/>
+      <circle class="dot" cx="348" cy="94.2" r="3.6"/>
+      <circle class="dot" cx="377" cy="93.7" r="3.6"/>
+      <circle class="mark" cx="58" cy="16" r="3.6"/>
+      <circle class="mark" cx="87" cy="51" r="3.6"/>
+      <circle class="mark" cx="116" cy="63" r="3.6"/>
+      <circle class="mark" cx="145" cy="69.1" r="3.6"/>
+      <circle class="mark" cx="174" cy="72.8" r="3.6"/>
+      <circle class="mark" cx="203" cy="75.3" r="3.6"/>
+      <circle class="mark" cx="232" cy="77" r="3.6"/>
+      <circle class="mark" cx="261" cy="78.4" r="3.6"/>
+      <circle class="mark" cx="290" cy="79.4" r="3.6"/>
+      <circle class="mark" cx="319" cy="80.2" r="3.6"/>
+      <circle class="mark" cx="348" cy="80.9" r="3.6"/>
+      <circle class="mark" cx="377" cy="81.5" r="3.6"/>
+      <text class="label-key" x="67" y="125">x</text>
+      <text class="label-key sub" x="74" y="129">1</text>
+      <text class="label" x="67" y="21">y</text>
+      <text class="label sub" x="74" y="25">1</text>
+      <text class="label" x="402" y="91.8">e</text>
+      <text class="label-soft" x="28" y="132" style="text-anchor:end">2</text>
+      <text class="label-soft" x="28" y="76" style="text-anchor:end">3</text>
+      <text class="label-soft" x="28" y="20" style="text-anchor:end">4</text>
+    </svg>
+    <figcaption>The sequences \(\{x_n\}\) and \(\{y_n\}\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <p>And we get concrete bounds, such as \[2.5 &lt; x_6 &lt; e &lt; y_5 &lt; 3\]</p>
+</section>
+
+<section id="polya">
+  <h2><span class="marker">3.5 &middot; Example</span>An upper limit from Littlewood&rsquo;s book</h2>
+
+  <p>In the book <a href="https://archive.org/details/mathematiciansmi033496mbp">A Mathematician&rsquo;s Miscellany</a>, J. E. Littlewood gives examples of mathematics with minimum &ldquo;raw material&rdquo;. One of them is the following result of P&oacute;lya.</p>
+
+  <div class="card">
+    <p class="card-label">P&oacute;lya&rsquo;s inequality</p>
+    <p>For any sequence of positive numbers \(a_n\), \[\limsup_{n\to\infty}\left(\frac{1 + a_{n+1}}{a_n}\right)^n \ge e\]</p>
+  </div>
+
+  <div class="problem">
+    <p>Prove this inequality in two special cases: (a) the sequence \(\{a_n\}\) is constant; (b) \(a_n = n\).</p>
+  </div>
+
+  <!-- ADDED: the answers to this and the next two questions. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Part (a)</span><span class="work">If \(a_n = c\) for all \(n\), then \(\left(\frac{1+c}c\right)^n \to \infty\), because the base is greater than \(1\).</span></li>
+        <li><span class="step">Part (b)</span><span class="work">If \(a_n = n\), we get \(\left(\frac{n+2}n\right)^n = \left(1 + \frac2n\right)^n\). When \(n = 2m\), this is equal to \[\left(1 + \frac1m\right)^{2m} = \left(\left(1 + \frac1m\right)^m\right)^2 \to e^2\]So, the upper limit is at least \(e^2\), which is greater than \(e\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Is there a better way to formulate this inequality? Can you prove it?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>We know that \(\left(1 + \frac1n\right)^n \to e\). So, P&oacute;lya&rsquo;s inequality follows from a simpler statement: \[\frac{1 + a_{n+1}}{a_n} \ge \frac{n + 1}n\]for infinitely many \(n\).</p>
+
+  <p>To prove this, suppose to the contrary that there is \(N\) such that for all \(n \ge N\) we have \(\frac{1 + a_{n+1}}{a_n} &lt; \frac{n+1}n\). Rearrange this as \[\frac{a_n}n - \frac{a_{n+1}}{n + 1} &gt; \frac1{n + 1}\]Add these inequalities for \(n = N, N + 1, \dots, M\). Most terms on the left cancel out, and we get \[\frac{a_N}N &gt; \frac1{N + 1} + \cdots + \frac1{M + 1}\]But the right side is unbounded as \(M \to \infty\), because the <a href="mat601-3-6-series-comparison-test.html#harmonic">harmonic series</a> diverges. This is a contradiction.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>The number \(e\) in this inequality is the best possible. Can you find a sequence for which equality holds?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(a_1 = 1\) and \(a_n = n\log n\) for \(n \ge 2\). First, \[a_{n+1} - a_n = \log(n + 1) + \log x_n\]where \(x_n = \left(1 + \frac1n\right)^n &lt; e\). So, \(a_{n+1} - a_n &lt; \log(n + 1) + 1\). Hence \[\frac{1 + a_{n+1}}{a_n} = 1 + \frac{1 + a_{n+1} - a_n}{a_n}\]is less than \(1 + \frac{c_n}n\), where \[c_n = \frac{2 + \log(n + 1)}{\log n} \to 1\]By calculus, \(1 + t \le e^t\) for all real \(t\). Therefore, \(\left(1 + \frac{c_n}n\right)^n \le e^{c_n} \to e\). So, the upper limit is at most \(e\), and by P&oacute;lya&rsquo;s inequality, it is equal to \(e\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">3.5 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: the results in this list are not in the class notes. Checked in January 2027. -->
+  <p>One of Littlewood&rsquo;s own conjectures involves a <strong>lower</strong> limit. Let \(\|x\|\) be the distance from \(x\) to the nearest integer. Is it true that for all real numbers \(\alpha\) and \(\beta\) we have \[\liminf_{n\to\infty}n\,\|n\alpha\|\,\|n\beta\| = 0\,?\]This is still unsolved.</p>
+
+  <ul>
+    <li>In 2006 M. Einsiedler, A. Katok, and E. Lindenstrauss proved that the set of pairs \((\alpha, \beta)\) for which this is false is very small: its dimension, defined in a certain way for all sets, is \(0\). But we do not know if this set is empty.</li>
+    <li>There is a stronger, &ldquo;uniform&rdquo; version of the conjecture, which uses the minimum of \(\|n\alpha\|\,\|n\beta\|\) over all \(n\) from \(1\) to \(Q\). It asks whether this minimum, multiplied by \(Q\), always tends to \(0\) as \(Q \to \infty\). In 2026 it was found to be false: see N. Shulga, <a href="https://arxiv.org/abs/2608.25059">The uniform Littlewood conjecture fails on a set of positive Hausdorff dimension</a>.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 3.5</p>
+</footer>
+
+</div>
+</body>
+</html>

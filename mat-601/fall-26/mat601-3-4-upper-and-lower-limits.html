@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 3.4 &mdash; Upper and lower limits</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Upper and lower limits</h1>
+  <p class="standfirst">Section 3.4. Monotone sequences, infinite limits, and the largest and smallest limits of subsequences.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#monotone">Monotone sequences</a>
+  <a href="#infinite-limits">Infinite limits</a>
+  <a href="#extended-set">Subsequential limits</a>
+  <a href="#upper-lower">Upper and lower limits</a>
+  <a href="#eventual-bounds">Eventual bounds</a>
+  <a href="#examples">Examples</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="monotone">
+  <h2><span class="marker">3.4 &middot; Theorem</span>Monotone sequences</h2>
+
+  <p>We now focus on sequences of real numbers. The real line \(\mathbb R\) is not only a metric space, but is also an ordered set. This leads to the concept of monotone sequences.</p>
+
+  <div class="card">
+    <p class="card-label">Monotone sequences</p>
+    <ul class="keys">
+      <li>\(\{x_n\}\) is <strong>increasing</strong> if \(x_n \le x_{n+1}\) for all \(n\), and strictly increasing if \(x_n &lt; x_{n+1}\) for all \(n\).</li>
+      <li>\(\{x_n\}\) is <strong>decreasing</strong> if \(x_n \ge x_{n+1}\) for all \(n\), and strictly decreasing if \(x_n &gt; x_{n+1}\) for all \(n\).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>A monotone sequence of real numbers converges if and only if it is bounded. More precisely, \(\lim x_n = \sup\{x_n\}\) for increasing bounded sequences, and \(\lim x_n = \inf\{x_n\}\) for decreasing ones.</p>
+  </div>
+
+  <p>Every convergent sequence is bounded, in any metric space. The converse is special to monotone sequences in \(\mathbb R\). Note that we only have to check boundedness from one, nontrivial, side.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(\{x_n\}\) is increasing and bounded. Then \(s = \sup\{x_n\}\) exists. Given \(\epsilon &gt; 0\), we need \(N\) such that \(|x_n - s| &lt; \epsilon\) for all \(n \ge N\). This inequality can be written as \[s - \epsilon &lt; x_n &lt; s + \epsilon\]</p>
+
+      <ol class="ledger">
+        <li><span class="step">Right side</span><span class="work">The inequality \(x_n &lt; s + \epsilon\) holds for all \(n\), since \(x_n \le s\).</span></li>
+        <li><span class="step">Left side</span><span class="work">Since \(s - \epsilon &lt; s\), it is not an upper bound for \(\{x_n\}\). This means there is \(N\) such that \(x_N &gt; s - \epsilon\). Since the sequence is increasing, for all \(n \ge N\) we have \(x_n \ge x_N &gt; s - \epsilon\).</span></li>
+      </ol>
+
+  <p>The proof for decreasing sequences is similar.</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Compare two quantifiers</p>
+    <ul class="keys">
+      <li><strong>Eventually:</strong> there is \(N\) such that the property holds for all \(n \ge N\). In other words, for all but finitely many \(n\).</li>
+      <li><strong>Infinitely often:</strong> for every \(N\) there is \(n \ge N\) such that the property holds.</li>
+    </ul>
+  </div>
+
+  <h3>Example</h3>
+
+  <div class="problem">
+    <p>Let \(x_1 = 1\) and \(x_{n+1} = \sqrt{1 + x_n}\) for \(n = 1, 2, \dots\) Prove that \(\lim x_n\) exists.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Increasing</span><span class="work">We prove that \(x_{n+1} \ge x_n\) for all \(n\) by induction. Base: \(x_2 = \sqrt2 &gt; x_1\). Step: if \(x_n \ge x_{n-1}\), then \(\sqrt{1 + x_n} \ge \sqrt{1 + x_{n-1}}\), so \(x_{n+1} \ge x_n\).</span></li>
+        <li><span class="step">Upper bound</span><span class="work">We need \(M\) such that \(x_n \le M\) for all \(n\). Let \(y_1 = 2\) and \(y_{n+1} = \sqrt{1 + y_n}\) for \(n = 1, 2, \dots\) This sequence is decreasing. Base: \(y_2 = \sqrt3 &lt; \sqrt4 = y_1\). Step: if \(y_n \le y_{n-1}\), then \(\sqrt{1 + y_n} \le \sqrt{1 + y_{n-1}}\), so \(y_{n+1} \le y_n\).</span></li>
+        <li><span class="step">Compare</span><span class="work">Also, \(x_n \le y_n\) for all \(n\), again by induction. Hence \(2\) is an upper bound for both sequences.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">The sequence \(\{x_n\}\) is increasing and bounded, so it converges.</span></li>
+      </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 156" role="img" aria-label="Two sequences of points. One of them starts at 1 and increases, the other starts at 2 and decreases. They approach the same horizontal line">
+      <path class="axis" d="M34 142L34 12"/>
+      <path class="axis" d="M28 136L424 136M417.7 133L424 136L417.7 139"/>
+      <path class="helper" d="M34 65.7L404 65.7"/>
+      <circle class="dot" cx="56" cy="130" r="3.8"/>
+      <circle class="dot" cx="102" cy="86.9" r="3.8"/>
+      <circle class="dot" cx="148" cy="72.4" r="3.8"/>
+      <circle class="dot" cx="194" cy="67.8" r="3.8"/>
+      <circle class="dot" cx="240" cy="66.4" r="3.8"/>
+      <circle class="dot" cx="286" cy="65.9" r="3.8"/>
+      <circle class="dot" cx="332" cy="65.8" r="3.8"/>
+      <circle class="dot" cx="378" cy="65.7" r="3.8"/>
+      <circle class="mark" cx="56" cy="26" r="3.8"/>
+      <circle class="mark" cx="102" cy="53.9" r="3.8"/>
+      <circle class="mark" cx="148" cy="62.1" r="3.8"/>
+      <circle class="mark" cx="194" cy="64.6" r="3.8"/>
+      <circle class="mark" cx="240" cy="65.4" r="3.8"/>
+      <circle class="mark" cx="286" cy="65.6" r="3.8"/>
+      <circle class="mark" cx="332" cy="65.7" r="3.8"/>
+      <circle class="mark" cx="378" cy="65.7" r="3.8"/>
+      <text class="label-key" x="66" y="128">x</text>
+      <text class="label-key sub" x="73" y="132">1</text>
+      <text class="label" x="66" y="30">y</text>
+      <text class="label sub" x="73" y="34">1</text>
+      <text class="label-soft" x="26" y="134" style="text-anchor:end">1</text>
+      <text class="label-soft" x="26" y="30" style="text-anchor:end">2</text>
+      <text class="label-soft" x="410" y="69.7">lim</text>
+    </svg>
+    <figcaption>The sequences \(\{x_n\}\) and \(\{y_n\}\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <!-- ADDED: this question and the answer. -->
+  <div class="problem">
+    <p>What is the limit?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Let \(L = \lim x_n\). Since \(x_{n+1}^2 = 1 + x_n\) for all \(n\), by taking the limit of both sides we get \(L^2 = 1 + L\). Since \(L \ge 1\), \[L = \frac{1 + \sqrt5}2 \approx 1.618\]</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="infinite-limits">
+  <h2><span class="marker">3.4 &middot; Definition</span>Infinite limits</h2>
+
+  <p>Recall that the <a href="mat601-1-5-extended-real-numbers-complex-numbers.html#extended">extended real line</a> \(\overline{\mathbb R} = \mathbb R \cup \{-\infty, \infty\}\) is also an ordered set, but we did not choose a standard metric for it. So we do not yet have a concept of \(x_n \to \infty\).</p>
+
+  <p>In principle, we could introduce it by using the <a href="mat601-2-2-part-2-metric-spaces.html#more-metrics">angular metric</a> \(\alpha(x, y)\) on \(\overline{\mathbb R}\). Then \(\lim x_n = \infty\) is a normal limit: it simply means \(\alpha(x_n, \infty) \to 0\). But using two different metrics is confusing, so we do not follow this approach.</p>
+
+  <p>Instead, we define the concept of &ldquo;tends to \(\infty\)&rdquo; as a special case. In this way we give a meaning to \(x_n \to \infty\) <strong>without</strong> considering \(\{x_n\}\) a convergent sequence. This is consistent with how calculus is taught.</p>
+
+  <div class="card">
+    <p class="card-label">Infinite limits</p>
+    <ul class="keys">
+      <li>\(x_n \to \infty\) means that for every \(M \in \mathbb R\) there exists \(N\) such that \(x_n \ge M\) whenever \(n \ge N\).</li>
+      <li>\(x_n \to -\infty\) means that for every \(M \in \mathbb R\) there exists \(N\) such that \(x_n \le M\) whenever \(n \ge N\).</li>
+    </ul>
+  </div>
+
+  <p>We can think of the intervals \([M, \infty)\) as neighborhoods of \(\infty\), and of the intervals \((-\infty, M]\) as neighborhoods of \(-\infty\).</p>
+
+  <p>It is often convenient to say &ldquo;for every \(M &gt; 0\)&rdquo; instead, and to change the inequality in the second line to \(x_n \le -M\). This does not change the concept but simplifies manipulations.</p>
+
+  <div class="problem">
+    <p>Prove that \(5n - n^2 \to -\infty\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Given \(M &gt; 0\), we need \(N\) such that \(5n - n^2 \le -M\) for all \(n \ge N\). This is the same as \[n(n - 5) \ge M\]Choose \(N\) so that \(N &gt; \sqrt M + 5\). Then for all \(n \ge N\) we have \(n - 5 &gt; \sqrt M\), hence \[n(n - 5) \ge (n - 5)^2 \ge M\]</p>
+
+    </div>
+  </details>
+
+  <p>With the extended limits, for <strong>every</strong> increasing sequence we have \(x_n \to \sup\{x_n\}\). For every decreasing sequence, \(x_n \to \inf\{x_n\}\).</p>
+</section>
+
+<section id="extended-set">
+  <h2><span class="marker">3.4 &middot; Definition</span>Extended set of subsequential limits</h2>
+
+  <div class="card">
+    <p class="card-label">Extended set of subsequential limits</p>
+    <p>Given a real sequence \(\{x_n\}\), let \(E\) be the set of all \(L \in \overline{\mathbb R}\) such that \(x_{n_k} \to L\) for some subsequence \(\{x_{n_k}\}\).</p>
+  </div>
+
+  <p>The only difference between \(E\) and the <a href="mat601-3-1-convergent-sequences-subsequences.html#subsequential-limits">set \(S\)</a> (subsequential limits in the usual sense, using the standard metric on \(\mathbb R\)) is that \(E\) may also contain \(\infty\) or \(-\infty\).</p>
+
+  <div class="problem">
+    <p>Find the sets \(S\) and \(E\) for the sequence \(x_n = n(1 + (-1)^n)\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The terms of this sequence are \[0, 4, 0, 8, 0, 12, 0, 16, 0, 20, \dots\]A subsequence is either eventually \(0\), in which case it converges to \(0\), or has nonzero terms infinitely often, in which case it is not bounded above. So, \(S = \{0\}\), but \(E = \{0, \infty\}\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim 1</p>
+    <p>\(\infty \in E\) if and only if the sequence is not bounded above. Similarly, \(-\infty \in E\) if and only if the sequence is not bounded below.</p>
+  </div>
+
+  <!-- ADDED: the proof of Claim 1. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>If \(x_{n_k} \to \infty\), then the sequence is not bounded above. Conversely, suppose it is not bounded above. Then it remains such after removing finitely many terms. So, for \(k = 1, 2, \dots\) we can find \(n_k &gt; n_{k-1}\) such that \(x_{n_k} \ge k\). This subsequence tends to \(\infty\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim 2</p>
+    <p>\(E\) is always nonempty.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Either \(\infty \in E\), or \(-\infty \in E\), or the sequence is bounded. A bounded sequence has a convergent subsequence.</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Claim 3</p>
+    <p>\(E\) contains \(\sup E\) and \(\inf E\), defined in the sense of extended reals.</p>
+  </div>
+
+  <p>This says that any sequence \(\{x_n\}\) contains &ldquo;extremal&rdquo; subsequences: those that have the largest and the smallest limits among all subsequences.</p>
+
+  <!-- ADDED: the references in the last part, and why S is nonempty. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Supremum is ∞</span><span class="work">If \(\sup E = \infty\), then the sequence is not bounded above, because otherwise its upper bound would be an upper bound for \(E\). By Claim 1, \(\infty \in E\).</span></li>
+        <li><span class="step">Supremum is −∞</span><span class="work">If \(\sup E = -\infty\), then \(E = \{-\infty\}\), since \(E\) is nonempty.</span></li>
+        <li><span class="step">Otherwise</span><span class="work">The sets \(E\) and \(S\) are the same except for \(\pm\infty\). Since \(\sup E\) is finite, \(S\) is nonempty and \(\sup E = \sup S\). The set \(S\) is <a href="mat601-3-1-convergent-sequences-subsequences.html#subsequential-limits">closed in \(\mathbb R\)</a>, hence <a href="mat601-2-4-perfect-sets-connected-sets.html#intervals">contains its supremum</a>. So, \(\sup S \in S \subset E\).</span></li>
+      </ol>
+
+  <p>The proof for the infimum is the same.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="upper-lower">
+  <h2><span class="marker">3.4 &middot; Definition</span>Upper and lower limits</h2>
+
+  <div class="card">
+    <p class="card-label">Upper and lower limits</p>
+    <p>Define the <strong>upper limit</strong> \(\limsup x_n = \sup E\) and the <strong>lower limit</strong> \(\liminf x_n = \inf E\), where \(E\) is the <strong>extended</strong> set of subsequential limits.</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 166" role="img" aria-label="The terms of a sequence plotted as points. In the long run they are between two horizontal lines, and come close to both of them">
+      <path class="axis" d="M36 10L36 160"/>
+      <path class="axis" d="M30 154L424 154M417.7 151L424 154L417.7 157"/>
+      <path class="curve" d="M36 50L412 50"/>
+      <path class="curve" d="M36 126L412 126"/>
+      <circle class="mark" cx="41.1" cy="46.9" r="2.4"/>
+      <circle class="mark" cx="46.2" cy="113.5" r="2.4"/>
+      <circle class="mark" cx="51.3" cy="142.3" r="2.4"/>
+      <circle class="mark" cx="56.4" cy="121.5" r="2.4"/>
+      <circle class="mark" cx="61.5" cy="74.1" r="2.4"/>
+      <circle class="mark" cx="66.6" cy="42.7" r="2.4"/>
+      <circle class="mark" cx="71.7" cy="53.3" r="2.4"/>
+      <circle class="mark" cx="76.8" cy="94.6" r="2.4"/>
+      <circle class="mark" cx="81.9" cy="128.4" r="2.4"/>
+      <circle class="mark" cx="87" cy="124.7" r="2.4"/>
+      <circle class="mark" cx="92.1" cy="87.8" r="2.4"/>
+      <circle class="mark" cx="97.2" cy="51.9" r="2.4"/>
+      <circle class="mark" cx="102.3" cy="49.5" r="2.4"/>
+      <circle class="mark" cx="107.4" cy="82.2" r="2.4"/>
+      <circle class="mark" cx="112.5" cy="119.8" r="2.4"/>
+      <circle class="mark" cx="117.6" cy="127.9" r="2.4"/>
+      <circle class="mark" cx="122.7" cy="99.4" r="2.4"/>
+      <circle class="mark" cx="127.8" cy="60.7" r="2.4"/>
+      <circle class="mark" cx="132.9" cy="47.4" r="2.4"/>
+      <circle class="mark" cx="138" cy="71.3" r="2.4"/>
+      <circle class="mark" cx="143.1" cy="110.4" r="2.4"/>
+      <circle class="mark" cx="148.2" cy="128.7" r="2.4"/>
+      <circle class="mark" cx="153.3" cy="109.6" r="2.4"/>
+      <circle class="mark" cx="158.4" cy="70.8" r="2.4"/>
+      <circle class="mark" cx="163.5" cy="48" r="2.4"/>
+      <circle class="mark" cx="168.6" cy="61.9" r="2.4"/>
+      <circle class="mark" cx="173.7" cy="99.7" r="2.4"/>
+      <circle class="mark" cx="178.8" cy="126.6" r="2.4"/>
+      <circle class="mark" cx="183.9" cy="118" r="2.4"/>
+      <circle class="mark" cx="189" cy="81.8" r="2.4"/>
+      <circle class="mark" cx="194.1" cy="51.5" r="2.4"/>
+      <circle class="mark" cx="199.2" cy="54.7" r="2.4"/>
+      <circle class="mark" cx="204.3" cy="88.5" r="2.4"/>
+      <circle class="mark" cx="209.4" cy="121.7" r="2.4"/>
+      <circle class="mark" cx="214.5" cy="123.9" r="2.4"/>
+      <circle class="mark" cx="219.6" cy="93.1" r="2.4"/>
+      <circle class="mark" cx="224.7" cy="57.7" r="2.4"/>
+      <circle class="mark" cx="229.8" cy="50.2" r="2.4"/>
+      <circle class="mark" cx="234.9" cy="77.5" r="2.4"/>
+      <circle class="mark" cx="240" cy="114.3" r="2.4"/>
+      <circle class="mark" cx="245.1" cy="127" r="2.4"/>
+      <circle class="mark" cx="250.2" cy="103.8" r="2.4"/>
+      <circle class="mark" cx="255.3" cy="66.1" r="2.4"/>
+      <circle class="mark" cx="260.4" cy="48.6" r="2.4"/>
+      <circle class="mark" cx="265.5" cy="67.3" r="2.4"/>
+      <circle class="mark" cx="270.6" cy="105" r="2.4"/>
+      <circle class="mark" cx="275.7" cy="127" r="2.4"/>
+      <circle class="mark" cx="280.8" cy="113.1" r="2.4"/>
+      <circle class="mark" cx="285.9" cy="76.2" r="2.4"/>
+      <circle class="mark" cx="291" cy="50.2" r="2.4"/>
+      <circle class="mark" cx="296.1" cy="58.9" r="2.4"/>
+      <circle class="mark" cx="301.2" cy="94.4" r="2.4"/>
+      <circle class="mark" cx="306.3" cy="123.9" r="2.4"/>
+      <circle class="mark" cx="311.4" cy="120.4" r="2.4"/>
+      <circle class="mark" cx="316.5" cy="87.1" r="2.4"/>
+      <circle class="mark" cx="321.6" cy="54.7" r="2.4"/>
+      <circle class="mark" cx="326.7" cy="52.9" r="2.4"/>
+      <circle class="mark" cx="331.8" cy="83.3" r="2.4"/>
+      <circle class="mark" cx="336.9" cy="118.1" r="2.4"/>
+      <circle class="mark" cx="342" cy="125.1" r="2.4"/>
+      <circle class="mark" cx="347.1" cy="98.1" r="2.4"/>
+      <circle class="mark" cx="352.2" cy="61.8" r="2.4"/>
+      <circle class="mark" cx="357.3" cy="49.6" r="2.4"/>
+      <circle class="mark" cx="362.4" cy="72.7" r="2.4"/>
+      <circle class="mark" cx="367.5" cy="109.9" r="2.4"/>
+      <circle class="mark" cx="372.6" cy="126.9" r="2.4"/>
+      <circle class="mark" cx="377.7" cy="108.1" r="2.4"/>
+      <circle class="mark" cx="382.8" cy="70.9" r="2.4"/>
+      <circle class="mark" cx="387.9" cy="49.4" r="2.4"/>
+      <circle class="mark" cx="393" cy="63.4" r="2.4"/>
+      <circle class="mark" cx="398.1" cy="100" r="2.4"/>
+      <circle class="mark" cx="403.2" cy="125.6" r="2.4"/>
+      <circle class="mark" cx="408.3" cy="116.6" r="2.4"/>
+      <text class="label-key" x="412" y="42" style="text-anchor:end">limsup</text>
+      <text class="label-key" x="412" y="142" style="text-anchor:end">liminf</text>
+      <text class="label-soft" x="430" y="158">n</text>
+    </svg>
+    <figcaption>Some of the first few terms are above the upper limit or below the lower limit.</figcaption>
+  </figure>
+
+  <div class="problem">
+    <p>Why do we use \(E\) instead of \(S\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Because for \(x_n = n(1 + (-1)^n)\) we would get \(\inf S = \sup S = 0\), although this sequence does not converge to \(0\). With the correct definition we get \(\limsup x_n = \infty\) and \(\liminf x_n = 0\).</p>
+
+    </div>
+  </details>
+
+  <p>We already saw that the upper and lower limits are elements of \(E\), meaning that there exist <strong>extremal subsequences</strong> such that \(x_{n_k} \to \liminf x_n\) and \(x_{n_j} \to \limsup x_n\).</p>
+</section>
+
+<section id="eventual-bounds">
+  <h2><span class="marker">3.4 &middot; Theorem</span>Eventual upper and lower bounds</h2>
+
+  <p>There is a better way to work with upper and lower limits in practice.</p>
+
+  <div class="card">
+    <p class="card-label">Eventual upper bound</p>
+    <p>Let&rsquo;s say that \(u \in \mathbb R\) is an <strong>eventual upper bound</strong> for a sequence \(\{x_n\}\) if there exists \(N\) such that \(x_n \le u\) for all \(n \ge N\). In other words, \(x_n \le u\) holds for all but finitely many \(n\).</p>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>\(\limsup x_n\) is the infimum of the set of all eventual upper bounds for \(\{x_n\}\).</p>
+  </div>
+
+  <div class="problem">
+    <p>Does \(\limsup x_n\) have to be an eventual upper bound itself?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No. For \(x_n = \frac1n\) the set of eventual upper bounds is \((0, \infty)\). We have \(\limsup x_n = 0\), which is not in this set.</p>
+
+    </div>
+  </details>
+
+  <!-- ADDED: the reasons in the first two cases, and why a convergent subsequence exists in the last one. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Let \(B\) be the set of eventual upper bounds.</p>
+
+      <ol class="ledger">
+        <li><span class="step">Infinite</span><span class="work">If \(\limsup x_n = \infty\), then the sequence is not bounded above, so \(B = \varnothing\), and \(\inf\varnothing = \infty\).</span></li>
+        <li><span class="step">Minus infinity</span><span class="work">If \(\limsup x_n = -\infty\), then \(x_n \to -\infty\). So \(B = \mathbb R\), and \(\inf\mathbb R = -\infty\).</span></li>
+        <li><span class="step">Finite</span><span class="work">Suppose \(\limsup x_n = s\) is finite. We will show that \[B \subset [s, \infty) \quad \text{and} \quad (s, \infty) \subset B\]From here, \(s = \inf B\) follows.</span></li>
+        <li><span class="step">First inclusion</span><span class="work">Since there is a subsequence \(x_{n_k} \to s\), a number less than \(s\) cannot be in \(B\). Thus \(B \subset [s, \infty)\).</span></li>
+        <li><span class="step">Second inclusion</span><span class="work">Take any real number \(c \notin B\). We have \(x_n &gt; c\) for infinitely many \(n\). These terms form a bounded subsequence, because the sequence is bounded above. Choose a convergent subsequence out of them. Its limit is at least \(c\), hence \(s \ge c\). This proves \((s, \infty) \subset B\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+
+  <!-- ADDED: this question, which is used in the proof above. -->
+  <div class="problem">
+    <p>Why does \(\limsup x_n = -\infty\) imply \(x_n \to -\infty\)?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>If \(x_n \not\to -\infty\), then there is \(M\) such that \(x_n &gt; M\) for infinitely many \(n\). These terms form a subsequence which is bounded below. It has a subsequential limit in \(\mathbb R \cup \{\infty\}\), so \(\sup E &gt; -\infty\).</p>
+
+    </div>
+  </details>
+
+  <p>By the same logic, \(\liminf x_n\) is the supremum of the set of all eventual lower bounds for \(\{x_n\}\).</p>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">3.4 &middot; Examples</span>More examples</h2>
+
+  <div class="problem">
+    <p>Find the upper and lower limits for \(x_n = (-1)^n\dfrac n{n + 1}\).</p>
+  </div>
+
+  <!-- ADDED: the reason why no u less than 1 works. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>A number \(u\) is an eventual upper bound if \((-1)^n\frac n{n+1} \le u\) eventually. The number \(1\) is such. If \(u &lt; 1\), then \(x_n = \frac n{n+1} &gt; u\) for all large even \(n\), so \(u\) is not an eventual upper bound. So, the set of eventual upper bounds is \([1, \infty)\). Hence \(\limsup x_n = 1\).</p>
+
+  <p>Similarly, the set of eventual lower bounds is \((-\infty, -1]\), so \(\liminf x_n = -1\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Find the upper and lower limits for \(x_n = (-1)^n\dfrac{3n + 5}{n + 1}\).</p>
+  </div>
+
+  <!-- ADDED: the lower limit. -->
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The set of eventual upper bounds is \((3, \infty)\). Why?</p>
+
+      <ol class="ledger">
+        <li><span class="step">Not 3</span><span class="work">The number \(3\) fails, since for all even \(n\), \[x_n = \frac{3n + 5}{n + 1} &gt; \frac{3n + 3}{n + 1} = 3\]So, \(x_n &gt; 3\) infinitely often.</span></li>
+        <li><span class="step">More than 3</span><span class="work">If \(u &gt; 3\), then we pick \(N\) such that \(\frac2{N + 1} &lt; u - 3\). Then for all \(n \ge N\), \[\frac{3n + 5}{n + 1} = 3 + \frac2{n + 1} \le u\]which implies \(x_n \le u\).</span></li>
+      </ol>
+
+  <p>Hence \(\limsup x_n = 3\). By symmetry, the set of eventual lower bounds is \((-\infty, -3)\), so \(\liminf x_n = -3\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">3.4 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. The bounds below 240 come from a table on MathWorld, which says that they have not been independently verified. -->
+  <p>Let \(p_n\) be the \(n\text{th}\) prime number, and let \(g_n = p_{n+1} - p_n\) be the gap between consecutive primes. The sequence \(\{g_n\}\) begins with \[1, 2, 2, 4, 2, 4, 2, 4, 6, 2, \dots\]</p>
+
+  <div class="problem">
+    <p>Prove that \(\limsup g_n = \infty\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>For any \(m \ge 2\), the numbers \(m! + 2, m! + 3, \dots, m! + m\) are not prime: the first is divisible by \(2\), the second by \(3\), and so on. So, there is a gap of length at least \(m\). This shows that the sequence \(\{g_n\}\) is not bounded above.</p>
+
+    </div>
+  </details>
+
+  <p>The lower limit is a much more difficult subject. The famous <strong>twin prime conjecture</strong> says that \(\liminf g_n = 2\). For a long time it was not even known that the lower limit is finite.</p>
+
+  <ul>
+    <li>In 2013 Y. Zhang proved that \(\liminf g_n\) is less than \(70\) million.</li>
+    <li>In 2014 this was improved to \(\liminf g_n \le 246\), by J. Maynard and the Polymath project.</li>
+    <li>In August 2026 J. Stadlmann proved that \(\liminf g_n \le 240\): see <a href="https://arxiv.org/abs/2608.31126">Bounded gaps between primes</a> (preprint). Smaller bounds were announced since then, many of them obtained with AI. For these, see <a href="https://mathworld.wolfram.com/BoundedGapsBetweenPrimes.html">this table</a>. As of December 2026, they have not been independently verified.</li>
+  </ul>
+
+  <p>The average size of the gaps near \(p_n\) is about \(\log p_n\). So, it is natural to divide by it, and consider the extended set \(E\) of subsequential limits for \(g_n/\log p_n\). Erd&#337;s conjectured that \(E = [0, \infty]\). In 2020 J. Merikoski proved that, in a certain sense, at least one third of all positive numbers belong to \(E\): see <a href="https://arxiv.org/abs/1811.03008">Limit points of normalized prime gaps</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 3.4</p>
+</footer>
+
+</div>
+</body>
+</html>

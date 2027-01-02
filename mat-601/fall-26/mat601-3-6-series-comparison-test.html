@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 3.6 &mdash; Series and the comparison test</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Series and the comparison test</h1>
+  <p class="standfirst">Section 3.6. Convergence of series, the harmonic and geometric series, and two comparison tests.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#series">Series</a>
+  <a href="#harmonic">Harmonic series</a>
+  <a href="#geometric">Geometric series</a>
+  <a href="#arithmetic">Arithmetic</a>
+  <a href="#comparison">Comparison test</a>
+  <a href="#limit-comparison">Limit comparison</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="series">
+  <h2><span class="marker">3.6 &middot; Definition</span>Series and their sums</h2>
+
+  <div class="card">
+    <p class="card-label">Series</p>
+    <p>Given a real or complex sequence \(\{a_n\}\), we can consider its <strong>partial sums</strong> \[s_n = a_1 + \cdots + a_n = \sum_{k=1}^na_k\]If \(s_n \to s\) for some \(s \in \mathbb C\), we say that the <strong>series</strong> \(\sum_{k=1}^\infty a_k\) converges, and its <strong>sum</strong> is \(s\).</p>
+  </div>
+
+  <p>Sometimes the index begins with \(0\), or \(2\), etc. One usually does not say that the series &ldquo;converges to \(s\)&rdquo;.</p>
+
+  <p>As with sequences, convergence of series is determined by their tails. Ignoring some finite number of elements at the beginning does not change the convergence, though it does change the sum. For example, the partial sums of \(\sum_{k=1}^\infty a_k\) and \(\sum_{k=10}^\infty a_k\) differ by the constant \(a_1 + \cdots + a_9\).</p>
+
+  <div class="card">
+    <p class="card-label">Cauchy criterion</p>
+    <p>A series \(\sum_{k=1}^\infty a_k\) converges if and only if for every \(\epsilon &gt; 0\) there is \(N\) such that \[\left|\sum_{k=n}^ma_k\right| &lt; \epsilon \quad \text{whenever } m \ge n \ge N\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>A sequence of real or complex numbers converges if and only if it is a <a href="mat601-3-3-cauchy-sequences-complete-spaces.html#complete">Cauchy sequence</a>. Since \[\sum_{k=n}^ma_k = s_m - s_{n-1}\]the above property says that \(\{s_n\}\) is a Cauchy sequence.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 98" role="img" aria-label="Natural numbers on a line. The numbers from n to m are in brackets, to the right of N">
+      <path class="axis" d="M20 52L424 52"/>
+      <path class="axis" d="M34 47L34 57"/>
+      <path class="axis" d="M61 47L61 57"/>
+      <path class="axis" d="M88 47L88 57"/>
+      <path class="axis" d="M115 47L115 57"/>
+      <path class="axis" d="M142 47L142 57"/>
+      <path class="axis" d="M169 47L169 57"/>
+      <path class="axis" d="M196 47L196 57"/>
+      <path class="axis" d="M223 47L223 57"/>
+      <path class="axis" d="M250 47L250 57"/>
+      <path class="axis" d="M277 47L277 57"/>
+      <path class="axis" d="M304 47L304 57"/>
+      <path class="axis" d="M331 47L331 57"/>
+      <path class="axis" d="M358 47L358 57"/>
+      <path class="axis" d="M385 47L385 57"/>
+      <path class="axis" d="M412 47L412 57"/>
+      <path class="curve" d="M256 36H243V68H256M352 36H365V68H352"/>
+      <circle class="mark" cx="250" cy="52" r="3.4"/>
+      <circle class="mark" cx="277" cy="52" r="3.4"/>
+      <circle class="mark" cx="304" cy="52" r="3.4"/>
+      <circle class="mark" cx="331" cy="52" r="3.4"/>
+      <circle class="mark" cx="358" cy="52" r="3.4"/>
+      <text class="label" x="34" y="80" style="text-anchor:middle">1</text>
+      <text class="label" x="169" y="80" style="text-anchor:middle">N</text>
+      <text class="label" x="250" y="88" style="text-anchor:middle">n</text>
+      <text class="label" x="358" y="88" style="text-anchor:middle">m</text>
+      <text class="label-key" x="304" y="22" style="text-anchor:middle">the sum is small</text>
+    </svg>
+    <figcaption>The sum over any block of indices beyond \(N\) is small.</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>If a series \(\sum a_k\) converges, then \(a_k \to 0\).</p>
+  </div>
+
+  <!-- ADDED: the proof, which is one line. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Use the Cauchy criterion with \(m = n\).</p>
+
+    </div>
+  </details>
+
+  <p>The contrapositive is useful: it is the <strong>Test for Divergence</strong>. If the terms of a series do not tend to \(0\), then the series diverges.</p>
+</section>
+
+<section id="harmonic">
+  <h2><span class="marker">3.6 &middot; Example</span>The harmonic series</h2>
+
+  <p>The converse of this corollary is notoriously false.</p>
+
+  <div class="problem">
+    <p>Prove that the harmonic series \(\displaystyle\sum_{k=1}^\infty\frac1k\) diverges.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Consider the sum over the indices from \(n\) to \(2n\). It has \(n + 1\) terms, and the last one is the smallest. So, \[\frac1n + \cdots + \frac1{2n} \ge \frac{n + 1}{2n} &gt; \frac12\]The Cauchy criterion fails with \(\epsilon = \frac12\).</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Here is another proof. Let \(S\) be the sum of the harmonic series. Then \(\frac12S = \sum_{k=1}^\infty\frac1{2k}\). Therefore, \[S - S = \sum_{k=1}^\infty\frac1k - 2\sum_{k=1}^\infty\frac1{2k}\]\[= \left(\frac11 - \frac12\right) + \left(\frac13 - \frac14\right) + \cdots\]The right side is positive, a contradiction. This is not rigorous as written. How can we fix it?</p>
+  </div>
+
+  <!-- ADDED: the answer. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>The problem is that we rearranged the terms of two series without a justification. Suppose the harmonic series converges, and its sum is \(S\). Its partial sums \(s_{2n}\) also converge to \(S\). By grouping the terms in pairs, we get \[S = \sum_{k=1}^\infty\left(\frac1{2k - 1} + \frac1{2k}\right)\]On the other hand, \[S = \sum_{k=1}^\infty\frac1k = \sum_{k=1}^\infty\left(\frac1{2k} + \frac1{2k}\right)\]Subtract the second series from the first, term by term: \[0 = \sum_{k=1}^\infty\left(\frac1{2k - 1} - \frac1{2k}\right)\]All terms of this series are positive, so its sum is at least as large as the first term, which is \(\frac12\). This is a contradiction.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="geometric">
+  <h2><span class="marker">3.6 &middot; Theorem</span>The geometric series</h2>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>The geometric series \(\sum_{k=0}^\infty b^k\) converges if and only if \(|b| &lt; 1\) (here \(b\) can be complex). When \(|b| &lt; 1\), its sum is \(\displaystyle\frac1{1 - b}\).</p>
+  </div>
+
+  <!-- ADDED: the case when the absolute value of b is at least 1. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We use the geometric sum formula, which is valid for \(b \ne 1\): \[\sum_{k=n}^mb^k = \frac{b^{m+1} - b^n}{b - 1}\]It is obtained by multiplying both sides by \(b - 1\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Converges</span><span class="work">Suppose \(|b| &lt; 1\). When \(m \ge n \ge N\), the triangle inequality yields \[\left|\frac{b^{m+1} - b^n}{b - 1}\right| \le \frac{|b|^{m+1} + |b|^n}{|b - 1|}\]\[\le \frac{2|b|^N}{|b - 1|}\]which can be made arbitrarily small by choosing large \(N\). (We do not need the triangle inequality in the denominator, it is fine as is.) By the Cauchy criterion, the series converges.</span></li>
+        <li><span class="step">Sum</span><span class="work">If we plug in \(n = 0\) above, we get \[\sum_{k=0}^mb^k = \frac{b^{m+1} - 1}{b - 1} \to \frac{-1}{b - 1} = \frac1{1 - b}\]as \(m \to \infty\).</span></li>
+        <li><span class="step">Diverges</span><span class="work">If \(|b| \ge 1\), then the terms \(b^k\) do not tend to \(0\). The series diverges by the Test for Divergence.</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="arithmetic">
+  <h2><span class="marker">3.6 &middot; Theorems</span>Arithmetic with series</h2>
+
+  <p>Recall some properties of sequences: if \(s_n \to s\) and \(t_n \to t\), then \(s_n + t_n \to s + t\) and \(cs_n \to cs\) for any constant \(c\).</p>
+
+  <div class="problem">
+    <p>What does this imply about series?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>If \(\sum a_k\) and \(\sum b_k\) converge, then \[\sum(a_k + b_k) = \sum a_k + \sum b_k\]\[\sum(ca_k) = c\sum a_k\]To see this, let \(s_n\) and \(t_n\) be the partial sums of \(\sum a_k\) and \(\sum b_k\). Then the partial sums of \(\sum(a_k + b_k)\) are \(s_n + t_n\), and the partial sums of \(\sum(ca_k)\) are \(cs_n\).</p>
+
+    </div>
+  </details>
+
+  <p>We also know about limits of products: \(s_nt_n \to st\).</p>
+
+  <div class="problem">
+    <p>Does this help us understand the series of products \(\sum a_kb_k\)? Why or why not?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>No, because \(s_nt_n\) is not the same as the partial sum of \(\sum a_kb_k\): \[\left(\sum_{k=1}^na_k\right)\left(\sum_{k=1}^nb_k\right) \ne \sum_{k=1}^na_kb_k\]In fact, \(\sum a_kb_k\) may diverge when both \(\sum a_k\) and \(\sum b_k\) converge. For example, let \[a_k = b_k = \frac{(-1)^k}{\sqrt k}\]The series \(\sum a_k\) converges by the <a href="mat601-3-11-summation-by-parts-dirichlet-test.html#dirichlet-test">Alternating Series Test</a>, which we will prove later. But \(\sum a_kb_k = \sum\frac1k\) diverges.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="comparison">
+  <h2><span class="marker">3.6 &middot; Theorem</span>The Comparison test</h2>
+
+  <div class="card">
+    <p class="card-label">Comparison test</p>
+    <p>If \(\sum b_n\) converges and \(|a_n| \le b_n\) for all \(n\) (or just for all sufficiently large \(n\)), then \(\sum a_n\) converges.</p>
+  </div>
+
+  <p>Here \(a_n\) can be any complex numbers, but \(b_n \ge 0\). This test is also useful in contrapositive form, to prove that some series diverges.</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The proof consists of the triangle inequality applied to the Cauchy criterion. Since \(\sum b_n\) satisfies this criterion, for every \(\epsilon &gt; 0\) we have \(N\) such that \(\sum_{k=n}^mb_k &lt; \epsilon\) whenever \(m \ge n \ge N\). Hence \[\left|\sum_{k=n}^ma_k\right| \le \sum_{k=n}^m|a_k| \le \sum_{k=n}^mb_k &lt; \epsilon\]</p>
+
+    </div>
+  </details>
+
+  <p>A very special case: \(b_n = ca_n\) with some constant \(c &gt; 0\).</p>
+
+  <h3>Comparing the sums</h3>
+
+  <div class="problem">
+    <p>Suppose \(0 \le a_k &lt; b_k\) for all \(k\), and \(\sum_{k=1}^\infty b_k\) converges. Prove that \[\sum_{k=1}^\infty a_k &lt; \sum_{k=1}^\infty b_k\]</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>First, \(\sum a_k\) converges by the Comparison test. Therefore, \[\sum_{k=1}^\infty b_k - \sum_{k=1}^\infty a_k = \sum_{k=1}^\infty(b_k - a_k)\]Let \(s_n\) be the partial sums of the series on the right. Since its terms are positive, we have \(s_1 &gt; 0\) and \(s_{n+1} &gt; s_n\) for all \(n\). Hence \(\lim s_n \ge s_1 &gt; 0\), by the comparison of limits.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="limit-comparison">
+  <h2><span class="marker">3.6 &middot; Theorem</span>The Limit Comparison Test</h2>
+
+  <div class="card">
+    <p class="card-label">Limit Comparison Test</p>
+    <p>Suppose \(a_k, b_k &gt; 0\) for all \(k\), and \[\frac{a_k}{b_k} \to L, \quad \text{where } 0 &lt; L &lt; \infty\]Then \(\sum a_k\) and \(\sum b_k\) converge or diverge simultaneously.</p>
+  </div>
+
+  <!-- ADDED: why the roles of the two series can be exchanged. -->
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Since \(\frac{b_k}{a_k} \to \frac1L\), the roles of the two series can be exchanged. So, it suffices to assume that \(\sum b_k\) converges, and to prove that \(\sum a_k\) converges.</p>
+
+  <p>Using the definition of limit with \(\epsilon = 1\), choose \(N\) such that \(\left|\frac{a_k}{b_k} - L\right| &lt; 1\) for all \(k \ge N\). Then \(|a_k - Lb_k| &lt; b_k\), and by the triangle inequality \(|a_k| &lt; (L + 1)b_k\). By the Comparison test, \(\sum a_k\) converges. The terms with \(k &lt; N\) do not matter.</p>
+
+    </div>
+  </details>
+
+  <h3>Examples</h3>
+
+  <div class="problem">
+    <p>Determine whether the series \(\displaystyle\sum_{k=1}^\infty\frac1{\sqrt k\,2^k}\) converges.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>Choose a comparison series: \(\sum_{k=1}^\infty\frac1{2^k}\) is a convergent geometric series, since \(\left|\frac12\right| &lt; 1\). We have \[\left|\frac1{\sqrt k\,2^k}\right| \le \frac1{2^k}\]so the series converges by the Comparison test.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Determine whether the series \(\displaystyle\sum_{k=1}^\infty\frac1{k(k^3 + 1)^{1/k}}\) converges.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>We know from <a href="mat601-3-5-evaluating-limits.html#roots">Section 3.5</a> that \((k^3 + 1)^{1/k} \to 1\). So, we use the Limit Comparison Test with \(\sum\frac1k\), which diverges. The ratio of the terms tends to \(1\), so the given series also diverges.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>Let \(a_1 = \frac13\) and \(a_{k+1} = a_k\left(\frac12 - a_k\right)\) for \(k = 1, 2, \dots\) Determine whether the series \(\sum_{k=1}^\infty a_k\) converges.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>The series begins with \[\frac13 + \frac1{18} + \frac1{18}\left(\frac12 - \frac1{18}\right) + \cdots\]Let us compare it to \(\sum_{k=1}^\infty\frac1{2^k}\). We claim that \(0 \le a_k \le \frac1{2^k}\) for all \(k\).</p>
+
+      <ol class="ledger">
+        <li><span class="step">Base</span><span class="work">\(a_1 = \frac13\) is between \(0\) and \(\frac12\).</span></li>
+        <li><span class="step">Step</span><span class="work">Assume \(0 \le a_k \le \frac1{2^k}\). Then \[a_{k+1} \le a_k \cdot \frac12 \le \frac1{2^{k+1}}\]Also, \(a_{k+1} \ge 0\), being the product of \(a_k\) and \(\frac12 - a_k\), which are both nonnegative.</span></li>
+        <li><span class="step">Conclusion</span><span class="work">The series converges by comparison to \(\sum\frac1{2^k}\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">3.6 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>Let \(A\) be a set of natural numbers, and consider the sum of \(\frac1k\) over all \(k \in A\). If this series diverges, the set \(A\) must be &ldquo;large&rdquo; in some sense. For example, it diverges when \(A\) is the set of all prime numbers, as Euler proved. It converges when \(A\) is the set of all powers of \(2\).</p>
+
+  <p>An <strong>arithmetic progression</strong> is a set of equally spaced numbers, such as \(5, 11, 17, 23, 29\). Erd&#337;s conjectured that if the sum of \(\frac1k\) over \(A\) diverges, then \(A\) contains arithmetic progressions of any finite length.</p>
+
+  <ul>
+    <li>In 2008 B. Green and T. Tao proved this for the set of prime numbers.</li>
+    <li>In 2020 T. Bloom and O. Sisask proved that \(A\) must contain progressions of length \(3\): see <a href="https://arxiv.org/abs/2007.03528">Breaking the logarithmic barrier in Roth&rsquo;s theorem on arithmetic progressions</a>.</li>
+    <li>In September 2026 OpenAI released a proof of the conjecture for all lengths. It was produced by AI, and a formal version of it was verified by a computer. See <a href="https://mathworld.wolfram.com/Erdos-TuranConjecture.html">this page</a> for references.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 3.6</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT 601 &mdash; 5.1 &mdash; Notion of derivative</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">MAT 601 &middot; Fundamentals of Analysis I</p>
+  <h1>Notion of derivative</h1>
+  <p class="standfirst">Section 5.1. The derivative as a limit and as the coefficient of a linear approximation.</p>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <a href="#definition">Derivative</a>
+  <a href="#linear-approximation">Linear approximation</a>
+  <a href="#examples">Examples</a>
+  <a href="#arithmetic">Arithmetic</a>
+  <a href="#chain-rule">Chain rule</a>
+  <a href="#harder-examples">Harder examples</a>
+  <a href="#recent-results">Recent results</a>
+</nav>
+
+<div class="controls">
+  <button type="button" id="toggle-all" aria-controls="content">Hide all solutions</button>
+</div>
+
+<main id="content">
+
+<section id="definition">
+  <h2><span class="marker">5.1 &middot; Definition</span>The derivative</h2>
+
+  <p>Here the domain will be a subset of \(\mathbb R\), specifically an interval \(E\) which could be open, closed, or half-closed. (Unlike the notion of continuity, derivatives do not have a straightforward generalization to metric spaces.) We begin with functions \(f : E \to \mathbb R\). <a href="mat601-5-7-vector-valued-functions.html">Functions with values in \(\mathbb C\) and \(\mathbb R^n\)</a> are considered separately.</p>
+
+  <div class="card">
+    <p class="card-label">Definition</p>
+    <p>The <strong>derivative</strong> of \(f\) at \(x \in E\) is \[f^\prime(x) = \lim_{t\to x}\frac{f(t) - f(x)}{t - x}\]if the limit exists. If \(f^\prime(x)\) exists, \(f\) is <strong>differentiable</strong> at \(x\). If a function is differentiable at every point of its domain, it is a differentiable function.</p>
+  </div>
+
+  <p>With \(t = x + h\) the definition takes the form \[f^\prime(x) = \lim_{h\to0}\frac{f(x + h) - f(x)}h\]</p>
+
+  <p>The limit must exist as a real number: <a href="mat601-4-7-extended-notions-of-limit.html#infinite-limits">infinite limits</a> are not included.</p>
+
+  <p>The way that limits were introduced, they are automatically one-sided at the endpoints of a closed interval \(E\). Only the values \(f(t)\) for \(t \in E\) are considered in the definition of limit.</p>
+
+  <div class="problem">
+    <p>Is the function \(f(x) = |x|\) differentiable on \(\mathbb R\)? What about its restriction to \([0, 1]\)?</p>
+  </div>
+
+  <!-- ADDED: the calculation of one-sided limits. -->
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>On \(\mathbb R\) it is not differentiable at \(0\), because \(\frac{|t| - 0}{t - 0}\) has different one-sided limits as \(t \to 0\): \(1\) from the right, and \(-1\) from the left.</p>
+
+  <p>The restriction to \([0, 1]\) is the same as \(f(x) = x\), which is differentiable on \([0, 1]\), including the point \(0\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="linear-approximation">
+  <h2><span class="marker">5.1 &middot; Theorem</span>Linear approximation</h2>
+
+  <p>The existence of derivative \(f^\prime(x)\) is equivalent to the existence of a <strong>linear approximation</strong> to \(f\) near \(x\).</p>
+
+  <div class="card">
+    <p class="card-label">Theorem</p>
+    <p>\(f^\prime(x) = A\) if and only if \[f(t) = f(x) + A(t - x) + r(t)\]where \(\dfrac{r(t)}{t - x} \to 0\) as \(t \to x\).</p>
+  </div>
+
+  <p>This says that the error term \(r(t)\) is small compared to \(t - x\).</p>
+
+  <!-- In the class notes the letters t and x on the picture are switched. -->
+  <figure class="fig">
+    <svg viewBox="0 0 440 202" role="img" aria-label="The graph of f and its tangent line at the point x. The distance between them at the point t is the error term r of t">
+      <path class="axis" d="M24 176L424 176M416.8 172.5L424 176L416.8 179.5"/>
+      <path class="axis" d="M70 192L70 10M66.5 17.2L70 10L73.5 17.2"/>
+      <path class="curve-2" d="M77.2 171.1L415.6 63.9"/>
+      <path class="curve" d="M34 125.2L41.2 127.1L48.4 128.8L55.6 130.4L62.8 131.8L70 133.1L77.2 134.3L84.4 135.3L91.6 136.1L98.8 136.8L106 137.3L113.2 137.7L120.4 137.9L127.6 138L134.8 137.9L142 137.7L149.2 137.3L156.4 136.8L163.6 136.1L170.8 135.3L178 134.3L185.2 133.1L192.4 131.8L199.6 130.4L206.8 128.8L214 127.1L221.2 125.2L228.4 123.1L235.6 120.9L242.8 118.5L250 116L257.2 113.4L264.4 110.6L271.6 107.6L278.8 104.5L286 101.2L293.2 97.8L300.4 94.2L307.6 90.5L314.8 86.6L322 82.6L329.2 78.4L336.4 74.1L343.6 69.6L350.8 65L358 60.2L365.2 55.2L372.4 50.1L379.6 44.9L386.8 39.5L394 34L401.2 28.3L408.4 22.4L415.6 16.4"/>
+      <path class="helper" d="M235.6 176L235.6 120.9"/>
+      <path class="helper" d="M368.8 176L368.8 78.7"/>
+      <path class="band" d="M368.8 78.7L368.8 52.7"/>
+      <circle class="dot" cx="235.6" cy="120.9" r="4.6"/>
+      <text class="label" x="235.6" y="195" style="text-anchor:middle">x</text>
+      <text class="label" x="368.8" y="195" style="text-anchor:middle">t</text>
+      <text class="label-key" x="375.8" y="67.7">r(t)</text>
+      <text class="label" x="318" y="66.6" style="text-anchor:middle">f</text>
+    </svg>
+    <figcaption>The line \(y = f(x) + A(t - x)\) is tangent to the graph of \(f\).</figcaption>
+  </figure>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>Suppose \(f^\prime(x) = A\). Let \(r(t) = f(t) - f(x) - A(t - x)\). Then \[\frac{r(t)}{t - x} = \frac{f(t) - f(x)}{t - x} - A\]which tends to \(0\) as \(t \to x\).</p>
+
+  <p>The converse is the same computation: if \(\frac{r(t)}{t - x} \to 0\), then \(\frac{f(t) - f(x)}{t - x} \to A\).</p>
+
+    </div>
+  </details>
+
+  <div class="card">
+    <p class="card-label">Corollary</p>
+    <p>\(f\) is continuous at any point where it is differentiable.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>As \(t \to x\), we have \(r(t) \to 0\) and \(A(t - x) \to 0\), therefore \(f(t) \to f(x)\).</p>
+
+    </div>
+  </details>
+
+  <h3>Notational remark</h3>
+
+  <p>The notation \(r(t) = o(t - x)\), as \(t \to x\), is used to express \[\lim_{t\to x}\frac{r(t)}{t - x} = 0\]So, the linear approximation is often written as \[f(t) = f(x) + A(t - x) + o(t - x)\]or \[f(x + h) = f(x) + Ah + o(h)\]</p>
+
+  <p>The error \(o(h)\) cannot be replaced by \(O(h^2)\) in general. Here \(r(h) = O(h^2)\) means that there is a constant \(C\) such that \(|r(h)| \le Ch^2\) when \(h\) is close to \(0\).</p>
+
+  <!-- CORRECTED: the class notes have epsilon greater than 0. If epsilon is 1 or more, then f is O(t^2). -->
+  <div class="problem">
+    <p>Show this by considering \(f(t) = t|t|^\epsilon\), where \(0 &lt; \epsilon &lt; 1\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show solution</summary>
+    <div class="sol-body">
+  <p>We have \(f(0) = 0\) and \[f^\prime(0) = \lim_{t\to0}\frac{f(t) - 0}{t - 0} = \lim_{t\to0}|t|^\epsilon = 0\]So, the linear approximation is \(f(t) = 0 + 0t + r(t)\) where \(r = f\).</p>
+
+  <p>But \(f(t)\) is not \(O(t^2)\) as \(t \to 0\). Indeed, \(|f(t)| = |t|^{1+\epsilon}\), hence \[\frac{|f(t)|}{t^2} = |t|^{\epsilon-1} \to \infty\]</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="examples">
+  <h2><span class="marker">5.1 &middot; Examples</span>Where is this function differentiable?</h2>
+
+  <div class="problem">
+    <p>(1) \(f(x) = x^2\) if \(x \in \mathbb Q\), and \(f(x) = 0\) otherwise.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Only at \(0\). When \(x \ne 0\), \(f\) is not continuous at \(x\), so not differentiable.</p>
+
+  <p>But \(|f(x)| \le x^2\), so for \(x \ne 0\) \[0 \le \left|\frac{f(x)}x\right| \le |x|\]Hence \(\frac{f(x)}x \to 0\) as \(x \to 0\), which means \(f^\prime(0) = 0\).</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 440 170" role="img" aria-label="The graph of f, shown by dots, is contained in the parabola y equals x squared and in the horizontal axis. Both are in the region between the parabolas y equals x squared and y equals minus x squared">
+      <path class="box" d="M113.6 11.8L119.2 19.2L124.8 26.2L130.4 32.8L136 39L141.6 44.8L147.2 50.2L152.8 55.2L158.4 59.8L164 64L169.6 67.8L175.2 71.2L180.8 74.2L186.4 76.8L192 79L197.6 80.8L203.2 82.2L208.8 83.2L214.4 83.8L220 84L225.6 83.8L231.2 83.2L236.8 82.2L242.4 80.8L248 79L253.6 76.8L259.2 74.2L264.8 71.2L270.4 67.8L276 64L281.6 59.8L287.2 55.2L292.8 50.2L298.4 44.8L304 39L309.6 32.8L315.2 26.2L320.8 19.2L326.4 11.8L326.4 156.2L320.8 148.8L315.2 141.8L309.6 135.2L304 129L298.4 123.2L292.8 117.8L287.2 112.8L281.6 108.2L276 104L270.4 100.2L264.8 96.8L259.2 93.8L253.6 91.2L248 89L242.4 87.2L236.8 85.8L231.2 84.8L225.6 84.2L220 84L214.4 84.2L208.8 84.8L203.2 85.8L197.6 87.2L192 89L186.4 91.2L180.8 93.8L175.2 96.8L169.6 100.2L164 104L158.4 108.2L152.8 112.8L147.2 117.8L141.6 123.2L136 129L130.4 135.2L124.8 141.8L119.2 148.8L113.6 156.2Z"/>
+      <path class="axis" d="M60 84L390 84M382.8 80.5L390 84L382.8 87.5"/>
+      <path class="axis" d="M220 164L220 6M216.5 13.2L220 6L223.5 13.2"/>
+      <circle class="dot" cx="113.6" cy="11.8" r="1.9"/>
+      <circle class="dot" cx="117.2" cy="16.5" r="1.9"/>
+      <circle class="dot" cx="120.8" cy="21.2" r="1.9"/>
+      <circle class="dot" cx="124.5" cy="25.9" r="1.9"/>
+      <circle class="dot" cx="128.3" cy="30.4" r="1.9"/>
+      <circle class="dot" cx="132.2" cy="34.9" r="1.9"/>
+      <circle class="dot" cx="136.2" cy="39.2" r="1.9"/>
+      <circle class="dot" cx="140.3" cy="43.5" r="1.9"/>
+      <circle class="dot" cx="144.5" cy="47.7" r="1.9"/>
+      <circle class="dot" cx="148.9" cy="51.7" r="1.9"/>
+      <circle class="dot" cx="153.3" cy="55.6" r="1.9"/>
+      <circle class="dot" cx="157.9" cy="59.4" r="1.9"/>
+      <circle class="dot" cx="162.6" cy="63" r="1.9"/>
+      <circle class="dot" cx="167.4" cy="66.4" r="1.9"/>
+      <circle class="dot" cx="172.4" cy="69.5" r="1.9"/>
+      <circle class="dot" cx="177.5" cy="72.5" r="1.9"/>
+      <circle class="dot" cx="182.8" cy="75.2" r="1.9"/>
+      <circle class="dot" cx="188.2" cy="77.6" r="1.9"/>
+      <circle class="dot" cx="193.8" cy="79.6" r="1.9"/>
+      <circle class="dot" cx="199.5" cy="81.3" r="1.9"/>
+      <circle class="dot" cx="205.3" cy="82.6" r="1.9"/>
+      <circle class="dot" cx="211.2" cy="83.5" r="1.9"/>
+      <circle class="dot" cx="217.1" cy="83.9" r="1.9"/>
+      <circle class="dot" cx="223.1" cy="83.9" r="1.9"/>
+      <circle class="dot" cx="229.1" cy="83.5" r="1.9"/>
+      <circle class="dot" cx="235.1" cy="82.5" r="1.9"/>
+      <circle class="dot" cx="241" cy="81.2" r="1.9"/>
+      <circle class="dot" cx="246.8" cy="79.4" r="1.9"/>
+      <circle class="dot" cx="252.4" cy="77.3" r="1.9"/>
+      <circle class="dot" cx="258" cy="74.8" r="1.9"/>
+      <circle class="dot" cx="263.4" cy="72" r="1.9"/>
+      <circle class="dot" cx="268.6" cy="68.9" r="1.9"/>
+      <circle class="dot" cx="273.7" cy="65.6" r="1.9"/>
+      <circle class="dot" cx="278.7" cy="62" r="1.9"/>
+      <circle class="dot" cx="283.5" cy="58.3" r="1.9"/>
+      <circle class="dot" cx="288.2" cy="54.4" r="1.9"/>
+      <circle class="dot" cx="292.7" cy="50.3" r="1.9"/>
+      <circle class="dot" cx="297.1" cy="46.1" r="1.9"/>
+      <circle class="dot" cx="301.4" cy="41.8" r="1.9"/>
+      <circle class="dot" cx="305.5" cy="37.4" r="1.9"/>
+      <circle class="dot" cx="309.6" cy="32.8" r="1.9"/>
+      <circle class="dot" cx="313.5" cy="28.2" r="1.9"/>
+      <circle class="dot" cx="317.4" cy="23.5" r="1.9"/>
+      <circle class="dot" cx="321.1" cy="18.8" r="1.9"/>
+      <circle class="dot" cx="324.8" cy="13.9" r="1.9"/>
+      <circle class="dot" cx="70" cy="84" r="1.9"/>
+      <circle class="dot" cx="76" cy="84" r="1.9"/>
+      <circle class="dot" cx="82" cy="84" r="1.9"/>
+      <circle class="dot" cx="88" cy="84" r="1.9"/>
+      <circle class="dot" cx="94" cy="84" r="1.9"/>
+      <circle class="dot" cx="100" cy="84" r="1.9"/>
+      <circle class="dot" cx="106" cy="84" r="1.9"/>
+      <circle class="dot" cx="112" cy="84" r="1.9"/>
+      <circle class="dot" cx="118" cy="84" r="1.9"/>
+      <circle class="dot" cx="124" cy="84" r="1.9"/>
+      <circle class="dot" cx="130" cy="84" r="1.9"/>
+      <circle class="dot" cx="136" cy="84" r="1.9"/>
+      <circle class="dot" cx="142" cy="84" r="1.9"/>
+      <circle class="dot" cx="148" cy="84" r="1.9"/>
+      <circle class="dot" cx="154" cy="84" r="1.9"/>
+      <circle class="dot" cx="160" cy="84" r="1.9"/>
+      <circle class="dot" cx="166" cy="84" r="1.9"/>
+      <circle class="dot" cx="172" cy="84" r="1.9"/>
+      <circle class="dot" cx="178" cy="84" r="1.9"/>
+      <circle class="dot" cx="184" cy="84" r="1.9"/>
+      <circle class="dot" cx="190" cy="84" r="1.9"/>
+      <circle class="dot" cx="196" cy="84" r="1.9"/>
+      <circle class="dot" cx="202" cy="84" r="1.9"/>
+      <circle class="dot" cx="208" cy="84" r="1.9"/>
+      <circle class="dot" cx="214" cy="84" r="1.9"/>
+      <circle class="dot" cx="220" cy="84" r="1.9"/>
+      <circle class="dot" cx="226" cy="84" r="1.9"/>
+      <circle class="dot" cx="232" cy="84" r="1.9"/>
+      <circle class="dot" cx="238" cy="84" r="1.9"/>
+      <circle class="dot" cx="244" cy="84" r="1.9"/>
+      <circle class="dot" cx="250" cy="84" r="1.9"/>
+      <circle class="dot" cx="256" cy="84" r="1.9"/>
+      <circle class="dot" cx="262" cy="84" r="1.9"/>
+      <circle class="dot" cx="268" cy="84" r="1.9"/>
+      <circle class="dot" cx="274" cy="84" r="1.9"/>
+      <circle class="dot" cx="280" cy="84" r="1.9"/>
+      <circle class="dot" cx="286" cy="84" r="1.9"/>
+      <circle class="dot" cx="292" cy="84" r="1.9"/>
+      <circle class="dot" cx="298" cy="84" r="1.9"/>
+      <circle class="dot" cx="304" cy="84" r="1.9"/>
+      <circle class="dot" cx="310" cy="84" r="1.9"/>
+      <circle class="dot" cx="316" cy="84" r="1.9"/>
+      <circle class="dot" cx="322" cy="84" r="1.9"/>
+      <circle class="dot" cx="328" cy="84" r="1.9"/>
+      <circle class="dot" cx="334" cy="84" r="1.9"/>
+      <circle class="dot" cx="340" cy="84" r="1.9"/>
+      <circle class="dot" cx="346" cy="84" r="1.9"/>
+      <circle class="dot" cx="352" cy="84" r="1.9"/>
+      <circle class="dot" cx="358" cy="84" r="1.9"/>
+      <circle class="dot" cx="364" cy="84" r="1.9"/>
+      <circle class="dot" cx="370" cy="84" r="1.9"/>
+      <text class="label" x="334.4" y="18">x²</text>
+      <text class="label" x="334.4" y="156">−x²</text>
+    </svg>
+    <figcaption>Any function such that \(-x^2 \le f(x) \le x^2\) has \(f^\prime(0) = 0\).</figcaption>
+  </figure>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>(2) \(f(x) = \sqrt x\) when \(x \ge 0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>At all points except \(0\). If \(x &gt; 0\) and \(t \ne x\), then \[\frac{f(t) - f(x)}{t - x} = \frac{\sqrt t - \sqrt x}{(\sqrt t - \sqrt x)(\sqrt t + \sqrt x)}\]\[= \frac1{\sqrt t + \sqrt x} \to \frac1{2\sqrt x}\]as \(t \to x\). So, \(f^\prime(x) = \frac1{2\sqrt x}\) for all \(x &gt; 0\).</p>
+
+  <p>At \(0\) we have \(\frac{f(t) - f(0)}{t - 0} = \frac1{\sqrt t} \to \infty\), so \(f^\prime(0)\) does not exist.</p>
+
+    </div>
+  </details>
+
+  <div class="problem">
+    <p>(3) <a href="mat601-4-1-limits-of-functions.html#thomae">Thomae&rsquo;s function</a>: \(f\left(\frac pq\right) = \frac1q\) if \(\frac pq\) is in lowest terms, and \(f(x) = 0\) if \(x \notin \mathbb Q\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>Nowhere. At every \(x \in \mathbb Q\) it is not continuous, so not differentiable.</p>
+
+  <p>Let \(x \notin \mathbb Q\). If \(t_n \to x\) and \(t_n \notin \mathbb Q\), then \[\frac{f(t_n) - f(x)}{t_n - x} = 0\]for all \(n\). So, \(0\) is the only candidate for \(f^\prime(x)\).</p>
+
+  <p>But for every \(q \in \mathbb N\) there exists \(p \in \mathbb Z\) such that \[\left|x - \frac pq\right| \le \frac1{2q}\]Also, \(f\left(\frac pq\right) \ge \frac1q\) (the fraction does not have to be in lowest terms). So \[\left|\frac{f(p/q) - f(x)}{p/q - x}\right| \ge \frac{1/q}{1/(2q)} = 2\]Since \(\frac pq \to x\) as \(q \to \infty\), it follows that \(\frac{f(t) - f(x)}{t - x} \not\to 0\) as \(t \to x\).</p>
+
+    </div>
+  </details>
+
+  <p>By the way: \(f^2\) is nowhere differentiable, but \(f^3\) is &ldquo;almost everywhere&rdquo; differentiable.</p>
+
+  <!-- ADDED: the class notes state this without a proof. -->
+  <div class="problem">
+    <p><strong>Challenge.</strong> Prove this. For \(f^2\), use <a href="mat601-4-1-limits-of-functions.html#recent-results">Dirichlet&rsquo;s inequality</a>: if \(x\) is irrational, then \(\left|x - \frac pq\right| &lt; \frac1{q^2}\) for infinitely many fractions \(\frac pq\). For \(f^3\), consider the numbers \(x\) such that \(\left|x - \frac pq\right| &lt; \frac1{q^{5/2}}\) for infinitely many fractions.</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>The functions \(f^2\) and \(f^3\) are discontinuous at rational numbers, like \(f\). Let \(x\) be irrational. As above, \(0\) is the only candidate for the derivative at \(x\).</p>
+
+  <p>For the fractions from Dirichlet&rsquo;s inequality, \[\left|\frac{f(p/q)^2 - 0}{p/q - x}\right| &gt; \frac{1/q^2}{1/q^2} = 1\]These fractions converge to \(x\), so \(f^2\) is not differentiable at \(x\).</p>
+
+  <p>Now consider \(f^3\). It suffices to look at \(x \in [0, 1]\), since \(f\) has period \(1\). Let \(B\) be the set of all \(x \in [0, 1]\) such that \(\left|x - \frac pq\right| &lt; q^{-5/2}\) for infinitely many fractions \(\frac pq\). If \(x\) is irrational and \(x \notin B\), then for all but finitely many fractions in lowest terms \[\left|\frac{f(p/q)^3 - 0}{p/q - x}\right| \le \frac{q^{-3}}{q^{-5/2}} = \frac1{\sqrt q}\]Since \(q \to \infty\) as \(\frac pq \to x\), the derivative of \(f^3\) at \(x\) is \(0\).</p>
+
+  <p>It remains to show that \(B\) is small. For every \(N\), the set \(B\) is covered by the intervals \((\frac pq - q^{-5/2}, \frac pq + q^{-5/2})\) with \(q \ge N\). For each \(q\) we need at most \(q + 3\) values of \(p\). So, the total length of these intervals is at most \[\sum_{q=N}^\infty\frac{2(q + 3)}{q^{5/2}}\]This is the tail of a convergent series, hence it tends to \(0\) as \(N \to \infty\). A set that can be covered by intervals of arbitrarily small total length is said to have <strong>measure zero</strong>. &ldquo;Almost everywhere&rdquo; means: except for a set of measure zero.</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="arithmetic">
+  <h2><span class="marker">5.1 &middot; Theorem</span>Arithmetic properties of derivatives</h2>
+
+  <p>The linear approximation makes some proofs easier. Suppose that \[f(t) = f(x) + A(t - x) + r(t)\]\[g(t) = g(x) + B(t - x) + s(t)\]where \(A = f^\prime(x)\), \(B = g^\prime(x)\), and the error terms \(r(t)\) and \(s(t)\) are \(o(t - x)\).</p>
+
+  <!-- ADDED: the proof of the sum rule and quotient rule, and the list of 6 terms in the product rule. -->
+  <div class="card">
+    <p class="card-label">Sum, product, and quotient rules</p>
+    <p>If \(f\) and \(g\) are differentiable at \(x\), then so are \(f + g\), \(fg\), and (if \(g(x) \ne 0\)) \(f/g\). Their derivatives at \(x\) are</p>
+  <ul>
+    <li>\((f + g)^\prime = f^\prime + g^\prime\)</li>
+    <li>\((fg)^\prime = fg^\prime + gf^\prime\)</li>
+    <li>\(\left(\dfrac fg\right)^\prime = \dfrac{gf^\prime - fg^\prime}{g^2}\)</li>
+  </ul>
+
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof of the sum rule</summary>
+    <div class="sol-body">
+  <p>Add the linear approximations. The coefficient of \(t - x\) is \(A + B\), and the error term is \(r(t) + s(t) = o(t - x)\).</p>
+
+    </div>
+  </details>
+
+  <details class="sol" open>
+    <summary>Show proof of the product rule</summary>
+    <div class="sol-body">
+  <p>Multiply the linear approximations. There are \(9\) terms: \[f(t)g(t) = f(x)g(x)\]\[+ [f(x)B + g(x)A](t - x)\]\[+ \{6 \text{ terms}\}\]We claim that each of the \(6\) other terms is \(o(t - x)\). They are</p>
+
+  <ul>
+    <li>\(f(x)s(t)\) and \(g(x)r(t)\)</li>
+    <li>\(A(t - x)s(t)\), \(B(t - x)r(t)\), and \(r(t)s(t)\)</li>
+    <li>\(AB(t - x)^2\)</li>
+  </ul>
+
+  <p>Each of them is the product of \(o(t - x)\) with something that is bounded near \(x\), or is \(AB(t - x)^2\), and \(\frac{AB(t - x)^2}{t - x} \to 0\). Hence \((fg)^\prime(x) = f(x)g^\prime(x) + g(x)f^\prime(x)\).</p>
+
+    </div>
+  </details>
+
+  <details class="sol" open>
+    <summary>Show proof of the quotient rule</summary>
+    <div class="sol-body">
+  <p>First consider \(\frac1g\). Since \(g\) is continuous at \(x\) and \(g(x) \ne 0\), we have \(g(t) \ne 0\) when \(t\) is close to \(x\). Then \[\frac1{t - x}\left(\frac1{g(t)} - \frac1{g(x)}\right)\]\[= -\frac{g(t) - g(x)}{t - x} \cdot \frac1{g(t)g(x)}\]which tends to \(-\frac{g^\prime(x)}{g(x)^2}\) as \(t \to x\). Here the definition is easier to use than the linear approximation.</p>
+
+  <p>By the product rule, the derivative of \(f \cdot \frac1g\) at \(x\) is \[-f(x)\frac{g^\prime(x)}{g(x)^2} + \frac1{g(x)}f^\prime(x)\]which is the same as the formula above.</p>
+
+    </div>
+  </details>
+
+  <h3>Practice problem</h3>
+
+  <!-- From the lecture on Section 5.3. ADDED: the second proof. -->
+  <div class="problem">
+    <p>Suppose \(f\) and \(g\) are continuous functions from \(\mathbb R\) to \(\mathbb R\) such that \(f(0) = 0\), \(g(0) \ne 0\), and the product \(h = fg\) is differentiable at \(0\). Prove that \(f\) is differentiable at \(0\).</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+  <p>We have \(f = h/g\), but the quotient rule does not apply since \(g\) is not known to be differentiable. We know that \(h(0) = 0\), so \[h(x) = Ax + r(x)\]where \(A = h^\prime(0)\) and \(\frac{r(x)}x \to 0\) as \(x \to 0\). When \(x\) is close to \(0\), we have \(g(x) \ne 0\), and \[f(x) = \frac{Ax + r(x)}{g(x)}\]\[= \frac{Ax}{g(0)} + Ax\left(\frac1{g(x)} - \frac1{g(0)}\right) + \frac{r(x)}{g(x)}\]The first term is linear. The other two are \(o(x)\), since \(g\) is continuous at \(0\) and \(g(0) \ne 0\). So, \(f^\prime(0) = \frac{h^\prime(0)}{g(0)}\).</p>
+
+  <p>We can also use the definition of derivative directly: \[\frac{f(x) - f(0)}{x - 0} = \frac{h(x) - h(0)}{x - 0} \cdot \frac1{g(x)}\]which tends to \(h^\prime(0) \cdot \frac1{g(0)}\).</p>
+
+    </div>
+  </details>
+</section>
+
+<section id="chain-rule">
+  <h2><span class="marker">5.1 &middot; Theorem</span>Chain rule</h2>
+
+  <div class="card">
+    <p class="card-label">Chain rule</p>
+    <p>Suppose \(f\) is differentiable at \(x\), and \(g\) is differentiable at \(y = f(x)\). Then the composition \(h = g \circ f\) has \[h^\prime(x) = g^\prime(y)f^\prime(x)\]\[= g^\prime(f(x))f^\prime(x)\]</p>
+  </div>
+
+  <p>It is tempting to write \[\frac{h(t) - h(x)}{t - x}\]\[= \frac{g(f(t)) - g(f(x))}{f(t) - f(x)} \cdot \frac{f(t) - f(x)}{t - x}\]</p>
+
+  <!-- ADDED: this remark and problem. REWRITTEN: in the class notes the letter x is the point where g is differentiable, and u_0 is the point where f is differentiable. Also the last step, that the error term tends to 0, is stated there without a proof. -->
+  <div class="problem">
+    <p>What is wrong with this approach?</p>
+  </div>
+
+  <details class="sol" open>
+    <summary>Show answer</summary>
+    <div class="sol-body">
+  <p>It may happen that \(f(t) = f(x)\) for some \(t\) arbitrarily close to \(x\). Then we divide by \(0\).</p>
+
+    </div>
+  </details>
+
+  <p>Idea of proof: plug \(f\) into the linear approximation for \(g\).</p>
+
+  <details class="sol" open>
+    <summary>Show proof</summary>
+    <div class="sol-body">
+      <ol class="ledger">
+        <li><span class="step">Approximate</span><span class="work">Let \(B = g^\prime(y)\). Write the linear approximation for \(g\) in the form \[g(s) = g(y) + B(s - y) + \eta(s)(s - y)\]where \(\eta(s) \to 0\) as \(s \to y\). Here \(\eta(s)(s - y)\) is the error term. Let \(\eta(y) = 0\), so that \(\eta\) is continuous at \(y\). The formula holds for \(s = y\), too.</span></li>
+        <li><span class="step">Plug in</span><span class="work">Let \(s = f(t)\) and recall that \(y = f(x)\). We get \[h(t) - h(x)\]\[= \big(B + \eta(f(t))\big)(f(t) - f(x))\]Divide by \(t - x\): \[\frac{h(t) - h(x)}{t - x}\]\[= \big(B + \eta(f(t))\big)\frac{f(t) - f(x)}{t - x}\]</span></li>
+        <li><span class="step">Limit</span><span class="work">Let \(t \to x\). The fraction on the right tends to \(f^\prime(x)\). Since \(f\) is continuous at \(x\), and \(\eta\) is continuous at \(f(x)\), the <a href="mat601-4-2-continuous-functions.html#open-sets">composition</a> \(\eta(f(t))\) tends to \(\eta(f(x)) = 0\). So, the limit is \(Bf^\prime(x)\).</span></li>
+      </ol>
+
+    </div>
+  </details>
+</section>
+
+<section id="harder-examples">
+  <h2><span class="marker">5.1 &middot; Examples</span>Harder examples</h2>
+
+  <div class="problem">
+    <p>Consider \[f(x) = |x|^a\sin\frac1{|x|^b}\]extended by \(f(0) = 0\). Here \(a\), \(b\) are positive constants.</p>
+    <ol>
+    <li>When is this function differentiable at \(0\)?</li>
+    <li>When is its derivative continuous at \(0\)?</li>
+  </ol>
+  </div>
+
+  <!-- ADDED: the details of the first part, and all of the second part except for the plan: compute the derivative for x not equal to 0, and study its limit as x tends to 0. -->
+  <details class="sol" open>
+    <summary>Show answer to (1)</summary>
+    <div class="sol-body">
+  <p>If and only if \(a &gt; 1\).</p>
+
+  <p>Let \(x_n = (\pi n)^{-1/b}\). Then \(x_n \to 0\) and \(\frac1{x_n^b} = \pi n\), so \[\frac{f(x_n) - f(0)}{x_n - 0} = 0\]for all \(n\). Therefore, the only candidate for \(f^\prime(0)\) is \(0\).</p>
+
+  <p>On the other hand, \[\left|\frac{f(x) - 0}{x - 0}\right| = |x|^{a-1}\left|\sin\frac1{|x|^b}\right|\]This tends to \(0\) when \(a &gt; 1\). If \(a \le 1\), consider the points where the sine is equal to \(1\): at these points the expression is \(|x|^{a-1} \ge 1\) when \(|x| \le 1\), so it does not tend to \(0\).</p>
+
+    </div>
+  </details>
+
+  <details class="sol" open>
+    <summary>Show answer to (2)</summary>
+    <div class="sol-body">
+  <p>If and only if \(a &gt; b + 1\).</p>
+
+  <p>Let \(a &gt; 1\), so that \(f^\prime(0) = 0\). For \(x &gt; 0\), \[f^\prime(x) = ax^{a-1}\sin(x^{-b})\]\[- bx^{a-b-1}\cos(x^{-b})\]Since \(f\) is even, \(f^\prime(-x) = -f^\prime(x)\). So, it suffices to find out when \(f^\prime(x) \to 0\) as \(x \to 0+\).</p>
+
+  <p>The first term tends to \(0\) because \(a &gt; 1\). If \(a &gt; b + 1\), the second term tends to \(0\) as well.</p>
+
+  <p>If \(a \le b + 1\), let \(x_n = (2\pi n)^{-1/b}\). Then \(x_n \to 0\), but \[f^\prime(x_n) = -bx_n^{a-b-1}\]does not tend to \(0\) because the exponent is not positive.</p>
+
+    </div>
+  </details>
+
+  <p>For example, \(f(x) = x^2\sin\frac1{|x|}\) is differentiable at every point, but its derivative is not continuous at \(0\).</p>
+</section>
+
+<section id="recent-results">
+  <h2><span class="marker">5.1 &middot; Remarks</span>Recent results</h2>
+
+  <!-- ADDED: this section is not in the class notes. Checked in January 2027. -->
+  <p>Consider the function \[R(x) = \sum_{n=1}^\infty\frac{\sin(n^2x)}{n^2}\]The series converges by comparison with \(\sum\frac1{n^2}\), and it is not hard to show that \(R\) is continuous on \(\mathbb R\). In 1872, K. Weierstrass said that Riemann had believed this function to be nowhere differentiable. Is this true? If we differentiate each term of the series, we get \(\sum\cos(n^2x)\), which diverges. But this does not prove anything.</p>
+
+  <p>In 1916, G. H. Hardy proved that \(R\) is not differentiable at \(x\) if \(x/\pi\) is irrational, and at some other points. The surprise came in 1970: J. Gerver proved that \(R^\prime(x) = -\frac12\) when \(x = \frac pq\pi\) with odd \(p\) and \(q\). In particular, \(R^\prime(\pi) = -\frac12\). These are the only points where \(R\) is differentiable.</p>
+
+  <p>The function \(R\) is still being studied. V. Banica and L. Vega connected it to the motion of a vortex filament which initially has the shape of a polygonal line. The path of its corner is similar to the graph of a complex-valued version of \(R\): see <a href="https://arxiv.org/abs/2007.07184">Riemann&rsquo;s non-differentiable function and the binormal curvature flow</a> (2022). In the 2026 preprint <a href="https://arxiv.org/abs/2608.21146">On the \(p\)-variation of Riemann&rsquo;s &ldquo;nondifferentiable&rdquo; function</a>, M. Lind considers the sums \[\sum_k|R(x_k) - R(x_{k-1})|^p\]for the partitions \(x_0 &lt; x_1 &lt; \dots &lt; x_m\) of the interval \([0, 2\pi]\). If \(p &gt; \frac43\), these sums are bounded by a constant that does not depend on the partition. If \(p &lt; \frac43\), there is no such bound. The case \(p = \frac43\) was left open.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MAT 601 &middot; Section 5.1</p>
+</footer>
+
+</div>
+</body>
+</html>
